@@ -1,6 +1,6 @@
 /**
  * The Japanese words the parties see for statuses, and the shared legal lines (28 Nov 2026). Safe for pages and
- * emails. Lines marked REVIEW are to be confirmed by a Japanese lawyer or 行政書士 before JP_PLATFORM goes on; the
+ * emails. Lines marked REVIEW are to be confirmed by a Japanese lawyer or 行政書士 before the transaction workflows (JP_MATCHING) go on; the
  * admin page lists them (JP_REVIEW).
  */
 

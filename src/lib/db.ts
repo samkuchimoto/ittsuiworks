@@ -11,11 +11,20 @@ declare global {
   var ittsuiSchema: Promise<void> | undefined;
 }
 
-export const hasDatabase = () => Boolean(process.env.DATABASE_URL);
+/**
+ * Previews never touch production data (Samuel, 29 Nov 2026). On Vercel, DATABASE_URL is shared by Production and
+ * Preview, so a preview deployment reads only PREVIEW_DATABASE_URL (a separate database, e.g. a Neon branch) and has no
+ * database at all when that is not set: its forms answer with an error and nothing is written anywhere.
+ */
+function databaseUrl(): string | undefined {
+  if (process.env.VERCEL_ENV === "preview") return process.env.PREVIEW_DATABASE_URL || undefined;
+  return process.env.DATABASE_URL;
+}
+export const hasDatabase = () => Boolean(databaseUrl());
 
 function pool(): Pool {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
+  const url = databaseUrl();
+  if (!url) throw new Error(process.env.VERCEL_ENV === "preview" ? "No database on a preview (PREVIEW_DATABASE_URL is not set)" : "DATABASE_URL is not set");
   globalThis.ittsuiPool ??= new Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 3), idleTimeoutMillis: 10_000 });
   return globalThis.ittsuiPool;
 }
@@ -265,6 +274,14 @@ CREATE TABLE IF NOT EXISTS deal_orders (
   mercury_invoices jsonb NOT NULL DEFAULT '[]'
 );
 CREATE INDEX IF NOT EXISTS deal_orders_created ON deal_orders (created_at DESC);
+`;
+
+/**
+ * The Japan platform's tables (28 Nov 2026): new tables only, nothing in SCHEMA changes, so the code before it runs
+ * unchanged on a database that has them (rollback: docs/japan-rollback.md). Applied after SCHEMA as its own
+ * transaction; if it ever fails, the US site keeps working and only the Japan features report the error.
+ */
+const JP_SCHEMA = `
 -- Japan commercial platform (28 Nov 2026), additive only. Each business, project and partner is also an inquiry
 -- (kinds jp_contractor, jp_project, jp_agent) so the pipeline, checks, events and files work as for every other lead.
 -- Amounts are integer yen. Nothing here holds a bank account of Kuchimoto LLC; a contractor's own remittance text is
@@ -422,7 +439,14 @@ CREATE TABLE IF NOT EXISTS jp_fee_records (
 function ensureSchema(): Promise<void> {
   globalThis.ittsuiSchema ??= pool()
     .query(SCHEMA)
-    .then(() => undefined)
+    .then(() =>
+      pool()
+        .query(JP_SCHEMA)
+        .then(
+          () => undefined,
+          (error) => console.error("[db] Japan tables not applied:", error instanceof Error ? error.message : "unknown"),
+        ),
+    )
     .catch((error) => {
       globalThis.ittsuiSchema = undefined;
       throw error;

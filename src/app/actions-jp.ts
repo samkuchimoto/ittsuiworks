@@ -8,7 +8,8 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-session";
 import { query } from "@/lib/db";
 import { assistInquiry, draftFollowUp, summariseThread, translate } from "@/lib/jp/ai";
-import { addArrangement, adminMarkFee, adminMessage, ensureReferralCode, issueFeeInvoice, offerTo, publishProject } from "@/lib/jp/platform";
+import { jpMatchingOn } from "@/lib/jp/flags";
+import { MATCHING_OFF, addArrangement, adminMarkFee, adminMessage, ensureReferralCode, issueFeeInvoice, offerTo, publishProject } from "@/lib/jp/platform";
 import { recordCheck, setStage } from "@/lib/pipeline";
 
 const read = (form: FormData, key: string, max = 60) => String(form.get(key) ?? "").trim().slice(0, max);
@@ -29,6 +30,8 @@ export async function jpStageAction(form: FormData) {
   if (!ID.test(id)) back("Not found.");
   const [row] = await query<{ kind: string; stage: string }>(`SELECT kind, stage FROM inquiries WHERE id = $1`, [id]);
   if (!row) back("Not found.");
+  // While the transaction workflows wait for the legal review, a project can be received, reviewed, held or closed only.
+  if (row.kind === "jp_project" && ["open", "agreed", "completed"].includes(stage) && stage !== row.stage && !jpMatchingOn()) back(MATCHING_OFF, `jp-${id}`);
   if (row.kind === "jp_project" && stage === "open" && row.stage !== "open") {
     const r = await publishProject(id, ticked, note);
     back(r.error ?? `Opened. Offered to ${r.offered} eligible business(es).`, `jp-${id}`);

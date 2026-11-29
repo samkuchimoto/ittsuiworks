@@ -4,6 +4,7 @@ import { JP } from "@/content/jp-platform";
 import { AgentForm } from "@/components/jp/JpForms";
 import { SideSteps } from "@/components/jp/SideSteps";
 import { Card, PageHead, Shell } from "@/components/Shell";
+import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { PARTNER_RULES } from "@/lib/jp/copy";
 import { jpMeta, jpOnly } from "@/lib/jp/page";
 
@@ -19,6 +20,10 @@ export default async function PartnerProgram({ params }: PageProps<"/[lang]/part
   jpOnly(lang);
   const t = getDictionary("ja");
   const c = JP.partners;
+  // Every country but Japan, for partners abroad (international commercial partnerships, 29 Nov 2026).
+  const countries = COUNTRY_CODES.filter((code) => code !== "JP")
+    .map((code) => [code, countryName(code, "ja")] as [string, string])
+    .sort((a, b) => a[1].localeCompare(b[1], "ja"));
   return (
     <Shell lang="ja" t={t} current="/partner-program">
       <PageHead lang="ja" t={t} path="/partner-program" label={c.label} title={c.title} intro={c.intro} />
@@ -26,6 +31,8 @@ export default async function PartnerProgram({ params }: PageProps<"/[lang]/part
         <SideSteps title={c.asideTitle} steps={c.steps}>
           <div className="rounded-2xl bg-white p-6 text-[14px] leading-relaxed text-ink/80 ring-1 ring-navy/10">
             <p>{c.honest}</p>
+            <p className="mt-3 font-semibold text-navy">{c.overseas}</p>
+            <p lang="en" className="mt-1">{c.overseasEn}</p>
             <ul className="mt-3 space-y-1.5">
               {PARTNER_RULES.map((r) => (
                 <li key={r}>・{r}</li>
@@ -34,7 +41,7 @@ export default async function PartnerProgram({ params }: PageProps<"/[lang]/part
           </div>
         </SideSteps>
         <Card>
-          <AgentForm f={t.form} />
+          <AgentForm f={t.form} countries={countries} />
         </Card>
       </section>
     </Shell>

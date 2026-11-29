@@ -25,7 +25,7 @@ import { SITE_URL, EMAIL } from "../site";
 import type { Attribution } from "../attribution";
 import { AGREEMENT_NOTE, FREELANCE_NOTE, MAIL_FOOTER, PAYMENT_NOTE } from "./copy";
 import { CONTRACT_FORMS, TIMINGS, capLabel, prefName, type Capability } from "./data";
-import { JP_AUTO_OFFERS, feeInvoicing } from "./flags";
+import { JP_AUTO_OFFERS, feeInvoicing, jpMatchingOn } from "./flags";
 import { linePush, LINE_CODE } from "./line";
 import { addDays, eligibility, feeAmount, inquiryFlags, isWebmail, jpDate, jstToday, missingInformation, rank, totals, yen, type ContractorFacts, type LineItem, type OpportunityFacts } from "./rules";
 
@@ -218,6 +218,8 @@ export type NewOrg = {
   consentText: string;
   referralCode: string;
   attribution: Attribution;
+  /** ISO code of a partner outside Japan (agent type international); Japan otherwise. */
+  country?: string;
 };
 
 /** A partner's referral code, only while the partner is Active. */
@@ -240,8 +242,8 @@ export async function registerOrg(input: NewOrg, files: Upload[]): Promise<{ id:
       email: input.email,
       phone: input.phone,
       company: input.company.company,
-      country: "JP",
-      place: `${prefName(input.company.prefecture)}${input.company.municipality}`,
+      country: input.country ?? "JP",
+      place: input.company.prefecture ? `${prefName(input.company.prefecture)}${input.company.municipality}` : input.company.municipality,
       trades: input.company.capabilities,
       data: { "部署・役職": input.title, ...input.data },
       lang: "ja",
@@ -493,6 +495,7 @@ export async function matchesFor(opportunityId: string) {
  * admin page or a crafted request can never reach a business that is not Verified for this work.
  */
 export async function offerTo(opportunityId: string, contractorIds: string[] | "auto", by: string): Promise<{ offered: number; refused: string[] }> {
+  if (!jpMatchingOn()) return { offered: 0, refused: [MATCHING_OFF] };
   const [project] = await query<Inquiry>(`SELECT * FROM inquiries WHERE id = $1 AND kind = 'jp_project'`, [opportunityId]);
   const opp = await opportunityById(opportunityId);
   if (!project || !opp || project.stage !== "open") return { offered: 0, refused: ["The project is not Open."] };
@@ -535,8 +538,12 @@ export async function offerTo(opportunityId: string, contractorIds: string[] | "
   return { offered, refused };
 }
 
+/** Why nothing is offered while the transaction workflows wait for the legal review (lib/jp/flags.ts). */
+export const MATCHING_OFF = "Matching is off until the legal review (JP_MATCHING=on): projects are received and reviewed, never offered.";
+
 /** A person opens a project (the pipeline checks its gates), then it is offered to the best eligible businesses. */
 export async function publishProject(id: string, ticked: string[], note: string): Promise<{ error: string | null; offered: number }> {
+  if (!jpMatchingOn()) return { error: MATCHING_OFF, offered: 0 };
   const error = await setStage(id, "open", ticked, note);
   if (error) return { error, offered: 0 };
   await query(`UPDATE jp_opportunities SET opened_at = COALESCE(opened_at, now()) WHERE inquiry_id = $1`, [id]);
@@ -1108,6 +1115,7 @@ export type PublicProject = { id: string; title: string; capabilities: string[];
  * name, the municipality, the budget or the description. Empty when there are none: nothing is ever invented to fill it.
  */
 export async function publicProjects(): Promise<PublicProject[]> {
+  if (!jpMatchingOn()) return [];
   return query<PublicProject>(
     `SELECT i.id, o.title, o.capabilities, o.prefecture, o.site_type, o.timing, o.size_band, o.opened_at
      FROM jp_opportunities o JOIN inquiries i ON i.id = o.inquiry_id

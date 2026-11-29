@@ -1,7 +1,7 @@
 import { readAttribution } from "@/lib/attribution";
 import { fail, readForm, refuse } from "@/lib/guard";
 import { DECLARATION_PROJECT } from "@/lib/jp/copy";
-import { jpPlatformOn } from "@/lib/jp/flags";
+import { jpSiteOn } from "@/lib/jp/flags";
 import { readFiles } from "@/lib/jp/form";
 import { createProject } from "@/lib/jp/platform";
 import { readProject } from "@/lib/jp/project-form";
@@ -11,10 +11,10 @@ export const maxDuration = 30;
 
 /**
  * Japan: a company asks about commercial work (28 Nov 2026). No account, no budget required. A request for people
- * (dispatch, on-site staffing) is recorded as a general inquiry on hold and never offered. 404 until JP_PLATFORM=on.
+ * (dispatch, on-site staffing) is recorded as a general inquiry on hold and never offered. 404 when JP_SITE=off.
  */
 export async function POST(request: Request) {
-  if (!jpPlatformOn()) return fail("not_found", 404);
+  if (!jpSiteOn()) return fail("not_found", 404);
   const refused = refuse(request, "jp-inquiry", 8);
   if (refused) return refused;
   if (!(await isHuman("jp-inquiry"))) return fail("bot", 403);

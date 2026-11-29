@@ -1,5 +1,5 @@
 import { hasDatabase } from "@/lib/db";
-import { jpPlatformOn, lineOn } from "@/lib/jp/flags";
+import { jpSiteOn, lineOn } from "@/lib/jp/flags";
 import { LINE_CODE, lineReply, validLineSignature } from "@/lib/jp/line";
 import { linkLine, unlinkLine } from "@/lib/jp/platform";
 
@@ -10,7 +10,7 @@ type LineEvent = { type: string; replyToken?: string; source?: { type: string; u
  * A business links its account by sending its code from the dashboard; unfollowing unlinks it. Replies are free.
  */
 export async function POST(request: Request) {
-  if (!jpPlatformOn() || !lineOn() || !hasDatabase()) return new Response("Not found", { status: 404 });
+  if (!jpSiteOn() || !lineOn() || !hasDatabase()) return new Response("Not found", { status: 404 });
   const body = await request.text();
   if (!validLineSignature(body, request.headers.get("x-line-signature"))) return new Response("Bad signature", { status: 401 });
   let events: LineEvent[] = [];

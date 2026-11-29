@@ -169,6 +169,29 @@ const prefOptions = PREFECTURES.map(([c, n]) => [c, n] as [string, string]);
 const capOptions = CAPABILITY_KEYS.map((k) => [k, CAPABILITIES[k].label] as [string, string]);
 
 /** Company block shared by the business and partner forms. */
+/** Country and city for a partner outside Japan (agent type international), in place of the Japanese address. */
+function AbroadFields({ p, bad, countries }: { p: string; bad: (n: string) => true | undefined; countries: [string, string][] }) {
+  return (
+    <>
+      <F id={`${p}-company`} label="会社名（Company name）" req>
+        <input id={`${p}-company`} name="company" maxLength={120} autoComplete="organization" className="field" aria-invalid={bad("company")} />
+      </F>
+      <F id={`${p}-web`} label="ウェブサイト（Website）">
+        <input id={`${p}-web`} name="website" maxLength={200} placeholder="https://" className="field placeholder:text-mute/60" aria-invalid={bad("website")} />
+      </F>
+      <F id={`${p}-country`} label="国・地域（Country）" req>
+        <Select id={`${p}-country`} name="country" options={countries} placeholder="選択してください / Select" optional bad={bad("country")} />
+      </F>
+      <F id={`${p}-city`} label="都市（City）" req>
+        <input id={`${p}-city`} name="city" maxLength={60} autoComplete="address-level2" className="field" aria-invalid={bad("city")} />
+      </F>
+      <F id={`${p}-addr`} label="所在地（Address）" wide>
+        <input id={`${p}-addr`} name="address_line" maxLength={120} autoComplete="street-address" className="field" />
+      </F>
+    </>
+  );
+}
+
 function CompanyFields({ p, bad }: { p: string; bad: (n: string) => true | undefined }) {
   return (
     <>
@@ -200,7 +223,7 @@ function CompanyFields({ p, bad }: { p: string; bad: (n: string) => true | undef
   );
 }
 
-function PersonFields({ p, bad, emailHint }: { p: string; bad: (n: string) => true | undefined; emailHint?: string }) {
+function PersonFields({ p, bad, emailHint, abroad }: { p: string; bad: (n: string) => true | undefined; emailHint?: string; abroad?: boolean }) {
   return (
     <>
       <F id={`${p}-name`} label="ご担当者名" req>
@@ -215,8 +238,8 @@ function PersonFields({ p, bad, emailHint }: { p: string; bad: (n: string) => tr
       <F id={`${p}-email`} label="メールアドレス（会社）" req hint={emailHint}>
         <input id={`${p}-email`} name="email" type="email" maxLength={120} autoComplete="email" className="field" aria-invalid={bad("email")} />
       </F>
-      <F id={`${p}-phone`} label="電話番号" req>
-        <input id={`${p}-phone`} name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="例：03-1234-5678" className="field placeholder:text-mute/60" aria-invalid={bad("phone")} />
+      <F id={`${p}-phone`} label={abroad ? "電話番号（Phone, with country code）" : "電話番号"} req>
+        <input id={`${p}-phone`} name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder={abroad ? "+1 307 555 0100" : "例：03-1234-5678"} className="field placeholder:text-mute/60" aria-invalid={bad("phone")} />
       </F>
     </>
   );
@@ -388,9 +411,10 @@ export function ContractorForm({ f }: { f: FormText }) {
 
 // ------------------------------------------------------------------ the referral / agency partner
 
-export function AgentForm({ f }: { f: FormText }) {
+export function AgentForm({ f, countries }: { f: FormText; countries: [string, string][] }) {
   const { status, submit, bad, invalid } = useSubmit("/api/jp/register");
   const ref = useFocusInvalid(status, invalid);
+  const [abroad, setAbroad] = useState(false);
   if (status === "done")
     return <Done title="お申し込みを受け付けました" text="ご登録のメールアドレスに、受付番号とダッシュボードへのリンクをお送りしました。担当者が会社情報を確認し、担当範囲や条件について書面でのお取り決めをご相談いたします。" />;
   return (
@@ -399,12 +423,12 @@ export function AgentForm({ f }: { f: FormText }) {
       <input type="hidden" name="lang" value="ja" />
       <Honeypot />
       <Section>会社情報</Section>
-      <CompanyFields p="ja" bad={bad} />
-      <F id="ja-type" label="パートナーの種別" req>
-        <Select id="ja-type" name="agent_type" options={AGENT_TYPE_KEYS.map((k) => [k, AGENT_TYPES[k]])} placeholder="選択してください" optional bad={bad("agent_type")} />
+      <F id="ja-type" label="パートナーの種別" req wide hint="海外の企業の方は「海外の企業」をお選びください。英語でご記入いただけます。 Companies outside Japan: choose 海外の企業; you may write in English.">
+        <Select id="ja-type" name="agent_type" options={AGENT_TYPE_KEYS.map((k) => [k, AGENT_TYPES[k]])} placeholder="選択してください" optional bad={bad("agent_type")} onChange={(v) => setAbroad(v === "international")} />
       </F>
+      {abroad ? <AbroadFields p="ja" bad={bad} countries={countries} /> : <CompanyFields p="ja" bad={bad} />}
       <Section>ご担当者</Section>
-      <PersonFields p="ja" bad={bad} />
+      <PersonFields p="ja" bad={bad} abroad={abroad} />
       <Section>担当を希望する範囲</Section>
       <Checks name="capabilities" legend="関係をお持ちの分野（複数選択可）" options={capOptions} req bad={Boolean(bad("capabilities"))} />
       <Coverage legend="担当を希望する地域" bad={Boolean(bad("coverage"))} />
@@ -485,7 +509,7 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
   );
 }
 
-export function ProjectForm({ f }: { f: FormText }) {
+export function ProjectForm({ f, listing }: { f: FormText; listing: boolean }) {
   const { status, submit, bad, invalid, result } = useSubmit("/api/jp/inquiry");
   const ref = useFocusInvalid(status, invalid);
   if (status === "done") {
@@ -519,12 +543,12 @@ export function ProjectForm({ f }: { f: FormText }) {
         <input id="pj-addr" name="address" maxLength={160} autoComplete="street-address" placeholder="見積書・請求書の宛先に使います" className="field placeholder:text-mute/60" />
       </F>
       <PersonFields p="pj" bad={bad} emailHint="受付のご連絡と、専用ページへのリンクをお送りします。協力会社には、受注確定まで開示しません。" />
-      <label data-label="公開案件一覧への掲載" className="flex items-start gap-3 text-[14.5px] leading-relaxed text-ink sm:col-span-2">
+      {listing && <label data-label="公開案件一覧への掲載" className="flex items-start gap-3 text-[14.5px] leading-relaxed text-ink sm:col-span-2">
         <input type="checkbox" name="public_listing" value="yes" className="mt-1 size-4 shrink-0 accent-navy" />
         <span>
           案件の概要（案件名、都道府県、分野、時期、規模の目安）を、担当者の確認後に「公開案件一覧」へ掲載してもかまいません。社名、市区町村、ご予算、詳しい内容は掲載しません。<span className="ml-1.5 rounded bg-sky px-1.5 py-0.5 text-[11.5px] font-semibold text-mute">任意</span>
         </span>
-      </label>
+      </label>}
       <Declaration text={DECLARATION_PROJECT} bad={Boolean(bad("declaration"))} />
     </ConfirmForm>
   );

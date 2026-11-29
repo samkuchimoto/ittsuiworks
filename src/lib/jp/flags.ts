@@ -4,8 +4,8 @@
  * 1. Regulated activities: constants in code, false. No environment variable can turn them on, so a typo or a
  *    leaked deploy setting can never start them. Each needs Samuel's written approval AND the authorisation named,
  *    then a code change reviewed in a pull request.
- * 2. Commercial switches: environment variables in Vercel, off when unset. Merging and deploying changes nothing
- *    until they are set.
+ * 2. Commercial switches: environment variables in Vercel. Public acquisition is on (JP_SITE=off turns it off); the
+ *    transaction workflows, fee invoicing, AI and LINE stay off until their variables are set.
  */
 import { JAPAN_SEEKER_DATA } from "../config";
 
@@ -20,8 +20,21 @@ export const JP_REGULATED = {
   thirdPartyPaymentCollection: false,
 } as const;
 
-/** The pages, forms and dashboards of the Japan B2B platform, and the new Japanese home page. JP_PLATFORM=on. */
-export const jpPlatformOn = () => process.env.JP_PLATFORM === "on";
+/**
+ * Public acquisition (Samuel, 29 Nov 2026: "Do not keep the entire Japanese platform disabled merely because certain
+ * transaction workflows require legal review"): the Japanese home page, the consult, business and partner forms, the
+ * dashboards for following an inquiry, the company and terms pages. On by default; JP_SITE=off is the kill switch
+ * (then the Japanese site is exactly the one before 29 Nov 2026). Pages are prerendered, so a change needs a redeploy.
+ */
+export const jpSiteOn = () => process.env.JP_SITE !== "off";
+
+/**
+ * The transaction workflows: offering projects to verified businesses, interest, messages, quotes, agreement records,
+ * the businesses' own invoices and payment records, and the public project board. Off until the texts in JP_REVIEW
+ * (business terms, agreement and payment notes, licence rules, tax rounding, フリーランス法) are reviewed by a Japanese
+ * lawyer or 行政書士 and Samuel sets JP_MATCHING=on. Until then nothing is offered and no quote or invoice can exist.
+ */
+export const jpMatchingOn = () => jpSiteOn() && process.env.JP_MATCHING === "on";
 
 /** How many eligible businesses an opportunity is offered to automatically when a person publishes it. */
 export const JP_AUTO_OFFERS = 5;
@@ -41,6 +54,12 @@ export function feeInvoicing(): { on: boolean; missing: string[] } {
 
 /** AI assistance (lib/jp/ai.ts): JP_AI=on and an Anthropic API key. Each call is billed by Anthropic per token. */
 export const jpAiOn = () => process.env.JP_AI === "on" && Boolean(process.env.ANTHROPIC_API_KEY);
+
+/** The most AI calls a day, all users together (JP_AI_DAILY_LIMIT, default 40): a ceiling on the bill, counted in the database. */
+export const jpAiDailyLimit = () => {
+  const n = Number(process.env.JP_AI_DAILY_LIMIT ?? 40);
+  return Number.isInteger(n) && n >= 0 ? Math.min(n, 1000) : 40;
+};
 
 /** LINE Official Account notifications (lib/jp/line.ts): a Messaging API channel's secret and access token. */
 export const lineOn = () => Boolean(process.env.LINE_CHANNEL_SECRET && process.env.LINE_CHANNEL_ACCESS_TOKEN);

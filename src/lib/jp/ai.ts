@@ -9,8 +9,10 @@
  */
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { query } from "../db";
 import { CAPABILITIES, CAPABILITY_KEYS } from "./data";
-import { jpAiOn } from "./flags";
+import { jpAiDailyLimit, jpAiOn } from "./flags";
+import { jstToday } from "./rules";
 
 const MODEL = "claude-opus-5-5";
 
@@ -28,8 +30,34 @@ const anthropic = () => (client ??= new Anthropic());
  * One structured call: the answer must match the JSON schema. Refused or unparseable answers return null, so the
  * page simply shows that the assistant had nothing to add.
  */
+/**
+ * The bill's ceiling (29 Nov 2026): counts one call against today's limit (Japan time, every user together) and
+ * refuses once it is reached, atomically, so parallel clicks cannot pass it.
+ */
+async function withinDailyLimit(): Promise<boolean> {
+  const limit = jpAiDailyLimit();
+  if (limit === 0) return false;
+  const rows = await query(
+    `INSERT INTO state (key, value) VALUES ($1, to_jsonb(1))
+     ON CONFLICT (key) DO UPDATE SET value = to_jsonb((state.value #>> '{}')::int + 1) WHERE (state.value #>> '{}')::int < $2
+     RETURNING key`,
+    [`jp-ai-calls:${jstToday()}`, limit],
+  );
+  return rows.length > 0;
+}
+
+/** Today's AI calls, for the admin page. */
+export async function aiCallsToday(): Promise<number> {
+  const [row] = await query<{ n: string }>(`SELECT value #>> '{}' AS n FROM state WHERE key = $1`, [`jp-ai-calls:${jstToday()}`]);
+  return Number(row?.n ?? 0);
+}
+
 async function structured<T>(task: string, material: string, schema: Record<string, unknown>, maxTokens = 4000): Promise<{ data: T; model: string } | null> {
   if (!jpAiOn()) return null;
+  if (!(await withinDailyLimit())) {
+    console.error("[jp-ai] daily limit reached");
+    return null;
+  }
   try {
     const response = await anthropic().beta.messages.create({
       model: MODEL,

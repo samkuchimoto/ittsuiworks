@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PhaseNotice } from "./JpNotice";
 
 /** The navy "what happens next" panel beside each Japan form (same look as /post-project). */
 export function SideSteps({ title, steps, children }: { title: string; steps: readonly string[]; children?: ReactNode }) {
@@ -15,6 +16,7 @@ export function SideSteps({ title, steps, children }: { title: string; steps: re
           ))}
         </ol>
       </div>
+      <PhaseNotice />
       {children}
     </aside>
   );

@@ -4,6 +4,7 @@ import { JP } from "@/content/jp-platform";
 import { ProjectForm } from "@/components/jp/JpForms";
 import { SideSteps } from "@/components/jp/SideSteps";
 import { Card, PageHead, Shell } from "@/components/Shell";
+import { jpMatchingOn } from "@/lib/jp/flags";
 import { jpMeta, jpOnly } from "@/lib/jp/page";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/consult">): Promise<Metadata> {
@@ -29,7 +30,7 @@ export default async function Consult({ params }: PageProps<"/[lang]/consult">) 
           </div>
         </SideSteps>
         <Card>
-          <ProjectForm f={t.form} />
+          <ProjectForm f={t.form} listing={jpMatchingOn()} />
         </Card>
       </section>
     </Shell>

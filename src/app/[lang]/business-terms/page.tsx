@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/business-t
 /**
  * 法人向けサービス利用規約 and 個人情報の取扱い for the Japan platform (28 Nov 2026). Separate from /terms and /privacy,
  * which keep covering the US services unchanged. REVIEW: a Japanese lawyer confirms the whole text, and adds the
- * governing law and court, before JP_PLATFORM is switched on (deliberately not chosen here).
+ * governing law and court, before the transaction workflows (JP_MATCHING) are switched on (deliberately not chosen here).
  */
 const ARTICLES: { h: string; p: string[] }[] = [
   { h: "第1条（適用）", p: ["本規約は、Kuchimoto LLC（以下「当社」）が運営する一対ワークスの日本向け法人サービス（以下「本サービス」）の利用に適用されます。"] },
-  { h: "第2条（ご利用いただける方）", p: ["本サービスは、日本国内で事業を営む法人および個人事業主が、事業のために利用するものです。事業以外の目的でのご利用はできません。"] },
+  { h: "第2条（ご利用いただける方）", p: ["本サービスは、日本国内で事業を営む法人および個人事業主、ならびに日本での協業を希望する海外の企業（紹介・代理店パートナーとしてのお申し込みに限ります）が、事業のために利用するものです。事業以外の目的でのご利用はできません。"] },
   {
     h: "第3条（登録と確認）",
     p: [
@@ -33,6 +33,7 @@ const ARTICLES: { h: string; p: string[] }[] = [
     h: "第4条（本サービスの内容）",
     p: [
       "本サービスは、案件のご案内、関心の表明、メッセージ、見積、合意内容の記録、請求書の作成と入金確認の記録の機能を提供します。",
+      "これらの機能は順次提供します。案件のご相談、協力会社とパートナーのご登録の受付と確認以外の機能は、当社が本サービス上で提供の開始をお知らせした時点から利用できます。",
       "見積の承諾と受注の確定による契約は、発注企業と協力会社の間で直接成立します。当社は契約の当事者ではなく、工事や業務は、必要な許可を持つ協力会社が自らの責任で行います。",
       "建設工事に該当する場合、当事者は、建設業法に定める事項を記載した契約書面を別途取り交わすものとします。",
     ],

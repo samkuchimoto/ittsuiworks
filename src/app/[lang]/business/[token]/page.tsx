@@ -5,6 +5,7 @@ import { getDictionary } from "@/content";
 import { JP } from "@/content/jp-platform";
 import { AgentView, ContractorView, ProjectView } from "@/components/jp/Dashboard";
 import { RememberDashboard } from "@/components/jp/JpActions";
+import { PhaseNotice } from "@/components/jp/JpNotice";
 import { PageHead, Shell } from "@/components/Shell";
 import { hasDatabase, isToken } from "@/lib/db";
 import { jpAiOn, lineOn } from "@/lib/jp/flags";
@@ -56,7 +57,10 @@ export default async function Dashboard({ params }: PageProps<"/[lang]/business/
     <Shell lang="ja" t={t}>
       <RememberDashboard path={`/ja/business/${token}`} />
       <PageHead lang="ja" t={t} path="/" label={ref} title={title} intro={intro} />
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-8 lg:py-16">{body}</div>
+      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-8 lg:py-16">
+        <PhaseNotice className="mb-8" />
+        {body}
+      </div>
     </Shell>
   );
 }

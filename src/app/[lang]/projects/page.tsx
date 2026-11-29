@@ -5,6 +5,8 @@ import { Card, PageHead, Shell } from "@/components/Shell";
 import { Cta } from "@/components/Typo";
 import { hasDatabase } from "@/lib/db";
 import { SITE_TYPES, SIZE_BANDS, TIMINGS, capLabel, prefName } from "@/lib/jp/data";
+import { notFound } from "next/navigation";
+import { jpMatchingOn } from "@/lib/jp/flags";
 import { jpMeta, jpOnly } from "@/lib/jp/page";
 import { publicProjects } from "@/lib/jp/platform";
 import { jpDate } from "@/lib/jp/rules";
@@ -27,6 +29,7 @@ const label = <T extends Record<string, string>>(map: T, key: string) => map[key
 export default async function Projects({ params }: PageProps<"/[lang]/projects">) {
   const { lang } = await params;
   jpOnly(lang);
+  if (!jpMatchingOn()) notFound();
   await connection();
   const t = getDictionary("ja");
   const projects = hasDatabase() ? await publicProjects().catch(() => []) : [];

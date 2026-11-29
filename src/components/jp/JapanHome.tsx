@@ -8,6 +8,9 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Mark } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
+import { PhaseNotice } from "@/components/jp/JpNotice";
+import { jpMatchingOn } from "@/lib/jp/flags";
+import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
 
 const delay = (i: number) => ({ "--delay": `${i * 90}ms` }) as CSSProperties;
@@ -63,7 +66,10 @@ export function JapanHome({ base }: { base: Dict }) {
                     </span>
                   ))}
                 </h1>
-                <p className="mt-6 max-w-[580px] text-[16.5px] leading-[1.85] text-ink/85 lg:text-[17.5px]">{JP.hero.lead}</p>
+                <p className="mt-6 max-w-[580px] text-[16.5px] leading-[1.85] text-ink/85 lg:text-[17.5px]">
+                  {JP.hero.lead}
+                  {jpMatchingOn() && JP.hero.leadMore}
+                </p>
                 <p className="mt-4 max-w-[580px] text-[15.5px] font-semibold leading-relaxed text-navy">{JP.hero.purpose}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:max-w-[400px]">
                   {[
@@ -97,6 +103,7 @@ export function JapanHome({ base }: { base: Dict }) {
                 </li>
               ))}
             </ul>
+            <PhaseNotice className="mt-6 max-w-[860px]" />
           </div>
         </section>
 
@@ -171,9 +178,12 @@ export function JapanHome({ base }: { base: Dict }) {
                 </article>
               ))}
             </div>
-            <a href={at("/projects")} className="mt-10 inline-flex items-center gap-2 text-[16px] font-semibold text-navy underline underline-offset-4">
-              公開案件一覧を見る <ArrowIcon className="size-4" />
-            </a>
+            {/* The public board exists only once the transaction workflows are on (lib/jp/flags.ts). */}
+            {jpMatchingOn() && (
+              <a href={at("/projects")} className="mt-10 inline-flex items-center gap-2 text-[16px] font-semibold text-navy underline underline-offset-4">
+                公開案件一覧を見る <ArrowIcon className="size-4" />
+              </a>
+            )}
           </div>
         </section>
 
@@ -365,7 +375,7 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
       </main>
-      <Footer lang="ja" t={t.footer} nav={t.nav} extra={JP.footer.extra} />
+      <Footer lang="ja" t={t.footer} nav={t.nav} extra={jpFooterLinks()} />
     </>
   );
 }

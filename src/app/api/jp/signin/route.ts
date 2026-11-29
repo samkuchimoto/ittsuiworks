@@ -1,5 +1,5 @@
 import { fail, readForm, reader, refuse } from "@/lib/guard";
-import { jpPlatformOn } from "@/lib/jp/flags";
+import { jpSiteOn } from "@/lib/jp/flags";
 import { sendSignInLinks } from "@/lib/jp/platform";
 import { rateLimit } from "@/lib/rate-limit";
 import { isHuman } from "@/lib/jp/botid";
@@ -9,7 +9,7 @@ import { isHuman } from "@/lib/jp/botid";
  * the address is known, so the page cannot be used to learn who is registered.
  */
 export async function POST(request: Request) {
-  if (!jpPlatformOn()) return fail("not_found", 404);
+  if (!jpSiteOn()) return fail("not_found", 404);
   const refused = refuse(request, "jp-signin", 5);
   if (refused) return refused;
   if (!(await isHuman("jp-signin"))) return fail("bot", 403);

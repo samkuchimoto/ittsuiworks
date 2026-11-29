@@ -9,7 +9,8 @@ import { isAdmin } from "@/lib/admin-session";
 import { hasDatabase } from "@/lib/db";
 import { JP_REVIEW } from "@/lib/jp/copy";
 import { CAPABILITIES, CONTRACT_FORMS, LICENCES, LICENCE_KEYS, SITE_TYPES, SIZE_BANDS, TIMINGS, capLabel, isCapability, prefName } from "@/lib/jp/data";
-import { JP_AUTO_OFFERS, JP_REGULATED, feeInvoicing, jpAiOn, jpPlatformOn, lineOn } from "@/lib/jp/flags";
+import { JP_AUTO_OFFERS, JP_REGULATED, feeInvoicing, jpAiDailyLimit, jpAiOn, jpMatchingOn, jpSiteOn, lineOn } from "@/lib/jp/flags";
+import { aiCallsToday } from "@/lib/jp/ai";
 import { adminOverview, matchesFor, orgAddress, placeOf, type Opportunity, type Org } from "@/lib/jp/platform";
 import { isWebmail, licenceCheckKey, yen } from "@/lib/jp/rules";
 import { mailConfigured } from "@/lib/mail";
@@ -39,6 +40,7 @@ export default async function AdminJapan({ params, searchParams }: PageProps<"/[
   const fees = feeInvoicing();
   const contractors = d.orgs.filter((o) => o.kind === "jp_contractor");
   const agents = d.orgs.filter((o) => o.kind === "jp_agent");
+  const aiToday = await aiCallsToday();
   const matches = Object.fromEntries(await Promise.all(d.projects.filter((p) => ["reviewing", "received", "open"].includes(p.stage)).map(async (p) => [p.id, await matchesFor(p.id)] as const)));
 
   return (
@@ -55,12 +57,13 @@ export default async function AdminJapan({ params, searchParams }: PageProps<"/[
         <Card>
           <h2 className="text-[20px] font-bold text-navy">Switches</h2>
           <ul className="mt-4 grid gap-2 text-[14px] sm:grid-cols-2">
-            <Flag on={jpPlatformOn()} label="JP_PLATFORM: Japanese home, /ja/consult, /ja/contractors, /ja/partner-program, dashboards" />
+            <Flag on={jpSiteOn()} label="Public acquisition (on; JP_SITE=off to close): Japanese home, consult, business and partner forms (incl. overseas), dashboards" />
+            <Flag on={jpMatchingOn()} label="Transactions (JP_MATCHING=on, after the legal review): offers, quotes, agreements, invoices, payment records, public board" />
             <Flag on={mailConfigured()} label="Email (Resend) configured" />
-            <Flag on={jpAiOn()} label="AI assistance (JP_AI=on + ANTHROPIC_API_KEY; billed per click)" />
+            <Flag on={jpAiOn()} label={`AI assistance (JP_AI=on + ANTHROPIC_API_KEY; billed per click): ${aiToday} of ${jpAiDailyLimit()} calls today (JP_AI_DAILY_LIMIT)`} />
             <Flag on={lineOn()} label="LINE notifications (LINE_CHANNEL_SECRET + LINE_CHANNEL_ACCESS_TOKEN)" />
             <Flag on={fees.on} label={`Kuchimoto fee invoicing${fees.on ? "" : ` (missing: ${fees.missing.join(", ")})`}`} />
-            <Flag on={false} label={`Auto-offers on Open: up to ${JP_AUTO_OFFERS} eligible businesses (always on)`} neutral />
+            <Flag on={false} label={`Auto-offers on Open: up to ${JP_AUTO_OFFERS} eligible businesses (with transactions on)`} neutral />
             <Flag on={JP_REGULATED.employmentPlacement} label="Employment placement in Japan (code constant, off: no MHLW licence)" />
             <Flag on={JP_REGULATED.workerDispatch} label="Worker dispatch in Japan (code constant, off: no licence; construction dispatch prohibited)" />
             <Flag on={JP_REGULATED.recruitmentInformation} label="Japanese job-seeker data (JAPAN_SEEKER_DATA, off: MHLW notification not filed)" />

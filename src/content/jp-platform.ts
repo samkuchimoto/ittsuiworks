@@ -1,15 +1,20 @@
 /**
  * The Japanese copy of the Japan commercial platform (28 Nov 2026): home page, pages, forms, dashboards. Shown only
- * while JP_PLATFORM=on (lib/jp/flags.ts); otherwise the Japanese site keeps ja.ts as it is. Business to business:
+ * while the Japanese site is on (JP_SITE, lib/jp/flags.ts); otherwise the Japanese site keeps ja.ts as it is. Business to business:
  * no statement here may claim a Japanese office, licence, employee, partner, client or figure we do not have.
  */
 import type { Dict } from "./en";
+
+/** As kuchimoto.com and its emails already state it (29 Nov 2026). */
+export const REPRESENTATIVE = "Samuel Louissaint（創業者）";
+/** As the US deal page states it; anyone can check it on the Wyoming Secretary of State's register. */
+export const REGISTRATION = "米国ワイオミング州 州務長官 登録番号 2026-002122100";
 
 export const JP = {
   meta: {
     title: "一対ワークス｜電気・空調・データセンター・産業設備の法人向けB2Bプラットフォーム",
     description:
-      "業務用電気設備、空調・機械設備、データセンター、産業・船舶エンジニアリングの案件を相談したい企業と、許可・登録を確認済みの協力会社をつなぐ法人向けプラットフォーム。ご相談から見積、合意内容の記録、請求までをひとつの画面で。ご相談・ご登録に費用はかかりません。",
+      "業務用電気設備、空調・機械設備、データセンター、産業・船舶エンジニアリングの案件を相談したい企業と、許可・登録を確認済みの協力会社をつなぐ法人向けプラットフォーム。ご相談・ご登録に費用はかかりません。",
     consultTitle: "案件のご相談｜一対ワークス",
     consultDescription: "電気・空調・データセンター・産業設備の工事、設備更新、保守のご相談を、予算が未定の段階からお受けします。担当者が確認し、条件に合う確認済みの協力会社へご案内します。",
     contractorsTitle: "協力会社登録｜一対ワークス",
@@ -51,12 +56,20 @@ export const JP = {
   hero: {
     kicker: "電気・空調・データセンター・産業設備の、法人向けプラットフォーム",
     title: ["技術を持つ会社と、", "その技術を待つ案件を。"],
-    lead: "一対ワークスは、案件を相談したい企業と、許可・登録を確認済みの協力会社をおつなぎするB2Bプラットフォームです。ご相談から、見積、合意内容の記録、請求までを、ひとつの画面で。",
+    lead: "一対ワークスは、案件を相談したい企業と、許可・登録を確認済みの協力会社をおつなぎするB2Bプラットフォームです。",
+    // Shown once the transaction workflows are on (JP_MATCHING).
+    leadMore: "ご相談から、見積、合意内容の記録、請求までを、ひとつの画面で。",
     purpose: "ふたつでひと組の「一対」のように。発注する会社と、施工する会社の、長く続く関係のために。",
     consult: "案件を相談する",
     register: "協力会社として登録する",
     partner: "紹介・代理店パートナーの方へ",
     signin: "登録済みの方はこちら（ダッシュボード）",
+  },
+  // While JP_MATCHING is off (lib/jp/flags.ts): what is open today and what waits for the legal review.
+  phase: {
+    label: "現在の提供状況",
+    now: "案件のご相談、協力会社のご登録、紹介・代理店パートナーと海外企業からのお申し込み。担当者が内容を確認し、メールでご連絡します。",
+    later: "協力会社への案件のご案内、見積、合意内容の記録、請求書と入金確認の機能。取引に関する書面について日本の専門家による確認が済みしだい、開始します。",
   },
   facts: ["ご相談・ご登録に費用はかかりません", "許可・登録は公的な登録簿で人が確認", "人材派遣・職業紹介は行いません"],
   how: {
@@ -194,6 +207,8 @@ export const JP = {
     rows: [
       ["名称", "一対ワークス（Ittsui Works）"],
       ["運営会社", "Kuchimoto LLC（米国ワイオミング州の有限責任会社）"],
+      ["代表者", REPRESENTATIVE],
+      ["登記", REGISTRATION],
       ["所在地", "30 N Gould St, Ste R, Sheridan, WY 82801, USA"],
       ["日本国内の拠点", "ありません（オンラインで対応しています）"],
       ["事業内容", "法人向けの案件のご案内と協力会社のマッチングのためのプラットフォームの運営（日本）、米国での技術者の人材紹介（米国での採用に限る）"],
@@ -233,6 +248,8 @@ export const JP = {
     asideTitle: "パートナーの仕組み",
     steps: ["お申し込みの後、担当者が会社情報を確認します。", "担当範囲（地域・業界・お客様）と、報酬がある場合はその条件を、書面で取り決めます。", "書面での合意の後、紹介用のリンクを発行します。リンクから届いた案件や登録は、自動で記録されます。", "紹介した案件と会社の進捗、記録された報酬は、ダッシュボードで確認できます。"],
     honest: "一対ワークスは日本での受付を始めたばかりで、現時点で提携しているパートナーはありません。報酬は、書面で合意した条件がある場合にのみ発生します。",
+    overseas: "海外の企業の方も、日本での協業や事業展開のご相談としてお申し込みいただけます。種別で「海外の企業」をお選びください。",
+    overseasEn: "Companies outside Japan: apply here for a commercial partnership in Japan. Choose 海外の企業 as the partner type; you may write in English. We answer in English or Japanese.",
   },
   signin: {
     label: "ダッシュボード",

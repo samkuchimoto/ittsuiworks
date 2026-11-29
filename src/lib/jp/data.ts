@@ -154,6 +154,8 @@ export const AGENT_TYPES = {
   consultant: "コンサルタント・士業",
   bd: "事業開発・紹介パートナー（個人事業主を含む）",
   association: "業界団体・地域の商工団体",
+  // International commercial partnerships (29 Nov 2026): a company outside Japan; no Japanese address or 法人番号 asked.
+  international: "海外の企業（国際的な協業・日本での事業展開）",
 } as const;
 export type AgentType = keyof typeof AGENT_TYPES;
 export const AGENT_TYPE_KEYS = Object.keys(AGENT_TYPES) as AgentType[];

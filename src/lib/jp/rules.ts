@@ -34,6 +34,14 @@ export function jpPhone(value: string): string | null {
   return /^0\d{9,10}$/.test(digits) ? v : null;
 }
 
+/** A phone number outside Japan, written from its country code (+1 307 555 0100): 7 to 15 digits. */
+export function intlPhone(value: string): string | null {
+  // Full-width ＋, hyphens and brackets typed with a Japanese keyboard count as their ASCII forms.
+  const v = halfWidth(value).replace(/＋/g, "+").replace(/[－‐ー]/g, "-").replace(/（/g, "(").replace(/）/g, ")").trim().replace(/\s+/g, " ");
+  const digits = v.replace(/[\s().-]/g, "");
+  return /^\+[1-9]\d{6,14}$/.test(digits) ? v : null;
+}
+
 export function postalCode(value: string): string | null {
   const v = halfWidth(value).replace(/[\s〒]/g, "");
   return /^\d{3}-?\d{4}$/.test(v) ? `${v.replace("-", "").slice(0, 3)}-${v.replace("-", "").slice(3)}` : null;

@@ -32,7 +32,7 @@ export function Footer({ lang, t, nav, onHome = true, extra = [] }: { lang: Loca
               {t.privacy}
             </a>
           </li>
-          {/* Japan platform pages (28 Nov 2026): disclosures and business terms, only while JP_PLATFORM=on. */}
+          {/* Japan platform pages (28 Nov 2026): disclosures and business terms, only while the Japanese site is on (JP_SITE). */}
           {extra.map((item) => (
             <li key={item.href}>
               <a href={pathFor(lang, item.href)} className="hover:text-white">

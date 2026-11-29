@@ -1,4 +1,5 @@
-import { jpPlatformOn } from "@/lib/jp/flags";
+import { JP } from "@/content/jp-platform";
+import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 
 const NOTICES = {
   request: {
@@ -19,11 +20,32 @@ const NOTICES = {
 } as const;
 
 /**
- * On the Japanese versions of the US pages (28 Nov 2026, only while JP_PLATFORM=on): says the page is for the US and
+ * What is open today and what waits for the legal review (29 Nov 2026), while JP_MATCHING is off: shown on the home
+ * page, the consult and business pages and every dashboard, so no one expects an offer, quote or invoice yet.
+ */
+export function PhaseNotice({ className = "" }: { className?: string }) {
+  if (jpMatchingOn()) return null;
+  return (
+    <div role="note" className={`rounded-xl bg-white px-5 py-4 text-[14.5px] leading-relaxed text-ink/85 ring-1 ring-orange/40 ${className}`}>
+      <p className="font-bold text-orange">{JP.phase.label}</p>
+      <p className="mt-1.5">
+        <b className="text-navy">受付中：</b>
+        {JP.phase.now}
+      </p>
+      <p className="mt-1">
+        <b className="text-navy">準備中：</b>
+        {JP.phase.later}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * On the Japanese versions of the US pages (28 Nov 2026, while the Japanese site is on): says the page is for the US and
  * points Japanese businesses to the Japan platform. Nothing changes on the English pages.
  */
 export function JpNotice({ lang, page }: { lang: string; page: keyof typeof NOTICES }) {
-  if (lang !== "ja" || !jpPlatformOn()) return null;
+  if (lang !== "ja" || !jpSiteOn()) return null;
   const n = NOTICES[page];
   return (
     <div className="mx-auto max-w-[1280px] px-4 pt-8 sm:px-8">

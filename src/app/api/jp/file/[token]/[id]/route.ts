@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
 import { hasDatabase, isToken, query } from "@/lib/db";
-import { jpPlatformOn } from "@/lib/jp/flags";
+import { jpSiteOn } from "@/lib/jp/flags";
 import { byToken } from "@/lib/jp/platform";
 
 /**
@@ -11,7 +11,7 @@ import { byToken } from "@/lib/jp/platform";
 export async function GET(_request: NextRequest, ctx: RouteContext<"/api/jp/file/[token]/[id]">) {
   await connection();
   const { token, id } = await ctx.params;
-  if (!jpPlatformOn() || !hasDatabase() || !isToken(token) || !/^[a-z0-9]{6,12}$/.test(id)) return new Response("Not found", { status: 404 });
+  if (!jpSiteOn() || !hasDatabase() || !isToken(token) || !/^[a-z0-9]{6,12}$/.test(id)) return new Response("Not found", { status: 404 });
   const inq = await byToken(token);
   if (!inq) return new Response("Not found", { status: 404 });
   const [file] = await query<{ name: string; data: Buffer; inquiry_id: string }>(

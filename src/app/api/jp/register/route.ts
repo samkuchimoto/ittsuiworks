@@ -2,9 +2,10 @@ import { readAttribution } from "@/lib/attribution";
 import { fail, readForm, reader, refuse } from "@/lib/guard";
 import { DECLARATION_ORG } from "@/lib/jp/copy";
 import { AGENT_TYPE_KEYS, AGENT_TYPES, AVAILABILITY, EMPLOYEES, EMPLOYEE_KEYS, INTERESTS, INTEREST_KEYS, LICENCES, LICENCE_KEYS, SIZE_BANDS, SIZE_KEYS, capLabel } from "@/lib/jp/data";
-import { jpPlatformOn } from "@/lib/jp/flags";
+import { jpSiteOn } from "@/lib/jp/flags";
 import { jpReader, readFiles } from "@/lib/jp/form";
-import { isWebmail } from "@/lib/jp/rules";
+import { intlPhone, isWebmail } from "@/lib/jp/rules";
+import { countryName, isCountry } from "@/lib/countries";
 import { isHuman } from "@/lib/jp/botid";
 import { registerOrg } from "@/lib/jp/platform";
 
@@ -12,10 +13,10 @@ export const maxDuration = 30;
 
 /**
  * Japan: a business (協力会社) or a referral / agency partner registers (28 Nov 2026). Stored as a pipeline inquiry and a
- * jp_orgs row; nothing reaches the business before a person verifies it. 404 until JP_PLATFORM=on.
+ * jp_orgs row; nothing reaches the business before a person verifies it. 404 when JP_SITE=off.
  */
 export async function POST(request: Request) {
-  if (!jpPlatformOn()) return fail("not_found", 404);
+  if (!jpSiteOn()) return fail("not_found", 404);
   const refused = refuse(request, "jp-register", 8);
   if (refused) return refused;
   if (!(await isHuman("jp-register"))) return fail("bot", 403);
@@ -30,15 +31,20 @@ export async function POST(request: Request) {
     if (!ok) invalid.push(name);
     return value;
   };
+  // A partner outside Japan (international commercial partnership, 29 Nov 2026): country and city instead of the
+  // Japanese address, a phone from its country code, no 法人番号 or postal code.
+  const abroad = role === "agent" && form.get("agent_type") === "international";
+  const countryCode = j.text("country", 2).toUpperCase();
+  const country = abroad ? need("country", countryCode, isCountry(countryCode) && countryCode !== "JP") : "JP";
   const company = need("company", r.text("company", 120));
-  const prefecture = need("prefecture", j.prefecture());
-  const municipality = need("municipality", j.text("municipality", 60));
-  const phone = need("phone", j.phone());
+  const prefecture = abroad ? "" : need("prefecture", j.prefecture());
+  const municipality = abroad ? need("city", j.text("city", 60)) : need("municipality", j.text("municipality", 60));
+  const phone = need("phone", abroad ? intlPhone(j.text("phone", 30)) : j.phone());
   const name = need("name", r.text("name", 80));
   const email = need("email", r.email("email"));
-  const corporate = j.corporateNumber();
+  const corporate = abroad ? "" : j.corporateNumber();
   need("corporate_number", corporate, corporate !== null);
-  const postal = j.postal();
+  const postal = abroad ? "" : j.postal();
   need("postal_code", postal, postal !== null);
   const website = r.website("website");
   need("website", website, website !== null);
@@ -96,6 +102,7 @@ export async function POST(request: Request) {
     const network = need("network", j.text("network", 1500), j.text("network", 1500).length >= 20);
     Object.assign(profile, { agent_type: agentType ?? "", network, proposal: j.text("proposal", 1500) });
     Object.assign(data, { 種別: agentType ? AGENT_TYPES[agentType] : "", "関係のある企業・業界": network, ご提案: profile.proposal as string, 担当を希望する分野: capabilities.map(capLabel).join("、") });
+    if (abroad) Object.assign(data, { "国・地域": countryName(country, "ja"), 所在地: [municipality, j.text("address_line", 120)].filter(Boolean).join(" ") });
   }
   if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
   // Free webmail is accepted (small firms use it); the admin sees it and confirms the company another way.
@@ -124,6 +131,7 @@ export async function POST(request: Request) {
         consentText: DECLARATION_ORG,
         referralCode: j.text("ref", 10).toUpperCase(),
         attribution: readAttribution(form),
+        country,
       },
       files ?? [],
     );

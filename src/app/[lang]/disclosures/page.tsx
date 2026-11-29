@@ -6,6 +6,8 @@ import { Label } from "@/components/Typo";
 import { ANTISOCIAL_POLICY } from "@/lib/jp/copy";
 import { jpMeta, jpOnly } from "@/lib/jp/page";
 import { EMAIL } from "@/lib/site";
+import { REGISTRATION, REPRESENTATIVE } from "@/content/jp-platform";
+import { jpMatchingOn } from "@/lib/jp/flags";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/disclosures">): Promise<Metadata> {
   const { lang } = await params;
@@ -13,12 +15,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/disclosure
   return jpMeta("/disclosures", JP.meta.disclosuresTitle, "一対ワークスの運営者、サービスの内容、料金、お支払い、当社が行わないこと、反社会的勢力に対する基本方針。");
 }
 
-const ON_REQUEST = "ご請求があった場合、遅滞なく電子メールで開示いたします。";
 
 /**
  * 事業者情報・取引に関する表示 and 反社会的勢力に対する基本方針 (28 Nov 2026). Business to business, so the 特定商取引法
- * page is not required as such; this states the same facts for trust. The representative's name and a phone number
- * appear only when Samuel sets JP_REPRESENTATIVE / JP_PHONE (his decision, not ours). REVIEW before activation.
+ * page is not required as such; this states the same facts for trust. The representative is the name kuchimoto.com
+ * already publishes (Samuel, 29 Nov 2026: "display ... the representative's name"); JP_REPRESENTATIVE overrides it. No
+ * Japanese phone number exists, so none is shown unless Samuel sets JP_PHONE. REVIEW: native and legal reading.
  */
 export default async function Disclosures({ params }: PageProps<"/[lang]/disclosures">) {
   const { lang } = await params;
@@ -28,13 +30,19 @@ export default async function Disclosures({ params }: PageProps<"/[lang]/disclos
   const rows: [string, string][] = [
     ["サービスの名称", "一対ワークス（Ittsui Works）"],
     ["運営者", "Kuchimoto LLC（米国ワイオミング州の有限責任会社）"],
-    ["代表者", process.env.JP_REPRESENTATIVE || ON_REQUEST],
+    ["代表者", process.env.JP_REPRESENTATIVE || REPRESENTATIVE],
+    ["登記", REGISTRATION],
     ["所在地", "30 N Gould St, Ste R, Sheridan, WY 82801, USA"],
     ["日本国内の拠点", "ありません（オンラインで対応しています）"],
-    ["電話番号", process.env.JP_PHONE || ON_REQUEST],
+    ["電話番号", process.env.JP_PHONE || "日本国内の電話番号はありません。お問い合わせはメールで承ります。"],
     ["メールアドレス", EMAIL],
-    ["サービスの内容", "法人間の案件のご案内と、見積、メッセージ、合意内容、請求書、入金確認の記録のためのオンラインサービス（日本）"],
-    ["ご利用いただける方", "日本国内で事業を営む法人および個人事業主（事業のためのご利用に限ります）"],
+    [
+      "サービスの内容",
+      jpMatchingOn()
+        ? "法人間の案件のご案内と、見積、メッセージ、合意内容、請求書、入金確認の記録のためのオンラインサービス（日本）"
+        : "法人間の案件のご相談、協力会社とパートナーのご登録の受付と確認（日本）。案件のご案内、見積、合意内容、請求書、入金確認の記録の機能は、取引に関する書面の専門家による確認の後に開始します。",
+    ],
+    ["ご利用いただける方", "日本国内で事業を営む法人および個人事業主、ならびに日本での協業を希望する海外の企業（事業のためのご利用に限ります）"],
     ["料金", "現在、ご相談、ご登録、見積やメッセージのやり取りに費用はかかりません。手数料などが生じる場合は、事前に書面でご提示し、合意をいただいた場合にのみ発生します。"],
     ["工事代金のお支払い", "協力会社が発注企業に直接ご請求し、請求書に記載の協力会社の口座へ銀行振込でお支払いいただきます。当社が代金をお預かりすることはありません。振込手数料の負担は、当事者間のお取り決めによります。"],
     ["当社の請求書", reg ? `適格請求書発行事業者 登録番号 ${reg}` : "当社は、適格請求書発行事業者の登録をしていません。"],

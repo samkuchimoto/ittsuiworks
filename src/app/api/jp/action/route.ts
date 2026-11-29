@@ -3,7 +3,7 @@ import { fail, readForm, refuse } from "@/lib/guard";
 import { isToken } from "@/lib/db";
 import { draftQuoteLines } from "@/lib/jp/ai";
 import { DECLARATION_AGENT_PROJECT } from "@/lib/jp/copy";
-import { jpAiOn, jpPlatformOn } from "@/lib/jp/flags";
+import { jpAiOn, jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 import { jpReader, readFiles } from "@/lib/jp/form";
 import {
   byToken,
@@ -31,12 +31,15 @@ export const maxDuration = 30;
 
 const ID = /^[a-z0-9]{6,12}$/;
 
+/** The actions of the transaction workflows: refused while JP_MATCHING is off (lib/jp/flags.ts). */
+const MATCHING_ACTIONS = new Set(["interest", "decline", "quote", "withdraw_quote", "confirm", "invoice", "paid", "ai_lines", "accept", "decline_quote", "pay_notice", "message"]);
+
 /**
  * Every button on a dashboard (/ja/business/<token>). The token says who is acting; each action then checks that the
  * offer, quote, agreement or invoice belongs to that party, in lib/jp/platform.ts, before anything changes.
  */
 export async function POST(request: Request) {
-  if (!jpPlatformOn()) return fail("not_found", 404);
+  if (!jpSiteOn()) return fail("not_found", 404);
   const refused = refuse(request, "jp-action", 60);
   if (refused) return refused;
   const form = await readForm(request);
@@ -47,6 +50,7 @@ export async function POST(request: Request) {
   const inq = await byToken(token);
   if (!inq) return fail("not_found", 404);
   const action = j.text("action", 30);
+  if (MATCHING_ACTIONS.has(action) && !jpMatchingOn()) return fail("matching_off", 403);
   const id = (name: string) => {
     const v = j.text(name, 12);
     return ID.test(v) ? v : "";
