@@ -263,9 +263,9 @@ const NEXT_STEP: Record<Kind, string> = {
   project: "Next: confirm scope and size, then match a licensed partner. Agreement, license and insurance checks before any introduction.",
   technician: "Next: review the answers (Qualification Pending), then verify license, identity and work history before presenting the profile.",
   partner: "Next: check the state license and the insurance certificates before sending any project.",
-  jp_contractor: "Next (/admin/japan): check the 法人番号, the contact, insurance and the licences for each capability within 5 business days of complete documents (promised on /ja/process). Nothing reaches them before Verified.",
-  jp_project: "Next (/admin/japan): answer by email within 3 business days (promised on /ja/process). Confirm it is a contract for a result, not labour supply. If 秘密保持契約 is requested, sign the NDA before receiving drawings. Introduce a Verified business only with both sides' consent; quotes and the contract are between them.",
-  jp_agent: "Next (/admin/japan): answer within 3 business days (promised on /ja/process), check the company, then sign the written partner agreement (scope, term, any fee and how it is paid, confidentiality) before Active.",
+  jp_contractor: "Next (/admin/japan): check the 法人番号, the contact, insurance and the licences for each capability within 5 business days of complete documents (promised on /ja/process). Nothing reaches them before Verified. Fee: they agreed at registration to 5% of payments received from a client we introduce (contracts within 12 months of the introduction); restate it in the introduction email, and invoice when they report a payment.",
+  jp_project: "Next (/admin/japan): answer by email within 3 business days (promised on /ja/process). Confirm it is a contract for a result, not labour supply. If 秘密保持契約 is requested, sign the NDA before receiving drawings. Introduce a Verified business only with both sides' consent, or tell them none fits, within 10 business days of your first reply (promised on /ja/process). The client pays nothing; quotes and the contract are between them.",
+  jp_agent: "Next (/admin/japan): answer within 3 business days (promised on /ja/process), check the company, then sign the written partner agreement (scope, term, the 20% share of the fees we receive and how it is paid, confidentiality) before Active.",
 };
 
 /** The private page where the sender sees their request or application again. */

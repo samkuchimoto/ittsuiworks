@@ -21,7 +21,7 @@ export default async function Consult({ params }: PageProps<"/[lang]/consult">) 
   const c = JP.consult;
   return (
     <Shell lang="ja" t={t} current="/consult">
-      <PageHead lang="ja" t={t} path="/" label={c.label} title={c.title} intro={jpMatchingOn() ? c.intro : c.introNow} />
+      <PageHead lang="ja" t={t} path="/japan" label={c.label} title={c.title} intro={jpMatchingOn() ? c.intro : c.introNow} />
       <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-16">
         <SideSteps title={c.asideTitle} steps={jpMatchingOn() ? c.steps : c.stepsNow}>
           <div className="rounded-2xl bg-orange/10 p-6 text-[14.5px] leading-relaxed text-orange-deep">

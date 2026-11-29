@@ -28,7 +28,7 @@ import {
   TIMING_KEYS,
   prefName,
 } from "@/lib/jp/data";
-import { DECLARATION_AGENT_PROJECT, DECLARATION_ORG, DECLARATION_PROJECT, DECLARATION_PROJECT_NOW } from "@/lib/jp/copy";
+import { DECLARATION_AGENT_PROJECT, DECLARATION_CONTRACTOR, DECLARATION_ORG, DECLARATION_PROJECT, DECLARATION_PROJECT_NOW } from "@/lib/jp/copy";
 
 type FormText = Dict["form"];
 const REF_KEY = "iw_ref";
@@ -404,7 +404,7 @@ export function ContractorForm({ f }: { f: FormText }) {
       </F>
       <Checks name="interests" legend="関心のある取引" options={INTEREST_KEYS.map((k) => [k, INTERESTS[k]])} defaults={["prime", "sub"]} />
       <Files id="jc-docs" label="許可証・保険証券などの書類" hint="建設業許可通知書、電気工事業の登録通知書、保険証券の写しなど。" bad={bad("documents")} />
-      <Declaration text={DECLARATION_ORG} bad={Boolean(bad("declaration"))} />
+      <Declaration text={DECLARATION_CONTRACTOR} bad={Boolean(bad("declaration"))} />
     </ConfirmForm>
   );
 }

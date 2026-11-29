@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DEAL, ORDER_TYPES, PROJECT_SIDES, TERMS, type DealKind } from "@/content/deal";
+import { JAPAN_EN } from "@/content/japan-en";
 import { EMAIL } from "@/lib/site";
 import { Done, Field, Honeypot, Select, useSubmit } from "./Forms";
 import { ArrowIcon, CheckIcon } from "./Icons";
@@ -12,7 +13,7 @@ import { Rich } from "./Rich";
  * so the team can send that link on a call. Bots are stopped by Vercel BotID (src/instrumentation-client.ts), which
  * shows nothing to visitors.
  */
-export function DealOrder({ countries }: { countries: [string, string][] }) {
+export function DealOrder({ countries, only }: { countries: [string, string][]; only?: "japan" }) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -58,11 +59,11 @@ export function DealOrder({ countries }: { countries: [string, string][] }) {
           <div className="rounded-2xl bg-white p-6 text-ink shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-9">
             {/* Focused by script when the form opens (screen readers land here); no ring, it is not a control. */}
             <h2 tabIndex={-1} style={{ outline: "none" }} className="font-display text-[28px] leading-tight text-navy sm:text-[34px]">
-              {DEAL.formTitle}
+              {only === "japan" ? JAPAN_EN.formTitle : DEAL.formTitle}
             </h2>
-            <p className="mt-2 text-[15.5px] text-mute">{DEAL.formIntro}</p>
+            <p className="mt-2 text-[15.5px] text-mute">{only === "japan" ? JAPAN_EN.formIntro : DEAL.formIntro}</p>
             <div className="mt-7">
-              <OrderForm countries={countries} />
+              <OrderForm countries={countries} only={only} />
             </div>
           </div>
         )}
@@ -76,6 +77,7 @@ const PLACEHOLDER: Record<DealKind | "none", string> = {
   hire: "e.g. Commercial HVAC service technician, night shift",
   project_owner: "e.g. Chiller replacement, 4 MW data hall",
   project_partner: "e.g. Commercial electrical, TX licensed",
+  japan: "e.g. Electrical and cooling fit-out, 2 MW data hall",
 };
 
 const MESSAGE: Record<string, string> = {
@@ -85,22 +87,25 @@ const MESSAGE: Record<string, string> = {
   rate_limited: "Too many attempts from this connection. Please wait a few minutes and try again.",
 };
 
-function OrderForm({ countries }: { countries: [string, string][] }) {
+function OrderForm({ countries, only }: { countries: [string, string][]; only?: "japan" }) {
   const { status, submit, bad, result } = useSubmit("/api/deal-order");
   const [type, setType] = useState<"hire" | "project" | "">("");
   const [side, setSide] = useState<"owner" | "partner" | "">("");
   const [country, setCountry] = useState("US");
 
-  const kind: DealKind | null = type === "hire" ? "hire" : type === "project" && side ? (side === "partner" ? "project_partner" : "project_owner") : null;
+  const japan = only === "japan";
+  const kind: DealKind | null = japan ? "japan" : type === "hire" ? "hire" : type === "project" && side ? (side === "partner" ? "project_partner" : "project_owner") : null;
 
   if (status === "done") {
     return (
       <Done
         title="Order received"
         text={
-          kind === "project_owner"
-            ? "A confirmation with the terms you confirmed is on its way to your inbox. Next: we verify your company, then send your 1-page written confirmation. You pay nothing."
-            : "A confirmation with the terms you confirmed is on its way to your inbox. Next: we verify your company, then send your 1-page written fee agreement and the Kuchimoto LLC W-9. Nothing is due until a result."
+          kind === "japan"
+            ? "A confirmation with the terms you confirmed is on its way to your inbox. Next: within 3 business days we confirm your scope, then send a 1-page order confirmation and the Kuchimoto LLC W-9. Nothing is due until the shortlist is delivered."
+            : kind === "project_owner"
+              ? "A confirmation with the terms you confirmed is on its way to your inbox. Next: we verify your company, then send your 1-page written confirmation. You pay nothing."
+              : "A confirmation with the terms you confirmed is on its way to your inbox. Next: we verify your company, then send your 1-page written fee agreement and the Kuchimoto LLC W-9. Nothing is due until a result."
         }
       >
         {result.reference && (
@@ -122,18 +127,22 @@ function OrderForm({ countries }: { countries: [string, string][] }) {
       <Honeypot />
 
       <Legend n={1}>Your order</Legend>
-      <fieldset className={`grid gap-3 sm:col-span-2 sm:grid-cols-2 ${ring(bad("type"))}`}>
-        <legend className="sr-only">Order type</legend>
-        <Choice name="type" value="hire" checked={type === "hire"} onChange={() => setType("hire")} title={ORDER_TYPES.hire} text="25% of first-year base pay, only if you hire." />
-        <Choice
-          name="type"
-          value="project"
-          checked={type === "project"}
-          onChange={() => setType("project")}
-          title={ORDER_TYPES.project}
-          text="$0 for owners and GCs. Partners pay 8% to 12% on paid milestones."
-        />
-      </fieldset>
+      {japan ? (
+        <input type="hidden" name="type" value="japan" />
+      ) : (
+        <fieldset className={`grid gap-3 sm:col-span-2 sm:grid-cols-2 ${ring(bad("type"))}`}>
+          <legend className="sr-only">Order type</legend>
+          <Choice name="type" value="hire" checked={type === "hire"} onChange={() => setType("hire")} title={ORDER_TYPES.hire} text="25% of first-year base pay, only if you hire." />
+          <Choice
+            name="type"
+            value="project"
+            checked={type === "project"}
+            onChange={() => setType("project")}
+            title={ORDER_TYPES.project}
+            text="$0 for owners and GCs. Partners pay 8% to 12% on paid milestones."
+          />
+        </fieldset>
+      )}
       {type === "project" && (
         <fieldset className={`grid gap-2 sm:col-span-2 sm:grid-cols-2 ${ring(bad("side"))}`}>
           <legend className="mb-1.5 text-[14px] font-semibold text-navy">I am a</legend>
@@ -145,11 +154,11 @@ function OrderForm({ countries }: { countries: [string, string][] }) {
           ))}
         </fieldset>
       )}
-      <Field id="d-role" label="Role / Trade" wide>
+      <Field id="d-role" label={japan ? "Trade and scope of the work in Japan" : "Role / Trade"} wide>
         <input id="d-role" name="role" required maxLength={120} placeholder={PLACEHOLDER[kind ?? "none"]} className="field placeholder:text-mute/70" aria-invalid={bad("role")} />
       </Field>
-      <Field id="d-place" label="City & State">
-        <input id="d-place" name="place" required maxLength={120} placeholder="e.g. Dallas, TX" className="field placeholder:text-mute/70" aria-invalid={bad("place")} />
+      <Field id="d-place" label={japan ? "City or prefecture in Japan" : "City & State"}>
+        <input id="d-place" name="place" required maxLength={120} placeholder={japan ? "e.g. Inzai, Chiba" : "e.g. Dallas, TX"} className="field placeholder:text-mute/70" aria-invalid={bad("place")} />
       </Field>
       <Field id="d-start" label="Target Start Date">
         <input id="d-start" name="start" type="date" required className="field" aria-invalid={bad("start")} />

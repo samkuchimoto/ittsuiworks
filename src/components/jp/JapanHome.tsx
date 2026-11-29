@@ -8,6 +8,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Mark } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
+import { JpFees } from "@/components/jp/JpFees";
 import { PhaseNotice } from "@/components/jp/JpNotice";
 import { jpMatchingOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
@@ -93,6 +94,10 @@ export function JapanHome({ base }: { base: Dict }) {
                   {JP.hero.signin}
                   <ArrowIcon className="size-4" />
                 </a>
+                <a href="/japan" lang="en" hrefLang="en" className="mt-3 flex items-center gap-2 text-[14.5px] font-semibold text-navy/80 underline underline-offset-4 hover:text-orange">
+                  {JP.hero.overseas}
+                  <ArrowIcon className="size-4 shrink-0" />
+                </a>
               </div>
             </div>
           </div>
@@ -108,6 +113,31 @@ export function JapanHome({ base }: { base: Dict }) {
               ))}
             </ul>
             <PhaseNotice className="mt-6 max-w-[860px]" />
+          </div>
+        </section>
+
+        {/* The problems we solve (30 Nov 2026): one per audience, each answered by a promise the site keeps */}
+        <section id="problems" aria-labelledby="problems-title" className="scroll-mt-16 pt-16 lg:pt-20">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Label>{JP.problems.label}</Label>
+            <Title id="problems-title">{JP.problems.title}</Title>
+            <ul className="mt-10 grid gap-5 md:grid-cols-2">
+              {JP.problems.items.map((item, i) => (
+                <li key={item.problem} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
+                  <span className="self-start rounded-full bg-sky px-3 py-1 text-[12.5px] font-bold tracking-[0.1em] text-orange">{item.who}</span>
+                  <p className="mt-4 text-[18px] font-bold leading-snug text-navy">{item.problem}</p>
+                  <p className="mt-3 flex gap-2.5 border-t border-line pt-3 text-[15px] leading-relaxed text-ink/85">
+                    <span aria-hidden="true" className="font-bold text-orange">→</span>
+                    <span>{item.answer}</span>
+                  </p>
+                  {"link" in item && item.link && (
+                    <a href={item.link.href} lang="en" hrefLang="en" className="mt-4 inline-flex items-center gap-2 self-start text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
+                      {item.link.label} <ArrowIcon className="size-4" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -265,6 +295,20 @@ export function JapanHome({ base }: { base: Dict }) {
               <a href={at("/process")} className="inline-flex items-center gap-2 text-[16px] font-semibold text-navy underline underline-offset-4">
                 {JP.flow.more} <ArrowIcon className="size-4" />
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Fees (30 Nov 2026) */}
+        <section id="fees" aria-labelledby="fees-title" className="scroll-mt-16 py-20 lg:py-28">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <div className="max-w-[860px]">
+              <Label>{JP.fees.label}</Label>
+              <Title id="fees-title">{JP.fees.title}</Title>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-mute">{JP.fees.intro}</p>
+            </div>
+            <div className="mt-10">
+              <JpFees />
             </div>
           </div>
         </section>

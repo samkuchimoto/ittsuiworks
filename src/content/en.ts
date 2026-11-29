@@ -36,6 +36,8 @@ export const en = {
   nav: [
     // English only (Samuel, 22 Nov 2026): the deal is for US clients, so the Japanese menu has no such tab.
     { label: "The Deal", href: "/deal" },
+    // Companies outside Japan that need Japanese contractors (30 Nov 2026).
+    { label: "Japan", href: "/japan" },
     { label: "Request technicians", href: "/request" },
     { label: "Submit a project", href: "/post-project" },
     { label: "Join as a technician", href: "/join" },
