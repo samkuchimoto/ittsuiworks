@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content";
 import { JP } from "@/content/jp-platform";
+import { JpFees } from "@/components/jp/JpFees";
 import { PhaseNotice } from "@/components/jp/JpNotice";
 import { Card, PageHead, Shell } from "@/components/Shell";
 import { Cta, Label } from "@/components/Typo";
@@ -38,7 +39,8 @@ export default async function Process({ params }: PageProps<"/[lang]/process">) 
   const p = JP.process;
   return (
     <Shell lang="ja" t={t} current="/process">
-      <PageHead lang="ja" t={t} path="/" label={p.label} title={p.title} intro={p.intro}>
+      {/* English readers of a Japan-only page land on the English Japan offer (30 Nov 2026). */}
+      <PageHead lang="ja" t={t} path="/japan" label={p.label} title={p.title} intro={p.intro}>
         <nav aria-label="このページの内容" className="mt-7 flex flex-wrap gap-2">
           {p.jump.map((j) => (
             <a key={j.href} href={j.href} className="rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-navy ring-1 ring-navy/15 hover:ring-navy">
@@ -107,10 +109,14 @@ export default async function Process({ params }: PageProps<"/[lang]/process">) 
 
         <section id="terms" aria-labelledby="terms-title" className="scroll-mt-24">
           <Label>{p.terms.label}</Label>
-          <h2 id="terms-title" className="sr-only">
-            {p.terms.label}
+          <h2 id="terms-title" className="font-display mt-4 text-[30px] text-navy sm:text-[36px]">
+            {JP.fees.title}
           </h2>
-          <div className="mt-5">
+          <p className="mt-4 max-w-[860px] text-[15.5px] leading-relaxed text-ink/80">{JP.fees.intro}</p>
+          <div className="mt-6">
+            <JpFees rows />
+          </div>
+          <div className="mt-6">
             <Rows rows={p.terms.rows} />
           </div>
         </section>

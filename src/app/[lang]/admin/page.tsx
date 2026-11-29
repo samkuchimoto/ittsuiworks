@@ -33,7 +33,7 @@ import { listJobs, marketStats } from "@/lib/market";
 import { isOperator, outreachConfig, outreachStats, renderLeadOffer, renderOutreach, type Prospect } from "@/lib/outreach";
 import { CHECKS, EVENT_KINDS, KIND_LABEL, RETIRED_STAGES, STAGES, eventsFor, labelFor, listInquiries, nextAction, openFollowups } from "@/lib/pipeline";
 import { privatePage } from "@/lib/seo";
-import { KIND_LABEL as DEAL_KIND_LABEL } from "@/content/deal";
+import { JAPAN_SHORTLIST, KIND_LABEL as DEAL_KIND_LABEL } from "@/content/deal";
 import { COMMISSION, formatAddress, listDealOrders } from "@/lib/deal";
 import { mercuryConfigured, payPageUrl } from "@/lib/mercury";
 
@@ -147,6 +147,7 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
             <ul className="mt-6 space-y-4">
               {dealOrders.map((o) => {
                 const hire = o.kind === "hire";
+                const japan = o.kind === "japan";
                 return (
                   <li key={o.reference} className="rounded-xl p-4 text-[14px] ring-1 ring-line">
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -196,18 +197,23 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
                     ) : (
                       <form action={adminDealInvoiceAction} className="mt-3 flex flex-wrap items-end gap-3 border-t border-line pt-3">
                         <input type="hidden" name="reference" value={o.reference} />
-                        <label className="font-semibold text-navy">
-                          {hire ? "First-year base pay (USD)" : "Paid milestone (USD)"}
-                          <input name="base" required inputMode="decimal" placeholder={hire ? "85000" : "120000"} className="field mt-1 block w-40 py-2" />
-                        </label>
-                        {!hire && (
+                        {japan ? (
+                          // The Japan shortlist is one flat fee: only the delivery date is entered.
+                          <input type="hidden" name="base" value="0" />
+                        ) : (
+                          <label className="font-semibold text-navy">
+                            {hire ? "First-year base pay (USD)" : "Paid milestone (USD)"}
+                            <input name="base" required inputMode="decimal" placeholder={hire ? "85000" : "120000"} className="field mt-1 block w-40 py-2" />
+                          </label>
+                        )}
+                        {!hire && !japan && (
                           <label className="font-semibold text-navy">
                             Rate (%)
                             <input name="rate" type="number" required min={COMMISSION.min} max={COMMISSION.max} step="0.5" defaultValue={10} className="field mt-1 block w-24 py-2" />
                           </label>
                         )}
                         <label className="font-semibold text-navy">
-                          {hire ? "Hire start date" : "Milestone cleared on"}
+                          {japan ? `Shortlist of ${JAPAN_SHORTLIST.companies} delivered on` : hire ? "Hire start date" : "Milestone cleared on"}
                           <input name="date" type="date" required defaultValue={today} className="field mt-1 block py-2" />
                         </label>
                         <label className="flex items-center gap-2 pb-2.5">
@@ -215,8 +221,9 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
                           Mercury emails it now
                         </label>
                         <button className="rounded-md bg-navy px-4 py-2.5 font-semibold text-white hover:bg-navy-deep">
-                          Create Mercury invoice ({hire ? "25%, Net 15" : "rate, Net 7"})
+                          Create Mercury invoice ({japan ? `US$${JAPAN_SHORTLIST.usd}, Net ${JAPAN_SHORTLIST.netDays}` : hire ? "25%, Net 15" : "rate, Net 7"})
                         </button>
+                        {japan && <p className="basis-full text-mute">Only once {JAPAN_SHORTLIST.companies} companies have confirmed in writing and the English report is sent. Fewer: no invoice.</p>}
                       </form>
                     )}
                   </li>

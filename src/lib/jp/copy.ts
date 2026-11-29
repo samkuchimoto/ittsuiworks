@@ -3,6 +3,7 @@
  * emails. Lines marked REVIEW are to be confirmed by a Japanese lawyer or 行政書士 before the transaction workflows (JP_MATCHING) go on; the
  * admin page lists them (JP_REVIEW).
  */
+import { JP_FEES } from "@/content/jp-platform";
 
 export const ORG_STAGE: Record<string, string> = {
   received: "登録受付",
@@ -40,6 +41,8 @@ export const INVOICE_STATUS: Record<string, string> = { issued: "お支払い待
 /** What a registrant declares at registration (stored word for word as the consent text). REVIEW */
 export const DECLARATION_ORG =
   "登録内容が事実であること、自社および役員が反社会的勢力に該当せず関与もしないこと、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。登録した会社情報と確認状況は、案件をご案内する発注企業に表示されることがあります。";
+/** A business also agrees the fee at registration (30 Nov 2026); the introduction email confirms it again. REVIEW */
+export const DECLARATION_CONTRACTOR = `${DECLARATION_ORG}当社がご紹介した発注企業とのご契約（ご紹介の日から${JP_FEES.months}か月以内に結ばれたもの）でご入金があったときは、当社に報告し、ご入金額（消費税抜き）の${JP_FEES.rate}%を料金としてお支払いすることに同意します（料金の条件 ${JP_FEES.version}版）。`;
 export const DECLARATION_PROJECT =
   "ご相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は、担当者の確認後、条件に合う確認済みの協力会社にご案内します（連絡先は受注確定まで開示しません）。";
 /** The same, while introductions are made by a person (JP_MATCHING off, 29 Nov 2026). REVIEW */
@@ -61,7 +64,7 @@ export const FREELANCE_NOTE =
 /** What a referral or agency partner may and may not do (permanent-establishment and placement-law guardrails). REVIEW */
 export const PARTNER_RULES = [
   "パートナーは、一対ワークスおよびKuchimoto LLCを代理して契約を締結する権限を持ちません。契約は、発注企業と協力会社の間で直接締結されます。",
-  "パートナーへの報酬は、書面で合意した条件に基づき、法人間の請負・業務委託の取引に対してのみ発生します。人材の紹介や採用に対する報酬の分配は行いません。",
+  `パートナーへの報酬は、パートナー契約書で合意した条件（標準は、ご紹介いただいたお取引で当社が受け取った料金の${JP_FEES.partnerShare}%）に基づき、法人間の請負・業務委託の取引に対してのみ発生します。人材の紹介や採用に対する報酬の分配は行いません。`,
   "パートナーの担当範囲（地域・業界・お客様）は書面で定めます。独占的な担当範囲は、期間と条件を定めて書面で合意した場合に限ります。",
 ];
 
@@ -96,5 +99,6 @@ export const JP_REVIEW: { where: string; what: string }[] = [
   { where: "ANTISOCIAL_POLICY", what: "反社会的勢力に対する基本方針の文言" },
   { where: "/ja/process (29 Nov 2026)", what: "取引の流れ・お取引の条件：回答の目安（3営業日・5営業日）、秘密保持契約の申し出、担当者によるご紹介と連絡先の提供（了承の取得）、フリーランス法の支払期日、建設業法第19条の書面の案内" },
   { where: "DECLARATION_PROJECT_NOW / 第6条 / 第三者への提供", what: "担当者によるご紹介の際の連絡先の提供についての同意文と規約・個人情報の取扱いの追記" },
+  { where: "Fees (30 Nov 2026)", what: "料金：協力会社の成果報酬（ご入金額の5%、ご紹介から12か月以内のご契約）と登録時の同意文（DECLARATION_CONTRACTOR）、パートナーへの報酬（当社の受領額の20%）、海外企業向けの固定料金（US$1,500、英語の注文）、規約第7条、料金の表示（景品表示法）、国外事業者としての当社の請求書の消費税の取扱い（不課税・リバースチャージ）と振込先" },
   { where: "/ja/request (US hires)", what: "日本語ページから日本企業に米国での採用の人材紹介を案内することが、国外にわたる職業紹介として日本の職業安定法の対象にならないか" },
 ];

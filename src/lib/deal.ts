@@ -7,7 +7,7 @@
  */
 import "server-only";
 import { randomInt } from "node:crypto";
-import { DEAL, KIND_LABEL, TERMS, TERMS_VERSION, plain, type DealKind } from "@/content/deal";
+import { DEAL, JAPAN_SHORTLIST, KIND_LABEL, TERMS, TERMS_VERSION, plain, type DealKind } from "@/content/deal";
 import type { Attribution } from "./attribution";
 import { countryName, isCountry } from "./countries";
 import { query } from "./db";
@@ -83,10 +83,10 @@ export function parseDealOrder(form: FormData): { order: DealOrderInput } | { in
     return need(name, value, value.length >= min);
   };
 
-  const type = need("type", r.oneOf("type", ["hire", "project"] as const), Boolean(r.oneOf("type", ["hire", "project"] as const)));
+  const type = need("type", r.oneOf("type", ["hire", "project", "japan"] as const), Boolean(r.oneOf("type", ["hire", "project", "japan"] as const)));
   const side = r.oneOf("side", ["owner", "partner"] as const);
   if (type === "project" && !side) invalid.push("side");
-  const kind: DealKind = type === "project" ? (side === "partner" ? "project_partner" : "project_owner") : "hire";
+  const kind: DealKind = type === "japan" ? "japan" : type === "project" ? (side === "partner" ? "project_partner" : "project_owner") : "hire";
 
   const start = r.text("start", 10);
   const now = Date.now();
@@ -157,7 +157,7 @@ const bareHost = (url: string) => {
 const sameOrg = (a: string, b: string) => a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`);
 
 /** Why a person must look at this order before anything else happens (empty: nothing unusual). */
-export function reviewReasons(order: Pick<DealOrderInput, "email" | "website" | "address">): string[] {
+export function reviewReasons(order: Pick<DealOrderInput, "email" | "website" | "address"> & { kind?: DealKind }): string[] {
   const reasons: string[] = [];
   const domain = order.email.split("@")[1] ?? "";
   if (DISPOSABLE.has(domain)) reasons.push(`disposable email domain (${domain})`);
@@ -166,7 +166,8 @@ export function reviewReasons(order: Pick<DealOrderInput, "email" | "website" | 
     const site = bareHost(order.website);
     if (site && !sameOrg(domain, site)) reasons.push(`email domain ${domain} differs from website ${site}`);
   }
-  if (order.address.country !== "US") reasons.push(`billing address outside the US (${order.address.country})`);
+  // The Japan shortlist is for companies outside Japan anywhere: a billing address abroad is expected there.
+  if (order.address.country !== "US" && order.kind !== "japan") reasons.push(`billing address outside the US (${order.address.country})`);
   return reasons;
 }
 
@@ -177,7 +178,7 @@ const REF_CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const newReference = () => `IW-${today().replace(/-/g, "")}-${Array.from({ length: 4 }, () => REF_CHARS[randomInt(REF_CHARS.length)]).join("")}`;
 export const isReference = (v: string) => /^IW-\d{8}-[2-9A-HJ-NP-Z]{4}$/.test(v);
 
-const PIPELINE_KIND: Record<DealKind, Kind> = { hire: "talent_request", project_owner: "project", project_partner: "partner" };
+const PIPELINE_KIND: Record<DealKind, Kind> = { hire: "talent_request", project_owner: "project", project_partner: "partner", japan: "project" };
 
 export const formatAddress = (a: DealAddress) => `${a.street}, ${a.city}, ${a.state} ${a.postal}, ${countryName(a.country)}`;
 const alertTo = () => process.env.ORDER_ALERT_EMAIL?.trim() || undefined;
@@ -233,7 +234,8 @@ export async function createDealOrder(order: DealOrderInput, meta: { ip: string;
       email: order.email,
       phone: order.phone,
       company: order.company,
-      country: "US",
+      // Where the work is: the US for /deal, Japan for the Japan shortlist.
+      country: order.kind === "japan" ? "JP" : "US",
       place: order.scope.place,
       trades: [],
       lang: "en",
@@ -250,7 +252,7 @@ export async function createDealOrder(order: DealOrderInput, meta: { ip: string;
         Website: order.website,
         "EIN / Tax ID": order.ein,
         "PO number": order.poNumber,
-        Terms: `/deal, version ${TERMS_VERSION}`,
+        Terms: `${order.kind === "japan" ? "/japan" : "/deal"}, version ${TERMS_VERSION}`,
         "Needs manual review": review.length ? `YES: ${review.join("; ")}` : "no",
       },
     });
@@ -272,9 +274,11 @@ export async function createDealOrder(order: DealOrderInput, meta: { ip: string;
 
 function clientEmail(reference: string, order: DealOrderInput, terms: string[]): string[] {
   const next =
-    order.kind === "project_owner"
-      ? "Next step: a person verifies your company details, then sends you a 1-page written confirmation pre-filled with the details below. No trade partner contacts are released until you confirm it in writing."
-      : "Next step: a person verifies your company details, then sends you a 1-page written fee agreement pre-filled with the details below, plus the Kuchimoto LLC W-9. No candidate identities or project contacts are released until you confirm it in writing.";
+    order.kind === "japan"
+      ? `Next step: within 3 business days a person confirms your scope (or tells you we cannot take it), then sends you a 1-page order confirmation pre-filled with the details below, plus the Kuchimoto LLC W-9. The ${JAPAN_SHORTLIST.businessDays} business days run from your written confirmation. You pay nothing until the shortlist is delivered, and nothing at all if fewer than ${JAPAN_SHORTLIST.companies} companies confirm. If your scope is confidential, ask us for an NDA before you send drawings.`
+      : order.kind === "project_owner"
+        ? "Next step: a person verifies your company details, then sends you a 1-page written confirmation pre-filled with the details below. No trade partner contacts are released until you confirm it in writing."
+        : "Next step: a person verifies your company details, then sends you a 1-page written fee agreement pre-filled with the details below, plus the Kuchimoto LLC W-9. No candidate identities or project contacts are released until you confirm it in writing.";
   return [
     `Hello ${order.signerName},`,
     "",
@@ -283,8 +287,8 @@ function clientEmail(reference: string, order: DealOrderInput, terms: string[]):
     `Order reference: ${reference}`,
     `Company: ${order.company}`,
     `Order: ${KIND_LABEL[order.kind]}`,
-    `Role / trade: ${order.scope.role}`,
-    `City and state: ${order.scope.place}`,
+    `${order.kind === "japan" ? "Trade and scope" : "Role / trade"}: ${order.scope.role}`,
+    `${order.kind === "japan" ? "Place in Japan" : "City and state"}: ${order.scope.place}`,
     `Target start date: ${order.scope.start}`,
     "",
     "The terms you confirmed:",
@@ -317,11 +321,13 @@ function teamEmail(reference: string, order: DealOrderInput, review: string[], m
     `EIN / Tax ID: ${order.ein || "not given"}`,
     `PO number: ${order.poNumber || "not given"}`,
     "",
-    `Terms confirmed: /deal version ${TERMS_VERSION}, with the binding box ticked.`,
+    `Terms confirmed: ${order.kind === "japan" ? "/japan" : "/deal"} version ${TERMS_VERSION}, with the binding box ticked.`,
     `IP: ${meta.ip} · Browser: ${meta.userAgent.slice(0, 160) || "unknown"}`,
     `Client confirmation email: ${clientEmailed ? "sent" : "FAILED, write to them yourself"}`,
     "",
-    "Next: check the company (state registry, website, signer), then send the 1-page agreement and the W-9. On a result, send the Mercury invoice from the admin page (Deal orders).",
+    order.kind === "japan"
+      ? `Next (promised on /japan): within 3 business days, check the company, confirm the scope or say we cannot take it, then send the 1-page order confirmation and the W-9 (NDA if asked). From their written confirmation you have ${JAPAN_SHORTLIST.businessDays} business days to deliver ${JAPAN_SHORTLIST.companies} Japanese companies that confirmed interest and capacity in writing, each checked on the NTA corporate-number site, the MLIT licence register where needed, and the NTA invoice register. On delivery, create the US$${JAPAN_SHORTLIST.usd} Mercury invoice from the admin page (Deal orders). Fewer than ${JAPAN_SHORTLIST.companies}: no invoice.`
+      : "Next: check the company (state registry, website, signer), then send the 1-page agreement and the W-9. On a result, send the Mercury invoice from the admin page (Deal orders).",
     "Reply to this email to answer the client directly.",
   ];
 }
@@ -363,18 +369,24 @@ export async function invoiceDealOrder(input: {
   const order = await getDealOrder(input.reference);
   if (!order) throw new Error(`No order ${input.reference}.`);
   if (order.kind === "project_owner") throw new Error("Facility owners and GCs pay nothing. Invoice the trade partner's order instead.");
-  if (!(input.base > 0 && input.base < 1e8)) throw new Error("Enter the amount in US dollars.");
+  // The Japan shortlist is one flat fee on delivery: no base amount to enter.
+  const japan = order.kind === "japan";
+  if (!japan && !(input.base > 0 && input.base < 1e8)) throw new Error("Enter the amount in US dollars.");
   if (!DATE.test(input.eventDate)) throw new Error("Enter the date as YYYY-MM-DD.");
 
   const hire = order.kind === "hire";
   const rate = hire ? PLACEMENT_RATE : (input.rate ?? Number.NaN);
-  if (!hire && !(rate >= COMMISSION.min && rate <= COMMISSION.max)) throw new Error(`The commission must be ${COMMISSION.min}% to ${COMMISSION.max}%, as agreed in writing.`);
-  const amount = Math.round(input.base * rate) / 100;
-  const due = addDays(input.eventDate, hire ? NET_DAYS.hire : NET_DAYS.milestone);
+  if (!hire && !japan && !(rate >= COMMISSION.min && rate <= COMMISSION.max)) throw new Error(`The commission must be ${COMMISSION.min}% to ${COMMISSION.max}%, as agreed in writing.`);
+  const amount = japan ? JAPAN_SHORTLIST.usd : Math.round(input.base * rate) / 100;
+  const due = addDays(input.eventDate, japan ? JAPAN_SHORTLIST.netDays : hire ? NET_DAYS.hire : NET_DAYS.milestone);
   const dueDate = due < today() ? today() : due;
-  const line = hire
-    ? `Direct-hire placement fee: ${rate}% of first-year base pay of ${usd(input.base)} (order ${order.reference})`
-    : `Referral commission: ${rate}% of paid milestone of ${usd(input.base)} (order ${order.reference})`;
+  const line = japan
+    ? `Japan Contractor Shortlist: ${JAPAN_SHORTLIST.companies} verified Japanese companies delivered on ${input.eventDate} (order ${order.reference})`
+    : hire
+      ? `Direct-hire placement fee: ${rate}% of first-year base pay of ${usd(input.base)} (order ${order.reference})`
+      : `Referral commission: ${rate}% of paid milestone of ${usd(input.base)} (order ${order.reference})`;
+  const terms = japan ? `Net ${JAPAN_SHORTLIST.netDays} from delivery of the shortlist` : hire ? "Net 15 from the hire's start date" : "Net 7 from the cleared milestone";
+  const event = japan ? "shortlist delivered" : hire ? "hire started" : "milestone cleared";
 
   const customerId =
     order.mercury_customer_id ??
@@ -402,8 +414,8 @@ export async function invoiceDealOrder(input: {
     dueDate,
     lineItems: [{ name: line, unitPrice: amount, quantity: 1 }],
     ccEmails: cc,
-    payerMemo: `Order ${order.reference}. ${hire ? "Net 15 from the hire's start date" : "Net 7 from the cleared milestone"}. ${DEAL.safety}`,
-    internalNote: `deal_orders ${order.reference}: ${hire ? "hire started" : "milestone cleared"} ${input.eventDate}`,
+    payerMemo: `Order ${order.reference}. ${terms}. ${DEAL.safety}`,
+    internalNote: `deal_orders ${order.reference}: ${event} ${input.eventDate}`,
     poNumber: order.po_number || undefined,
     servicePeriodStartDate: input.eventDate,
     send: input.send,
@@ -417,7 +429,7 @@ export async function invoiceDealOrder(input: {
     slug: invoice.slug ?? "",
     dueDate: invoice.dueDate ?? dueDate,
     createdAt: new Date().toISOString(),
-    basis: hire ? `hire started ${input.eventDate}` : `milestone cleared ${input.eventDate}`,
+    basis: `${event} ${input.eventDate}`,
   };
   await query(`UPDATE deal_orders SET mercury_customer_id = $2, mercury_invoices = mercury_invoices || $3::jsonb, status = 'invoiced' WHERE reference = $1`, [
     order.reference,

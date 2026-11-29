@@ -1,6 +1,7 @@
 import { readAttribution } from "@/lib/attribution";
 import { fail, readForm, reader, refuse } from "@/lib/guard";
-import { DECLARATION_ORG } from "@/lib/jp/copy";
+import { DECLARATION_CONTRACTOR, DECLARATION_ORG } from "@/lib/jp/copy";
+import { JP_FEES } from "@/content/jp-platform";
 import { AGENT_TYPE_KEYS, AGENT_TYPES, AVAILABILITY, EMPLOYEES, EMPLOYEE_KEYS, INTERESTS, INTEREST_KEYS, LICENCES, LICENCE_KEYS, SIZE_BANDS, SIZE_KEYS, capLabel } from "@/lib/jp/data";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpReader, readFiles } from "@/lib/jp/form";
@@ -109,6 +110,7 @@ export async function POST(request: Request) {
   if (name && hasLink(name)) invalid.push("name");
   if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
   // Free webmail is accepted (small firms use it); the admin sees it and confirms the company another way.
+  if (role === "contractor") data["料金の条件"] = `${JP_FEES.version}版：ご紹介先からのご入金額（税抜）の${JP_FEES.rate}%、ご紹介から${JP_FEES.months}か月以内のご契約`;
   if (email && isWebmail(email)) data["確認事項"] = "フリーメール・携帯キャリアのアドレス：会社の確認は公表電話番号などで行う";
   try {
     await registerOrg(
@@ -131,7 +133,8 @@ export async function POST(request: Request) {
           profile,
         },
         data,
-        consentText: DECLARATION_ORG,
+        // A business agrees the fee at registration (30 Nov 2026); a partner signs its own agreement.
+        consentText: role === "contractor" ? DECLARATION_CONTRACTOR : DECLARATION_ORG,
         referralCode: j.text("ref", 10).toUpperCase(),
         attribution: readAttribution(form),
         country,

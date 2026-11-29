@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/content";
-import { JP } from "@/content/jp-platform";
+import { JP, JP_FEES } from "@/content/jp-platform";
 import { Card, PageHead, Shell } from "@/components/Shell";
 import { Label } from "@/components/Typo";
 import { PARTNER_RULES } from "@/lib/jp/copy";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/business-t
  */
 const ARTICLES: { h: string; p: string[] }[] = [
   { h: "第1条（適用）", p: ["本規約は、Kuchimoto LLC（以下「当社」）が運営する一対ワークスの日本向け法人サービス（以下「本サービス」）の利用に適用されます。"] },
-  { h: "第2条（ご利用いただける方）", p: ["本サービスは、日本国内で事業を営む法人および個人事業主、ならびに日本での協業を希望する海外の企業（紹介・代理店パートナーとしてのお申し込みに限ります）が、事業のために利用するものです。事業以外の目的でのご利用はできません。"] },
+  { h: "第2条（ご利用いただける方）", p: ["本サービスは、日本国内で事業を営む法人および個人事業主、ならびに海外の企業（紹介・代理店パートナーとしてのお申し込み、および英語の注文ページからの日本の協力会社の候補のご依頼）が、事業のために利用するものです。事業以外の目的でのご利用はできません。"] },
   {
     h: "第3条（登録と確認）",
     p: [
@@ -52,7 +52,17 @@ const ARTICLES: { h: string; p: string[] }[] = [
       "当社は、ご希望に応じて、資料のお預かりの前に秘密保持契約を締結します。",
     ],
   },
-  { h: "第7条（料金）", p: ["現在、本サービスの利用に料金はかかりません。手数料などが生じる場合は、事前に書面でご提示し、合意をいただいた場合にのみ発生します。"] },
+  {
+    h: "第7条（料金）",
+    p: [
+      "発注企業による本サービスのご利用（ご相談、協力会社のご紹介、見積の受け取り）は無料です。",
+      `協力会社は、当社が紹介した発注企業との間で、紹介の日から${JP_FEES.months}か月以内に締結した契約について、発注企業から入金を受けたときは、その入金額（消費税を除きます）の${JP_FEES.rate}%を料金として当社に支払うものとします。入金がない場合、料金は発生しません。`,
+      `協力会社は、前項の入金を受けたときは、速やかに当社に報告するものとします。当社は報告に基づき請求書を発行し、協力会社は、請求書の発行日から${JP_FEES.payDays}日以内に、請求書に記載の当社の口座へ振り込むものとします。振込手数料は協力会社の負担とします。`,
+      "海外の企業が当社に日本の協力会社の候補の提示を依頼する場合の料金と条件は、当社の英語の注文ページ（ittsuiworks.com/japan）で合意したものとします。この場合、当社は、提示した協力会社からその案件の料金を受け取りません。",
+      "同一の案件について、当社が発注側と受注側の双方から料金を受け取ることはありません。",
+      "当社は、料金を変更する場合、30日前までに本サイトで告知します。変更前に紹介した案件には、紹介の時点の料金を適用します。",
+    ],
+  },
   { h: "第8条（代金のお支払い）", p: ["工事代金その他の代金は、協力会社が発注企業に直接請求し、発注企業は協力会社に直接支払います。当社が代金を受け取り、または支払うことはありません。"] },
   { h: "第9条（紹介・代理店パートナー）", p: PARTNER_RULES },
   {
@@ -86,7 +96,7 @@ export default async function BusinessTerms({ params }: PageProps<"/[lang]/busin
   const t = getDictionary("ja");
   return (
     <Shell lang="ja" t={t}>
-      <PageHead lang="ja" t={t} path="/" label="利用規約" title="法人向けサービス利用規約" intro="一対ワークスの日本向け法人サービス（案件のご相談、協力会社登録、紹介・代理店パートナー）に適用されます。" />
+      <PageHead lang="ja" t={t} path="/japan" label="利用規約" title="法人向けサービス利用規約" intro="一対ワークスの日本向け法人サービス（案件のご相談、協力会社登録、紹介・代理店パートナー）に適用されます。" />
       <section className="mx-auto max-w-[1000px] space-y-14 px-4 py-12 sm:px-8 lg:py-16">
         <Card>
           <div className="space-y-7">

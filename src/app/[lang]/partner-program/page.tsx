@@ -27,13 +27,16 @@ export default async function PartnerProgram({ params }: PageProps<"/[lang]/part
     .sort((a, b) => a[1].localeCompare(b[1], "ja"));
   return (
     <Shell lang="ja" t={t} current="/partner-program">
-      <PageHead lang="ja" t={t} path="/" label={c.label} title={c.title} intro={c.intro} />
+      <PageHead lang="ja" t={t} path="/japan" label={c.label} title={c.title} intro={c.intro} />
       <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-16">
         <SideSteps title={c.asideTitle} steps={jpMatchingOn() ? c.steps : c.stepsNow}>
           <div className="rounded-2xl bg-white p-6 text-[14px] leading-relaxed text-ink/80 ring-1 ring-navy/10">
             <p>{c.honest}</p>
             <p className="mt-3 font-semibold text-navy">{c.overseas}</p>
             <p lang="en" className="mt-1">{c.overseasEn}</p>
+            <a href={c.overseasLink.href} lang="en" hrefLang="en" className="mt-2 inline-flex font-semibold text-navy underline underline-offset-4 hover:text-orange">
+              {c.overseasLink.label} →
+            </a>
             <ul className="mt-3 space-y-1.5">
               {PARTNER_RULES.map((r) => (
                 <li key={r}>・{r}</li>

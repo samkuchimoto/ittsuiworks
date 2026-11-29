@@ -25,6 +25,7 @@ import { SITE_URL, EMAIL } from "../site";
 import type { Attribution } from "../attribution";
 import { AGREEMENT_NOTE, FREELANCE_NOTE, MAIL_FOOTER, PAYMENT_NOTE } from "./copy";
 import { CONTRACT_FORMS, TIMINGS, capLabel, prefName, type Capability } from "./data";
+import { JP_FEES } from "@/content/jp-platform";
 import { JP_AUTO_OFFERS, feeInvoicing, jpMatchingOn } from "./flags";
 import { linePush, LINE_CODE } from "./line";
 import { addDays, eligibility, feeAmount, inquiryFlags, isWebmail, jpDate, jstToday, missingInformation, rank, totals, yen, type ContractorFacts, type LineItem, type OpportunityFacts } from "./rules";
@@ -277,6 +278,9 @@ export async function registerOrg(input: NewOrg, files: Upload[]): Promise<{ id:
       input.role === "contractor"
         ? "担当者が、会社情報、ご連絡先、保険、ならびに分野ごとに必要な許可・登録を公的な登録簿で確認いたします（書類がそろってから5営業日以内が目安です）。確認が完了するまで、案件のご案内はお届けしません。"
         : "担当者が会社情報を確認し、3営業日以内を目安にご連絡いたします。担当範囲などを定めた書面でのお取り決めの後に、紹介用のリンクを発行いたします。",
+      input.role === "contractor"
+        ? `料金：登録・月額・ご紹介は無料です。当社がご紹介した発注企業からご入金があったときだけ、ご入金額（消費税抜き）の${JP_FEES.rate}%をお支払いいただきます（ご紹介の日から${JP_FEES.months}か月以内のご契約が対象）。ご入金がなければ、料金はかかりません。`
+        : `報酬：パートナー契約書を結んだうえで、ご紹介いただいたお取引で当社が受け取った料金の${JP_FEES.partnerShare}%をお支払いします。`,
       ...(jpMatchingOn() ? [] : [PHASE_LINE]),
       "",
       "登録内容と確認状況は、こちらの専用ページ（ダッシュボード）でいつでもご確認いただけます。このリンクは、社外の方と共有しないでください。",
@@ -368,7 +372,7 @@ export async function createProject(input: NewProject, files: Upload[]): Promise
       `一対ワークスに「${o.title}」のご相談をお寄せいただき、ありがとうございます。`,
       jpMatchingOn()
         ? "担当者が内容を拝見し、必要に応じてご連絡いたします。確認の後、条件に合う確認済みの協力会社にご案内し、関心を示した協力会社からお見積やご質問が届きます。"
-        : "担当者が内容を拝見し、3営業日以内を目安にメールでご連絡いたします（日本時間、土日祝日を除く）。",
+        : `担当者が内容を拝見し、3営業日以内を目安にメールでご連絡いたします（日本時間、土日祝日を除く）。ご相談内容の確認から${JP_FEES.introDays}営業日以内に、条件に合う確認済みの協力会社をご紹介するか、該当する会社がない旨をお伝えします。ご相談とご紹介に料金はかかりません。`,
       ...(jpMatchingOn() ? [] : [PHASE_LINE]),
       jpMatchingOn()
         ? "御社のご連絡先は、お見積を承諾し受注が確定するまで、協力会社には開示しません。"

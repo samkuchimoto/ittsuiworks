@@ -96,15 +96,26 @@ export const PROJECT_SIDES = {
   partner: "Licensed trade partner taking subcontracts",
 } as const;
 
-/** The three kinds of order, each with its own terms and its own place in the admin pipeline. */
-export type DealKind = "hire" | "project_owner" | "project_partner";
-export const DEAL_KINDS: readonly DealKind[] = ["hire", "project_owner", "project_partner"];
+/**
+ * The kinds of order, each with its own terms and its own place in the admin pipeline. "japan" (30 Nov 2026) is
+ * ordered on /japan only, by a company outside Japan that needs Japanese contractors for work in Japan.
+ */
+export type DealKind = "hire" | "project_owner" | "project_partner" | "japan";
+export const DEAL_KINDS: readonly DealKind[] = ["hire", "project_owner", "project_partner", "japan"];
 
 export const KIND_LABEL: Record<DealKind, string> = {
   hire: "Direct-Hire Technician Request",
   project_owner: "Commercial Project (facility owner / GC)",
   project_partner: "Trade Partner (licensed subcontractor)",
+  japan: "Japan Contractor Shortlist (company outside Japan)",
 };
+
+/**
+ * The Japan Contractor Shortlist (30 Nov 2026): one flat fee, invoiced only on delivery. Priced under the published
+ * outreach tier of a Japan partner-search consultancy ($1,900, paid whatever the result) because Ittsui Works has no
+ * completed Japan project yet: the client carries no risk until the shortlist is in hand.
+ */
+export const JAPAN_SHORTLIST = { usd: 1500, companies: 3, businessDays: 15, netDays: 15 } as const;
 
 /** The exact terms a client confirms for each kind of order, as shown above the binding box and in the emails. */
 export const TERMS: Record<DealKind, string[]> = {
@@ -124,6 +135,13 @@ export const TERMS: Record<DealKind, string[]> = {
     "**8% to 12%** brokerage/referral commission (the exact rate agreed in writing first), strictly on secured, paid project milestones (subject to state licensing rules).",
     "Your state license and insurance are verified before matching; you contract directly with the client.",
     "Payment: **Net 7 from each cleared milestone**, by US bank transfer (ACH or wire) to Kuchimoto LLC through a hosted Mercury payment link issued for this order.",
+  ],
+  japan: [
+    "**$0** upfront and **$0** to place this order.",
+    "**US$1,500 flat**, invoiced only when we deliver a shortlist of **3 Japanese companies** that have confirmed in writing their interest and capacity for your scope, each checked on Japan's public registries.",
+    "If fewer than 3 companies confirm within **15 business days** of your written scope confirmation, you pay **nothing**.",
+    "The Japanese companies we introduce pay us nothing for your project. You contract with them and pay them directly; we never hold your money.",
+    "Payment: **Net 15 from delivery of the shortlist**, by bank transfer (ACH or wire) to Kuchimoto LLC through a hosted Mercury payment link issued for this order.",
   ],
 };
 
