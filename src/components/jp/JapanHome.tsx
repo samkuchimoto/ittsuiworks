@@ -142,6 +142,29 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
 
+        {/* What remains human (Samuel, 30 Nov 2026: the human response to physical AI) */}
+        <section id="human" aria-labelledby="human-title" className="scroll-mt-16 pt-16 lg:pt-20">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <div className="max-w-[900px]">
+              <Label>{JP.human.label}</Label>
+              <Title id="human-title">{JP.human.title}</Title>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-mute">{JP.human.intro}</p>
+            </div>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {JP.human.items.map((item, i) => (
+                <li key={item.tag} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
+                  <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.1em] text-orange">
+                    <span className="grid size-6 place-items-center rounded-full bg-navy text-[12px] tracking-normal text-white">{i + 1}</span>
+                    {item.tag}
+                  </p>
+                  <p className="mt-3 text-[17px] font-bold leading-snug text-navy">{item.title}</p>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink/80">{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* The three ways in */}
         <section id="how" aria-labelledby="how-title" className="relative mt-16 scroll-mt-16 overflow-hidden bg-sky py-20 lg:py-28">
           <div aria-hidden="true" className="blueprint absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
