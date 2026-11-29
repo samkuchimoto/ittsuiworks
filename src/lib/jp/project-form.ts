@@ -3,6 +3,7 @@ import "server-only";
 import { reader } from "../guard";
 import { CONTRACT_FORM_KEYS, SITE_KEYS, SIZE_KEYS, TIMING_KEYS, capLabel } from "./data";
 import { jpReader } from "./form";
+import { hasLink } from "./rules";
 import type { NewProject } from "./platform";
 
 export function readProject(form: FormData): { invalid: string[]; input: Omit<NewProject, "consentText" | "attribution" | "referralCode" | "agentId"> } {
@@ -56,5 +57,7 @@ export function readProject(form: FormData): { invalid: string[]; input: Omit<Ne
       budget_yen: typeof budget === "number" ? budget : null,
     },
   };
+  // These three are repeated in the acknowledgment email: no web address there, so no one can send a link in our name.
+  for (const [field, value] of [["company", input.company], ["name", input.name], ["project_title", title]] as const) if (hasLink(value ?? "")) invalid.push(field);
   return { invalid, input };
 }

@@ -556,7 +556,9 @@ export async function publishProject(id: string, ticked: string[], note: string)
 type Result = { ok: true; info?: string } | { ok: false; error: string };
 const no = (error: string): Result => ({ ok: false, error });
 
+/** An offer of this business, only while the business is Verified: a suspended or declined business can no longer act. */
 async function contractorOffer(inq: Inquiry, offerId: string) {
+  if (inq.stage !== "verified") return null;
   const [f] = await query<Offer>(`SELECT * FROM jp_offers WHERE id = $1 AND contractor_id = $2`, [offerId, inq.id]);
   if (!f) return null;
   const [project] = await query<Inquiry>(`SELECT * FROM inquiries WHERE id = $1`, [f.opportunity_id]);
@@ -635,11 +637,15 @@ export async function withdrawQuote(inq: Inquiry, quoteId: string): Promise<Resu
 
 /** The business confirms the order the client accepted. This freezes the agreed terms and closes the project to others. */
 export async function confirmAgreement(inq: Inquiry, agreementId: string, by: string): Promise<Result> {
+  if (inq.stage !== "verified") return no("not_verified");
   const [a] = await query<Agreement & { opportunity_id: string }>(
     `SELECT a.*, f.opportunity_id FROM jp_agreements a JOIN jp_offers f ON f.id = a.offer_id WHERE a.id = $1 AND f.contractor_id = $2`,
     [agreementId, inq.id],
   );
   if (!a) return no("not_found");
+  // Only while the project is still open: a project the client closed can never become an agreed deal.
+  const [proj] = await query<{ stage: string }>(`SELECT stage FROM inquiries WHERE id = $1`, [a.opportunity_id]);
+  if (proj?.stage !== "open") return no("closed");
   const [claimed] = await query(
     `UPDATE jp_agreements SET status = 'agreed', contractor_confirmed_at = now(), contractor_confirmed_by = $2 WHERE id = $1 AND status = 'pending_contractor' RETURNING id`,
     [a.id, by],
@@ -704,6 +710,7 @@ async function accrueFees(agreementId: string, terms: AgreedTerms, contractorId:
 
 /** The business invoices the client for agreed work, to the business's own account. */
 export async function issueWorkInvoice(inq: Inquiry, agreementId: string, inv: { items: LineItem[]; dueDate: string; notes: string }): Promise<Result> {
+  if (inq.stage !== "verified") return no("not_verified");
   const org = await orgById(inq.id);
   const [a] = await query<Agreement & { opportunity_id: string }>(
     `SELECT a.*, f.opportunity_id FROM jp_agreements a JOIN jp_offers f ON f.id = a.offer_id WHERE a.id = $1 AND f.contractor_id = $2 AND a.status IN ('agreed', 'completed')`,
@@ -790,6 +797,7 @@ export async function decideQuote(inq: Inquiry, quoteId: string, decision: "acce
     return { ok: true };
   }
   if (q.valid_until < jstToday()) return no("expired");
+  if (contractor.stage !== "verified") return no("not_verified");
   // A business with no employees: the client states the payment date when it accepts (フリーランス・事業者間取引適正化等法).
   const freelance = corg?.profile?.employees === "solo";
   if (freelance && !paymentDue) return no("payment_due");
@@ -854,6 +862,8 @@ export async function closeProject(inq: Inquiry): Promise<Result> {
   );
   await query(`UPDATE jp_quotes q SET status = 'withdrawn' FROM jp_offers f WHERE q.offer_id = f.id AND f.opportunity_id = $1 AND q.status = 'submitted'`, [inq.id]);
   await query(`UPDATE jp_offers SET status = 'withdrawn' WHERE opportunity_id = $1 AND status IN ('offered', 'interested', 'quoted')`, [inq.id]);
+  // An accepted quote the business has not confirmed yet is cancelled with the project.
+  await query(`UPDATE jp_agreements a SET status = 'cancelled' FROM jp_offers f WHERE a.offer_id = f.id AND f.opportunity_id = $1 AND a.status = 'pending_contractor'`, [inq.id]);
   const opp = await opportunityById(inq.id);
   for (const o of offers.filter((x) => x.status !== "offered")) {
     await notify({ email: o.email, org: await orgById(o.contractor_id) }, `案件が終了しました：${opp?.title ?? ""}`, [`${o.company} ご担当者様`, "", `「${opp?.title ?? ""}」は、発注企業により終了されました。ご対応いただき、ありがとうございました。`]);
@@ -932,6 +942,8 @@ export async function updateSettings(inq: Inquiry, s: { accepting?: boolean; not
 export async function rotateToken(inq: Inquiry): Promise<Result> {
   const token = newToken();
   await query(`UPDATE inquiries SET token = $2 WHERE id = $1`, [inq.id, token]);
+  // The LINE code is a second key to the dashboard's notices: a renewed link also renews it and unlinks LINE.
+  await query(`UPDATE jp_orgs SET line_code = $2, line_user_id = NULL, updated_at = now() WHERE inquiry_id = $1`, [inq.id, `IW-${code(6)}`]);
   await addEvent(inq.id, { kind: "note", text: "Dashboard link renewed by its holder." });
   await notify({ email: inq.email }, "ダッシュボードの新しいリンク", [
     `${inq.company} ${inq.name} 様`,
@@ -966,7 +978,11 @@ export async function sendSignInLinks(email: string): Promise<void> {
 /** LINE: a business sends its code to the official account; that LINE user then gets its notices. */
 export async function linkLine(codeValue: string, userId: string): Promise<string | null> {
   if (!LINE_CODE.test(codeValue)) return null;
-  const [row] = await query<{ company: string }>(`UPDATE jp_orgs SET line_user_id = $2, updated_at = now() WHERE line_code = $1 RETURNING company`, [codeValue, userId]);
+  // Never replaces another LINE account: the business unlinks first (or renews its link, which issues a new code).
+  const [row] = await query<{ company: string }>(
+    `UPDATE jp_orgs SET line_user_id = $2, updated_at = now() WHERE line_code = $1 AND (line_user_id IS NULL OR line_user_id = $2) RETURNING company`,
+    [codeValue, userId],
+  );
   return row?.company ?? null;
 }
 export async function unlinkLine(userId: string): Promise<void> {
@@ -1169,7 +1185,10 @@ export async function documentFor(inq: Inquiry, id: string): Promise<JpDocument 
   if (q) {
     if (q.contractor_id !== inq.id && q.opportunity_id !== inq.id) return null;
     const opp = await opportunityById(q.opportunity_id);
-    return { type: "quote", quote: q, title: opp?.title ?? "", from: await partyOf(q.contractor_id), to: await partyOf(q.opportunity_id) };
+    // Contact details (person, phone, email) only once the order is confirmed, as the dashboards promise.
+    const agreed = (await query(`SELECT 1 FROM jp_agreements WHERE offer_id = $1 AND status IN ('agreed', 'completed')`, [q.offer_id])).length > 0;
+    const hide = (p: DocParty): DocParty => (agreed ? p : { ...p, person: "", phone: "", email: "" });
+    return { type: "quote", quote: q, title: opp?.title ?? "", from: hide(await partyOf(q.contractor_id)), to: hide(await partyOf(q.opportunity_id)) };
   }
   const [v] = await query<Invoice>(`SELECT *, to_char(issue_date, 'YYYY-MM-DD') AS issue_date, to_char(due_date, 'YYYY-MM-DD') AS due_date FROM jp_invoices WHERE id = $1`, [id]);
   if (v) {
@@ -1181,6 +1200,11 @@ export async function documentFor(inq: Inquiry, id: string): Promise<JpDocument 
     `SELECT a.*, f.contractor_id, f.opportunity_id FROM jp_agreements a JOIN jp_offers f ON f.id = a.offer_id WHERE a.id = $1`,
     [id],
   );
-  if (a && (a.contractor_id === inq.id || a.opportunity_id === inq.id)) return { type: "agreement", agreement: a };
+  if (a && (a.contractor_id === inq.id || a.opportunity_id === inq.id)) {
+    if (["agreed", "completed"].includes(a.status)) return { type: "agreement", agreement: a };
+    // Before the business confirms, the record shows no phone or email of either side.
+    const hide = <T extends { email?: string; phone?: string }>(p: T): T => ({ ...p, email: "", phone: "" });
+    return { type: "agreement", agreement: { ...a, terms: { ...a.terms, client: hide(a.terms.client), contractor: hide(a.terms.contractor) } } };
+  }
   return null;
 }

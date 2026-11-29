@@ -4,7 +4,7 @@ import { DECLARATION_ORG } from "@/lib/jp/copy";
 import { AGENT_TYPE_KEYS, AGENT_TYPES, AVAILABILITY, EMPLOYEES, EMPLOYEE_KEYS, INTERESTS, INTEREST_KEYS, LICENCES, LICENCE_KEYS, SIZE_BANDS, SIZE_KEYS, capLabel } from "@/lib/jp/data";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpReader, readFiles } from "@/lib/jp/form";
-import { intlPhone, isWebmail } from "@/lib/jp/rules";
+import { hasLink, intlPhone, isWebmail } from "@/lib/jp/rules";
 import { countryName, isCountry } from "@/lib/countries";
 import { isHuman } from "@/lib/jp/botid";
 import { registerOrg } from "@/lib/jp/platform";
@@ -104,6 +104,9 @@ export async function POST(request: Request) {
     Object.assign(data, { 種別: agentType ? AGENT_TYPES[agentType] : "", "関係のある企業・業界": network, ご提案: profile.proposal as string, 担当を希望する分野: capabilities.map(capLabel).join("、") });
     if (abroad) Object.assign(data, { "国・地域": countryName(country, "ja"), 所在地: [municipality, j.text("address_line", 120)].filter(Boolean).join(" ") });
   }
+  // Repeated in the acknowledgment email: no web address there, so no one can send a link in our name.
+  if (company && hasLink(company)) invalid.push("company");
+  if (name && hasLink(name)) invalid.push("name");
   if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
   // Free webmail is accepted (small firms use it); the admin sees it and confirms the company another way.
   if (email && isWebmail(email)) data["確認事項"] = "フリーメール・携帯キャリアのアドレス：会社の確認は公表電話番号などで行う";

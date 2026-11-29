@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
 import { hasDatabase, isToken, query } from "@/lib/db";
-import { jpSiteOn } from "@/lib/jp/flags";
+import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 import { byToken } from "@/lib/jp/platform";
 
 /**
@@ -14,11 +14,13 @@ export async function GET(_request: NextRequest, ctx: RouteContext<"/api/jp/file
   if (!jpSiteOn() || !hasDatabase() || !isToken(token) || !/^[a-z0-9]{6,12}$/.test(id)) return new Response("Not found", { status: 404 });
   const inq = await byToken(token);
   if (!inq) return new Response("Not found", { status: 404 });
+  // A project's drawings reach a business only while it is Verified and the transaction workflows are on.
+  const business = inq.kind === "jp_contractor" && inq.stage === "verified" && jpMatchingOn();
   const [file] = await query<{ name: string; data: Buffer; inquiry_id: string }>(
     `SELECT f.name, f.data, f.inquiry_id FROM inquiry_files f
-     WHERE f.id = $1 AND (f.inquiry_id = $2 OR EXISTS (
-       SELECT 1 FROM jp_offers o WHERE o.opportunity_id = f.inquiry_id AND o.contractor_id = $2 AND o.status IN ('interested', 'quoted', 'selected')))`,
-    [id, inq.id],
+     WHERE f.id = $1 AND (f.inquiry_id = $2 OR ($3 AND EXISTS (
+       SELECT 1 FROM jp_offers o WHERE o.opportunity_id = f.inquiry_id AND o.contractor_id = $2 AND o.status IN ('interested', 'quoted', 'selected'))))`,
+    [id, inq.id, business],
   );
   if (!file) return new Response("Not found", { status: 404 });
   const name = file.name.replace(/[^\w. -]/g, "_");

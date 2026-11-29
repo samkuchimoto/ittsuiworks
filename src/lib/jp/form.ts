@@ -7,13 +7,40 @@ import { halfWidth, jpPhone, parseQty, parseYen, postalCode, validCorporateNumbe
 
 const UPLOAD_EXT = /\.(pdf|jpe?g|png|heic|docx?)$/i;
 
-/** PDF, image or Word, UPLOAD.maxBytes in total, `max` files; null when one is refused. */
+/**
+ * The file really is what its name says (security review, 29 Nov 2026): the first bytes of a PDF, JPEG, PNG, HEIC,
+ * Word 2007+ (zip) or Word 97 (OLE) file. A program renamed to .pdf, or sent with a forged type, is refused.
+ */
+function contentMatches(name: string, b: Buffer): boolean {
+  const ext = name.toLowerCase().match(UPLOAD_EXT)?.[1];
+  const starts = (...bytes: number[]) => bytes.every((x, i) => b[i] === x);
+  switch (ext) {
+    case "pdf":
+      return b.subarray(0, 1024).includes("%PDF-");
+    case "jpg":
+    case "jpeg":
+      return starts(0xff, 0xd8, 0xff);
+    case "png":
+      return starts(0x89, 0x50, 0x4e, 0x47);
+    case "heic":
+      return b.subarray(4, 8).toString("latin1") === "ftyp";
+    case "docx":
+      return starts(0x50, 0x4b, 0x03, 0x04);
+    case "doc":
+      return starts(0xd0, 0xcf, 0x11, 0xe0);
+    default:
+      return false;
+  }
+}
+
+/** PDF, image or Word (by name and by content), UPLOAD.maxBytes in total, `max` files; null when one is refused. */
 export async function readFiles(form: FormData, name: string, max: number): Promise<Upload[] | null> {
   const files = form.getAll(name).filter((f): f is File => f instanceof File && f.size > 0);
   if (files.length > max) return null;
   const total = files.reduce((sum, f) => sum + f.size, 0);
-  if (total > UPLOAD.maxBytes || files.some((f) => !((UPLOAD.types as readonly string[]).includes(f.type) || UPLOAD_EXT.test(f.name)))) return null;
-  return Promise.all(files.map(async (f) => ({ name: f.name || "file", type: f.type || "application/octet-stream", bytes: Buffer.from(await f.arrayBuffer()) })));
+  if (total > UPLOAD.maxBytes || files.some((f) => !UPLOAD_EXT.test(f.name))) return null;
+  const read = await Promise.all(files.map(async (f) => ({ name: f.name, type: f.type || "application/octet-stream", bytes: Buffer.from(await f.arrayBuffer()) })));
+  return read.every((f) => contentMatches(f.name, f.bytes)) ? read : null;
 }
 
 export function jpReader(form: FormData) {

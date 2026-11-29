@@ -22,7 +22,7 @@ import { countryName } from "./countries";
 import { newId, newToken, query } from "./db";
 import { trySendMail } from "./mail";
 import { LICENCE_KEYS } from "./jp/data";
-import { JP_REGULATED } from "./jp/flags";
+import { JP_REGULATED, jpMatchingOn } from "./jp/flags";
 import { SITE_URL, pathFor, type Locale } from "./site";
 
 export const KINDS = ["talent_request", "project", "technician", "partner", "jp_contractor", "jp_project", "jp_agent"] as const;
@@ -354,6 +354,9 @@ export async function setStage(id: string, stage: string, ticked: string[], note
   // Retired stages: kept for rows already there, never a new destination (checked here, whatever the form sent).
   if ((RETIRED_STAGES[row.kind] ?? []).includes(stage) && stage !== row.stage) return `Not saved: "${labelFor(row.kind, stage)}" is retired, kept only for records already there. Choose a current step.`;
   if (row.kind === "technician" && stage !== "received" && stage !== "declined" && !row.consent_at) return "No consent on record: ask the qualification and consent questions first.";
+  // Japan (29 Nov 2026): while the transaction workflows wait for the legal review, a project is never opened or agreed.
+  if (row.kind === "jp_project" && ["open", "agreed", "completed"].includes(stage) && stage !== row.stage && !jpMatchingOn())
+    return "Matching is off until the legal review (JP_MATCHING=on): projects are received and reviewed, never offered.";
   const needed = gateFor(row.kind, stage);
   // Japan (28 Nov 2026): a request for people (dispatch, 常駐, 人工) is never offered while placement and dispatch in
   // Japan are off, whatever was ticked; a project a partner registered also needs the client's own confirmation.

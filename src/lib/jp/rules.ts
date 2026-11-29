@@ -34,6 +34,9 @@ export function jpPhone(value: string): string | null {
   return /^0\d{9,10}$/.test(digits) ? v : null;
 }
 
+/** A web address inside a name or title (http:, https:, www.), full-width forms included. */
+export const hasLink = (value: string): boolean => /https?[:：]|www[.．]/i.test(halfWidth(value));
+
 /** A phone number outside Japan, written from its country code (+1 307 555 0100): 7 to 15 digits. */
 export function intlPhone(value: string): string | null {
   // Full-width ＋, hyphens and brackets typed with a Japanese keyboard count as their ASCII forms.

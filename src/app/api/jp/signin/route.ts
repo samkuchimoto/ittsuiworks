@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { fail, readForm, reader, refuse } from "@/lib/guard";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { sendSignInLinks } from "@/lib/jp/platform";
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
   if (!form) return fail("bad_request", 400);
   const email = reader(form).email("email");
   if (!email) return fail("invalid", 400, ["email"]);
-  if (rateLimit(`jp-signin-email:${email}`, 3, 60 * 60_000)) await sendSignInLinks(email).catch((e) => console.error("[jp-signin]", e instanceof Error ? e.message : "unknown"));
+  // Sent after the answer (security review, 29 Nov 2026), so a known address does not answer more slowly.
+  if (rateLimit(`jp-signin-email:${email}`, 3, 60 * 60_000)) after(() => sendSignInLinks(email).catch((e) => console.error("[jp-signin]", e instanceof Error ? e.message : "unknown")));
   return Response.json({ ok: true });
 }
