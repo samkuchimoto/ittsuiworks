@@ -8,6 +8,8 @@ import { initBotId } from "botid/client/core";
 initBotId({
   protect: [
     { path: "/api/deal-order", method: "POST" },
+    // The human force of physical AI (30 Nov 2026): company requests and the Field Data pilot.
+    { path: "/api/physical-ai", method: "POST" },
     // Japan platform forms (28 Nov 2026): registration, project inquiry, sign-in link.
     { path: "/api/jp/register", method: "POST" },
     { path: "/api/jp/inquiry", method: "POST" },

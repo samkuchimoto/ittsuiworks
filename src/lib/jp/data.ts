@@ -72,6 +72,8 @@ export const CAPABILITIES = {
   datacenter: { label: "データセンター設備（電源・UPS・冷却・ラック）", short: "データセンター", needs: ["construction"] },
   telecom: { label: "通信・ネットワーク設備", short: "通信設備", needs: ["construction"] },
   plant: { label: "産業・プラント設備（機械器具の据付・保全）", short: "産業・プラント", needs: ["construction"] },
+  // Physical AI (30 Nov 2026): robots and automation; 機械器具設置工事業 from 5 million yen, as for plant work.
+  robotics: { label: "ロボット・自動化設備（産業用ロボット・搬送・AI機器の据付・立上げ・保守）", short: "ロボット・自動化", needs: ["construction"] },
   marine: { label: "船舶・舶用機関・舶用電気", short: "船舶・舶用", needs: [] },
   building: { label: "建築・改修・内装", short: "建築・改修", needs: ["construction"] },
   maintenance: { label: "保守・点検・メンテナンス（工事を伴わないもの）", short: "保守・点検", needs: [] },

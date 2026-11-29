@@ -71,7 +71,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <main id="top">
         {/* Hero: navy type on the left; employers and project owners get the two buttons, technicians and partners the link below. */}
         <section aria-labelledby="hero-title" className="relative bg-white">
-          <div className="relative overflow-hidden lg:h-[clamp(620px,calc(100svh-150px),800px)]">
+          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(620px,calc(100svh-150px),800px)] lg:flex-col">
             <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
               <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
               <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
@@ -83,10 +83,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
             <LangSwitch lang={lang} label={t.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
 
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:h-full lg:items-center lg:pb-10">
+            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-16 lg:pt-16">
               <div className="max-w-[800px]">
                 <p className={`font-display text-[20px] text-navy sm:text-[24px] lg:text-[27px] ${lang === "en" ? "italic" : ""}`}>{t.hero.kicker}</p>
-                <p className="mt-2 text-[14.5px] font-bold leading-snug text-orange-deep sm:text-[15.5px]">{t.hero.mission}</p>
                 <h1 id="hero-title" className="font-display mt-3 text-[34px] leading-[1.08] tracking-[-0.015em] text-navy sm:text-[48px] lg:text-[56px]">
                   {t.hero.title.map((line) => (
                     <span key={line} className="block">
@@ -149,6 +148,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </li>
               ))}
             </ul>
+            {/* The mission (Samuel, 30 Nov 2026), under the hero so the fixed-height hero never clips its first line. */}
+            <p className="mt-3 px-1 text-[14.5px] font-bold leading-snug text-orange-deep sm:text-[15.5px]">
+              {lang === "en" ? (
+                <a href="/physical-ai" className="underline decoration-orange/40 underline-offset-4 hover:decoration-orange-deep">
+                  {t.hero.mission}
+                </a>
+              ) : (
+                t.hero.mission
+              )}
+            </p>
           </div>
         </section>
 
