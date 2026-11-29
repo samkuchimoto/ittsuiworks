@@ -86,6 +86,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:h-full lg:items-center lg:pb-10">
               <div className="max-w-[800px]">
                 <p className={`font-display text-[20px] text-navy sm:text-[24px] lg:text-[27px] ${lang === "en" ? "italic" : ""}`}>{t.hero.kicker}</p>
+                <p className="mt-2 text-[14.5px] font-bold leading-snug text-orange-deep sm:text-[15.5px]">{t.hero.mission}</p>
                 <h1 id="hero-title" className="font-display mt-3 text-[34px] leading-[1.08] tracking-[-0.015em] text-navy sm:text-[48px] lg:text-[56px]">
                   {t.hero.title.map((line) => (
                     <span key={line} className="block">

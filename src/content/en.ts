@@ -46,6 +46,8 @@ export const en = {
   ],
   hero: {
     kicker: "The AI age is built by hand.",
+    // Samuel, 30 Nov 2026. A mission, never a present claim (FTC and 景品表示法 rules on "number one").
+    mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
     title: ["Specialized Technical Workforce", "& Contractor Sourcing."],
     lead: "Connect with qualified HVAC technicians, commercial electricians and specialist contractors for industrial facilities, critical infrastructure and commercial projects.",
     purpose: "Our purpose: the right specialist on your site, and a partner you keep after the hire.",
