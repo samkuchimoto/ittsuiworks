@@ -277,6 +277,7 @@ export async function registerOrg(input: NewOrg, files: Upload[]): Promise<{ id:
       input.role === "contractor"
         ? "担当者が、会社情報、ご連絡先、保険、ならびに分野ごとに必要な許可・登録を公的な登録簿で確認いたします。確認が完了するまで、案件のご案内はお届けしません。"
         : "担当者が会社情報を確認し、担当範囲などを定めた書面でのお取り決めをご相談いたします。書面での合意の後に、紹介用のリンクを発行いたします。",
+      ...(jpMatchingOn() ? [] : [PHASE_LINE]),
       "",
       "登録内容と確認状況は、こちらの専用ページ（ダッシュボード）でいつでもご確認いただけます。このリンクは、社外の方と共有しないでください。",
       dashboardLink(row.token),
@@ -363,11 +364,16 @@ export async function createProject(input: NewProject, files: Upload[]): Promise
       `${input.company} ${input.name} 様`,
       "",
       `一対ワークスに「${o.title}」のご相談をお寄せいただき、ありがとうございます。`,
-      "担当者が内容を拝見し、必要に応じてご連絡いたします。確認の後、条件に合う確認済みの協力会社にご案内し、関心を示した協力会社からお見積やご質問が届きます。",
+      jpMatchingOn()
+        ? "担当者が内容を拝見し、必要に応じてご連絡いたします。確認の後、条件に合う確認済みの協力会社にご案内し、関心を示した協力会社からお見積やご質問が届きます。"
+        : "担当者が内容を拝見し、メールでご連絡いたします。",
+      ...(jpMatchingOn() ? [] : [PHASE_LINE]),
       "御社のご連絡先は、お見積を承諾し受注が確定するまで、協力会社には開示しません。",
       ...holdLines,
       "",
-      "ご相談の内容と状況、届いたお見積は、こちらの専用ページでご確認いただけます。このリンクは、社外の方と共有しないでください。",
+      jpMatchingOn()
+        ? "ご相談の内容と状況、届いたお見積は、こちらの専用ページでご確認いただけます。このリンクは、社外の方と共有しないでください。"
+        : "ご相談の内容と状況は、こちらの専用ページでご確認いただけます。このリンクは、社外の方と共有しないでください。",
       dashboardLink(row.token),
       "",
       "図面や資料の追加は、このメールにご返信ください。",
@@ -537,6 +543,9 @@ export async function offerTo(opportunityId: string, contractorIds: string[] | "
   if (offered) await addEvent(opportunityId, { kind: "note", text: `Offered to ${offered} business(es) (${by}).` });
   return { offered, refused };
 }
+
+/** In acknowledgments while the transaction workflows are off: what is not open yet (as on the pages, JP.phase). */
+const PHASE_LINE = "なお、協力会社への案件のご案内、見積、合意内容の記録、請求書の機能は準備中です。取引に関する書面について日本の専門家による確認が済みしだい、開始します。";
 
 /** Why nothing is offered while the transaction workflows wait for the legal review (lib/jp/flags.ts). */
 export const MATCHING_OFF = "Matching is off until the legal review (JP_MATCHING=on): projects are received and reviewed, never offered.";
