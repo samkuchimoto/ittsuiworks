@@ -149,6 +149,11 @@ export function JapanHome({ base }: { base: Dict }) {
               <Label>{JP.human.label}</Label>
               <Title id="human-title">{JP.human.title}</Title>
               <p className="mt-5 text-[16.5px] leading-relaxed text-mute">{JP.human.intro}</p>
+              <div className="mt-6">
+                <Cta href={at("/human")} tone="navy">
+                  {JP.human.cta}
+                </Cta>
+              </div>
             </div>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {JP.human.items.map((item, i) => (

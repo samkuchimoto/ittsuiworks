@@ -53,6 +53,8 @@ export const JP = {
     { label: "パートナー募集", href: "/partner-program" },
     { label: "米国での技術者採用", href: "/request" },
     { label: "取引の流れ", href: "/process" },
+    // The Human Capability Check (30 Nov 2026).
+    { label: "人の力チェック", href: "/human" },
     { label: "ログイン", href: "/business" },
   ],
   footer: {
@@ -104,6 +106,7 @@ export const JP = {
   human: {
     label: "人にしかできない仕事",
     title: "フィジカルAIの時代に、|人に残された力で何をするのか。",
+    cta: "あなたの仕事で、人に残る力をチェックする",
     intro: "ロボットは運び、仕分け、溶接するようになりました。それでも、初めての現場で判断し、資格を持って責任を負い、機械を直し、機械に教えるのは人です。一対ワークスは、その力を持つ会社を公的な登録簿で確認し、成果に応じた取引でつなぎます。",
     items: [
       { tag: "判断", title: "初めての現場を読む", text: "建物も工場も船も、ひとつとして同じ現場はありません。過去のデータを繰り返す機械に代わり、目の前の現場を読み、決めるのは人です。" },
