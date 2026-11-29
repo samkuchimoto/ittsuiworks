@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allLiveJobs } from "@/lib/market";
 import { SITE_URL } from "@/lib/site";
+import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 
 /** Every public page in both languages, then every live job (once, in the language it was written in). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -27,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/technicians`, priority: 0.85 },
     // English only: the deal and order page for US clients (22 Nov 2026).
     { url: `${SITE_URL}/deal`, priority: 0.9 },
+    // Japanese only: the Japan commercial platform (28 Nov 2026); the project board only once matching is on.
+    ...(jpSiteOn() ? ["/consult", "/contractors", "/partner-program", ...(jpMatchingOn() ? ["/projects"] : []), "/disclosures", "/business-terms"].map((p) => ({ url: `${SITE_URL}/ja${p}`, priority: p === "/disclosures" || p === "/business-terms" ? 0.3 : 0.9 })) : []),
   ];
   const jobs = await allLiveJobs().catch(() => []);
   return [

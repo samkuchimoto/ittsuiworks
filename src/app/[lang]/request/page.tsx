@@ -4,6 +4,7 @@ import { getDictionary } from "@/content";
 import { RequestForm } from "@/components/Forms";
 import { CheckIcon } from "@/components/Icons";
 import { Card, PageHead, Shell } from "@/components/Shell";
+import { JpNotice } from "@/components/jp/JpNotice";
 import { countryOptions } from "@/lib/countries";
 import { alternates } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
@@ -23,6 +24,7 @@ export default async function Request({ params }: PageProps<"/[lang]/request">) 
   return (
     <Shell lang={lang} t={t} current="/request">
       <PageHead lang={lang} t={t} path="/request" label={t.request.label} title={t.request.title} intro={t.request.intro} />
+      <JpNotice lang={lang} page="request" />
       <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14 lg:py-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <ul className="space-y-4">

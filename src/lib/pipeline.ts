@@ -21,12 +21,24 @@ import type { Attribution } from "./attribution";
 import { countryName } from "./countries";
 import { newId, newToken, query } from "./db";
 import { trySendMail } from "./mail";
+import { LICENCE_KEYS } from "./jp/data";
+import { JP_REGULATED, jpMatchingOn } from "./jp/flags";
 import { SITE_URL, pathFor, type Locale } from "./site";
 
-export const KINDS = ["talent_request", "project", "technician", "partner"] as const;
+export const KINDS = ["talent_request", "project", "technician", "partner", "jp_contractor", "jp_project", "jp_agent"] as const;
 export type Kind = (typeof KINDS)[number];
 export const isKind = (v: string): v is Kind => (KINDS as readonly string[]).includes(v);
 export const isClient = (kind: Kind) => kind === "talent_request" || kind === "project";
+/** The four kinds of the US sourcing network (/api/inquiries accepts these and nothing else). */
+export const US_KINDS = ["talent_request", "project", "technician", "partner"] as const;
+export type UsKind = (typeof US_KINDS)[number];
+export const isUsKind = (v: string): v is UsKind => (US_KINDS as readonly string[]).includes(v);
+/**
+ * The Japan commercial platform (28 Nov 2026, lib/jp): businesses that quote (jp_contractor), commercial project
+ * inquiries (jp_project) and referral or agency partners (jp_agent). Business to business only.
+ */
+export const JP_KINDS = ["jp_contractor", "jp_project", "jp_agent"] as const;
+export const isJpKind = (v: string) => (JP_KINDS as readonly string[]).includes(v);
 
 const PEOPLE_STAGES = ["received", "qualified", "verifying", "verified", "available", "declined"] as const;
 const CLIENT_STAGES = ["received", "contacted", "qualifying", "proposal", "matching", "agreement", "in_progress", "completed", "repeat", "lost"] as const;
@@ -37,11 +49,18 @@ const CLIENT_STAGES = ["received", "contacted", "qualifying", "proposal", "match
  * never route around the funding, agreement, candidate or hire checks.
  */
 const EMPLOYER_STAGES = ["received", "contacted", "qualifying", "proposal", "matching", "agreement", "introduced", "interview", "hired", "invoiced", "in_progress", "completed", "repeat", "lost"] as const;
+/** Japan (28 Nov 2026): a business or partner is checked before anything reaches it; a project is checked before it is offered. */
+const JP_ORG_STAGES = ["received", "verifying", "verified", "suspended", "declined"] as const;
+const JP_AGENT_STAGES = ["received", "verifying", "active", "suspended", "declined"] as const;
+const JP_PROJECT_STAGES = ["received", "reviewing", "open", "agreed", "completed", "closed", "hold"] as const;
 export const STAGES: Record<Kind, readonly string[]> = {
   technician: PEOPLE_STAGES,
   partner: PEOPLE_STAGES,
   talent_request: EMPLOYER_STAGES,
   project: CLIENT_STAGES,
+  jp_contractor: JP_ORG_STAGES,
+  jp_agent: JP_AGENT_STAGES,
+  jp_project: JP_PROJECT_STAGES,
 };
 export const RETIRED_STAGES: Partial<Record<Kind, readonly string[]>> = { talent_request: ["matching", "in_progress", "completed"] };
 
@@ -83,14 +102,32 @@ const EMPLOYER_LABEL: Record<string, string> = {
   in_progress: "In Progress (earlier stage)",
   completed: "Completed (earlier stage)",
 };
+/** Japan (28 Nov 2026): the admin's English names. The Japanese names the parties see are in lib/jp/copy.ts. */
+const JP_LABEL: Record<string, string> = {
+  received: "Received",
+  verifying: "Verifying documents",
+  verified: "Verified (can receive opportunities)",
+  active: "Active partner",
+  suspended: "Suspended",
+  declined: "Declined",
+  reviewing: "Reviewing with the client",
+  open: "Open: offered to businesses",
+  agreed: "Agreed (terms recorded)",
+  completed: "Completed",
+  closed: "Closed",
+  hold: "On hold: regulated or unclear (not offered)",
+};
 /** The admin's name for a stage of this kind. */
-export const labelFor = (kind: Kind, stage: string) => (kind === "talent_request" ? EMPLOYER_LABEL : isClient(kind) ? CLIENT_LABEL : PEOPLE_LABEL)[stage] ?? stage;
+export const labelFor = (kind: Kind, stage: string) => (isJpKind(kind) ? JP_LABEL : kind === "talent_request" ? EMPLOYER_LABEL : isClient(kind) ? CLIENT_LABEL : PEOPLE_LABEL)[stage] ?? stage;
 
 export const KIND_LABEL: Record<Kind, string> = {
   talent_request: "Technician requests (employers)",
   project: "Commercial projects (owners, GCs)",
   technician: "Technician applications",
   partner: "Trade partner applications",
+  jp_contractor: "Japan: businesses (contractors and engineering firms)",
+  jp_project: "Japan: commercial project inquiries",
+  jp_agent: "Japan: referral and agency partners",
 };
 
 /** What a person must confirm, per kind. The admin form shows one box per check. */
@@ -118,7 +155,29 @@ export const CHECKS: Record<Kind, { key: string; label: string }[]> = {
     { key: "license", label: "The contractor's state license checked for this trade and place" },
     { key: "insurance", label: "The contractor's liability and workers' comp certificates seen" },
   ],
+  // Japan (28 Nov 2026). Licence checks (lic_construction, lic_electrical_business, lic_fluorocarbon) are recorded on
+  // their own from /admin/japan (recordCheck) and decide which capabilities can be matched (lib/jp/rules.ts).
+  jp_contractor: [
+    { key: "corporate", label: "The company exists: 法人番号 checked on the NTA site (name and address match), or a sole proprietor's official document seen" },
+    { key: "contact", label: "The contact works there: confirmed through the company's published phone number or its own email domain (who and when in the note)" },
+    { key: "insurance", label: "Liability insurance (請負業者賠償責任保険 or equivalent) certificate seen, in date" },
+    { key: "antisocial", label: "The 反社会的勢力 exclusion declaration given at registration is on record, and nothing found against it" },
+  ],
+  jp_agent: [
+    { key: "corporate", label: "The partner exists: 法人番号 checked, or a sole proprietor's official document seen" },
+    { key: "contact", label: "The contact person confirmed (published phone number or own email domain)" },
+    { key: "agreement", label: "Written partner agreement signed: scope of responsibility (regions, sectors, clients) and any fee terms. Its reference in the note" },
+    { key: "antisocial", label: "The 反社会的勢力 exclusion declaration is on record, and nothing found against it" },
+  ],
+  jp_project: [
+    { key: "genuine", label: "A person confirmed the request with the requester: the company exists and the project is real (who and when in the note)" },
+    { key: "contract_form", label: "The work is a contract for a result or a service (請負・準委任) where the business directs its own people, not labour supply" },
+  ],
 };
+/** Japan: the checks each stage needs. A referred project also needs the client's own confirmation (see setStage). */
+const JP_GATES: Record<string, string[]> = { verified: ["corporate", "contact", "insurance", "antisocial"], active: ["corporate", "contact", "agreement", "antisocial"], open: ["genuine", "contract_form"], agreed: ["genuine", "contract_form"], completed: ["genuine", "contract_form"] };
+/** A project registered by a referral partner: the client's own yes, recorded by the admin, before it is offered. */
+export const JP_REFERRED_CHECK = { key: "client_confirmed", label: "Referred by a partner: the client confirmed directly that the partner may register this request (who and when in the note)" };
 /**
  * Employers: the checks each stage needs (22 Nov 2026). A vacancy counts as qualified only once the hiring manager
  * confirms it is approved and funded (a public job post does not prove a budget); Signed Agreement and every stage
@@ -140,6 +199,7 @@ const EMPLOYER_GATES: Record<string, string[]> = {
 };
 /** The checks a stage needs: Verified and later for people, Agreement and later for clients (Lost needs none). */
 export function gateFor(kind: Kind, stage: string): { key: string; label: string }[] {
+  if (isJpKind(kind)) return CHECKS[kind].filter((c) => (JP_GATES[stage] ?? []).includes(c.key));
   if (kind === "talent_request") return CHECKS[kind].filter((c) => (EMPLOYER_GATES[stage] ?? []).includes(c.key));
   if (isClient(kind)) {
     const order = CLIENT_STAGES as readonly string[];
@@ -193,6 +253,9 @@ const SUBJECT: Record<Kind, string> = {
   project: "COMMERCIAL PROJECT",
   technician: "TECHNICIAN APPLICATION",
   partner: "TRADE PARTNER",
+  jp_contractor: "JAPAN BUSINESS",
+  jp_project: "JAPAN PROJECT",
+  jp_agent: "JAPAN PARTNER",
 };
 
 const NEXT_STEP: Record<Kind, string> = {
@@ -200,6 +263,9 @@ const NEXT_STEP: Record<Kind, string> = {
   project: "Next: confirm scope and size, then match a licensed partner. Agreement, license and insurance checks before any introduction.",
   technician: "Next: review the answers (Qualification Pending), then verify license, identity and work history before presenting the profile.",
   partner: "Next: check the state license and the insurance certificates before sending any project.",
+  jp_contractor: "Next (/admin/japan): check the 法人番号, the contact, insurance and the licences for each capability. Nothing reaches them before Verified.",
+  jp_project: "Next (/admin/japan): confirm the request with the client and that it is a contract for a result, not labour supply. Then Open offers it to eligible businesses.",
+  jp_agent: "Next (/admin/japan): check the company and sign the written partner agreement (scope, any fee) before Active.",
 };
 
 /** The private page where the sender sees their request or application again. */
@@ -245,7 +311,8 @@ export async function createInquiry(input: NewInquiry, files: Upload[] = []): Pr
     ],
   });
   // The sender's acknowledgment (Samuel, 16 Nov 2026): what we received and a private link to see it again.
-  if (input.acknowledge !== false) {
+  // Japan kinds send their own acknowledgment with the dashboard link (lib/jp/platform.ts).
+  if (input.acknowledge !== false && isUsKind(input.kind)) {
     const lang: Locale = input.lang === "ja" ? "ja" : "en";
     const a = getDictionary(lang).mail.inquiryAck;
     await trySendMail({
@@ -287,7 +354,20 @@ export async function setStage(id: string, stage: string, ticked: string[], note
   // Retired stages: kept for rows already there, never a new destination (checked here, whatever the form sent).
   if ((RETIRED_STAGES[row.kind] ?? []).includes(stage) && stage !== row.stage) return `Not saved: "${labelFor(row.kind, stage)}" is retired, kept only for records already there. Choose a current step.`;
   if (row.kind === "technician" && stage !== "received" && stage !== "declined" && !row.consent_at) return "No consent on record: ask the qualification and consent questions first.";
+  // Japan (29 Nov 2026): while the transaction workflows wait for the legal review, a project is never opened or agreed.
+  if (row.kind === "jp_project" && ["open", "agreed", "completed"].includes(stage) && stage !== row.stage && !jpMatchingOn())
+    return "Matching is off until the legal review (JP_MATCHING=on): projects are received and reviewed, never offered.";
   const needed = gateFor(row.kind, stage);
+  // Japan (28 Nov 2026): a request for people (dispatch, 常駐, 人工) is never offered while placement and dispatch in
+  // Japan are off, whatever was ticked; a project a partner registered also needs the client's own confirmation.
+  if (row.kind === "jp_project" && needed.length) {
+    const [opp] = await query<{ contract_form: string; referred_by: string | null }>(`SELECT contract_form, referred_by FROM jp_opportunities WHERE inquiry_id = $1`, [id]);
+    if (!opp) return "Not saved: no project details on record.";
+    if (opp.contract_form === "staffing" && !(JP_REGULATED.workerDispatch || JP_REGULATED.employmentPlacement)) {
+      return "Not saved: this is a request for people (dispatch or on-site staffing). Worker dispatch and employment placement in Japan are off (no licence), so it stays On hold as a general inquiry. If the client re-scopes it as a contract for a result, record that as a new inquiry.";
+    }
+    if (opp.referred_by) needed.push(JP_REFERRED_CHECK);
+  }
   const checks = { ...row.checks };
   const day = new Date().toISOString().slice(0, 10);
   // Candidates introduced to an employer (22 Nov 2026): each must be Verified (checked here) and comes with its own
@@ -314,6 +394,25 @@ export async function setStage(id: string, stage: string, ticked: string[], note
   for (const c of introduced) {
     await addEvent(c.inquiryId, { kind: "consent", text: `Agreed to be introduced to ${employer} (employer lead ${row.id.toUpperCase()}): ${c.consent}. Recorded by an admin, not independently verified.` });
   }
+  return null;
+}
+
+/**
+ * Japan (28 Nov 2026): records one check without a stage move, such as a licence a person looked up on the public
+ * register (lic_construction, lic_electrical_business, lic_fluorocarbon), or clears it. Returns an error, or null.
+ */
+export async function recordCheck(id: string, key: string, note: string, clear = false): Promise<string | null> {
+  const [row] = await query<Inquiry>(`SELECT * FROM inquiries WHERE id = $1`, [id]);
+  if (!row || !isKind(row.kind) || !isJpKind(row.kind)) return "Not found.";
+  const known = [...CHECKS[row.kind].map((c) => c.key), JP_REFERRED_CHECK.key, ...(row.kind === "jp_contractor" ? LICENCE_KEYS.map((k) => `lic_${k}`) : [])];
+  if (!known.includes(key)) return `A ${row.kind} has no check "${key}".`;
+  if (!clear && note.trim().length < 4) return "Write what was checked, where and when (for example the register and the number seen).";
+  const checks = { ...row.checks };
+  const day = new Date().toISOString().slice(0, 10);
+  if (clear) delete checks[key];
+  else checks[key] = `${day}: ${note.trim()}`.slice(0, 600);
+  await query(`UPDATE inquiries SET checks = $2 WHERE id = $1`, [id, JSON.stringify(checks)]);
+  await addEvent(id, { kind: "note", text: clear ? `Check cleared: ${key}${note ? ` (${note})` : ""}` : `Check recorded: ${key}: ${note.trim()}` });
   return null;
 }
 

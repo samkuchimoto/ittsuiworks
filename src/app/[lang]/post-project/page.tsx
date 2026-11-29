@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { CommercialProjectForm } from "@/components/Forms";
 import { Card, PageHead, Shell } from "@/components/Shell";
+import { JpNotice } from "@/components/jp/JpNotice";
 import { countryOptions } from "@/lib/countries";
 import { alternates } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
@@ -21,6 +22,7 @@ export default async function PostProject({ params }: PageProps<"/[lang]/post-pr
   return (
     <Shell lang={lang} t={t} current="/post-project">
       <PageHead lang={lang} t={t} path="/post-project" label={t.postProject.label} title={t.postProject.title} intro={t.postProject.intro} />
+      <JpNotice lang={lang} page="postProject" />
       <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl bg-navy p-8 text-white">

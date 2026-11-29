@@ -105,6 +105,10 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
       <section className="mx-auto max-w-[1280px] space-y-8 px-4 py-12 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="font-display text-[40px] text-navy">Ittsui Works admin</h1>
+          {/* Japan commercial platform (28 Nov 2026): its own page, same session. */}
+          <a href="/admin/japan" className="rounded-md px-4 py-2 text-[14px] font-semibold text-navy ring-1 ring-navy/30">
+            Japan platform
+          </a>
           <form action={adminLogoutAction}>
             <button className="rounded-md px-4 py-2 text-[14px] font-semibold text-navy ring-1 ring-navy/30">Sign out</button>
           </form>

@@ -1,0 +1,39 @@
+import { readAttribution } from "@/lib/attribution";
+import { fail, readForm, refuse } from "@/lib/guard";
+import { DECLARATION_PROJECT } from "@/lib/jp/copy";
+import { jpSiteOn } from "@/lib/jp/flags";
+import { readFiles } from "@/lib/jp/form";
+import { createProject } from "@/lib/jp/platform";
+import { readProject } from "@/lib/jp/project-form";
+import { isHuman } from "@/lib/jp/botid";
+
+export const maxDuration = 30;
+
+/**
+ * Japan: a company asks about commercial work (28 Nov 2026). No account, no budget required. A request for people
+ * (dispatch, on-site staffing) is recorded as a general inquiry on hold and never offered. 404 when JP_SITE=off.
+ */
+export async function POST(request: Request) {
+  if (!jpSiteOn()) return fail("not_found", 404);
+  const refused = refuse(request, "jp-inquiry", 8);
+  if (refused) return refused;
+  if (!(await isHuman("jp-inquiry"))) return fail("bot", 403);
+  const form = await readForm(request);
+  if (form === "bot") return Response.json({ ok: true });
+  if (!form) return fail("bad_request", 400);
+  const { invalid, input } = readProject(form);
+  if (form.get("declaration") !== "yes") invalid.push("declaration");
+  const files = await readFiles(form, "documents", 3);
+  if (files === null) invalid.push("documents");
+  if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
+  try {
+    const { hold } = await createProject(
+      { ...input, consentText: DECLARATION_PROJECT, attribution: readAttribution(form), referralCode: String(form.get("ref") ?? "").trim().toUpperCase().slice(0, 10) },
+      files ?? [],
+    );
+    return Response.json({ ok: true, hold });
+  } catch (error) {
+    console.error("[jp-inquiry] failed:", error instanceof Error ? error.message : "unknown");
+    return fail("server", 500);
+  }
+}

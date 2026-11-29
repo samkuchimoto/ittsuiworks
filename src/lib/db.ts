@@ -11,11 +11,20 @@ declare global {
   var ittsuiSchema: Promise<void> | undefined;
 }
 
-export const hasDatabase = () => Boolean(process.env.DATABASE_URL);
+/**
+ * Previews never touch production data (Samuel, 29 Nov 2026). On Vercel, DATABASE_URL is shared by Production and
+ * Preview, so a preview deployment reads only PREVIEW_DATABASE_URL (a separate database, e.g. a Neon branch) and has no
+ * database at all when that is not set: its forms answer with an error and nothing is written anywhere.
+ */
+function databaseUrl(): string | undefined {
+  if (process.env.VERCEL_ENV === "preview") return process.env.PREVIEW_DATABASE_URL || undefined;
+  return process.env.DATABASE_URL;
+}
+export const hasDatabase = () => Boolean(databaseUrl());
 
 function pool(): Pool {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
+  const url = databaseUrl();
+  if (!url) throw new Error(process.env.VERCEL_ENV === "preview" ? "No database on a preview (PREVIEW_DATABASE_URL is not set)" : "DATABASE_URL is not set");
   globalThis.ittsuiPool ??= new Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 3), idleTimeoutMillis: 10_000 });
   return globalThis.ittsuiPool;
 }
@@ -267,10 +276,177 @@ CREATE TABLE IF NOT EXISTS deal_orders (
 CREATE INDEX IF NOT EXISTS deal_orders_created ON deal_orders (created_at DESC);
 `;
 
+/**
+ * The Japan platform's tables (28 Nov 2026): new tables only, nothing in SCHEMA changes, so the code before it runs
+ * unchanged on a database that has them (rollback: docs/japan-rollback.md). Applied after SCHEMA as its own
+ * transaction; if it ever fails, the US site keeps working and only the Japan features report the error.
+ */
+const JP_SCHEMA = `
+-- Japan commercial platform (28 Nov 2026), additive only. Each business, project and partner is also an inquiry
+-- (kinds jp_contractor, jp_project, jp_agent) so the pipeline, checks, events and files work as for every other lead.
+-- Amounts are integer yen. Nothing here holds a bank account of Kuchimoto LLC; a contractor's own remittance text is
+-- printed on that contractor's own invoices only.
+CREATE TABLE IF NOT EXISTS jp_orgs (
+  inquiry_id text PRIMARY KEY REFERENCES inquiries(id) ON DELETE CASCADE,
+  role text NOT NULL,
+  company text NOT NULL,
+  company_kana text NOT NULL DEFAULT '',
+  corporate_number text NOT NULL DEFAULT '',
+  postal_code text NOT NULL DEFAULT '',
+  prefecture text NOT NULL DEFAULT '',
+  municipality text NOT NULL DEFAULT '',
+  address_line text NOT NULL DEFAULT '',
+  coverage text[] NOT NULL DEFAULT '{}',
+  capabilities text[] NOT NULL DEFAULT '{}',
+  profile jsonb NOT NULL DEFAULT '{}',
+  accepting boolean NOT NULL DEFAULT true,
+  notify_email boolean NOT NULL DEFAULT true,
+  line_user_id text,
+  line_code text UNIQUE,
+  referral_code text UNIQUE,
+  referred_by text,
+  remittance text NOT NULL DEFAULT '',
+  invoice_reg_no text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS jp_orgs_role ON jp_orgs (role);
+CREATE TABLE IF NOT EXISTS jp_opportunities (
+  inquiry_id text PRIMARY KEY REFERENCES inquiries(id) ON DELETE CASCADE,
+  title text NOT NULL,
+  description text NOT NULL,
+  capabilities text[] NOT NULL DEFAULT '{}',
+  prefecture text NOT NULL,
+  municipality text NOT NULL DEFAULT '',
+  site_type text NOT NULL DEFAULT '',
+  contract_form text NOT NULL,
+  timing text NOT NULL DEFAULT 'undecided',
+  size_band text NOT NULL DEFAULT 'unknown',
+  budget_yen bigint,
+  refrigerant text NOT NULL DEFAULT 'unknown',
+  flags text[] NOT NULL DEFAULT '{}',
+  missing jsonb NOT NULL DEFAULT '[]',
+  assist jsonb NOT NULL DEFAULT '{}',
+  referred_by text,
+  public_listing boolean NOT NULL DEFAULT false,
+  opened_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS jp_offers (
+  id text PRIMARY KEY,
+  opportunity_id text NOT NULL REFERENCES inquiries(id) ON DELETE CASCADE,
+  contractor_id text NOT NULL REFERENCES inquiries(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  offered_by text NOT NULL DEFAULT 'auto',
+  fit jsonb NOT NULL DEFAULT '{}',
+  status text NOT NULL DEFAULT 'offered',
+  responded_at timestamptz,
+  decline_reason text NOT NULL DEFAULT '',
+  last_notice jsonb NOT NULL DEFAULT '{}',
+  UNIQUE (opportunity_id, contractor_id)
+);
+CREATE INDEX IF NOT EXISTS jp_offers_contractor ON jp_offers (contractor_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS jp_quotes (
+  id text PRIMARY KEY,
+  offer_id text NOT NULL REFERENCES jp_offers(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  number text NOT NULL UNIQUE,
+  items jsonb NOT NULL,
+  subtotal bigint NOT NULL,
+  tax bigint NOT NULL,
+  total bigint NOT NULL,
+  tax_rate integer NOT NULL,
+  valid_until date NOT NULL,
+  payment_terms text NOT NULL DEFAULT '',
+  schedule text NOT NULL DEFAULT '',
+  notes text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'submitted',
+  decided_at timestamptz,
+  decided_by text NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS jp_messages (
+  id text PRIMARY KEY,
+  offer_id text NOT NULL REFERENCES jp_offers(id) ON DELETE CASCADE,
+  at timestamptz NOT NULL DEFAULT now(),
+  author text NOT NULL,
+  text text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jp_messages_offer ON jp_messages (offer_id, at);
+CREATE TABLE IF NOT EXISTS jp_agreements (
+  id text PRIMARY KEY,
+  offer_id text NOT NULL UNIQUE REFERENCES jp_offers(id) ON DELETE CASCADE,
+  quote_id text NOT NULL REFERENCES jp_quotes(id),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  terms jsonb NOT NULL,
+  client_accepted_at timestamptz NOT NULL,
+  client_accepted_by text NOT NULL,
+  contractor_confirmed_at timestamptz,
+  contractor_confirmed_by text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'pending_contractor'
+);
+CREATE TABLE IF NOT EXISTS jp_invoices (
+  id text PRIMARY KEY,
+  number text NOT NULL UNIQUE,
+  kind text NOT NULL,
+  agreement_id text REFERENCES jp_agreements(id) ON DELETE CASCADE,
+  issuer text NOT NULL,
+  recipient text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  issue_date date NOT NULL,
+  due_date date NOT NULL,
+  items jsonb NOT NULL,
+  subtotal bigint NOT NULL,
+  tax bigint NOT NULL,
+  total bigint NOT NULL,
+  tax_rate integer NOT NULL,
+  tax_note text NOT NULL DEFAULT '',
+  remittance text NOT NULL DEFAULT '',
+  invoice_reg_no text NOT NULL DEFAULT '',
+  payment_reference text NOT NULL UNIQUE,
+  notes text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'issued',
+  payer_notice_at timestamptz,
+  paid_at timestamptz,
+  paid_amount bigint,
+  confirmed_by text NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS jp_arrangements (
+  id text PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  party text NOT NULL REFERENCES inquiries(id) ON DELETE CASCADE,
+  kind text NOT NULL,
+  rate_bp integer,
+  fixed_yen bigint,
+  scope text NOT NULL,
+  written_ref text NOT NULL,
+  signed_on date NOT NULL,
+  approved_by text NOT NULL,
+  active boolean NOT NULL DEFAULT true
+);
+CREATE TABLE IF NOT EXISTS jp_fee_records (
+  id text PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  kind text NOT NULL,
+  party text NOT NULL,
+  agreement_id text NOT NULL REFERENCES jp_agreements(id) ON DELETE CASCADE,
+  arrangement_id text NOT NULL REFERENCES jp_arrangements(id),
+  basis bigint NOT NULL,
+  amount bigint NOT NULL,
+  status text NOT NULL DEFAULT 'accrued',
+  invoice_id text,
+  UNIQUE (agreement_id, arrangement_id)
+);
+`;
+
 function ensureSchema(): Promise<void> {
   globalThis.ittsuiSchema ??= pool()
     .query(SCHEMA)
-    .then(() => undefined)
+    .then(() =>
+      pool()
+        .query(JP_SCHEMA)
+        .then(
+          () => undefined,
+          (error) => console.error("[db] Japan tables not applied:", error instanceof Error ? error.message : "unknown"),
+        ),
+    )
     .catch((error) => {
       globalThis.ittsuiSchema = undefined;
       throw error;

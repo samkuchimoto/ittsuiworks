@@ -3,7 +3,7 @@ import { EMAIL, pathFor, type Locale } from "@/lib/site";
 import { linkFor } from "./Header";
 import { Wordmark } from "./Logo";
 
-export function Footer({ lang, t, nav, onHome = true }: { lang: Locale; t: Dict["footer"]; nav: Dict["nav"]; onHome?: boolean }) {
+export function Footer({ lang, t, nav, onHome = true, extra = [] }: { lang: Locale; t: Dict["footer"]; nav: Dict["nav"]; onHome?: boolean; extra?: readonly { label: string; href: string }[] }) {
   return (
     <footer className="bg-navy-deep text-white">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
@@ -32,6 +32,14 @@ export function Footer({ lang, t, nav, onHome = true }: { lang: Locale; t: Dict[
               {t.privacy}
             </a>
           </li>
+          {/* Japan platform pages (28 Nov 2026): disclosures and business terms, only while the Japanese site is on (JP_SITE). */}
+          {extra.map((item) => (
+            <li key={item.href}>
+              <a href={pathFor(lang, item.href)} className="hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <div className="border-t border-white/10">

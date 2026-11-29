@@ -19,8 +19,11 @@ export function proxy(request: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
-/** Pages that exist in English only (US clients): never sent to /ja, whatever the browser prefers. */
-const ENGLISH_ONLY = new Set(["/deal"]);
+/**
+ * Pages that exist in English only: never sent to /ja, whatever the browser prefers. The admin pages joined on
+ * 28 Nov 2026: a browser set to Japanese (Samuel in Japan, a Japanese partner) was sent to /ja/admin, a 404.
+ */
+const ENGLISH_ONLY = new Set(["/deal", "/admin", "/admin/japan"]);
 
 function prefersJapanese(request: NextRequest) {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
