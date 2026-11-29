@@ -18,6 +18,8 @@ export const PHYSICAL_AI = {
   intro:
     "Robots now carry, sort, weld and pick. What they cannot do is answer for the work: read a site no one has seen, decide, sign as a licensed professional, repair the machine when it fails, and teach it the next task. That work grows as the machines spread. Ittsui Works finds the people who do it, checks them on public registries, and puts them to work paid on results, starting in the United States and Japan.",
   cta: "Put human capability to work",
+  // The working tool (30 Nov 2026): /human.
+  check: "Check what remains human in your work",
   mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
   facts: [
     { big: "542,000", text: "industrial robots installed in 2024; 4.66 million now at work, about a tenth of them in Japan and nearly as many in the US", source: "IFR, World Robotics 2025", href: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years" },
@@ -39,6 +41,7 @@ export const PHYSICAL_AI = {
     label: "If your work is changing",
     title: "Your capability, valued. Start here.",
     items: [
+      { title: "Check your work first", text: "Pick your trade and tasks: see in seconds what machines do, what they assist and what remains human. Free, nothing stored.", href: "/human", cta: "The Human Capability Check" },
       { title: "Technicians in the US", text: "Work that needs a licensed person: commercial HVAC, electrical, data center and marine. No fee to apply.", href: "/join", cta: "Apply as a technician" },
       { title: "Businesses in Japan", text: "Register your trades and licences for free. Pay 5% only when a client we introduced has paid you.", href: "/ja/contractors", cta: "協力会社として登録する" },
       { title: "Teach the machines", text: "Licensed US technicians: get paid to record your own work, with your consent for each task.", href: "#pilot", cta: "Join the Field Data pilot" },

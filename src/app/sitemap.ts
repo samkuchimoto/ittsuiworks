@@ -21,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/post-project", 0.9),
     ...both("/join", 0.9),
     ...both("/jobs", 0.9),
+    // The Human Capability Check (30 Nov 2026), English and Japanese.
+    ...both("/human", 1),
     ...both("/post-job", 0.6),
     ...both("/terms", 0.2),
     ...both("/privacy", 0.2),

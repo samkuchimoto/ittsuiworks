@@ -52,6 +52,9 @@ export default async function PhysicalAi({ params }: PageProps<"/[lang]/physical
             <Cta href="#order" className="self-start sm:self-auto">
               {P.cta}
             </Cta>
+            <Cta href="/human" tone="white" className="self-start sm:self-auto">
+              {P.check}
+            </Cta>
             <a href="#pilot" className="text-[15px] font-semibold text-white underline underline-offset-4 hover:text-amber">
               {P.pilot.label}
             </a>
@@ -143,7 +146,7 @@ export default async function PhysicalAi({ params }: PageProps<"/[lang]/physical
           <h2 id="people-title" className="font-display mt-4 text-[30px] leading-[1.1] sm:text-[38px]">
             {P.people.title}
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {P.people.items.map((item) => (
               <li key={item.title} className="flex flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/15">
                 <p className="text-[18px] font-bold">{item.title}</p>
