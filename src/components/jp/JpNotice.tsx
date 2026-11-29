@@ -1,0 +1,38 @@
+import { jpPlatformOn } from "@/lib/jp/flags";
+
+const NOTICES = {
+  request: {
+    text: "このページは、米国での採用（米国の法令に基づく直接雇用）に限った技術者の人材紹介です。日本国内での職業紹介は行っていません。日本国内の工事・設備のご相談は、こちらからどうぞ。",
+    link: "/ja/consult",
+    cta: "日本国内の案件を相談する",
+  },
+  postProject: {
+    text: "このページは、米国の案件（州の許可を持つ施工会社のご紹介）向けです。日本国内の工事・設備の案件は、こちらからご相談ください。",
+    link: "/ja/consult",
+    cta: "日本国内の案件を相談する",
+  },
+  join: {
+    text: "このページは、米国での技術者・施工会社の登録です。日本国内で事業を営む会社さまは、協力会社登録をご利用ください。",
+    link: "/ja/contractors",
+    cta: "日本の協力会社として登録する",
+  },
+} as const;
+
+/**
+ * On the Japanese versions of the US pages (28 Nov 2026, only while JP_PLATFORM=on): says the page is for the US and
+ * points Japanese businesses to the Japan platform. Nothing changes on the English pages.
+ */
+export function JpNotice({ lang, page }: { lang: string; page: keyof typeof NOTICES }) {
+  if (lang !== "ja" || !jpPlatformOn()) return null;
+  const n = NOTICES[page];
+  return (
+    <div className="mx-auto max-w-[1280px] px-4 pt-8 sm:px-8">
+      <p role="note" className="rounded-xl bg-sky px-5 py-4 text-[15px] leading-relaxed text-navy ring-1 ring-navy/15">
+        {n.text}{" "}
+        <a href={n.link} className="font-semibold underline underline-offset-4">
+          {n.cta}
+        </a>
+      </p>
+    </div>
+  );
+}

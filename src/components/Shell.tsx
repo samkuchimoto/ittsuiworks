@@ -1,19 +1,26 @@
 import type { ReactNode } from "react";
 import type { Dict } from "@/content";
+import { JP, withJapanPlatform } from "@/content/jp-platform";
+import { jpPlatformOn } from "@/lib/jp/flags";
 import type { Locale } from "@/lib/site";
 import { Footer } from "./Footer";
 import { NavBar, TopBar } from "./Header";
 import { LangSwitch } from "./LangSwitch";
 import { Label } from "./Typo";
 
-/** Every page other than home: the same white bar, navy menu and footer. */
-export function Shell({ lang, t, current, children }: { lang: Locale; t: Dict; current?: string; children: ReactNode }) {
+/**
+ * Every page other than home: the same white bar, navy menu and footer. Japanese pages take the Japan platform's menu
+ * while JP_PLATFORM=on (28 Nov 2026); English pages never change.
+ */
+export function Shell({ lang, t: base, current, children }: { lang: Locale; t: Dict; current?: string; children: ReactNode }) {
+  const jp = lang === "ja" && jpPlatformOn();
+  const t = jp ? withJapanPlatform(base) : base;
   return (
     <>
       <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/deal"} />
       <NavBar lang={lang} items={t.nav} onHome={false} current={current} />
       <main id="top">{children}</main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={jp ? JP.footer.extra : []} />
     </>
   );
 }

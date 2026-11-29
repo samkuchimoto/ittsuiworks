@@ -5,4 +5,12 @@ import { initBotId } from "botid/client/core";
  * person's browser. No keys, no account, free (Basic) on every Vercel plan. Every route that calls checkBotId() on the
  * server must be listed here, or that check fails.
  */
-initBotId({ protect: [{ path: "/api/deal-order", method: "POST" }] });
+initBotId({
+  protect: [
+    { path: "/api/deal-order", method: "POST" },
+    // Japan platform forms (28 Nov 2026): registration, project inquiry, sign-in link.
+    { path: "/api/jp/register", method: "POST" },
+    { path: "/api/jp/inquiry", method: "POST" },
+    { path: "/api/jp/signin", method: "POST" },
+  ],
+});

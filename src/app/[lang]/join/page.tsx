@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { PartnerForm, TechnicianForm } from "@/components/Forms";
 import { Card, PageHead, Shell } from "@/components/Shell";
+import { JpNotice } from "@/components/jp/JpNotice";
 import { collectsSeekers } from "@/lib/config";
 import { countryOptions } from "@/lib/countries";
 import { alternates } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default async function Join({ params }: PageProps<"/[lang]/join">) {
           ))}
         </div>
       </PageHead>
+      <JpNotice lang={lang} page="join" />
       <section id="technician" className="mx-auto grid max-w-[1280px] scroll-mt-20 gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14 lg:py-16">
         <div>
           <p className="text-[12.5px] font-bold uppercase tracking-[0.16em] text-orange">A · {t.join.tech.tab}</p>

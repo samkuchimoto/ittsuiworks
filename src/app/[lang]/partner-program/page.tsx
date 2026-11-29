@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { getDictionary } from "@/content";
+import { JP } from "@/content/jp-platform";
+import { AgentForm } from "@/components/jp/JpForms";
+import { SideSteps } from "@/components/jp/SideSteps";
+import { Card, PageHead, Shell } from "@/components/Shell";
+import { PARTNER_RULES } from "@/lib/jp/copy";
+import { jpMeta, jpOnly } from "@/lib/jp/page";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/partner-program">): Promise<Metadata> {
+  const { lang } = await params;
+  if (lang !== "ja") return {};
+  return jpMeta("/partner-program", JP.meta.partnersTitle, JP.meta.partnersDescription);
+}
+
+/** 紹介・代理店パートナー (28 Nov 2026): Japanese agencies, consultants and business-development partners apply. */
+export default async function PartnerProgram({ params }: PageProps<"/[lang]/partner-program">) {
+  const { lang } = await params;
+  jpOnly(lang);
+  const t = getDictionary("ja");
+  const c = JP.partners;
+  return (
+    <Shell lang="ja" t={t} current="/partner-program">
+      <PageHead lang="ja" t={t} path="/partner-program" label={c.label} title={c.title} intro={c.intro} />
+      <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-16">
+        <SideSteps title={c.asideTitle} steps={c.steps}>
+          <div className="rounded-2xl bg-white p-6 text-[14px] leading-relaxed text-ink/80 ring-1 ring-navy/10">
+            <p>{c.honest}</p>
+            <ul className="mt-3 space-y-1.5">
+              {PARTNER_RULES.map((r) => (
+                <li key={r}>・{r}</li>
+              ))}
+            </ul>
+          </div>
+        </SideSteps>
+        <Card>
+          <AgentForm f={t.form} />
+        </Card>
+      </section>
+    </Shell>
+  );
+}

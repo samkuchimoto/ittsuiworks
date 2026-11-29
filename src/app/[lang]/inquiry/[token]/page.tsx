@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { fill, getDictionary } from "@/content";
 import { Card, PageHead, Shell } from "@/components/Shell";
 import { countryName } from "@/lib/countries";
 import { hasDatabase, isToken } from "@/lib/db";
 import { dateText } from "@/lib/format";
-import { getInquiryByToken, isClient } from "@/lib/pipeline";
+import { getInquiryByToken, isClient, isUsKind } from "@/lib/pipeline";
 import { privatePage } from "@/lib/seo";
 import { EMAIL, isLocale } from "@/lib/site";
 
@@ -28,6 +28,8 @@ export default async function InquiryPage({ params }: PageProps<"/[lang]/inquiry
   if (!isToken(token) || !hasDatabase()) notFound();
   const row = await getInquiryByToken(token);
   if (!row) notFound();
+  // Japan (28 Nov 2026): a business, project or partner has its dashboard instead.
+  if (!isUsKind(row.kind)) redirect(`/ja/business/${token}`);
   const t = getDictionary(lang);
   const p = t.inquiryPage;
   const status = isClient(row.kind) ? p.statuses[row.stage as keyof typeof p.statuses] : p.applicantStatuses[row.stage as keyof typeof p.applicantStatuses];
@@ -48,7 +50,7 @@ export default async function InquiryPage({ params }: PageProps<"/[lang]/inquiry
         t={t}
         path={`/inquiry/${token}`}
         label={fill(p.reference, { reference: row.id.toUpperCase() })}
-        title={p.title[row.kind]}
+        title={p.title[row.kind as keyof typeof p.title]}
         intro={fill(p.sent, { date: dateText(row.created_at, lang) })}
       />
       <section className="mx-auto grid max-w-[1280px] gap-8 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:py-16">

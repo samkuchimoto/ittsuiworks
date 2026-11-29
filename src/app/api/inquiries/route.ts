@@ -2,7 +2,7 @@ import { getDictionary } from "@/content";
 import { readAttribution } from "@/lib/attribution";
 import { CREW_SIZES, EXPERIENCE, HEADCOUNTS, OFFERED_ENGAGEMENTS, POWER, PROJECT_SIZES, SOURCING_TRADES, STARTS, UPLOAD, collectsSeekers } from "@/lib/config";
 import { fail, readForm, reader, refuse } from "@/lib/guard";
-import { createInquiry, isKind, type NewInquiry, type Upload } from "@/lib/pipeline";
+import { createInquiry, isUsKind, type NewInquiry, type Upload } from "@/lib/pipeline";
 
 export const maxDuration = 30;
 
@@ -31,7 +31,8 @@ export async function POST(request: Request) {
   if (!form) return fail("bad_request", 400);
   const r = reader(form);
   const kind = r.text("kind", 20);
-  if (!isKind(kind)) return fail("bad_request", 400);
+  // The US sourcing network only; Japan has its own routes (/api/jp/*) and never takes a talent request here.
+  if (!isUsKind(kind)) return fail("bad_request", 400);
   const lang = r.lang();
   const invalid: string[] = [];
   const need = (name: string, value: unknown, ok = Boolean(value)) => {

@@ -17,10 +17,15 @@ import { collectsSeekers } from "@/lib/config";
 import { countryOptions } from "@/lib/countries";
 import { alternates } from "@/lib/seo";
 import { BRAND, EMAIL, SITE_URL, isLocale, pathFor } from "@/lib/site";
+import { JP } from "@/content/jp-platform";
+import { JapanHome } from "@/components/jp/JapanHome";
+import { jpPlatformOn } from "@/lib/jp/flags";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
+  // Japan platform (28 Nov 2026): the Japanese home page becomes the B2B platform while JP_PLATFORM=on.
+  if (lang === "ja" && jpPlatformOn()) return { title: JP.meta.title, description: JP.meta.description, alternates: alternates(lang, "/"), openGraph: { title: JP.meta.title, description: JP.meta.description, locale: "ja_JP" }, manifest: "/business.webmanifest" };
   return { alternates: alternates(lang, "/") };
 }
 
@@ -30,6 +35,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
+  if (lang === "ja" && jpPlatformOn()) return <JapanHome base={t} />;
   const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
   // Japanese visitors see job alerts once the MHLW notification is filed (JAPAN_SEEKER_DATA).
