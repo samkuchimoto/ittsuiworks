@@ -44,7 +44,8 @@ export default async function PhysicalAi({ params }: PageProps<"/[lang]/physical
         <div aria-hidden="true" className="blueprint-dark absolute inset-0" />
         <div className="relative mx-auto max-w-[1280px] px-4 pb-12 pt-12 sm:px-8 lg:pb-16 lg:pt-16">
           <Label light>{P.eyebrow}</Label>
-          <h1 className="font-display mt-4 max-w-[900px] text-[40px] leading-[1.05] sm:text-[56px] lg:text-[72px]">{P.title}</h1>
+          <h1 className="font-display mt-4 max-w-[1000px] text-[36px] leading-[1.08] sm:text-[50px] lg:text-[64px]">{P.title}</h1>
+          <p className="font-display mt-5 max-w-[900px] text-[24px] leading-snug text-amber sm:text-[30px]">{P.answer}</p>
           <p className="mt-6 max-w-[48rem] text-[17.5px] leading-relaxed text-white/80">{P.intro}</p>
           <p className="mt-4 max-w-[48rem] text-[16px] font-bold leading-snug text-amber">{P.mission}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
@@ -69,8 +70,30 @@ export default async function PhysicalAi({ params }: PageProps<"/[lang]/physical
         </div>
       </section>
 
-      {/* 2. The force */}
-      <section aria-labelledby="force-title" className="bg-white">
+      {/* 2. What remains human (Samuel, 30 Nov 2026: the human response to physical AI) */}
+      <section aria-labelledby="human-title" className="bg-white">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-8 lg:py-16">
+          <Label>{P.human.label}</Label>
+          <h2 id="human-title" className="font-display mt-4 max-w-[900px] text-[30px] leading-[1.1] text-navy sm:text-[38px]">
+            {P.human.title}
+          </h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {P.human.items.map((item, i) => (
+              <li key={item.tag} className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
+                <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.14em] text-orange">
+                  <span className="grid size-6 place-items-center rounded-full bg-navy text-[12px] tracking-normal text-white">{i + 1}</span>
+                  {item.tag}
+                </p>
+                <p className="mt-3 text-[17px] font-bold leading-snug text-navy">{item.title}</p>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/80">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 3. The force */}
+      <section aria-labelledby="force-title" className="bg-mist">
         <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-8 lg:py-16">
           <Label>{P.force.label}</Label>
           <h2 id="force-title" className="font-display mt-4 max-w-[900px] text-[30px] leading-[1.1] text-navy sm:text-[38px]">
@@ -113,7 +136,30 @@ export default async function PhysicalAi({ params }: PageProps<"/[lang]/physical
         </div>
       </section>
 
-      {/* 4. The Field Data pilot and the form */}
+      {/* 5. People whose work is changing */}
+      <section aria-labelledby="people-title" className="bg-navy text-white">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-8 lg:py-16">
+          <Label light>{P.people.label}</Label>
+          <h2 id="people-title" className="font-display mt-4 text-[30px] leading-[1.1] sm:text-[38px]">
+            {P.people.title}
+          </h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {P.people.items.map((item) => (
+              <li key={item.title} className="flex flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/15">
+                <p className="text-[18px] font-bold">{item.title}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/80">{item.text}</p>
+                <div className="mt-auto pt-6">
+                  <Cta href={item.href} tone="orange">
+                    {item.cta}
+                  </Cta>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6. The Field Data pilot and the form */}
       <section id="pilot" aria-labelledby="pilot-title" className="scroll-mt-16 bg-white">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:py-16">
           <div>

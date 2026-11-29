@@ -5,9 +5,9 @@
  */
 export const en = {
   meta: {
-    title: "Ittsui Works | The human force of physical AI: technicians and trade partners for data centers and robots",
+    title: "Ittsui Works | The human response to physical AI: technicians and trade partners for data centers and robots",
     description:
-      "The human force of physical AI, in the US and Japan: commercial electricians, HVAC and liquid-cooling technicians, robotics technicians and licensed trade partners for data centers, robots and industrial facilities. Paid on results.",
+      "Physical AI is here. Ittsui Works is the human response: commercial electricians, HVAC and liquid-cooling technicians, robotics technicians and licensed trade partners for data centers, robots and industrial facilities, in the US and Japan. Paid on results.",
     privacyTitle: "Privacy policy | Ittsui Works",
     termsTitle: "Terms | Ittsui Works",
     jobsTitle: "Jobs for HVAC, data center and marine technicians | Ittsui Works",
@@ -24,7 +24,7 @@ export const en = {
     inquiryTitle: "Your request | Ittsui Works",
   },
   header: {
-    positioning: "The human force of physical AI: technicians and trade partners for data centers, robots and critical infrastructure.",
+    positioning: "The human response to physical AI: technicians and trade partners for data centers, robots and critical infrastructure.",
     links: [
       { label: "How it works", href: "#how" },
       { label: "Company overview", href: "#company" },
@@ -48,11 +48,13 @@ export const en = {
   ],
   hero: {
     kicker: "The AI age is built by hand.",
+    question: "What do we do with the human capabilities that are left? Our answer",
     // Samuel, 30 Nov 2026. A mission, never a present claim (FTC and 景品表示法 rules on "number one").
     mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
     // Samuel, 30 Nov 2026 ("push towards that direction"). Before: "Specialized Technical Workforce & Contractor Sourcing."
-    title: ["The Human Force", "of Physical AI."],
-    lead: "Connect with qualified HVAC technicians, commercial electricians, robotics technicians and specialist contractors for data centers, robots, industrial facilities and critical infrastructure.",
+    // Samuel, 30 Nov 2026: "physical AI is now, ittsuiworks should be the human response to that".
+    title: ["Physical AI is here.", "This is the human response."],
+    lead: "Robots now lift, sort and weld. We find, check and connect the people for the work that remains human: HVAC technicians, commercial electricians, robotics technicians and licensed contractors for data centers, robots and critical infrastructure.",
     purpose: "Our purpose: the right specialist on your site, and a partner you keep after the hire.",
     primary: "Request Technicians",
     secondary: "Submit a Commercial Project",

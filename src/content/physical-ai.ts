@@ -8,20 +8,42 @@
 import { JAPAN_SHORTLIST } from "./deal";
 
 export const PHYSICAL_AI = {
-  metaTitle: "The human force of physical AI | Ittsui Works",
+  metaTitle: "The human response to physical AI | Ittsui Works",
   metaDescription:
-    "Electricians, cooling and critical-facility technicians, robotics technicians and licensed trade partners for data centers, robots and AI infrastructure, in the United States and Japan. Paid on results. New: the Field Data pilot.",
-  eyebrow: "ITTSUI WORKS · UNITED STATES AND JAPAN",
-  title: "The human force of physical AI.",
+    "Physical AI is here. What do we do with the human capabilities that are left? Ittsui Works finds, checks and pays the people for the work that remains human: judgment on site, licensed responsibility, repair, teaching and trust, in the United States and Japan.",
+  eyebrow: "PHYSICAL AI IS NOW · UNITED STATES AND JAPAN",
+  // Samuel's question, 30 Nov 2026, grammar only: "what do we do left with humans capabilities".
+  title: "What do we do with the human capabilities that are left?",
+  answer: "Ittsui Works is the human response to physical AI.",
   intro:
-    "AI now runs out of hands before it runs out of chips. Data centers need electricians and cooling technicians. Robots need people to install, commission and repair them. And the machines still have to learn the trades from someone. Ittsui Works supplies that human force, checked on public registries and paid on results, starting in the United States and Japan.",
-  cta: "Put the force to work",
+    "Robots now carry, sort, weld and pick. What they cannot do is answer for the work: read a site no one has seen, decide, sign as a licensed professional, repair the machine when it fails, and teach it the next task. That work grows as the machines spread. Ittsui Works finds the people who do it, checks them on public registries, and puts them to work paid on results, starting in the United States and Japan.",
+  cta: "Put human capability to work",
   mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
   facts: [
-    { big: "140,000", text: "more electricians, HVAC pipefitters, welders and construction workers the US needs for AI infrastructure by 2030", source: "CSIS", href: "https://www.csis.org/analysis/can-united-states-meet-skilled-trade-labor-demand-through-2030" },
-    { big: "+107%", text: "demand for robotics technicians in 2026, and +67% for HVAC engineers", source: "Randstad", href: "https://www.randstad.com/press/2026/ai-cant-build-data-centers-global-demand-for-skilled-trades-soars-in-the-ai-era/" },
-    { big: "1 by 1", text: "is how robot training data is made: each demonstration of physical work is done and recorded by a person, and robot makers now pay for it", source: "MIT Technology Review", href: "https://www.technologyreview.com/2026/04/01/1134863/" },
+    { big: "542,000", text: "industrial robots installed in 2024; 4.66 million now at work, about a tenth of them in Japan and nearly as many in the US", source: "IFR, World Robotics 2025", href: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years" },
+    { big: "1,000,000", text: "robots in Amazon's warehouses by July 2025; the millionth went to a fulfillment center in Japan", source: "TechCrunch", href: "https://techcrunch.com/2025/07/01/amazon-deploys-its-one-millionth-robot-releases-generative-ai-model" },
+    { big: "+107%", text: "demand for robotics technicians in 2026: every machine needs people to install, repair and teach it", source: "Randstad", href: "https://www.randstad.com/press/2026/ai-cant-build-data-centers-global-demand-for-skilled-trades-soars-in-the-ai-era/" },
   ],
+  human: {
+    label: "What remains human",
+    title: "Five capabilities machines do not replace. We organize them.",
+    items: [
+      { tag: "JUDGMENT", title: "The site no one has seen", text: "Every building, plant and ship is different. A person reads the unknown site and decides; a machine repeats what its data has seen." },
+      { tag: "RESPONSIBILITY", title: "A licence is held by a person", text: "In Japan most electrical work may be done only by a licensed 電気工事士; in the US, by electricians licensed by their state. The law asks a person to answer for the work, and so does every client." },
+      { tag: "REPAIR", title: "Keeping the machines running", text: "Robots, chillers and power systems fail. People commission, maintain and repair them: demand for robotics technicians is up 107% (Randstad, 2026)." },
+      { tag: "TEACHING", title: "Machines learn from people", text: "Robots learn physical work from recordings of people doing it. Licensed technicians can be paid to teach them: the Field Data pilot below." },
+      { tag: "TRUST", title: "Someone who answers", text: "A client trusts a person who shows up, explains and is accountable. Ittsui Works checks every person and company on public registries before any introduction." },
+    ],
+  },
+  people: {
+    label: "If your work is changing",
+    title: "Your capability, valued. Start here.",
+    items: [
+      { title: "Technicians in the US", text: "Work that needs a licensed person: commercial HVAC, electrical, data center and marine. No fee to apply.", href: "/join", cta: "Apply as a technician" },
+      { title: "Businesses in Japan", text: "Register your trades and licences for free. Pay 5% only when a client we introduced has paid you.", href: "/ja/contractors", cta: "協力会社として登録する" },
+      { title: "Teach the machines", text: "Licensed US technicians: get paid to record your own work, with your consent for each task.", href: "#pilot", cta: "Join the Field Data pilot" },
+    ],
+  },
   force: {
     label: "The force",
     title: "Four kinds of work. One standard: checked, then paid on results.",

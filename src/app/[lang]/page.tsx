@@ -149,14 +149,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               ))}
             </ul>
             {/* The mission (Samuel, 30 Nov 2026), under the hero so the fixed-height hero never clips its first line. */}
-            <p className="mt-3 px-1 text-[14.5px] font-bold leading-snug text-orange-deep sm:text-[15.5px]">
+            <p className="mt-3 px-1 text-[14.5px] leading-snug sm:text-[15.5px]">
               {lang === "en" ? (
-                <a href="/physical-ai" className="underline decoration-orange/40 underline-offset-4 hover:decoration-orange-deep">
-                  {t.hero.mission}
+                <a href="/physical-ai" className="font-bold text-navy underline decoration-navy/30 underline-offset-4 hover:text-orange-deep">
+                  {t.hero.question} →
                 </a>
-              ) : (
-                t.hero.mission
-              )}
+              ) : null}{" "}
+              <span className="font-bold text-orange-deep">{t.hero.mission}</span>
             </p>
           </div>
         </section>
