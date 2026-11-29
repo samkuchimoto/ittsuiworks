@@ -76,6 +76,7 @@ export function JapanHome({ base }: { base: Dict }) {
                   {jpMatchingOn() && JP.hero.leadMore}
                 </p>
                 <p className="mt-4 max-w-[580px] text-[15.5px] font-semibold leading-relaxed text-navy">{JP.hero.purpose}</p>
+                <p className="mt-2 max-w-[580px] text-[15px] font-bold leading-relaxed text-orange-deep">{JP.hero.mission}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:max-w-[400px]">
                   {[
                     { href: at("/consult"), label: JP.hero.consult, tone: "bg-orange text-white shadow-[0_16px_36px_-14px_rgb(200_70_27/0.85)] hover:bg-orange-deep", dot: "bg-white/20" },

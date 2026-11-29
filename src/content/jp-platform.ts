@@ -72,6 +72,8 @@ export const JP = {
     // Shown once the transaction workflows are on (JP_MATCHING).
     leadMore: "ご相談から、見積、合意内容の記録、請求までを、ひとつの画面で。",
     purpose: "ふたつでひと組の「一対」のように。発注する会社と、施工する会社の、長く続く関係のために。",
+    // Samuel, 30 Nov 2026: the mission, stated as an aim (景品表示法: never a present No.1 claim).
+    mission: "私たちの使命：フィジカルAIを支える、世界一の「人の力」になること。まず日本と米国から。",
     consult: "案件を相談する",
     register: "協力会社として登録する",
     partner: "紹介・代理店パートナーの方へ",

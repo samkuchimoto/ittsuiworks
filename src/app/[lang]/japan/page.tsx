@@ -58,6 +58,7 @@ export default async function Japan({ params }: PageProps<"/[lang]/japan">) {
             <Label>{J.eyebrow}</Label>
             <h1 className="font-display mt-4 text-[34px] leading-[1.08] text-navy sm:text-[44px] lg:text-[54px]">{J.title}</h1>
             <p className="mt-5 max-w-[46rem] text-[17.5px] leading-relaxed text-ink/80">{J.intro}</p>
+            <p className="mt-3 max-w-[46rem] text-[15.5px] font-bold leading-snug text-orange-deep">{J.mission}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <Cta href="#order" className="self-start sm:self-auto">
                 {DEAL.cta}
