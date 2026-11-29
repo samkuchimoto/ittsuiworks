@@ -53,7 +53,7 @@ export function JapanHome({ base }: { base: Dict }) {
       <main id="top">
         {/* Hero */}
         <section aria-labelledby="hero-title" className="relative bg-white">
-          <div className="relative overflow-hidden lg:h-[clamp(620px,calc(100svh-150px),800px)]">
+          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(620px,calc(100svh-150px),800px)] lg:flex-col">
             <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
               <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
               <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
@@ -61,7 +61,7 @@ export function JapanHome({ base }: { base: Dict }) {
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent lg:hidden" />
             </div>
             <LangSwitch lang="ja" label={base.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:h-full lg:items-center lg:pb-10">
+            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-16 lg:pt-16">
               <div className="max-w-[760px]">
                 <p className="text-[15px] font-bold tracking-[0.08em] text-orange sm:text-[16px]">{JP.hero.kicker}</p>
                 <h1 id="hero-title" className="font-display mt-4 text-[32px] leading-[1.15] text-navy sm:text-[44px] lg:text-[52px]">

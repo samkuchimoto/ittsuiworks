@@ -30,6 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/deal`, priority: 0.9 },
     // English only: Japanese contractors for companies outside Japan (30 Nov 2026).
     { url: `${SITE_URL}/japan`, priority: 0.9 },
+    // English only: the human force of physical AI (30 Nov 2026).
+    { url: `${SITE_URL}/physical-ai`, priority: 1 },
     // Japanese only: the Japan commercial platform (28 Nov 2026); the project board only once matching is on.
     ...(jpSiteOn() ? ["/process", "/consult", "/contractors", "/partner-program", ...(jpMatchingOn() ? ["/projects"] : []), "/disclosures", "/business-terms"].map((p) => ({ url: `${SITE_URL}/ja${p}`, priority: p === "/disclosures" || p === "/business-terms" ? 0.3 : 0.9 })) : []),
   ];

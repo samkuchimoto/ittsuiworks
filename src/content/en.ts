@@ -5,9 +5,9 @@
  */
 export const en = {
   meta: {
-    title: "Ittsui Works | Specialized technical workforce and contractor sourcing",
+    title: "Ittsui Works | The human force of physical AI: technicians and trade partners for data centers and robots",
     description:
-      "Technical recruiting and subcontractor sourcing for data center operators, MEP contractors and industrial facilities in the US and Japan: HVAC technicians, commercial electricians and specialist contractors.",
+      "The human force of physical AI, in the US and Japan: commercial electricians, HVAC and liquid-cooling technicians, robotics technicians and licensed trade partners for data centers, robots and industrial facilities. Paid on results.",
     privacyTitle: "Privacy policy | Ittsui Works",
     termsTitle: "Terms | Ittsui Works",
     jobsTitle: "Jobs for HVAC, data center and marine technicians | Ittsui Works",
@@ -24,7 +24,7 @@ export const en = {
     inquiryTitle: "Your request | Ittsui Works",
   },
   header: {
-    positioning: "Technical recruiting and subcontractor sourcing for critical infrastructure.",
+    positioning: "The human force of physical AI: technicians and trade partners for data centers, robots and critical infrastructure.",
     links: [
       { label: "How it works", href: "#how" },
       { label: "Company overview", href: "#company" },
@@ -35,6 +35,8 @@ export const en = {
   },
   nav: [
     // English only (Samuel, 22 Nov 2026): the deal is for US clients, so the Japanese menu has no such tab.
+    // The direction (Samuel, 30 Nov 2026): the human force of physical AI.
+    { label: "Physical AI", href: "/physical-ai" },
     { label: "The Deal", href: "/deal" },
     // Companies outside Japan that need Japanese contractors (30 Nov 2026).
     { label: "Japan", href: "/japan" },
@@ -48,8 +50,9 @@ export const en = {
     kicker: "The AI age is built by hand.",
     // Samuel, 30 Nov 2026. A mission, never a present claim (FTC and 景品表示法 rules on "number one").
     mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
-    title: ["Specialized Technical Workforce", "& Contractor Sourcing."],
-    lead: "Connect with qualified HVAC technicians, commercial electricians and specialist contractors for industrial facilities, critical infrastructure and commercial projects.",
+    // Samuel, 30 Nov 2026 ("push towards that direction"). Before: "Specialized Technical Workforce & Contractor Sourcing."
+    title: ["The Human Force", "of Physical AI."],
+    lead: "Connect with qualified HVAC technicians, commercial electricians, robotics technicians and specialist contractors for data centers, robots, industrial facilities and critical infrastructure.",
     purpose: "Our purpose: the right specialist on your site, and a partner you keep after the hire.",
     primary: "Request Technicians",
     secondary: "Submit a Commercial Project",
@@ -61,7 +64,7 @@ export const en = {
     ],
     language: "Language",
   },
-  facts: ["HVAC, electrical, data center and marine", "United States and Japan", "Profiles shared only with consent"],
+  facts: ["Data centers, robots, power, cooling and marine", "United States and Japan", "Profiles shared only with consent"],
   latest: {
     label: "Live now",
     title: "Live Infrastructure Demand & Open Roles (US & Japan)",
