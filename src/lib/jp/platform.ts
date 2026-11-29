@@ -275,14 +275,16 @@ export async function registerOrg(input: NewOrg, files: Upload[]): Promise<{ id:
       "",
       input.role === "contractor" ? "一対ワークスへの協力会社登録をお申し込みいただき、ありがとうございます。" : "一対ワークスのパートナー（紹介・代理店）登録をお申し込みいただき、ありがとうございます。",
       input.role === "contractor"
-        ? "担当者が、会社情報、ご連絡先、保険、ならびに分野ごとに必要な許可・登録を公的な登録簿で確認いたします。確認が完了するまで、案件のご案内はお届けしません。"
-        : "担当者が会社情報を確認し、担当範囲などを定めた書面でのお取り決めをご相談いたします。書面での合意の後に、紹介用のリンクを発行いたします。",
+        ? "担当者が、会社情報、ご連絡先、保険、ならびに分野ごとに必要な許可・登録を公的な登録簿で確認いたします（書類がそろってから5営業日以内が目安です）。確認が完了するまで、案件のご案内はお届けしません。"
+        : "担当者が会社情報を確認し、3営業日以内を目安にご連絡いたします。担当範囲などを定めた書面でのお取り決めの後に、紹介用のリンクを発行いたします。",
       ...(jpMatchingOn() ? [] : [PHASE_LINE]),
       "",
       "登録内容と確認状況は、こちらの専用ページ（ダッシュボード）でいつでもご確認いただけます。このリンクは、社外の方と共有しないでください。",
       dashboardLink(row.token),
       "",
       "書類の追加やご質問は、このメールにご返信ください。",
+      "",
+      `お取引の流れと条件：${SITE_URL}/ja/process`,
     ],
   );
   return { id, token: row.token };
@@ -366,9 +368,12 @@ export async function createProject(input: NewProject, files: Upload[]): Promise
       `一対ワークスに「${o.title}」のご相談をお寄せいただき、ありがとうございます。`,
       jpMatchingOn()
         ? "担当者が内容を拝見し、必要に応じてご連絡いたします。確認の後、条件に合う確認済みの協力会社にご案内し、関心を示した協力会社からお見積やご質問が届きます。"
-        : "担当者が内容を拝見し、メールでご連絡いたします。",
+        : "担当者が内容を拝見し、3営業日以内を目安にメールでご連絡いたします（日本時間、土日祝日を除く）。",
       ...(jpMatchingOn() ? [] : [PHASE_LINE]),
-      "御社のご連絡先は、お見積を承諾し受注が確定するまで、協力会社には開示しません。",
+      jpMatchingOn()
+        ? "御社のご連絡先は、お見積を承諾し受注が確定するまで、協力会社には開示しません。"
+        : "御社のご連絡先は、協力会社をご紹介する際に、事前にご了承をいただいてからお伝えします。",
+      ...(input.data["秘密保持契約"] ? ["秘密保持契約のご希望を承りました。図面などの資料をお預かりする前に締結いたします。"] : []),
       ...holdLines,
       "",
       jpMatchingOn()
@@ -377,6 +382,8 @@ export async function createProject(input: NewProject, files: Upload[]): Promise
       dashboardLink(row.token),
       "",
       "図面や資料の追加は、このメールにご返信ください。",
+      "",
+      `お取引の流れと条件（回答の目安・書類・お支払い）：${SITE_URL}/ja/process`,
     ]);
   }
   return { id, token: row.token, hold };
@@ -545,7 +552,7 @@ export async function offerTo(opportunityId: string, contractorIds: string[] | "
 }
 
 /** In acknowledgments while the transaction workflows are off: what is not open yet (as on the pages, JP.phase). */
-const PHASE_LINE = "なお、協力会社への案件のご案内、見積、合意内容の記録、請求書の機能は準備中です。取引に関する書面について日本の専門家による確認が済みしだい、開始します。";
+const PHASE_LINE = "なお、見積・合意内容の記録・請求書をオンラインで行う機能は準備中です。それまでは担当者がメールでご連絡し、協力会社をご紹介する場合も、見積と契約は両社の間で直接行っていただきます。";
 
 /** Why nothing is offered while the transaction workflows wait for the legal review (lib/jp/flags.ts). */
 export const MATCHING_OFF = "Matching is off until the legal review (JP_MATCHING=on): projects are received and reviewed, never offered.";

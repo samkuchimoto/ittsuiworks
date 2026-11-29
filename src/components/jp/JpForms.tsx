@@ -28,7 +28,7 @@ import {
   TIMING_KEYS,
   prefName,
 } from "@/lib/jp/data";
-import { DECLARATION_AGENT_PROJECT, DECLARATION_ORG, DECLARATION_PROJECT } from "@/lib/jp/copy";
+import { DECLARATION_AGENT_PROJECT, DECLARATION_ORG, DECLARATION_PROJECT, DECLARATION_PROJECT_NOW } from "@/lib/jp/copy";
 
 type FormText = Dict["form"];
 const REF_KEY = "iw_ref";
@@ -542,14 +542,24 @@ export function ProjectForm({ f, listing }: { f: FormText; listing: boolean }) {
       <F id="pj-addr" label="会社の所在地" wide>
         <input id="pj-addr" name="address" maxLength={160} autoComplete="street-address" placeholder="見積書・請求書の宛先に使います" className="field placeholder:text-mute/60" />
       </F>
-      <PersonFields p="pj" bad={bad} emailHint="受付のご連絡と、専用ページへのリンクをお送りします。協力会社には、受注確定まで開示しません。" />
+      <PersonFields
+        p="pj"
+        bad={bad}
+        emailHint={listing ? "受付のご連絡と、専用ページへのリンクをお送りします。協力会社には、受注確定まで開示しません。" : "受付のご連絡と、専用ページへのリンクをお送りします。協力会社には、了承をいただくまでお伝えしません。"}
+      />
+      <label data-label="秘密保持契約（NDA）" className="flex items-start gap-3 text-[14.5px] leading-relaxed text-ink sm:col-span-2">
+        <input type="checkbox" name="nda" value="yes" className="mt-1 size-4 shrink-0 accent-navy" />
+        <span>
+          秘密保持契約（NDA）の締結を希望する（図面などの資料をお預かりする前に締結します。御社の書式でも構いません）<span className="ml-1.5 rounded bg-sky px-1.5 py-0.5 text-[11.5px] font-semibold text-mute">任意</span>
+        </span>
+      </label>
       {listing && <label data-label="公開案件一覧への掲載" className="flex items-start gap-3 text-[14.5px] leading-relaxed text-ink sm:col-span-2">
         <input type="checkbox" name="public_listing" value="yes" className="mt-1 size-4 shrink-0 accent-navy" />
         <span>
           案件の概要（案件名、都道府県、分野、時期、規模の目安）を、担当者の確認後に「公開案件一覧」へ掲載してもかまいません。社名、市区町村、ご予算、詳しい内容は掲載しません。<span className="ml-1.5 rounded bg-sky px-1.5 py-0.5 text-[11.5px] font-semibold text-mute">任意</span>
         </span>
       </label>}
-      <Declaration text={DECLARATION_PROJECT} bad={Boolean(bad("declaration"))} />
+      <Declaration text={listing ? DECLARATION_PROJECT : DECLARATION_PROJECT_NOW} bad={Boolean(bad("declaration"))} />
     </ConfirmForm>
   );
 }

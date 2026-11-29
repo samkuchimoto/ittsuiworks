@@ -38,6 +38,7 @@ export function readProject(form: FormData): { invalid: string[]; input: Omit<Ne
     data: {
       "ご担当者名（フリガナ）": j.text("name_kana", 80),
       所在地: j.text("address", 160),
+      秘密保持契約: form.get("nda") === "yes" ? "締結を希望する" : "",
       施設: siteType ?? "",
       必要な分野: capabilities.map(capLabel).join("、"),
       "概算予算（税込）": typeof budget === "number" ? `${budget.toLocaleString("ja-JP")}円` : "",

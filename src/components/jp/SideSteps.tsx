@@ -16,7 +16,11 @@ export function SideSteps({ title, steps, children }: { title: string; steps: re
           ))}
         </ol>
       </div>
-      <PhaseNotice />
+      <PhaseNotice link={false} />
+      <a href="/ja/process" className="flex items-center justify-between rounded-2xl bg-white px-6 py-4 text-[15px] font-semibold text-navy ring-1 ring-navy/15 hover:ring-navy">
+        取引の流れと条件（回答の目安・書類・お支払い）
+        <span aria-hidden="true">→</span>
+      </a>
       {children}
     </aside>
   );

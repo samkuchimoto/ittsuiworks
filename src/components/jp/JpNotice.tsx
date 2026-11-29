@@ -23,7 +23,7 @@ const NOTICES = {
  * What is open today and what waits for the legal review (29 Nov 2026), while JP_MATCHING is off: shown on the home
  * page, the consult and business pages and every dashboard, so no one expects an offer, quote or invoice yet.
  */
-export function PhaseNotice({ className = "" }: { className?: string }) {
+export function PhaseNotice({ className = "", link = true }: { className?: string; link?: boolean }) {
   if (jpMatchingOn()) return null;
   return (
     <div role="note" className={`rounded-xl bg-white px-5 py-4 text-[14.5px] leading-relaxed text-ink/85 ring-1 ring-orange/40 ${className}`}>
@@ -36,6 +36,11 @@ export function PhaseNotice({ className = "" }: { className?: string }) {
         <b className="text-navy">準備中：</b>
         {JP.phase.later}
       </p>
+      {link && (
+        <a href="/ja/process" className="mt-2 inline-block font-semibold text-navy underline underline-offset-4">
+          {JP.phase.link}
+        </a>
+      )}
     </div>
   );
 }

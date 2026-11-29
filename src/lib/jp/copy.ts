@@ -42,6 +42,9 @@ export const DECLARATION_ORG =
   "登録内容が事実であること、自社および役員が反社会的勢力に該当せず関与もしないこと、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。登録した会社情報と確認状況は、案件をご案内する発注企業に表示されることがあります。";
 export const DECLARATION_PROJECT =
   "ご相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は、担当者の確認後、条件に合う確認済みの協力会社にご案内します（連絡先は受注確定まで開示しません）。";
+/** The same, while introductions are made by a person (JP_MATCHING off, 29 Nov 2026). REVIEW */
+export const DECLARATION_PROJECT_NOW =
+  "ご相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は担当者が確認し、条件に合う確認済みの協力会社をご紹介する場合は、事前に了承をいただいてから連絡先をお伝えします。";
 export const DECLARATION_AGENT_PROJECT = "この案件を登録することについて、発注企業のご担当者から了承を得ています。";
 
 /** On every agreement record and quote: who the parties are and what the platform is. REVIEW */
@@ -91,5 +94,7 @@ export const JP_REVIEW: { where: string; what: string }[] = [
   { where: "Referral partners", what: "紹介報酬の支払いに関する取扱い（弁護士法第72条など他法令に触れない業務範囲か、紹介料の源泉徴収）、パートナーが当社を代理しない旨（恒久的施設の回避）" },
   { where: "FREELANCE_NOTE", what: "フリーランス・事業者間取引適正化等法の取引条件の明示と60日以内の支払期日の表示" },
   { where: "ANTISOCIAL_POLICY", what: "反社会的勢力に対する基本方針の文言" },
+  { where: "/ja/process (29 Nov 2026)", what: "取引の流れ・お取引の条件：回答の目安（3営業日・5営業日）、秘密保持契約の申し出、担当者によるご紹介と連絡先の提供（了承の取得）、フリーランス法の支払期日、建設業法第19条の書面の案内" },
+  { where: "DECLARATION_PROJECT_NOW / 第6条 / 第三者への提供", what: "担当者によるご紹介の際の連絡先の提供についての同意文と規約・個人情報の取扱いの追記" },
   { where: "/ja/request (US hires)", what: "日本語ページから日本企業に米国での採用の人材紹介を案内することが、国外にわたる職業紹介として日本の職業安定法の対象にならないか" },
 ];

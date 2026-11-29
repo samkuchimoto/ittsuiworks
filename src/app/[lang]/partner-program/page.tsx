@@ -6,6 +6,7 @@ import { SideSteps } from "@/components/jp/SideSteps";
 import { Card, PageHead, Shell } from "@/components/Shell";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { PARTNER_RULES } from "@/lib/jp/copy";
+import { jpMatchingOn } from "@/lib/jp/flags";
 import { jpMeta, jpOnly } from "@/lib/jp/page";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/partner-program">): Promise<Metadata> {
@@ -26,9 +27,9 @@ export default async function PartnerProgram({ params }: PageProps<"/[lang]/part
     .sort((a, b) => a[1].localeCompare(b[1], "ja"));
   return (
     <Shell lang="ja" t={t} current="/partner-program">
-      <PageHead lang="ja" t={t} path="/partner-program" label={c.label} title={c.title} intro={c.intro} />
+      <PageHead lang="ja" t={t} path="/" label={c.label} title={c.title} intro={c.intro} />
       <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:py-16">
-        <SideSteps title={c.asideTitle} steps={c.steps}>
+        <SideSteps title={c.asideTitle} steps={jpMatchingOn() ? c.steps : c.stepsNow}>
           <div className="rounded-2xl bg-white p-6 text-[14px] leading-relaxed text-ink/80 ring-1 ring-navy/10">
             <p>{c.honest}</p>
             <p className="mt-3 font-semibold text-navy">{c.overseas}</p>
