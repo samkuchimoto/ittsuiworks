@@ -37,7 +37,11 @@ export function JapanHome({ base }: { base: Dict }) {
     knowsLanguage: ["ja", "en"],
     parentOrganization: { "@type": "Organization", name: "Kuchimoto LLC", address: { "@type": "PostalAddress", streetAddress: "30 N Gould St, Ste R", addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" } },
   };
-  const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: JP.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
+  // While introductions are made by a person, some answers differ, and two questions are added (jp-platform.ts).
+  const matching = jpMatchingOn();
+  const faqItems = [...JP.faq.items.map((i) => (!matching && JP.faqNow[i.q] ? { ...i, a: JP.faqNow[i.q] } : i)), ...JP.faqMore];
+  const flowSteps = matching ? JP.flow.steps : JP.flow.stepsNow;
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
 
   return (
     <>
@@ -247,7 +251,7 @@ export function JapanHome({ base }: { base: Dict }) {
             <Label>{JP.flow.label}</Label>
             <Title id="flow-title">{JP.flow.title}</Title>
             <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-              {JP.flow.steps.map((s, i) => (
+              {flowSteps.map((s, i) => (
                 <li key={s.title} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-5 ring-1 ring-navy/10">
                   <span className="font-display text-[28px] leading-none text-orange">{i + 1}</span>
                   <p className="mt-3 text-[16.5px] font-bold text-navy">{s.title}</p>
@@ -256,7 +260,12 @@ export function JapanHome({ base }: { base: Dict }) {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 inline-flex rounded-full bg-navy px-4 py-1.5 text-[13.5px] font-bold text-white">{JP.flow.free}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="inline-flex rounded-full bg-navy px-4 py-1.5 text-[13.5px] font-bold text-white">{JP.flow.free}</p>
+              <a href={at("/process")} className="inline-flex items-center gap-2 text-[16px] font-semibold text-navy underline underline-offset-4">
+                {JP.flow.more} <ArrowIcon className="size-4" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -308,7 +317,7 @@ export function JapanHome({ base }: { base: Dict }) {
               <Title id="faq-title">{JP.faq.title}</Title>
             </div>
             <div className="divide-y divide-line border-y border-line">
-              {JP.faq.items.map((item) => (
+              {faqItems.map((item) => (
                 <details key={item.q} className="group">
                   <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[16.5px] font-semibold text-navy">
                     <span className="flex gap-4">

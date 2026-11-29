@@ -263,9 +263,9 @@ const NEXT_STEP: Record<Kind, string> = {
   project: "Next: confirm scope and size, then match a licensed partner. Agreement, license and insurance checks before any introduction.",
   technician: "Next: review the answers (Qualification Pending), then verify license, identity and work history before presenting the profile.",
   partner: "Next: check the state license and the insurance certificates before sending any project.",
-  jp_contractor: "Next (/admin/japan): check the 法人番号, the contact, insurance and the licences for each capability. Nothing reaches them before Verified.",
-  jp_project: "Next (/admin/japan): confirm the request with the client and that it is a contract for a result, not labour supply. Then Open offers it to eligible businesses.",
-  jp_agent: "Next (/admin/japan): check the company and sign the written partner agreement (scope, any fee) before Active.",
+  jp_contractor: "Next (/admin/japan): check the 法人番号, the contact, insurance and the licences for each capability within 5 business days of complete documents (promised on /ja/process). Nothing reaches them before Verified.",
+  jp_project: "Next (/admin/japan): answer by email within 3 business days (promised on /ja/process). Confirm it is a contract for a result, not labour supply. If 秘密保持契約 is requested, sign the NDA before receiving drawings. Introduce a Verified business only with both sides' consent; quotes and the contract are between them.",
+  jp_agent: "Next (/admin/japan): answer within 3 business days (promised on /ja/process), check the company, then sign the written partner agreement (scope, term, any fee and how it is paid, confidentiality) before Active.",
 };
 
 /** The private page where the sender sees their request or application again. */

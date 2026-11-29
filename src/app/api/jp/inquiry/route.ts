@@ -1,7 +1,7 @@
 import { readAttribution } from "@/lib/attribution";
 import { fail, readForm, refuse } from "@/lib/guard";
-import { DECLARATION_PROJECT } from "@/lib/jp/copy";
-import { jpSiteOn } from "@/lib/jp/flags";
+import { DECLARATION_PROJECT, DECLARATION_PROJECT_NOW } from "@/lib/jp/copy";
+import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 import { readFiles } from "@/lib/jp/form";
 import { createProject } from "@/lib/jp/platform";
 import { readProject } from "@/lib/jp/project-form";
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
   try {
     const { hold } = await createProject(
-      { ...input, consentText: DECLARATION_PROJECT, attribution: readAttribution(form), referralCode: String(form.get("ref") ?? "").trim().toUpperCase().slice(0, 10) },
+      { ...input, consentText: jpMatchingOn() ? DECLARATION_PROJECT : DECLARATION_PROJECT_NOW, attribution: readAttribution(form), referralCode: String(form.get("ref") ?? "").trim().toUpperCase().slice(0, 10) },
       files ?? [],
     );
     return Response.json({ ok: true, hold });
