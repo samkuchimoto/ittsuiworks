@@ -69,8 +69,10 @@ export const JP = {
   },
   hero: {
     kicker: "フィジカルAIの時代への、人の答え。電気・空調・データセンター・ロボット設備の法人向けプラットフォーム",
+    // The hero after the reference review (30 Nov 2026, masouken.com + toyota.jp): one badge, the title, one line, two buttons.
+    badge: "フィジカルAIの時代への、人の答え。",
     title: ["技術を持つ会社と、", "その技術を待つ案件を。"],
-    lead: "一対ワークスは、案件を相談したい企業と、許可・登録を確認済みの協力会社をおつなぎするB2Bプラットフォームです。",
+    lead: "電気・空調・データセンター・ロボット設備の案件を相談したい企業と、許可・登録を確認済みの協力会社をおつなぎする、法人向けのプラットフォームです。",
     // Shown once the transaction workflows are on (JP_MATCHING).
     leadMore: "ご相談から、見積、合意内容の記録、請求までを、ひとつの画面で。",
     purpose: "ふたつでひと組の「一対」のように。発注する会社と、施工する会社の、長く続く関係のために。",

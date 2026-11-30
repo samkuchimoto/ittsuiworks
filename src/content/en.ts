@@ -54,7 +54,7 @@ export const en = {
     // Samuel, 30 Nov 2026 ("push towards that direction"). Before: "Specialized Technical Workforce & Contractor Sourcing."
     // Samuel, 30 Nov 2026: "physical AI is now, ittsuiworks should be the human response to that".
     title: ["Physical AI is here.", "This is the human response."],
-    lead: "Robots now lift, sort and weld. We find, check and connect the people for the work that remains human: HVAC technicians, commercial electricians, robotics technicians and licensed contractors for data centers, robots and critical infrastructure.",
+    lead: "Robots now lift, sort and weld. We find, check and connect the technicians and licensed contractors for the work that remains human, in data centers, robotics, power, cooling and marine.",
     purpose: "Our purpose: the right specialist on your site, and a partner you keep after the hire.",
     primary: "Request Technicians",
     secondary: "Submit a Commercial Project",

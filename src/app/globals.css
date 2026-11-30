@@ -32,6 +32,9 @@
   .hero-a, .hero-b { animation: none; }
 }
 
+/* Short laptop screens (720-780px tall): the hero tightens so the key figures still start on the first screen. */
+@custom-variant short (@media (max-height: 780px));
+
 .font-display { font-weight: 500; }
 html[lang="ja"] .font-display { font-weight: 600; letter-spacing: 0.01em; font-feature-settings: "palt" 1; }
 

@@ -13,6 +13,9 @@ import { Mark } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { QuickSelector } from "@/components/QuickSelector";
 import { Cta, Label, Title } from "@/components/Typo";
+import { FloatCta } from "@/components/FloatCta";
+import { FactsRow, FeeTable, KeyFigures, ToolStrip } from "@/components/HomeUI";
+import { UI_EN } from "@/content/home-ui";
 import { collectsSeekers } from "@/lib/config";
 import { countryOptions } from "@/lib/countries";
 import { alternates } from "@/lib/seo";
@@ -38,6 +41,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (lang === "ja" && jpSiteOn()) return <JapanHome base={t} />;
   const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
+  // The reference review (30 Nov 2026, masouken.com/en + toyota.com): key figures, task shortcuts, the fee table and the
+  // consult button that stays on screen, on the English home page. The Japanese fallback keeps the quick selector.
+  const en = lang === "en";
   // Japanese visitors see job alerts once the MHLW notification is filed (JAPAN_SEEKER_DATA).
   const alertsHere = lang !== "ja" || collectsSeekers("JP");
   const alertCountries = countryOptions(lang).filter(([code]) => collectsSeekers(code));
@@ -71,8 +77,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <main id="top">
         {/* Hero: navy type on the left; employers and project owners get the two buttons, technicians and partners the link below. */}
         <section aria-labelledby="hero-title" className="relative bg-white">
-          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(620px,calc(100svh-150px),800px)] lg:flex-col">
-            <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
+          <div className={`relative overflow-hidden lg:flex lg:flex-col ${en ? "lg:min-h-[clamp(560px,calc(100svh-250px),720px)]" : "lg:min-h-[clamp(620px,calc(100svh-150px),800px)]"}`}>
+            <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
               <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
               <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
               <div
@@ -83,23 +89,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
             <LangSwitch lang={lang} label={t.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
 
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-16 lg:pt-16">
+            <div className={`relative mx-auto max-w-[1280px] px-4 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pt-14 ${en ? "pb-10 lg:pb-32 lg:short:pb-28 lg:short:pt-6" : "pb-14 lg:pb-16"}`}>
               <div className="max-w-[800px]">
                 <p className={`font-display text-[20px] text-navy sm:text-[24px] lg:text-[27px] ${lang === "en" ? "italic" : ""}`}>{t.hero.kicker}</p>
-                <h1 id="hero-title" className="font-display mt-3 text-[34px] leading-[1.08] tracking-[-0.015em] text-navy sm:text-[48px] lg:text-[56px]">
+                <h1 id="hero-title" className="font-display mt-3 text-[34px] leading-[1.08] tracking-[-0.015em] text-navy sm:text-[48px] lg:text-[56px] lg:short:mt-2 lg:short:text-[48px]">
                   {t.hero.title.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
                   ))}
                 </h1>
-                <p className="mt-6 max-w-[580px] text-[17px] leading-[1.75] text-ink/85 lg:text-[18px]">{t.hero.lead}</p>
-                {/* The purpose, stated openly (Rockefeller, letter 31; Samuel, 18 Nov 2026). */}
-                <p className="mt-4 max-w-[580px] text-[16.5px] font-semibold leading-relaxed text-navy lg:text-[17.5px]">{t.hero.purpose}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:max-w-[400px]">
+                <p className="mt-6 max-w-[580px] text-[17px] leading-[1.75] text-ink/85 lg:text-[18px] lg:short:mt-4 lg:short:leading-[1.65]">{t.hero.lead}</p>
+                {/* The purpose, stated openly (Rockefeller, letter 31; Samuel, 18 Nov 2026); on the English page under the shortcuts. */}
+                {!en && <p className="mt-4 max-w-[580px] text-[16.5px] font-semibold leading-relaxed text-navy lg:text-[17.5px]">{t.hero.purpose}</p>}
+                <div className={`mt-8 flex flex-col gap-3 ${en ? "md:max-w-[700px] md:flex-row lg:short:mt-6" : "sm:max-w-[400px]"}`}>
                   <a
                     href={at("/request")}
-                    className="group flex items-center justify-between gap-4 rounded-lg bg-orange px-6 py-[18px] text-[17px] font-semibold text-white shadow-[0_16px_36px_-14px_rgb(200_70_27/0.85)] transition hover:-translate-y-0.5 hover:bg-orange-deep"
+                    className="group flex flex-1 items-center justify-between gap-4 rounded-lg bg-orange px-6 py-[18px] md:whitespace-nowrap text-[17px] font-semibold text-white shadow-[0_16px_36px_-14px_rgb(200_70_27/0.85)] transition hover:-translate-y-0.5 hover:bg-orange-deep"
                   >
                     {t.hero.primary}
                     <span className="grid size-8 place-items-center rounded-full bg-white/20 transition group-hover:bg-white/30">
@@ -108,14 +114,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   </a>
                   <a
                     href={at("/post-project")}
-                    className="group flex items-center justify-between gap-4 rounded-lg bg-navy px-6 py-[18px] text-[17px] font-semibold text-white shadow-[0_16px_36px_-16px_rgb(15_39_71/0.9)] transition hover:-translate-y-0.5 hover:bg-navy-deep"
+                    className="group flex flex-1 items-center justify-between gap-4 rounded-lg bg-navy px-6 py-[18px] md:whitespace-nowrap text-[17px] font-semibold text-white shadow-[0_16px_36px_-16px_rgb(15_39_71/0.9)] transition hover:-translate-y-0.5 hover:bg-navy-deep"
                   >
                     {t.hero.secondary}
                     <span className="grid size-8 place-items-center rounded-full bg-white/15 transition group-hover:bg-white/25">
                       <ArrowIcon />
                     </span>
                   </a>
-                  {/* The third buyer action (16 Nov 2026): talent by specialty, each card with its own request. */}
+                  {/* The third buyer action (16 Nov 2026): talent by specialty, each card with its own request. On the English page a text link below. */}
+                  {!en && (
                   <a
                     href="#talent"
                     className="group flex items-center justify-between gap-4 rounded-lg bg-white px-6 py-[16px] text-[17px] font-semibold text-navy ring-1 ring-navy/25 transition hover:-translate-y-0.5 hover:ring-navy"
@@ -125,7 +132,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       <ArrowIcon />
                     </span>
                   </a>
+                  )}
                 </div>
+                {en && (
+                  <a href="#talent" className="mr-6 mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-navy/80 underline underline-offset-4 hover:text-orange">
+                    {t.hero.talent}
+                    <ArrowIcon className="size-4" />
+                  </a>
+                )}
                 {/* Job seekers and trade companies: a separate, quieter way in (buyers first). */}
                 <a href={at("/join")} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-navy/80 underline underline-offset-4 hover:text-orange">
                   {t.hero.joinLink}
@@ -135,29 +149,42 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
 
-          {/* The B2B quick selector (16 Nov 2026): mode, trade, hub, Continue to the matching form, already filled in. */}
-          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:-mt-11">
-            <QuickSelector lang={lang} t={t.selector} />
-            <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2 px-1">
-              {t.facts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2 text-[14.5px] font-semibold text-navy">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sky text-navy">
-                    <CheckIcon className="size-3" />
-                  </span>
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            {/* The mission (Samuel, 30 Nov 2026), under the hero so the fixed-height hero never clips its first line. */}
-            <p className="mt-3 px-1 text-[14.5px] leading-snug sm:text-[15.5px]">
-              {lang === "en" ? (
+          {en ? (
+            <KeyFigures items={UI_EN.figures.items} notes={UI_EN.figures.notes}>
+              {/* toyota.com: the four things people come to do, one click each. */}
+              <ToolStrip tools={UI_EN.tools} label="Start here" />
+              <FactsRow facts={t.facts} />
+              {/* The purpose and the mission (Samuel, 18 and 30 Nov 2026), under the shortcuts. */}
+              <p className="mt-4 px-1 text-[15px] leading-relaxed sm:text-[15.5px]">
+                <span className="font-semibold text-navy">{t.hero.purpose}</span>{" "}
                 <a href="/physical-ai" className="font-bold text-navy underline decoration-navy/30 underline-offset-4 hover:text-orange-deep">
                   {t.hero.question} →
-                </a>
-              ) : null}{" "}
-              <span className="font-bold text-orange-deep">{t.hero.mission}</span>
-            </p>
-          </div>
+                </a>{" "}
+                <span className="font-bold text-orange-deep">{t.hero.mission}</span>
+              </p>
+            </KeyFigures>
+          ) : (
+            <>
+            {/* The B2B quick selector (16 Nov 2026): mode, trade, hub, Continue to the matching form, already filled in. */}
+            <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:-mt-11">
+              <QuickSelector lang={lang} t={t.selector} />
+              <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2 px-1">
+                {t.facts.map((fact) => (
+                  <li key={fact} className="flex items-center gap-2 text-[14.5px] font-semibold text-navy">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sky text-navy">
+                      <CheckIcon className="size-3" />
+                    </span>
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+              {/* The mission (Samuel, 30 Nov 2026), under the hero so the fixed-height hero never clips its first line. */}
+              <p className="mt-3 px-1 text-[14.5px] leading-snug sm:text-[15.5px]">
+                <span className="font-bold text-orange-deep">{t.hero.mission}</span>
+              </p>
+            </div>
+            </>
+          )}
         </section>
 
         {/* B2B value first (16 Nov 2026): the bottleneck, the two ways to work with us, the three industries; jobs after. */}
@@ -384,6 +411,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </div>
               <p className="max-w-[36rem] text-[17px] leading-relaxed text-mute lg:justify-self-end">{t.fees.intro}</p>
             </div>
+            {en && <FeeTable {...UI_EN.feeTable} />}
             <ul className="mt-12 grid gap-5 lg:grid-cols-3">
               {t.fees.items.map((fee, i) => {
                 const light = i === t.fees.items.length - 1;
@@ -529,6 +557,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
 
       <Footer lang={lang} t={t.footer} nav={t.nav} />
+      {en && <FloatCta {...UI_EN.float} />}
     </>
   );
 }
