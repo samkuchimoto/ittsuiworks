@@ -195,7 +195,7 @@ function AbroadFields({ p, bad, countries }: { p: string; bad: (n: string) => tr
 function CompanyFields({ p, bad }: { p: string; bad: (n: string) => true | undefined }) {
   return (
     <>
-      <F id={`${p}-company`} label="会社名（屋号）" req>
+      <F id={`${p}-company`} label="会社名・屋号" req>
         <input id={`${p}-company`} name="company" maxLength={120} autoComplete="organization" placeholder="例：株式会社一対電設" className="field placeholder:text-mute/60" aria-invalid={bad("company")} />
       </F>
       <F id={`${p}-kana`} label="会社名（フリガナ）">
@@ -235,7 +235,7 @@ function PersonFields({ p, bad, emailHint, abroad }: { p: string; bad: (n: strin
       <F id={`${p}-title`} label="部署・役職">
         <input id={`${p}-title`} name="title" maxLength={60} autoComplete="organization-title" placeholder="例：工事部 部長" className="field placeholder:text-mute/60" />
       </F>
-      <F id={`${p}-email`} label="メールアドレス（会社）" req hint={emailHint}>
+      <F id={`${p}-email`} label="会社のメールアドレス" req hint={emailHint}>
         <input id={`${p}-email`} name="email" type="email" maxLength={120} autoComplete="email" className="field" aria-invalid={bad("email")} />
       </F>
       <F id={`${p}-phone`} label={abroad ? "電話番号（Phone, with country code）" : "電話番号"} req>
@@ -282,7 +282,7 @@ function collect(form: HTMLFormElement): [string, string][] {
     rows.set(label, [...(rows.get(label) ?? []), value]);
   }
   const out = [...rows].map(([k, v]) => [k, v.join("、")] as [string, string]);
-  if (declared !== null) out.push(["誓約・同意", declared ? "同意する" : "チェックされていません（修正する から同意をお願いします）"]);
+  if (declared !== null) out.push(["誓約・同意", declared ? "同意する" : "チェックされていません（「修正する」を押して、同意欄にチェックしてください）"]);
   return out;
 }
 
@@ -379,7 +379,7 @@ export function ContractorForm({ f }: { f: FormText }) {
       {/* Easy to use (30 Nov 2026): what we must check stays above; the rest is optional and folded away. */}
       <details open={Boolean(bad("invoice_reg_no") || bad("documents")) || undefined} className="rounded-lg bg-mist px-4 py-3 ring-1 ring-line sm:col-span-2">
         <summary className="cursor-pointer text-[15px] font-semibold text-navy">
-          詳しい情報を入力する（任意）<span className="ml-2 text-[13px] font-normal text-mute">ご紹介の精度が上がります。</span>
+          詳しく入力する（任意）<span className="ml-2 text-[13px] font-normal text-mute">ご紹介の精度が上がります。</span>
         </summary>
         <div className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
       <F id="jc-est" label="設立年">
@@ -408,7 +408,7 @@ export function ContractorForm({ f }: { f: FormText }) {
         <Select id="jc-av" name="availability" options={Object.entries(AVAILABILITY)} defaultValue="now" optional />
       </F>
       <Checks name="interests" legend="関心のある取引" options={INTEREST_KEYS.map((k) => [k, INTERESTS[k]])} defaults={["prime", "sub"]} />
-      <Files id="jc-docs" label="許可証・保険証券などの書類" hint="建設業許可通知書、電気工事業の登録通知書、保険証券の写しなど。" bad={bad("documents")} />
+      <Files id="jc-docs" label="許可通知書・保険証券などの書類" hint="建設業許可通知書、電気工事業の登録通知書、保険証券の写しなど。" bad={bad("documents")} />
         </div>
       </details>
       <Declaration text={DECLARATION_CONTRACTOR} bad={Boolean(bad("declaration"))} />
@@ -462,7 +462,7 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
   const detailBad = ["project_title", "capabilities", "site_type", "contract_form", "budget_yen", "documents"].some((n) => bad(n));
   return (
     <>
-      <F id={`${p}-desc`} label="必要な作業" req wide hint="例：稼働中のデータセンターで、UPS 2台の更新と幹線の増設。電気工事士が4名ほど必要です。設備や台数が分かれば、あわせてお書きください。">
+      <F id={`${p}-desc`} label="必要な作業" req wide hint="例：稼働中のデータセンターで、UPS 2台の更新と幹線の増設。設備や台数が分かれば、あわせてお書きください。">
         <textarea id={`${p}-desc`} name="description" rows={5} maxLength={4000} className="field resize-y" aria-invalid={bad("description")} />
       </F>
       <F id={`${p}-pref`} label="現場の都道府県" req>
@@ -500,7 +500,7 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
       <F id={`${p}-site`} label="施設の種類">
         <Select id={`${p}-site`} name="site_type" options={SITE_KEYS.map((k) => [k, SITE_TYPES[k]])} placeholder="選択してください" optional bad={bad("site_type")} />
       </F>
-      <F id={`${p}-form`} label="ご依頼の形" hint="未選択の場合は「まずは見積・技術的なご相談」として承ります。">
+      <F id={`${p}-form`} label="ご依頼の形態" hint="未選択の場合は「まずは見積・技術的なご相談のみ」として承ります。">
         <Select id={`${p}-form`} name="contract_form" options={CONTRACT_FORM_KEYS.map((k) => [k, CONTRACT_FORMS[k]])} placeholder="選択してください" optional bad={bad("contract_form")} onChange={setForm} />
       </F>
       {form === "staffing" && (
