@@ -8,6 +8,9 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Mark } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
+import { FloatCta } from "@/components/FloatCta";
+import { FactsRow, FeeFlow, KeyFigures } from "@/components/HomeUI";
+import { UI_JA } from "@/content/home-ui";
 import { JpFees } from "@/components/jp/JpFees";
 import { PhaseNotice } from "@/components/jp/JpNotice";
 import { jpMatchingOn } from "@/lib/jp/flags";
@@ -53,37 +56,35 @@ export function JapanHome({ base }: { base: Dict }) {
       <main id="top">
         {/* Hero */}
         <section aria-labelledby="hero-title" className="relative bg-white">
-          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(620px,calc(100svh-150px),800px)] lg:flex-col">
-            <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
+          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(560px,calc(100svh-250px),720px)] lg:flex-col">
+            <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
               <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
               <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
               <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.93)_30%,rgba(255,255,255,0.6)_48%,rgba(255,255,255,0)_66%)] lg:block" />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent lg:hidden" />
             </div>
             <LangSwitch lang="ja" label={base.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-14 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-16 lg:pt-16">
+            <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-32 lg:pt-12 lg:short:pb-28 lg:short:pt-6">
               <div className="max-w-[760px]">
-                <p className="text-[15px] font-bold tracking-[0.08em] text-orange sm:text-[16px]">{JP.hero.kicker}</p>
-                <h1 id="hero-title" className="font-display mt-4 text-[32px] leading-[1.15] text-navy sm:text-[44px] lg:text-[52px]">
+                {/* masouken.com: one navy badge over the title; toyota.jp: one title, one line, then the actions. */}
+                <p className="inline-block bg-navy px-4 py-2 text-[14px] font-bold tracking-[0.12em] text-white sm:text-[15.5px]">{JP.hero.badge}</p>
+                <h1 id="hero-title" className="font-display mt-5 text-[32px] leading-[1.15] text-navy sm:text-[44px] lg:text-[54px] lg:short:mt-3 lg:short:text-[46px]">
                   {JP.hero.title.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
                   ))}
                 </h1>
-                <p className="mt-6 max-w-[580px] text-[16.5px] leading-[1.85] text-ink/85 lg:text-[17.5px]">
+                <p className="mt-5 max-w-[560px] text-[16px] leading-[1.85] text-ink/85 lg:text-[17.5px] lg:short:mt-3 lg:short:leading-[1.7]">
                   {JP.hero.lead}
                   {jpMatchingOn() && JP.hero.leadMore}
                 </p>
-                <p className="mt-4 max-w-[580px] text-[15.5px] font-semibold leading-relaxed text-navy">{JP.hero.purpose}</p>
-                <p className="mt-2 max-w-[580px] text-[15px] font-bold leading-relaxed text-orange-deep">{JP.hero.mission}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:max-w-[400px]">
+                <div className="mt-7 flex flex-col gap-3 sm:max-w-[600px] sm:flex-row lg:short:mt-5">
                   {[
                     { href: at("/consult"), label: JP.hero.consult, tone: "bg-orange text-white shadow-[0_16px_36px_-14px_rgb(200_70_27/0.85)] hover:bg-orange-deep", dot: "bg-white/20" },
                     { href: at("/contractors"), label: JP.hero.register, tone: "bg-navy text-white shadow-[0_16px_36px_-16px_rgb(15_39_71/0.9)] hover:bg-navy-deep", dot: "bg-white/15" },
-                    { href: at("/partner-program"), label: JP.hero.partner, tone: "bg-white text-navy ring-1 ring-navy/25 hover:ring-navy", dot: "bg-sky" },
                   ].map((b) => (
-                    <a key={b.href} href={b.href} className={`group flex items-center justify-between gap-4 rounded-lg px-6 py-[17px] text-[16.5px] font-semibold transition hover:-translate-y-0.5 ${b.tone}`}>
+                    <a key={b.href} href={b.href} className={`group flex flex-1 items-center justify-between gap-4 rounded-lg px-6 py-[18px] text-[17px] font-bold tracking-[0.04em] transition hover:-translate-y-0.5 ${b.tone}`}>
                       {b.label}
                       <span className={`grid size-8 place-items-center rounded-full ${b.dot}`}>
                         <ArrowIcon />
@@ -91,30 +92,34 @@ export function JapanHome({ base }: { base: Dict }) {
                     </a>
                   ))}
                 </div>
-                <a href={at("/business")} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-navy/80 underline underline-offset-4 hover:text-orange">
-                  {JP.hero.signin}
-                  <ArrowIcon className="size-4" />
-                </a>
-                <a href="/japan" lang="en" hrefLang="en" className="mt-3 flex items-center gap-2 text-[14.5px] font-semibold text-navy/80 underline underline-offset-4 hover:text-orange">
-                  {JP.hero.overseas}
-                  <ArrowIcon className="size-4 shrink-0" />
-                </a>
+                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] font-semibold text-navy/85">
+                  {[
+                    { href: at("/partner-program"), label: JP.hero.partner },
+                    { href: at("/business"), label: JP.hero.signin },
+                  ].map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-orange">
+                        {l.label}
+                        <ArrowIcon className="size-4" />
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href="/japan" lang="en" hrefLang="en" className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-orange">
+                      {JP.hero.overseas}
+                      <ArrowIcon className="size-4 shrink-0" />
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
-          <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
-            <ul className="flex flex-wrap gap-x-7 gap-y-2 px-1 pt-2">
-              {JP.facts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2 text-[14.5px] font-semibold text-navy">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sky text-navy">
-                    <CheckIcon className="size-3" />
-                  </span>
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            <PhaseNotice className="mt-6 max-w-[860px]" />
-          </div>
+          {/* masouken.com: the key figures in a white card over the photo, each with its condition below. */}
+          <KeyFigures items={UI_JA.figures.items} notes={UI_JA.figures.notes}>
+            <FactsRow facts={JP.facts} />
+          </KeyFigures>
+          {/* toyota.jp: what is open today, as one notice row. */}
+          <PhaseNotice row className="mt-10" />
         </section>
 
         {/* The problems we solve (30 Nov 2026): one per audience, each answered by a promise the site keeps */}
@@ -149,6 +154,8 @@ export function JapanHome({ base }: { base: Dict }) {
               <Label>{JP.human.label}</Label>
               <Title id="human-title">{JP.human.title}</Title>
               <p className="mt-5 text-[16.5px] leading-relaxed text-mute">{JP.human.intro}</p>
+              <p className="mt-4 text-[15.5px] font-semibold leading-relaxed text-navy">{JP.hero.purpose}</p>
+              <p className="mt-1 text-[15.5px] font-bold leading-relaxed text-orange-deep">{JP.hero.mission}</p>
               <div className="mt-6">
                 <Cta href={at("/human")} tone="navy">
                   {JP.human.cta}
@@ -337,6 +344,9 @@ export function JapanHome({ base }: { base: Dict }) {
               <p className="mt-5 text-[16.5px] leading-relaxed text-mute">{JP.fees.intro}</p>
             </div>
             <div className="mt-10">
+              <FeeFlow {...UI_JA.feeFlow} />
+            </div>
+            <div className="mt-8">
               <JpFees />
             </div>
           </div>
@@ -458,6 +468,7 @@ export function JapanHome({ base }: { base: Dict }) {
         </section>
       </main>
       <Footer lang="ja" t={t.footer} nav={t.nav} extra={jpFooterLinks()} />
+      <FloatCta {...UI_JA.float} />
     </>
   );
 }

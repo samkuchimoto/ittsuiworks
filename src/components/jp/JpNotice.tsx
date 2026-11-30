@@ -23,8 +23,35 @@ const NOTICES = {
  * What is open today and what waits for the legal review (29 Nov 2026), while JP_MATCHING is off: shown on the home
  * page, the consult and business pages and every dashboard, so no one expects an offer, quote or invoice yet.
  */
-export function PhaseNotice({ className = "", link = true }: { className?: string; link?: boolean }) {
+export function PhaseNotice({ className = "", link = true, row = false }: { className?: string; link?: boolean; row?: boolean }) {
   if (jpMatchingOn()) return null;
+  // On the home page: one quiet row, label on the left and the link on the right (toyota.jp, 重要なお知らせ; 30 Nov 2026).
+  if (row)
+    return (
+      <div role="note" className={`bg-mist ${className}`}>
+        <div className="mx-auto grid max-w-[1280px] gap-x-10 gap-y-2 px-4 py-6 text-[14.5px] leading-relaxed sm:px-8 lg:grid-cols-[170px_1fr_auto] lg:items-start">
+          <p className="font-bold text-navy">{JP.phase.label}</p>
+          <div className="text-ink/85">
+            <p>
+              <b className="text-navy">受付中：</b>
+              {JP.phase.now}
+            </p>
+            <p className="mt-1">
+              <b className="text-navy">準備中：</b>
+              {JP.phase.later}
+            </p>
+          </div>
+          {link && (
+            <a href="/ja/process" className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-navy hover:underline">
+              {JP.phase.link}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    );
   return (
     <div role="note" className={`rounded-xl bg-white px-5 py-4 text-[14.5px] leading-relaxed text-ink/85 ring-1 ring-orange/40 ${className}`}>
       <p className="font-bold text-orange">{JP.phase.label}</p>
