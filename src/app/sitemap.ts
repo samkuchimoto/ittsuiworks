@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // English only: the human force of physical AI (30 Nov 2026).
     { url: `${SITE_URL}/physical-ai`, priority: 1 },
     // Japanese only: the Japan commercial platform (28 Nov 2026); the project board only once matching is on.
-    ...(jpSiteOn() ? ["/process", "/consult", "/contractors", "/partner-program", ...(jpMatchingOn() ? ["/projects"] : []), "/disclosures", "/business-terms"].map((p) => ({ url: `${SITE_URL}/ja${p}`, priority: p === "/disclosures" || p === "/business-terms" ? 0.3 : 0.9 })) : []),
+    ...(jpSiteOn() ? ["/process", "/consult", "/contractors", "/partner-program", "/document", ...(jpMatchingOn() ? ["/projects"] : []), "/disclosures", "/business-terms"].map((p) => ({ url: `${SITE_URL}/ja${p}`, priority: p === "/disclosures" || p === "/business-terms" ? 0.3 : 0.9 })) : []),
   ];
   const jobs = await allLiveJobs().catch(() => []);
   return [

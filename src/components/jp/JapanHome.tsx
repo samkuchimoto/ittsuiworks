@@ -156,6 +156,18 @@ export function JapanHome({ base }: { base: Dict }) {
               {jpAiOn() && <li className="font-semibold text-navy">{UI_JA.steps.ai}</li>}
               <li>{UI_JA.steps.contract}</li>
             </ul>
+            {/* Trust without a track record or an office in Japan: three rules the site keeps. */}
+            <div className="mt-10 rounded-2xl bg-sky p-6 ring-1 ring-navy/10 sm:p-8">
+              <p className="font-display text-[22px] leading-snug text-navy sm:text-[24px]">{UI_JA.trust.title}</p>
+              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+                {UI_JA.trust.items.map((x) => (
+                  <li key={x.title} className="rounded-xl bg-white p-5 ring-1 ring-navy/10">
+                    <p className="text-[16px] font-bold text-navy">{x.title}</p>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-ink/85">{x.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Cta href={at("/consult")}>{H.cta}</Cta>
               <a href={at("/process")} className="inline-flex items-center gap-2 text-[15.5px] font-semibold text-navy underline underline-offset-4 hover:text-orange">

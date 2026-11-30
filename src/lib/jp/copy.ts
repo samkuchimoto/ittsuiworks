@@ -42,12 +42,12 @@ export const INVOICE_STATUS: Record<string, string> = { issued: "お支払い待
 export const DECLARATION_ORG =
   "登録内容が事実であること、自社および役員が反社会的勢力に該当せず関与もしないこと、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。登録した会社情報と確認状況は、案件をご案内する発注企業に表示されることがあります。";
 /** A business also agrees the fee at registration (30 Nov 2026); the introduction email confirms it again. REVIEW */
-export const DECLARATION_CONTRACTOR = `${DECLARATION_ORG}当社がご紹介した発注企業とのご契約（ご紹介の日から${JP_FEES.months}か月以内に結ばれたもの）でご入金があったときは、当社に報告し、ご入金額（消費税抜き）の${JP_FEES.rate}%を料金としてお支払いすることに同意します（料金の条件 ${JP_FEES.version}版）。`;
+export const DECLARATION_CONTRACTOR = `${DECLARATION_ORG}一対ワークスが紹介した発注企業との契約（紹介の日から${JP_FEES.months}か月以内に結ばれたもの）で入金があったときは、一対ワークスに報告し、入金額（消費税抜き）の${JP_FEES.rate}%を料金として支払うことに同意します（料金の条件 ${JP_FEES.version}版）。`;
 export const DECLARATION_PROJECT =
-  "ご相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は、担当者の確認後、条件に合う確認済みの協力会社にご案内します（連絡先は受注確定まで開示しません）。";
+  "相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は、担当者の確認後、条件に合う確認済みの協力会社にご案内します（連絡先は受注確定まで開示しません）。";
 /** The same, while introductions are made by a person (JP_MATCHING off, 29 Nov 2026). REVIEW */
 export const DECLARATION_PROJECT_NOW =
-  "ご相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は担当者が確認し、条件に合う確認済みの協力会社をご紹介する場合は、事前に了承をいただいてから連絡先をお伝えします。";
+  "相談内容が実在する業務に関するものであり、自社として依頼する権限があること、ならびに「法人向けサービス利用規約」と「個人情報の取扱い」に同意します。内容は担当者が確認し、条件に合う確認済みの協力会社をご紹介する場合は、事前に了承をいただいてから連絡先をお伝えします。";
 export const DECLARATION_AGENT_PROJECT = "この案件を登録することについて、発注企業のご担当者から了承を得ています。";
 
 /** On every agreement record and quote: who the parties are and what the platform is. REVIEW */
