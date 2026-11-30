@@ -361,12 +361,6 @@ export function ContractorForm({ f }: { f: FormText }) {
       <RefField />
       <Section>会社情報</Section>
       <CompanyFields p="jc" bad={bad} />
-      <F id="jc-est" label="設立年">
-        <input id="jc-est" name="established" maxLength={20} placeholder="例：1998年" className="field placeholder:text-mute/60" />
-      </F>
-      <F id="jc-emp" label="従業員数">
-        <Select id="jc-emp" name="employees" options={EMPLOYEE_KEYS.map((k) => [k, EMPLOYEES[k]])} placeholder="選択してください" defaultValue="" optional />
-      </F>
       <Section>ご担当者</Section>
       <PersonFields p="jc" bad={bad} emailHint="案件のご案内と、ダッシュボードへのリンクをお送りします。" />
       <Section>対応分野と対応地域</Section>
@@ -379,16 +373,27 @@ export function ContractorForm({ f }: { f: FormText }) {
           <input id={`jc-lic-${k}`} name={`licence_${k}`} maxLength={120} placeholder={LICENCES[k].hint} className="field placeholder:text-mute/60" />
         </F>
       ))}
-      <F id="jc-qual" label="保有資格・技術者" wide>
-        <textarea id="jc-qual" name="qualifications" rows={3} maxLength={600} placeholder="例：第一種電気工事士 4名、1級電気工事施工管理技士 2名、第三種電気主任技術者 1名" className="field resize-y placeholder:text-mute/60" />
-      </F>
       <F id="jc-ins" label="加入している保険" wide>
         <input id="jc-ins" name="insurance" maxLength={300} placeholder="例：請負業者賠償責任保険（てん補限度額1億円）、生産物賠償責任保険" className="field placeholder:text-mute/60" />
+      </F>
+      {/* Easy to use (30 Nov 2026): what we must check stays above; the rest is optional and folded away. */}
+      <details open={Boolean(bad("invoice_reg_no") || bad("documents")) || undefined} className="rounded-lg bg-mist px-4 py-3 ring-1 ring-line sm:col-span-2">
+        <summary className="cursor-pointer text-[15px] font-semibold text-navy">
+          詳しい情報を入力する（任意）<span className="ml-2 text-[13px] font-normal text-mute">ご紹介の精度が上がります。</span>
+        </summary>
+        <div className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      <F id="jc-est" label="設立年">
+        <input id="jc-est" name="established" maxLength={20} placeholder="例：1998年" className="field placeholder:text-mute/60" />
+      </F>
+      <F id="jc-emp" label="従業員数">
+        <Select id="jc-emp" name="employees" options={EMPLOYEE_KEYS.map((k) => [k, EMPLOYEES[k]])} placeholder="選択してください" defaultValue="" optional />
+      </F>
+      <F id="jc-qual" label="保有資格・技術者" wide>
+        <textarea id="jc-qual" name="qualifications" rows={3} maxLength={600} placeholder="例：第一種電気工事士 4名、1級電気工事施工管理技士 2名、第三種電気主任技術者 1名" className="field resize-y placeholder:text-mute/60" />
       </F>
       <F id="jc-reg" label="適格請求書発行事業者の登録番号" hint="「T」から始まる14文字。登録がある場合のみ、請求書に記載します。">
         <input id="jc-reg" name="invoice_reg_no" maxLength={16} placeholder="例：T1234567890123" className="field placeholder:text-mute/60" aria-invalid={bad("invoice_reg_no")} />
       </F>
-      <Section>体制・機材とご希望</Section>
       <F id="jc-cap" label="施工体制" wide>
         <input id="jc-cap" name="capacity" maxLength={400} placeholder="例：自社施工班3班（12名）、同時に3現場まで対応可能、夜間・休日作業可" className="field placeholder:text-mute/60" />
       </F>
@@ -404,6 +409,8 @@ export function ContractorForm({ f }: { f: FormText }) {
       </F>
       <Checks name="interests" legend="関心のある取引" options={INTEREST_KEYS.map((k) => [k, INTERESTS[k]])} defaults={["prime", "sub"]} />
       <Files id="jc-docs" label="許可証・保険証券などの書類" hint="建設業許可通知書、電気工事業の登録通知書、保険証券の写しなど。" bad={bad("documents")} />
+        </div>
+      </details>
       <Declaration text={DECLARATION_CONTRACTOR} bad={Boolean(bad("declaration"))} />
     </ConfirmForm>
   );
@@ -449,20 +456,32 @@ export function AgentForm({ f, countries }: { f: FormText; countries: [string, s
 export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | undefined; p?: string }) {
   const [hvac, setHvac] = useState(false);
   const [form, setForm] = useState("");
+  // Easy to use (30 Nov 2026): what is needed and where come first; the rest is optional, folded away, and opens by
+  // itself when one of its fields needs correcting.
+  const [more, setMore] = useState(false);
+  const detailBad = ["project_title", "capabilities", "site_type", "contract_form", "budget_yen", "documents"].some((n) => bad(n));
   return (
     <>
-      <F id={`${p}-title`} label="案件名" req wide>
-        <input id={`${p}-title`} name="project_title" maxLength={120} placeholder="例：データセンター2階 UPS更新と幹線の増設" className="field placeholder:text-mute/60" aria-invalid={bad("project_title")} />
+      <F id={`${p}-desc`} label="必要な作業" req wide hint="例：稼働中のデータセンターで、UPS 2台の更新と幹線の増設。電気工事士が4名ほど必要です。設備や台数が分かれば、あわせてお書きください。">
+        <textarea id={`${p}-desc`} name="description" rows={5} maxLength={4000} className="field resize-y" aria-invalid={bad("description")} />
       </F>
-      <F id={`${p}-desc`} label="ご依頼の内容" req wide hint="対象の設備（メーカー・型式・台数・容量）、作業の範囲、現場の状況（稼働中か、作業可能な時間帯）など。30文字以上。">
-        <textarea id={`${p}-desc`} name="description" rows={6} maxLength={4000} className="field resize-y" aria-invalid={bad("description")} />
+      <F id={`${p}-pref`} label="現場の都道府県" req>
+        <Select id={`${p}-pref`} name="prefecture" options={prefOptions} placeholder="選択してください" optional bad={bad("prefecture")} />
+      </F>
+      <details open={more || detailBad} onToggle={(e) => setMore((e.currentTarget as HTMLDetailsElement).open)} className="group/more rounded-lg bg-mist px-4 py-3 ring-1 ring-line sm:col-span-2">
+        <summary className="cursor-pointer text-[15px] font-semibold text-navy">
+          詳しく入力する（任意）<span className="ml-2 text-[13px] font-normal text-mute">分かる範囲で。足りない点は担当者からお尋ねします。</span>
+        </summary>
+        <div className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      <F id={`${p}-ptitle`} label="案件名" wide>
+        <input id={`${p}-ptitle`} name="project_title" maxLength={120} placeholder="例：データセンター2階 UPS更新と幹線の増設" className="field placeholder:text-mute/60" aria-invalid={bad("project_title")} />
       </F>
       <fieldset data-label="必要な分野" className="sm:col-span-2" aria-invalid={bad("capabilities")} onChange={(e) => {
         const t = e.target as unknown as HTMLInputElement;
         if (t.name === "capabilities" && t.value === "hvac") setHvac(t.checked);
       }}>
         <legend className="mb-2 text-[14px] font-semibold text-navy">
-          <L text="必要な分野（複数選択可）" req />
+          <L text="必要な分野（複数選択可）" />
         </legend>
         <div className={`grid gap-2 rounded-lg p-1 sm:grid-cols-2 ${bad("capabilities") ? "ring-2 ring-orange/50" : ""}`}>
           {capOptions.map(([value, label]) => (
@@ -478,10 +497,10 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
           <Select id={`${p}-ref`} name="refrigerant" options={[["unknown", "わからない"], ["yes", "はい"], ["no", "いいえ"]]} defaultValue="unknown" optional />
         </F>
       )}
-      <F id={`${p}-site`} label="施設の種類" req>
+      <F id={`${p}-site`} label="施設の種類">
         <Select id={`${p}-site`} name="site_type" options={SITE_KEYS.map((k) => [k, SITE_TYPES[k]])} placeholder="選択してください" optional bad={bad("site_type")} />
       </F>
-      <F id={`${p}-form`} label="ご依頼の形" req>
+      <F id={`${p}-form`} label="ご依頼の形" hint="未選択の場合は「まずは見積・技術的なご相談」として承ります。">
         <Select id={`${p}-form`} name="contract_form" options={CONTRACT_FORM_KEYS.map((k) => [k, CONTRACT_FORMS[k]])} placeholder="選択してください" optional bad={bad("contract_form")} onChange={setForm} />
       </F>
       {form === "staffing" && (
@@ -489,9 +508,6 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
           一対ワークスは、日本国内で労働者派遣事業・職業紹介事業の許可を取得していないため、人員の派遣や常駐のご依頼はお受けできません（建設業務への労働者派遣は法律で禁止されています）。このまま送信された場合は一般のお問い合わせとして承り、協力会社へのご案内は行いません。工事や作業を完成させる請負、または業務委託としてのご相談であれば、上の選択肢からお選びください。
         </p>
       )}
-      <F id={`${p}-pref`} label="現場の都道府県" req>
-        <Select id={`${p}-pref`} name="prefecture" options={prefOptions} placeholder="選択してください" optional bad={bad("prefecture")} />
-      </F>
       <F id={`${p}-muni`} label="現場の市区町村">
         <input id={`${p}-muni`} name="municipality" maxLength={60} placeholder="例：印西市" className="field placeholder:text-mute/60" />
       </F>
@@ -505,6 +521,8 @@ export function ProjectFields({ bad, p = "pj" }: { bad: (n: string) => true | un
         <input id={`${p}-budget`} name="budget_yen" inputMode="numeric" maxLength={16} placeholder="例：12,000,000" className="field placeholder:text-mute/60" aria-invalid={bad("budget_yen")} />
       </F>
       <Files id={`${p}-docs`} label="図面・仕様書・現場写真" hint="関心を示した協力会社だけがダウンロードできます。" bad={bad("documents")} />
+        </div>
+      </details>
     </>
   );
 }
