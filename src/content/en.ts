@@ -387,7 +387,7 @@ export const en = {
     nextTitle: "What happens next",
     nextSteps: [
       "A person reads your request and replies by email.",
-      "You receive our recruiting agreement. Your investment: 25% of first-year base pay, only if you hire someone we introduce, with a 90-day replacement at no extra fee.",
+      "You receive our recruiting agreement. Your investment: 25% of first-year base pay, only if you hire someone we introduce, with a free replacement if the hire leaves within 90 days of starting, when the invoice was paid within 15 days (not for layoffs or a changed role).",
       "You meet checked candidates and decide.",
     ],
     label: "Direct-hire technical recruiting",
@@ -777,7 +777,7 @@ export const en = {
       },
       {
         h: "Requests, projects and fees",
-        p: "Requesting technicians and submitting a project are free. Any fee, such as a placement fee paid by an employer that hires a technician we introduced (placement is offered for US hires only, subject to US legal requirements), or a referral commission paid by a licensed contractor, is set in a separate written agreement signed before any introduction. Nothing is charged on this site. Placements carry a 90-day guarantee: free replacement if the hire leaves within 90 days of starting, when the invoice was paid within 15 days (not for layoffs or a changed role). Technicians are never charged. A trade partner pays a referral commission of 8% to 12% only on paid milestones of a project we introduced, under a written agreement signed first.",
+        p: "Requesting technicians and submitting a project are free. Any fee, such as a placement fee paid by an employer that hires a technician we introduced (placement is offered for US hires only, subject to US legal requirements), or a referral commission paid by a licensed contractor, is set in a separate written agreement signed before any introduction. Nothing is charged on this site. Placements carry a 90-day free replacement if the hire leaves within 90 days of starting, when the invoice was paid within 15 days (not for layoffs or a changed role). Technicians are never charged. A trade partner pays a referral commission of 8% to 12% only on paid milestones of a project we introduced, under a written agreement signed first. A company outside Japan that orders a Japan Contractor Shortlist pays US$1,500 flat, only once a shortlist of 3 Japanese companies that confirmed in writing is delivered (Net 15 from delivery), and nothing if fewer than 3 confirm within 15 business days of its written scope confirmation.",
       },
       {
         h: "Applications",
@@ -798,7 +798,7 @@ export const en = {
       },
       {
         h: "No guarantee",
-        p: "Ittsui Works does not guarantee any application, hire, contract or result. Employers, owners, contractors and technicians are responsible for what they submit and for their own agreements.",
+        p: "Apart from the 90-day free replacement above, Ittsui Works does not guarantee any application, hire, contract or result. Employers, owners, contractors and technicians are responsible for what they submit and for their own agreements.",
       },
       { h: "Changes", p: "We may update these terms. The date above shows the latest version." },
     ],

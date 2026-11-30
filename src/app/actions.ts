@@ -339,8 +339,8 @@ export async function adminEventDoneAction(form: FormData) {
 
 /**
  * The one click on the day a hire starts or a milestone clears (22 Nov 2026): the fee from the agreed terms, then a
- * Mercury invoice that Mercury emails to the client with its hosted pay page. Mercury refuses a second invoice with
- * the same number, so a double click never bills twice.
+ * Mercury invoice that Mercury emails to the client with its hosted pay page. A second invoice for the same order
+ * (shortlist) or the same date and amount (hire, milestone) is refused in lib/deal.ts unless the admin ticks "again".
  */
 export async function adminDealInvoiceAction(form: FormData) {
   if (!(await isAdmin())) redirect("/admin");
@@ -354,10 +354,12 @@ export async function adminDealInvoiceAction(form: FormData) {
       rate: form.get("rate") ? money("rate") : undefined,
       eventDate: read(form, "date", 10),
       send: read(form, "send", 3) === "yes",
+      again: read(form, "again", 3) === "yes",
     });
     msg = `Mercury invoice ${invoice.invoiceNumber} created: $${amount.toFixed(2)}, due ${invoice.dueDate}${read(form, "send", 3) === "yes" ? ", emailed to the client by Mercury" : ", NOT emailed (send it from Mercury)"}.${payUrl ? ` Pay page: ${payUrl}` : ""}`;
   } catch (error) {
-    msg = `Not invoiced. ${error instanceof Error ? error.message : "Unknown error."}`;
+    const { InvoicedNotSavedError } = await import("@/lib/deal");
+    msg = error instanceof InvoicedNotSavedError ? error.message : `Not invoiced. ${error instanceof Error ? error.message : "Unknown error."}`;
   }
   redirect(`/admin?deal=${encodeURIComponent(msg.slice(0, 300))}#deal-orders`);
 }

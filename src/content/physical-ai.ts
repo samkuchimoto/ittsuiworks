@@ -6,6 +6,7 @@
  * we do not have; the pilot says plainly that no recording exists yet.
  */
 import { JAPAN_SHORTLIST } from "./deal";
+import { JP_FEES } from "./jp-platform";
 
 export const PHYSICAL_AI = {
   metaTitle: "The human response to physical AI | Ittsui Works",
@@ -43,7 +44,7 @@ export const PHYSICAL_AI = {
     items: [
       { title: "Check your work first", text: "Pick your trade and tasks: see in seconds what machines do, what they assist and what remains human. Free, nothing stored.", href: "/human", cta: "The Human Capability Check" },
       { title: "Technicians in the US", text: "Work that needs a licensed person: commercial HVAC, electrical, data center and marine. No fee to apply.", href: "/join", cta: "Apply as a technician" },
-      { title: "Businesses in Japan", text: "Register your trades and licences for free. Pay 5% only when a client we introduced has paid you.", href: "/ja/contractors", cta: "協力会社として登録する" },
+      { title: "Businesses in Japan", text: `Register your trades and licences for free. Pay ${JP_FEES.rate}% of what a client we introduced pays you (before tax), only once you are paid, on contracts signed within ${JP_FEES.months} months of the introduction.`, href: "/ja/contractors", cta: "協力会社として登録する" },
       { title: "Teach the machines", text: "Licensed US technicians: get paid to record your own work, with your consent for each task.", href: "#pilot", cta: "Join the Field Data pilot" },
     ],
   },

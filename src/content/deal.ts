@@ -3,7 +3,8 @@
  * client reads, confirms and receives by email are the same words. "**text**" marks bold on the page; emails drop it.
  * Samuel, 22 Nov 2026. Change TERMS_VERSION whenever a term changes: each order keeps the version and text it confirmed.
  */
-export const TERMS_VERSION = "2026-11-22";
+// 30 Nov 2026: the Japan Contractor Shortlist terms (TERMS.japan) were added.
+export const TERMS_VERSION = "2026-11-30";
 
 export type DealRow = { label: string; text: string; deal?: boolean; list?: string[]; after?: string };
 export type DealCard = { key: "hire" | "project"; tag: string; badge: string; big: string; sub: string; rows: DealRow[] };
@@ -138,10 +139,10 @@ export const TERMS: Record<DealKind, string[]> = {
   ],
   japan: [
     "**$0** upfront and **$0** to place this order.",
-    "**US$1,500 flat**, invoiced only when we deliver a shortlist of **3 Japanese companies** that have confirmed in writing their interest and capacity for your scope, each checked on Japan's public registries.",
-    "If fewer than 3 companies confirm within **15 business days** of your written scope confirmation, you pay **nothing**.",
+    `**US$${JAPAN_SHORTLIST.usd.toLocaleString("en-US")} flat**, invoiced only when we deliver a shortlist of **${JAPAN_SHORTLIST.companies} Japanese companies** that have confirmed in writing their interest and capacity for your scope, each checked on Japan's public registries.`,
+    `If fewer than ${JAPAN_SHORTLIST.companies} companies confirm within **${JAPAN_SHORTLIST.businessDays} business days** of your written scope confirmation, you pay **nothing**.`,
     "The Japanese companies we introduce pay us nothing for your project. You contract with them and pay them directly; we never hold your money.",
-    "Payment: **Net 15 from delivery of the shortlist**, by bank transfer (ACH or wire) to Kuchimoto LLC through a hosted Mercury payment link issued for this order.",
+    `Payment: **Net ${JAPAN_SHORTLIST.netDays} from delivery of the shortlist**, by bank transfer (ACH or wire) to Kuchimoto LLC through a hosted Mercury payment link issued for this order.`,
   ],
 };
 

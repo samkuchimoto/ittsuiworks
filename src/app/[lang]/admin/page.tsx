@@ -194,6 +194,8 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
                     )}
                     {o.kind === "project_owner" ? (
                       <p className="mt-2 text-mute">Facility owner or GC: never invoiced. Invoice the trade partner&apos;s order.</p>
+                    ) : japan && o.mercury_invoices.some((inv) => inv.status !== "Cancelled") ? (
+                      <p className="mt-2 text-mute">Shortlist invoiced: one flat fee per order, no second invoice.</p>
                     ) : (
                       <form action={adminDealInvoiceAction} className="mt-3 flex flex-wrap items-end gap-3 border-t border-line pt-3">
                         <input type="hidden" name="reference" value={o.reference} />
@@ -220,6 +222,12 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
                           <input type="checkbox" name="send" value="yes" defaultChecked className="size-4 accent-navy" />
                           Mercury emails it now
                         </label>
+                        {!japan && o.mercury_invoices.length > 0 && (
+                          <label className="flex items-center gap-2 pb-2.5">
+                            <input type="checkbox" name="again" value="yes" className="size-4 accent-navy" />
+                            Second hire or milestone (same date and amount)
+                          </label>
+                        )}
                         <button className="rounded-md bg-navy px-4 py-2.5 font-semibold text-white hover:bg-navy-deep">
                           Create Mercury invoice ({japan ? `US$${JAPAN_SHORTLIST.usd}, Net ${JAPAN_SHORTLIST.netDays}` : hire ? "25%, Net 15" : "rate, Net 7"})
                         </button>

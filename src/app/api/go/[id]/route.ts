@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import type { NextRequest } from "next/server";
 import { countApplyClick, isPerson, trackedApplyUrl } from "@/lib/clicks";
+import { employerApplyUrl } from "@/lib/feeds";
 import { getJob, isLive } from "@/lib/market";
 import { SITE_URL, pathFor } from "@/lib/site";
 
@@ -16,7 +17,7 @@ async function go(request: NextRequest, id: string, count: boolean): Promise<Res
   if (count && isPerson(request.headers.get("user-agent"))) {
     await countApplyClick(job.id).catch((error) => console.error("[go] count failed:", error instanceof Error ? error.message : "unknown"));
   }
-  return new Response(null, { status: 302, headers: { Location: trackedApplyUrl(job.apply_url), "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  return new Response(null, { status: 302, headers: { Location: trackedApplyUrl(employerApplyUrl(job.apply_url)), "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
 export async function GET(request: NextRequest, ctx: RouteContext<"/api/go/[id]">) {
