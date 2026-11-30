@@ -5,7 +5,7 @@ import { fill, getDictionary } from "@/content";
 import { JobCard } from "@/components/JobCard";
 import { PageHead, Shell } from "@/components/Shell";
 import { Cta } from "@/components/Typo";
-import { TRADES, isTrade } from "@/lib/config";
+import { TRADES, collectsSeekers, isTrade } from "@/lib/config";
 import { countryName, isCountry } from "@/lib/countries";
 import { jobCountries, listJobs } from "@/lib/market";
 import { alternates } from "@/lib/seo";
@@ -33,6 +33,8 @@ export default async function Jobs({ params, searchParams }: PageProps<"/[lang]/
   if (!isLocale(lang)) notFound();
   await connection();
   const t = getDictionary(lang);
+  // Job alerts collect a technician's email: on the Japanese pages only once Japan seeker data is allowed (home page rule, #technicians).
+  const alertsHere = lang !== "ja" || collectsSeekers("JP");
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const trade = isTrade(one(sp.trade)) ? one(sp.trade) : "";
@@ -110,9 +112,11 @@ export default async function Jobs({ params, searchParams }: PageProps<"/[lang]/
             <p className="font-display text-[26px] text-navy">{filtered ? t.jobs.empty : t.jobs.emptyAll}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Cta href={pathFor(lang, "/post-job")}>{t.jobs.emptyCta}</Cta>
-              <Cta href={`${pathFor(lang)}#technicians`} tone="white">
-                {t.jobs.alerts}
-              </Cta>
+              {alertsHere && (
+                <Cta href={`${pathFor(lang)}#technicians`} tone="white">
+                  {t.jobs.alerts}
+                </Cta>
+              )}
             </div>
           </div>
         )}
@@ -135,7 +139,7 @@ export default async function Jobs({ params, searchParams }: PageProps<"/[lang]/
           </nav>
         )}
 
-        {jobs.length > 0 && (
+        {jobs.length > 0 && alertsHere && (
           <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy p-7 text-white sm:flex-row sm:items-center">
             <p className="font-display text-[24px] leading-tight">{t.technicians.title}</p>
             <Cta href={`${pathFor(lang)}#technicians`} className="shrink-0">

@@ -11,7 +11,7 @@ import { IMPORT, inMarket } from "./config";
 import { isCountry } from "./countries";
 import { hasDatabase, newId, newToken, query } from "./db";
 import { refreshJobPages } from "@/lib/job-cache";
-import { FEEDS, jobFromListing, listFeed, tradeOf, tradesOf, type Feed, type FeedJob, type FeedListing } from "./feeds";
+import { FEEDS, ashbyBoardGone, jobFromListing, listFeed, tradeOf, tradesOf, type Feed, type FeedJob, type FeedListing } from "./feeds";
 import { jobUrls, pingIndexNow } from "./market";
 
 const sourceKey = (feed: Feed) => `${feed.ats}:${feed.slug}`;
@@ -44,6 +44,14 @@ type FeedResult = { source: string; listed: number; kept: number; ended: number;
 
 async function importFeed(feed: Feed, budget: { left: number }): Promise<FeedResult> {
   const source = sourceKey(feed);
+  // An Ashby employer that switched its hosted job pages off, with no careers page set in FEEDS: its jobs close rather
+  // than send technicians to "Page not found" (30 Nov 2026). Set Feed.careers to bring them back.
+  if (await ashbyBoardGone(feed)) {
+    const gone = await query<{ id: string }>(`UPDATE jobs SET status = 'expired' WHERE source = $1 AND status = 'live' RETURNING id`, [source]);
+    refreshJobPages(gone.map((j) => j.id));
+    console.warn(`[import] ${source}: hosted Ashby board is gone, ${gone.length} jobs closed; set careers in lib/feeds.ts`);
+    return { source, listed: 0, kept: 0, ended: gone.length, added: 0, skipped: 0, urls: [] };
+  }
   const listings = await listFeed(feed);
   const ids = listings.map((l) => l.sourceId);
   // Jobs that were expired and are listed again: their cached pages must show them open (hosting fix 1).

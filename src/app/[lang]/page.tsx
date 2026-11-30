@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   // Japan platform (28 Nov 2026): the Japanese home page becomes the B2B platform while the Japanese site is on (JP_SITE).
-  if (lang === "ja" && jpSiteOn()) return { title: JP.meta.title, description: JP.meta.description, alternates: alternates(lang, "/"), openGraph: { title: JP.meta.title, description: JP.meta.description, locale: "ja_JP" }, manifest: "/business.webmanifest" };
+  if (lang === "ja" && jpSiteOn()) return { title: JP.meta.title, description: JP.meta.description, alternates: alternates(lang, "/"), openGraph: { title: JP.meta.title, description: JP.meta.description, locale: "ja_JP", images: [{ url: "/media/og.jpg", width: 1200, height: 630 }] }, manifest: "/business.webmanifest" };
   return { alternates: alternates(lang, "/") };
 }
 

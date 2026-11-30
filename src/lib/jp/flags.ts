@@ -40,12 +40,26 @@ export const jpMatchingOn = () => jpSiteOn() && process.env.JP_MATCHING === "on"
 export const JP_AUTO_OFFERS = 5;
 
 /**
+ * A lock in the code, not a setting (30 Nov 2026 review). The fee records do not follow the published terms yet:
+ * - the business's fee is taken on the agreed subtotal when the agreement is confirmed, while the terms say
+ *   JP_FEES.rate (5%) of the money received (tax excluded), invoiced after the business reports it, on contracts within
+ *   JP_FEES.months (12) months of the introduction (jp-platform.ts JP_FEES, business-terms 第7条);
+ * - a partner's share is taken on the whole project, while the terms say JP_FEES.partnerShare (20%) of the fee Kuchimoto received;
+ * - a business cannot report paying Kuchimoto's fee invoice (the pay notice is a client action), and two clicks can
+ *   issue two fee invoices.
+ * Until lib/jp/platform.ts (accrueFees, issueFeeInvoice, confirmPaid) is fixed and tested, no fee record is created
+ * and no fee invoice is issued, whatever the environment says. Set to true only with that fix.
+ */
+export const FEE_RULES_MATCH_TERMS = false;
+
+/**
  * Kuchimoto LLC invoicing its own agreed fees in yen. Off until all three are set: JP_FEE_INVOICING=approved (Samuel's
  * approval of the fee terms), JP_KUCHIMOTO_REMITTANCE (the remittance text to print, typed by Samuel in Vercel; never
- * in code), and JP_FEE_TAX_MODE (reverse_charge | standard10, chosen with the tax adviser).
+ * in code), and JP_FEE_TAX_MODE (reverse_charge | standard10, chosen with the tax adviser); and the code lock above.
  */
 export function feeInvoicing(): { on: boolean; missing: string[] } {
   const missing: string[] = [];
+  if (!FEE_RULES_MATCH_TERMS) missing.push("the fee code fix (FEE_RULES_MATCH_TERMS in lib/jp/flags.ts)");
   if (process.env.JP_FEE_INVOICING !== "approved") missing.push("JP_FEE_INVOICING=approved");
   if (!process.env.JP_KUCHIMOTO_REMITTANCE?.trim()) missing.push("JP_KUCHIMOTO_REMITTANCE");
   if (!["reverse_charge", "standard10"].includes(process.env.JP_FEE_TAX_MODE ?? "")) missing.push("JP_FEE_TAX_MODE (reverse_charge | standard10)");

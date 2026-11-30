@@ -46,7 +46,7 @@ export default async function Disclosures({ params }: PageProps<"/[lang]/disclos
     ["ご利用いただける方", "日本国内で事業を営む法人および個人事業主、ならびに日本での協業を希望する海外の企業（事業のためのご利用に限ります）"],
     [
       "料金",
-      `発注企業：無料（ご相談、協力会社のご紹介、見積の受け取り）。協力会社：当社がご紹介した発注企業からご入金があったときだけ、ご入金額（消費税抜き）の${JP_FEES.rate}%（ご紹介の日から${JP_FEES.months}か月以内のご契約が対象）。海外の企業向けの日本の協力会社の候補のご提示：固定料金US$${JAPAN_SHORTLIST.usd.toLocaleString("en-US")}（候補${JAPAN_SHORTLIST.companies}社のご提示の後に請求、${JAPAN_SHORTLIST.companies}社に満たない場合は無料）。紹介・代理店パートナーへの報酬：当社が受け取った料金の${JP_FEES.partnerShare}%。同じ案件で、発注側と受注側の両方から料金をいただくことはありません。`,
+      `発注企業：無料（ご相談、協力会社のご紹介、見積の受け取り）。協力会社：当社がご紹介した発注企業からご入金があったときだけ、ご入金額（消費税抜き）の${JP_FEES.rate}%（ご紹介の日から${JP_FEES.months}か月以内のご契約が対象）。海外の企業向けの日本の協力会社の候補のご提示：固定料金US$${JAPAN_SHORTLIST.usd.toLocaleString("en-US")}（候補${JAPAN_SHORTLIST.companies}社のご提示の後に請求、ご依頼内容のご確認から${JAPAN_SHORTLIST.businessDays}営業日以内に${JAPAN_SHORTLIST.companies}社に満たない場合は無料）。紹介・代理店パートナーへの報酬：当社が受け取った料金の${JP_FEES.partnerShare}%。同じ案件で、発注側と受注側の両方から料金をいただくことはありません。`,
     ],
     ...JP.fees.rows,
     ["工事代金のお支払い", "協力会社が発注企業に直接ご請求し、請求書に記載の協力会社の口座へ銀行振込でお支払いいただきます。当社が代金をお預かりすることはありません。振込手数料の負担は、当事者間のお取り決めによります。"],

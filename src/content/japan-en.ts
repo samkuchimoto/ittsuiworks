@@ -84,7 +84,7 @@ export const JAPAN_EN = {
   faq: [
     {
       q: "What if we choose none of the three companies?",
-      a: `The fee is still due once ${companies} companies have confirmed in writing and the report is delivered: the search and the checks are the work. If fewer than ${companies} confirm, there is no fee.`,
+      a: `The fee is still due once ${companies} companies have confirmed in writing and the report is delivered: the search and the checks are the work. If fewer than ${companies} confirm within ${businessDays} business days of your written scope confirmation, there is no fee.`,
     },
     { q: "Do the Japanese companies pay you too?", a: "No. For a shortlist you order, the Japanese companies pay us nothing. We are paid by one side only." },
     { q: "Can you work on a trade or region not listed here?", a: "Tell us in the order. If we cannot do it well, we say so within 3 business days and you owe nothing." },

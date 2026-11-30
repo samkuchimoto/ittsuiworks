@@ -262,7 +262,10 @@ export async function createDealOrder(order: DealOrderInput, meta: { ip: string;
   }
 
   const clientEmailed = await trySendMail({ to: order.email, subject: `Order ${reference} received: Ittsui Works`, lines: clientEmail(reference, order, terms) });
-  if (clientEmailed) await query(`UPDATE deal_orders SET client_emailed = true WHERE reference = $1`, [reference]);
+  if (clientEmailed)
+    await query(`UPDATE deal_orders SET client_emailed = true WHERE reference = $1`, [reference]).catch((error) =>
+      console.error("[deal] client_emailed flag failed:", error instanceof Error ? error.message : "unknown"),
+    );
   await trySendMail({
     to: alertTo(),
     replyTo: order.email,
@@ -350,6 +353,9 @@ export const NET_DAYS = { hire: 15, milestone: 7 } as const;
 
 const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+/** The invoice exists in Mercury (and may already be emailed) but could not be recorded here: never create it again. */
+export class InvoicedNotSavedError extends Error {}
+
 /**
  * The one click on the day a hire starts or a milestone clears: the fee from the agreed terms, then a Mercury invoice
  * that Mercury emails to the client with its hosted pay page (virtual account numbers only). Facility owners and GCs
@@ -364,6 +370,8 @@ export async function invoiceDealOrder(input: {
   /** The hire's start date, or the day the milestone payment cleared. */
   eventDate: string;
   send: boolean;
+  /** A second hire or milestone on the same date for the same amount: only when the admin says so. */
+  again?: boolean;
 }): Promise<{ invoice: MercuryInvoice; amount: number; payUrl: string | null }> {
   if (!mercuryConfigured()) throw new Error("Mercury is not connected: set MERCURY_API_TOKEN and MERCURY_DESTINATION_ACCOUNT_ID.");
   const order = await getDealOrder(input.reference);
@@ -385,8 +393,15 @@ export async function invoiceDealOrder(input: {
     : hire
       ? `Direct-hire placement fee: ${rate}% of first-year base pay of ${usd(input.base)} (order ${order.reference})`
       : `Referral commission: ${rate}% of paid milestone of ${usd(input.base)} (order ${order.reference})`;
-  const terms = japan ? `Net ${JAPAN_SHORTLIST.netDays} from delivery of the shortlist` : hire ? "Net 15 from the hire's start date" : "Net 7 from the cleared milestone";
+  const terms = japan ? `Net ${JAPAN_SHORTLIST.netDays} from delivery of the shortlist` : hire ? `Net ${NET_DAYS.hire} from the hire's start date` : `Net ${NET_DAYS.milestone} from the cleared milestone`;
   const event = japan ? "shortlist delivered" : hire ? "hire started" : "milestone cleared";
+
+  // Never bill twice (30 Nov 2026): the shortlist is one flat fee per order; a hire or milestone already invoiced for
+  // the same date and amount needs the admin's explicit "again". Cancelled invoices do not count.
+  const live = order.mercury_invoices.filter((i) => i.status !== "Cancelled");
+  if (japan && live.length) throw new Error(`Order ${order.reference} is already invoiced (${live.map((i) => i.number).join(", ")}). The shortlist is one flat fee.`);
+  const same = live.find((i) => i.basis === `${event} ${input.eventDate}` && Math.abs(i.amount - amount) < 0.005);
+  if (same && !input.again) throw new Error(`Invoice ${same.number} already bills ${usd(amount)} for "${same.basis}". Tick "second hire or milestone" only if this is a different one.`);
 
   const customerId =
     order.mercury_customer_id ??
@@ -431,11 +446,17 @@ export async function invoiceDealOrder(input: {
     createdAt: new Date().toISOString(),
     basis: `${event} ${input.eventDate}`,
   };
-  await query(`UPDATE deal_orders SET mercury_customer_id = $2, mercury_invoices = mercury_invoices || $3::jsonb, status = 'invoiced' WHERE reference = $1`, [
-    order.reference,
-    customerId,
-    JSON.stringify([stored]),
-  ]);
+  try {
+    await query(`UPDATE deal_orders SET mercury_customer_id = $2, mercury_invoices = mercury_invoices || $3::jsonb, status = 'invoiced' WHERE reference = $1`, [
+      order.reference,
+      customerId,
+      JSON.stringify([stored]),
+    ]);
+  } catch (error) {
+    throw new InvoicedNotSavedError(
+      `Created in Mercury as ${stored.number} (${usd(stored.amount)}, due ${stored.dueDate}${input.send ? ", emailed" : ""}) but NOT recorded here (${error instanceof Error ? error.message.slice(0, 80) : "database error"}). Do not create it again; note it on the order.`,
+    );
+  }
   if (order.inquiry_id) {
     await addEvent(order.inquiry_id, {
       kind: "note",

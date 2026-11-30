@@ -26,7 +26,7 @@ import type { Attribution } from "../attribution";
 import { AGREEMENT_NOTE, FREELANCE_NOTE, MAIL_FOOTER, PAYMENT_NOTE } from "./copy";
 import { CONTRACT_FORMS, TIMINGS, capLabel, prefName, type Capability } from "./data";
 import { JP_FEES } from "@/content/jp-platform";
-import { JP_AUTO_OFFERS, feeInvoicing, jpMatchingOn } from "./flags";
+import { FEE_RULES_MATCH_TERMS, JP_AUTO_OFFERS, feeInvoicing, jpMatchingOn } from "./flags";
 import { linePush, LINE_CODE } from "./line";
 import { addDays, eligibility, feeAmount, inquiryFlags, isWebmail, jpDate, jstToday, missingInformation, rank, totals, yen, type ContractorFacts, type LineItem, type OpportunityFacts } from "./rules";
 
@@ -714,6 +714,8 @@ export async function confirmAgreement(inq: Inquiry, agreementId: string, by: st
  * record: the platform never invents a commercial term.
  */
 async function accrueFees(agreementId: string, terms: AgreedTerms, contractorId: string, opp: Opportunity) {
+  // Locked until the fee records follow the published terms (lib/jp/flags.ts FEE_RULES_MATCH_TERMS).
+  if (!FEE_RULES_MATCH_TERMS) return;
   const contractor = await orgById(contractorId);
   const parties = [contractorId, opp.referred_by, contractor?.referred_by].filter((p): p is string => Boolean(p));
   const arrangements = await query<Arrangement>(`SELECT * FROM jp_arrangements WHERE active AND party = ANY($1)`, [parties]);

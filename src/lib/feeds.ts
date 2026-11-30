@@ -20,9 +20,33 @@ export type Feed = {
   only?: RegExp;
   /** One employer, several trades: the first pattern matching the title decides the trade; titles matching none are left out. */
   split?: [FeedTrade, RegExp][];
+  /**
+   * Ashby only: the employer's own careers page for a job, when its Ashby-hosted page is switched off (30 Nov 2026:
+   * jobs.ashbyhq.com/<slug> answers "Page not found" while the API still lists the jobs). Checked in a browser.
+   */
+  careers?: (jobId: string) => string;
 };
 
 const DC = /data ?cent(er|re)|datacenter|critical (facilit|environment)|facilit(y|ies)|stargate/i;
+
+/**
+ * Where "Apply with the employer" really leads: an Ashby-hosted job of an employer that switched those pages off goes
+ * to the employer's own careers page (Feed.careers). Used at import and on every click (/api/go), so jobs imported
+ * before the switch-off are sent to the right page too. Any other link is returned as it is.
+ */
+export function employerApplyUrl(raw: string): string {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return raw;
+  }
+  if (url.hostname !== "jobs.ashbyhq.com") return raw;
+  const [slug, jobId] = url.pathname.split("/").filter(Boolean);
+  if (!slug || !jobId || !/^[0-9a-f-]{36}$/i.test(jobId)) return raw;
+  const feed = FEEDS.find((f) => f.ats === "ashby" && f.slug.toLowerCase() === slug.toLowerCase());
+  return feed?.careers ? feed.careers(jobId) : raw;
+}
 
 /** Employers whose public feeds carry technician jobs in our trades (checked 14 and 15 November 2026). */
 export const FEEDS: Feed[] = [
@@ -31,7 +55,7 @@ export const FEEDS: Feed[] = [
   { ats: "greenhouse", slug: "nebius", name: "Nebius", website: "https://nebius.com", trade: "datacenter", only: /data ?cent|facilit|critical|technician|power|commissioning|electric|mechanic/i },
   { ats: "greenhouse", slug: "coreweave", name: "CoreWeave", website: "https://www.coreweave.com", trade: "datacenter", only: DC },
   { ats: "ashby", slug: "crusoe", name: "Crusoe", website: "https://www.crusoe.ai", trade: "datacenter" },
-  { ats: "ashby", slug: "fluidstack", name: "Fluidstack", website: "https://www.fluidstack.io", trade: "datacenter" },
+  { ats: "ashby", slug: "fluidstack", name: "Fluidstack", website: "https://www.fluidstack.io", trade: "datacenter", careers: (id) => `https://www.fluidstack.io/jobs/${id}` },
   { ats: "ashby", slug: "openai", name: "OpenAI", website: "https://openai.com", trade: "datacenter", only: DC },
   { ats: "ashby", slug: "cerebras", name: "Cerebras", website: "https://www.cerebras.ai", trade: "datacenter", only: DC },
   { ats: "ashby", slug: "lambda", name: "Lambda", website: "https://lambda.ai", trade: "datacenter", only: DC },
@@ -48,7 +72,7 @@ export const FEEDS: Feed[] = [
   { ats: "lever", slug: "serverfarm", name: "Serverfarm", website: "https://www.serverfarmllc.com", trade: "datacenter" },
   { ats: "greenhouse", slug: "flexentialcorp", name: "Flexential", website: "https://www.flexential.com", trade: "datacenter" },
   { ats: "ashby", slug: "vultr", name: "Vultr", website: "https://www.vultr.com", trade: "datacenter", only: DC },
-  { ats: "ashby", slug: "verda", name: "Verda", website: "https://verda.com", trade: "datacenter", only: DC },
+  { ats: "ashby", slug: "verda", name: "Verda", website: "https://verda.com", trade: "datacenter", only: DC, careers: (id) => `https://verda.com/careers?ashby_jid=${id}` },
   { ats: "greenhouse", slug: "nlighten", name: "nLighten", website: "https://www.nlighten.com", trade: "datacenter" },
   { ats: "greenhouse", slug: "colovore", name: "Colovore", website: "https://www.colovore.com", trade: "datacenter" },
   { ats: "ashby", slug: "sfcompute", name: "SF Compute", website: "https://sfcompute.com", trade: "datacenter", only: DC },
@@ -79,7 +103,7 @@ export const FEEDS: Feed[] = [
     ],
   },
   // Marine
-  { ats: "ashby", slug: "saronic", name: "Saronic", website: "https://www.saronic.com", trade: "marine" },
+  { ats: "ashby", slug: "saronic", name: "Saronic", website: "https://www.saronic.com", trade: "marine", careers: (id) => `https://www.saronic.com/careers?ashby_jid=${id}` },
   { ats: "greenhouse", slug: "arcboatcompany", name: "Arc Boats", website: "https://arcboats.com", trade: "marine" },
   { ats: "ashby", slug: "havocai", name: "HavocAI", website: "https://www.havocai.com", trade: "marine" },
   { ats: "greenhouse", slug: "andurilindustries", name: "Anduril", website: "https://www.anduril.com", trade: "marine", only: /marine|maritime|vessel|boat|\bship|subsea|undersea|\bdive|\bmate\b|captain|deckhand|seaman/i },
@@ -345,6 +369,20 @@ const validDate = (v: unknown) => {
 };
 
 /** The feed's listings that are technician jobs in our trades (titles only, one request per employer). */
+/**
+ * True only when an Ashby employer has switched its hosted job pages off (the board answers 404) and no careers page
+ * is set for it: its jobs would send technicians to "Page not found". A network error or any other answer is false.
+ */
+export async function ashbyBoardGone(feed: Feed): Promise<boolean> {
+  if (feed.ats !== "ashby" || feed.careers) return false;
+  try {
+    const r = await fetch(`https://jobs.ashbyhq.com/${feed.slug}`, { headers: { "user-agent": "Mozilla/5.0 (compatible; IttsuiWorks/1.0; +https://ittsuiworks.com)" }, signal: AbortSignal.timeout(10_000) });
+    return r.status === 404;
+  } catch {
+    return false;
+  }
+}
+
 export async function listFeed(feed: Feed): Promise<FeedListing[]> {
   let all: FeedListing[] = [];
   if (feed.ats === "greenhouse") {
@@ -428,8 +466,9 @@ export async function jobFromListing(feed: Feed, listing: FeedListing): Promise<
   const fromAddress = a?.addressCountry ? parsePlace([a.addressLocality, a.addressRegion, a.addressCountry].filter(Boolean).join(", ")) : null;
   const place = fromAddress ?? parsePlace(j.location);
   if (!place || !j.jobUrl) return null;
+  const applyUrl = employerApplyUrl(j.jobUrl);
   const salary = j.compensation?.summaryComponents?.find((c) => /salary|hourly|base/i.test(c.compensationType ?? ""));
   const unit = unitOf(salary?.interval);
   const pay: Pay = salary && unit && (salary.minValue || salary.maxValue) ? { payMin: salary.minValue ?? null, payMax: salary.maxValue ?? null, payCurrency: salary.currencyCode || "USD", payUnit: unit } : noPay();
-  return finish({ sourceId: listing.sourceId, title, employment: employmentOf(j.employmentType, title), ...place, ...pay, description: clip(j.descriptionPlain ? tidy(j.descriptionPlain) : htmlToText(j.descriptionHtml ?? "")), applyUrl: j.jobUrl, postedAt: validDate(j.publishedAt) });
+  return finish({ sourceId: listing.sourceId, title, employment: employmentOf(j.employmentType, title), ...place, ...pay, description: clip(j.descriptionPlain ? tidy(j.descriptionPlain) : htmlToText(j.descriptionHtml ?? "")), applyUrl, postedAt: validDate(j.publishedAt) });
 }
