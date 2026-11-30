@@ -1,13 +1,15 @@
+import { after } from "next/server";
 import { readAttribution } from "@/lib/attribution";
 import { fail, readForm, refuse } from "@/lib/guard";
 import { DECLARATION_PROJECT, DECLARATION_PROJECT_NOW } from "@/lib/jp/copy";
 import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 import { readFiles } from "@/lib/jp/form";
+import { organiseInBackground } from "@/lib/jp/background";
 import { createProject } from "@/lib/jp/platform";
 import { readProject } from "@/lib/jp/project-form";
 import { isHuman } from "@/lib/jp/botid";
 
-export const maxDuration = 30;
+export const maxDuration = 120;
 
 /**
  * Japan: a company asks about commercial work (28 Nov 2026). No account, no budget required. A request for people
@@ -27,10 +29,12 @@ export async function POST(request: Request) {
   if (files === null) invalid.push("documents");
   if (invalid.length) return fail("invalid", 400, [...new Set(invalid)]);
   try {
-    const { hold } = await createProject(
+    const { id, hold } = await createProject(
       { ...input, consentText: jpMatchingOn() ? DECLARATION_PROJECT : DECLARATION_PROJECT_NOW, attribution: readAttribution(form), referralCode: String(form.get("ref") ?? "").trim().toUpperCase().slice(0, 10) },
       files ?? [],
     );
+    // The AI organises the request after the answer is sent (only while JP_AI is on): the client never waits for it.
+    after(() => organiseInBackground(id).catch((error) => console.error("[jp-inquiry] background AI failed:", error instanceof Error ? error.message : "unknown")));
     return Response.json({ ok: true, hold });
   } catch (error) {
     console.error("[jp-inquiry] failed:", error instanceof Error ? error.message : "unknown");

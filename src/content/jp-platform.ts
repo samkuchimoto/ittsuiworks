@@ -23,7 +23,7 @@ const OVERSEAS_PRICE = `US$${JAPAN_SHORTLIST.usd.toLocaleString("en-US")}`;
 
 export const JP = {
   meta: {
-    title: "一対ワークス｜フィジカルAIの時代への、人の答え。電気・空調・データセンター・ロボット設備の法人向けB2Bプラットフォーム",
+    title: "一対ワークス｜人が見つからない現場に、確認済みの協力会社を。電気・空調・設備の工事と保守、全国対応・相談無料",
     description:
       "業務用電気設備、空調・機械設備、データセンター、産業・船舶エンジニアリングの案件を相談したい企業と、許可・登録を確認済みの協力会社をつなぐ法人向けプラットフォーム。発注企業のご利用は無料。協力会社の料金は、ご紹介先からご入金があったときだけです。",
     consultTitle: "案件のご相談｜一対ワークス",
@@ -37,9 +37,9 @@ export const JP = {
     termsTitle: "法人向けサービス利用規約｜一対ワークス",
   },
   header: {
-    positioning: "フィジカルAIの時代への、人の答え。電気・空調・データセンター・ロボット設備の、法人向けB2Bプラットフォーム。",
+    positioning: "人が見つからない現場に、確認済みの協力会社を。電気・空調・データセンター・ロボット設備の工事と保守、全国対応。",
     links: [
-      { label: "ご利用の流れ", href: "#how" },
+      { label: "ご利用の流れ", href: "#steps" },
       { label: "料金", href: "#fees" },
       { label: "会社概要", href: "#company" },
     ],
@@ -47,20 +47,21 @@ export const JP = {
     ctaHref: "/consult",
     home: "一対ワークス ホーム",
   },
+  // One problem, one solution (Samuel, 30 Nov 2026): the menu keeps the one action and what it needs; the partner
+  // programme, US hiring and the Human Capability Check move to the footer (footer.extra).
   nav: [
     { label: "案件を相談", href: "/consult" },
     { label: "協力会社登録", href: "/contractors" },
-    { label: "パートナー募集", href: "/partner-program" },
-    { label: "米国での技術者採用", href: "/request" },
     { label: "取引の流れ", href: "/process" },
-    // The Human Capability Check (30 Nov 2026).
-    { label: "人の力チェック", href: "/human" },
     { label: "ログイン", href: "/business" },
   ],
   footer: {
     tagline: "業務用電気設備、空調・機械設備、データセンター、産業・船舶エンジニアリングの法人向けプラットフォーム（日本）と、米国での技術者の人材紹介（米国での採用）。",
     service: "一対ワークスは、法人間の案件のご案内と取引の記録のためのプラットフォームです。工事の施工、労働者派遣、日本国内での職業紹介は行っていません。",
     extra: [
+      { label: "パートナー募集", href: "/partner-program" },
+      { label: "米国での技術者採用", href: "/request" },
+      { label: "人の力チェック", href: "/human" },
       { label: "公開案件一覧", href: "/projects" },
       { label: "事業者情報・取引に関する表示", href: "/disclosures" },
       { label: "反社会的勢力に対する基本方針", href: "/disclosures#antisocial" },

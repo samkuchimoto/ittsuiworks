@@ -13,6 +13,46 @@ import { JP_FEES } from "@/content/jp-platform";
 export type Figure = { label: string; pre?: string; value: string; unit: string; note: string };
 
 export const UI_JA = {
+  /**
+   * One problem, one solution (Samuel, 30 Nov 2026: "simplify means one problem one solution, easy to use"; the problem
+   * is Japan's shortage: companies cannot find workers). The answer the platform can lawfully give: a verified contractor
+   * company that has the people (請負・業務委託), never dispatch or placement.
+   */
+  hero: {
+    badge: "全国47都道府県・ご相談無料",
+    title: ["人が見つからない現場に、", "確認済みの協力会社を。"],
+    lead: `電気・空調・データセンター・ロボット設備の工事や保守で、人が足りないときに。許可と保険を確認した協力会社を、ご相談から${JP_FEES.introDays}営業日以内にご紹介します。ご相談は無料です。`,
+    cta: "無料で相談する",
+    register: "協力会社として登録する",
+  },
+  /**
+   * The problem, from published data (checked 30 Nov 2026 on the publications themselves): JILPT's FY2025 job-offers
+   * ratio by occupation (from MHLW 一般職業紹介状況), and Teikoku Databank's labour-shortage bankruptcies (2025, released
+   * 8 Jan 2026) and its October 2025 survey (released 17 Nov 2025). Update the figures when newer ones are published.
+   */
+  problem: {
+    label: "解決する課題",
+    title: "人が見つからないのは、御社だけではありません。",
+    items: [
+      { value: "5.02", unit: "倍", label: "建設・採掘の仕事の有効求人倍率", text: "求職者1人に、およそ5件の求人。職業全体では1.10倍です（2025年度）。", source: "出典：労働政策研究・研修機構（厚生労働省「一般職業紹介状況」より）", href: "https://www.jil.go.jp/kokunai/blt/backnumber/2026/07/toukei_01.html" },
+      { value: "427", unit: "件", label: "人手不足による倒産", text: "2025年、3年連続で過去最多。うち建設業は113件で、初めて100件を超えました。", source: "出典：帝国データバンク（2026年1月8日公表）", href: "" },
+      { value: "51.6", unit: "%", label: "正社員が足りない企業", text: "2025年10月時点。4年連続で半数を超えています。", source: "出典：帝国データバンク「人手不足に対する企業の動向調査（2025年10月）」", href: "" },
+    ],
+    answer: "人を集めるのではなく、人を抱える協力会社とつなぐ。それが、一対ワークスの答えです。",
+  },
+  steps: {
+    label: "ご利用の流れ",
+    title: "ご相談から、ご紹介まで。",
+    items: [
+      { title: "ご相談", tag: "無料", text: "必要な作業と現場の都道府県を、フォームでお送りください。図面やご予算は後からで構いません。" },
+      { title: "絞り込み", tag: "全国から", text: "ご登録いただいた全国の協力会社から、分野・対応地域・許可の条件に合う会社をシステムが選び出します。" },
+      { title: "ご紹介", tag: `${JP_FEES.introDays}営業日以内`, text: "担当者が許可・登録・保険を公的な登録簿などで確認してからご紹介します。合う会社がない場合も、同じ期限までにお伝えします。" },
+    ],
+    // Shown only while the AI runs in the background (JP_AI on): never claim what is switched off.
+    ai: "ご相談の内容は、AIがその場で整理します（必要な分野、足りない情報、ご確認いただきたい点）。判断とご紹介は、必ず担当者が行います。",
+    contract: "見積と契約は協力会社と直接。工事代金も、協力会社へ直接お支払いいただきます。",
+    more: "取引の流れと条件を詳しく見る",
+  },
   figures: {
     items: [
       { label: "ご相談からご紹介まで", value: "0", unit: "円", note: "※1" },
@@ -40,7 +80,7 @@ export const UI_JA = {
   float: {
     title: "法人の案件のご相談窓口",
     sub: "相談無料・秘密保持契約にも対応",
-    cta: "ご相談はこちら",
+    cta: "無料で相談する",
     href: "/ja/consult",
     second: "協力会社登録",
     secondHref: "/ja/contractors",

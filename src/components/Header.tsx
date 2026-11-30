@@ -68,7 +68,7 @@ export function NavBar({ lang, items, onHome = true, current }: { lang: Locale; 
             <a
               href={linkFor(lang, item.href, onHome)}
               aria-current={current === item.href ? "page" : undefined}
-              className={`relative flex h-[58px] items-center justify-center whitespace-nowrap px-5 text-[14.5px] font-semibold tracking-wide transition hover:bg-white/10 aria-[current=page]:bg-white/10 aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-amber)] lg:text-[15.5px] ${i > 0 ? "before:absolute before:left-0 before:top-1/2 before:h-6 before:-translate-y-1/2 before:border-l before:border-white/25" : ""}`}
+              className={`relative flex h-[58px] items-center justify-center whitespace-nowrap px-2 text-[12.5px] font-semibold tracking-wide min-[375px]:px-3 min-[375px]:text-[13.5px] sm:px-5 sm:text-[14.5px] transition hover:bg-white/10 aria-[current=page]:bg-white/10 aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-amber)] lg:text-[15.5px] ${i > 0 ? "before:absolute before:left-0 before:top-1/2 before:h-6 before:-translate-y-1/2 before:border-l before:border-white/25" : ""}`}
             >
               {item.label}
             </a>
