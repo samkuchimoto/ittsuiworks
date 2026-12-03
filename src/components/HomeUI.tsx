@@ -3,6 +3,32 @@ import type { Figure } from "@/content/home-ui";
 import { ArrowIcon, CheckIcon } from "./Icons";
 
 /**
+ * The problem under the hero (Samuel, 3 Dec 2026: "this don't close deal... the problem is building physical AI and
+ * any manual work... one problem is to get people to get the work done"). Hitachi, NVIDIA, Schneider Electric and
+ * Digital Realty show no prices on their first screen: the challenge, then one action. Prices stay on /deal.
+ */
+export function ProblemCard({ title, text, cta, href, children }: { title: string; text: string; cta: string; href: string; children?: ReactNode }) {
+  return (
+    <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:-mt-24">
+      <div className="flex flex-col gap-6 rounded-2xl bg-white px-6 py-7 shadow-[0_40px_80px_-40px_rgb(15_39_71/0.55)] ring-1 ring-navy/10 sm:px-9 sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div>
+          <p className="font-display text-[27px] leading-[1.15] text-navy [word-break:auto-phrase] sm:text-[34px] lg:text-[40px]">{title}</p>
+          <p className="mt-3 max-w-[48rem] text-[16px] leading-relaxed text-ink/80 [word-break:auto-phrase] sm:text-[17px]">{text}</p>
+        </div>
+        <a
+          href={href}
+          className="group inline-flex shrink-0 items-center justify-between gap-4 self-start rounded-lg bg-orange px-6 py-4 text-[16.5px] font-semibold text-white shadow-[0_14px_32px_-14px_rgb(200_70_27/0.85)] transition hover:bg-orange-deep lg:self-center"
+        >
+          {cta}
+          <ArrowIcon className="size-4 transition group-hover:translate-x-0.5" />
+        </a>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/**
  * Key figures under the hero (masouken.com): three numbers in a white card that overlaps the photo, each with a
  * numbered note underneath, so no figure stands without its condition.
  */

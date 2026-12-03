@@ -8,7 +8,7 @@ import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
 import { FloatCta } from "@/components/FloatCta";
 import { Film } from "@/components/Film";
-import { KeyFigures, ToolStrip } from "@/components/HomeUI";
+import { ProblemCard, ToolStrip } from "@/components/HomeUI";
 import { UI_EN } from "@/content/home-ui";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
 
@@ -97,11 +97,11 @@ export function EnglishHome({ t }: { t: Dict }) {
               </div>
             </div>
           </div>
-          <KeyFigures items={UI_EN.figures.items.map((f) => ({ ...f, note: f.unit === "days" ? "*" : "" }))} notes={[`* ${H.note}`]}>
+          <ProblemCard title={H.problem.title} text={H.problem.text} cta={H.problem.cta} href="/request">
             <ToolStrip tools={H.tools} label="Start here" />
             {/* The mission (Samuel, 30 Nov 2026), word for word. */}
             <p className="mt-4 px-1 text-[15px] font-bold leading-relaxed text-orange-deep sm:text-[15.5px]">{t.hero.mission}</p>
-          </KeyFigures>
+          </ProblemCard>
         </section>
 
         <section aria-labelledby="bottleneck-title" className="relative mt-16 overflow-hidden bg-navy-deep text-white lg:mt-24">
