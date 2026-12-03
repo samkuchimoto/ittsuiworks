@@ -8,7 +8,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
 import { FloatCta } from "@/components/FloatCta";
-import { KeyFigures } from "@/components/HomeUI";
+import { ProblemCard } from "@/components/HomeUI";
 import { UI_JA } from "@/content/home-ui";
 import { PhaseNotice } from "@/components/jp/JpNotice";
 import { jpAiOn } from "@/lib/jp/flags";
@@ -42,8 +42,6 @@ export function JapanHome({ base }: { base: Dict }) {
   };
   const H = UI_JA.hero;
   const S = UI_JA.home;
-  // One note under the figures: the 10 days and the free side already read in full above them.
-  const figures = UI_JA.figures.items.map((f) => ({ ...f, note: f.unit === "%" ? "※" : "" }));
   const companyRows = JP.company.rows.filter(([k]) => (S.companyKeys as readonly string[]).includes(k));
 
   return (
@@ -91,10 +89,10 @@ export function JapanHome({ base }: { base: Dict }) {
               </div>
             </div>
           </div>
-          <KeyFigures items={figures} notes={[S.note]}>
+          <ProblemCard title={S.problem.title} text={S.problem.text} cta={H.cta} href={at("/consult")}>
             {/* The mission (Samuel, 30 Nov 2026), word for word. */}
             <p className="mt-3 px-1 text-[14.5px] font-bold leading-relaxed text-orange-deep">{JP.hero.mission}</p>
-          </KeyFigures>
+          </ProblemCard>
           <PhaseNotice row short={S.notice} className="mt-10" />
         </section>
 
@@ -171,7 +169,8 @@ export function JapanHome({ base }: { base: Dict }) {
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Label>{JP.fees.label}</Label>
             <Title id="fees-title">{JP.fees.title}</Title>
-            <p className="font-display mt-5 text-[20px] leading-relaxed text-navy sm:text-[24px]">{S.fee}</p>
+            <p className="font-display mt-5 text-[20px] leading-relaxed text-navy sm:text-[24px]">{S.fee}※</p>
+            <p className="mt-3 text-[13.5px] leading-relaxed text-mute">{S.note}</p>
           </div>
         </section>
 

@@ -137,6 +137,11 @@ export const UI_JA = {
     contract: "見積・契約・お支払いは、協力会社と直接です。",
     fee: `発注企業は0円。協力会社は、ご紹介先から入金があったときだけ、入金額の${JP_FEES.rate}%。`,
     faq: "よくあるご質問・会社概要",
+    // Samuel, 3 Dec 2026: the problem in place of the three figures.
+    problem: {
+      title: "フィジカルAIも、つくるのは人の手です。",
+      text: "データセンター、冷却、電力、ロボット。工事を進めるのは、電気・空調・制御の技術者です。その人手をそろえることが、私たちの取り組む課題です。",
+    },
     companyKeys: ["運営会社", "代表者", "所在地", "日本国内の拠点", "お問い合わせ"],
   },
 } as const;
@@ -195,6 +200,12 @@ export const UI_EN = {
     deal: "See the full deal",
     faq: "Questions and company",
     join: "Apply as a technician or trade partner",
+    // Samuel, 3 Dec 2026: the problem in place of the three price figures, which "don't close the deal".
+    problem: {
+      title: "Physical AI is built by hands.",
+      text: "Data centers, cooling, power and robots need electricians, HVAC and controls technicians to get the work done. Getting those people on site is the problem we solve.",
+      cta: "Tell us the work",
+    },
   },
   float: {
     title: "Need technicians?",
