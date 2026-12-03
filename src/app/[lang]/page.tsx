@@ -22,13 +22,14 @@ import { alternates } from "@/lib/seo";
 import { BRAND, EMAIL, SITE_URL, isLocale, pathFor } from "@/lib/site";
 import { JP } from "@/content/jp-platform";
 import { JapanHome } from "@/components/jp/JapanHome";
+import { EnglishHome } from "@/components/EnglishHome";
 import { jpSiteOn } from "@/lib/jp/flags";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   // Japan platform (28 Nov 2026): the Japanese home page becomes the B2B platform while the Japanese site is on (JP_SITE).
-  if (lang === "ja" && jpSiteOn()) return { title: JP.meta.title, description: JP.meta.description, alternates: alternates(lang, "/"), openGraph: { title: JP.meta.title, description: JP.meta.description, locale: "ja_JP", images: [{ url: "/media/og.jpg", width: 1200, height: 630 }] }, manifest: "/business.webmanifest" };
+  if (lang === "ja" && jpSiteOn()) return { title: JP.meta.title, description: JP.meta.description, alternates: alternates(lang, "/"), openGraph: { title: JP.meta.title, description: JP.meta.description, locale: "ja_JP", images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: getDictionary("ja").hero.images[0].alt }] }, manifest: "/business.webmanifest" };
   return { alternates: alternates(lang, "/") };
 }
 
@@ -39,11 +40,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   if (lang === "ja" && jpSiteOn()) return <JapanHome base={t} />;
+  // The English home page in a seventh of the words (Samuel, 1 Dec 2026); the long page below is the Japanese fallback.
+  if (lang === "en") return <EnglishHome t={t} />;
   const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
   // The reference review (30 Nov 2026, masouken.com/en + toyota.com): key figures, task shortcuts, the fee table and the
   // consult button that stays on screen, on the English home page. The Japanese fallback keeps the quick selector.
-  const en = lang === "en";
+  // Only the Japanese fallback reaches this point (the English home returns above); kept general on purpose.
+  const en = (lang as string) === "en";
   // Japanese visitors see job alerts once the MHLW notification is filed (JAPAN_SEEKER_DATA).
   const alertsHere = lang !== "ja" || collectsSeekers("JP");
   const alertCountries = countryOptions(lang).filter(([code]) => collectsSeekers(code));
@@ -91,7 +95,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
             <div className={`relative mx-auto max-w-[1280px] px-4 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pt-14 ${en ? "pb-10 lg:pb-32 lg:short:pb-28 lg:short:pt-6" : "pb-14 lg:pb-16"}`}>
               <div className="max-w-[800px]">
-                <p className={`font-display text-[20px] text-navy sm:text-[24px] lg:text-[27px] ${lang === "en" ? "italic" : ""}`}>{t.hero.kicker}</p>
+                <p className={`font-display text-[20px] text-navy sm:text-[24px] lg:text-[27px] ${en ? "italic" : ""}`}>{t.hero.kicker}</p>
                 <h1 id="hero-title" className="font-display mt-3 text-[34px] leading-[1.08] tracking-[-0.015em] text-navy sm:text-[48px] lg:text-[56px] lg:short:mt-2 lg:short:text-[48px]">
                   {t.hero.title.map((line) => (
                     <span key={line} className="block">
@@ -316,7 +320,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <Title id="sectors-title">{t.sectors.title}</Title>
               </div>
               <p className="max-w-[34rem] text-[17.5px] leading-relaxed text-mute lg:justify-self-end">{t.sectors.intro}</p>
-              {lang === "en" && (
+              {en && (
                 <a href="/technicians" className="inline-flex items-center gap-2 text-[16px] font-semibold text-navy underline underline-offset-4 lg:col-span-2">
                   See technician profiles <ArrowIcon className="size-4" />
                 </a>

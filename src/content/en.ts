@@ -27,7 +27,7 @@ export const en = {
     positioning: "The human response to physical AI: technicians and trade partners for data centers, robots and critical infrastructure.",
     links: [
       { label: "How it works", href: "#how" },
-      { label: "Company overview", href: "#company" },
+      { label: "Company overview", href: "/faq#company" },
     ],
     cta: "Request Technicians",
     ctaHref: "/request",
@@ -44,7 +44,7 @@ export const en = {
     { label: "Submit a project", href: "/post-project" },
     { label: "Join as a technician", href: "/join" },
     { label: "Jobs", href: "/jobs" },
-    { label: "FAQ", href: "#faq" },
+    { label: "FAQ", href: "/faq" },
   ],
   hero: {
     kicker: "The AI age is built by hand.",
@@ -61,8 +61,9 @@ export const en = {
     talent: "Find Technical Talent",
     joinLink: "Apply Now as a Technician or Trade Partner",
     images: [
-      { name: "hero-us-1", alt: "An HVAC technician checks rooftop cooling equipment above a city skyline" },
-      { name: "hero-us-2", alt: "Three HVAC technicians work on a rooftop chiller above the city" },
+      // Samuel's own photos, Tokyo, 3 Dec 2026 (no people, no company signs, no location data).
+      { name: "hero-tokyo-1", alt: "A house under construction in Tokyo, wrapped in scaffolding and mesh sheets" },
+      { name: "hero-tokyo-2", alt: "Two building sites side by side in Tokyo, under scaffolding and mesh sheets" },
     ],
     language: "Language",
   },

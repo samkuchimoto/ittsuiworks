@@ -50,8 +50,9 @@ export const ja: Dict = {
     talent: "技術人材を探す",
     joinLink: "今すぐ技術者・協力会社として登録する",
     images: [
-      { name: "hero-jp-1", alt: "東京駅を望む屋上で、空調設備を点検する技術者" },
-      { name: "hero-jp-2", alt: "都市を見渡す屋上で、配管を点検する技術者" },
+      // Samuel's own photos, Tokyo, 3 Dec 2026 (no people, no company signs, no location data).
+      { name: "hero-tokyo-1", alt: "東京都内の住宅の工事現場。足場とメッシュシートに覆われた建物" },
+      { name: "hero-tokyo-2", alt: "東京都内で並んで進む2つの工事現場。足場とメッシュシート" },
     ],
     language: "言語",
   },
