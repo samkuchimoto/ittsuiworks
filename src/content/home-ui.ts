@@ -122,6 +122,23 @@ export const UI_JA = {
     label: "ご相談の窓口",
   },
   notice: { more: "詳しく見る" },
+  /**
+   * The home page in a fifth of the words (Samuel, 1 Dec 2026: "reduce the text ... by 5 in japanese"). What a buyer
+   * needs in ten seconds stays; the FAQ, the full company table and the fee details moved to /ja/faq and /ja/process,
+   * one click away. The printed 資料 (/ja/document) keeps the longer texts above.
+   */
+  home: {
+    lead: `許可と保険を確認した協力会社を、ご相談内容の確認から${JP_FEES.introDays}営業日以内にご紹介します。`,
+    note: `※ ご紹介から${JP_FEES.months}か月以内のご契約の入金額（税抜）が対象です。`,
+    notice: "ご相談とご登録を受け付けています。担当者が3営業日以内を目安にご連絡します。オンラインでの見積・請求は準備中です。",
+    problemTitle: "人手不足は、御社だけの課題ではありません。",
+    sources: ["出典：JILPT（2025年度）", "出典：帝国データバンク（2025年）", "出典：帝国データバンク（2025年10月）"],
+    steps: ["必要な作業と都道府県をお送りください。", "条件に合う協力会社を、全国から選びます。", "担当者が許可・保険を確認してご紹介します。"],
+    contract: "見積・契約・お支払いは、協力会社と直接です。",
+    fee: `発注企業は0円。協力会社は、ご紹介先から入金があったときだけ、入金額の${JP_FEES.rate}%。`,
+    faq: "よくあるご質問・会社概要",
+    companyKeys: ["運営会社", "代表者", "所在地", "日本国内の拠点", "お問い合わせ"],
+  },
 } as const;
 
 export const UI_EN = {
@@ -153,6 +170,31 @@ export const UI_EN = {
       { label: "Fee on results", cells: ["25% of first-year base pay, when the hire starts", "None: you contract and pay the trade partner directly", "8% to 12% of paid project milestones"], result: true },
     ],
     note: "Technicians: no fee to join or apply. Every fee is agreed in writing before the first introduction.",
+  },
+  /**
+   * The home page in a seventh of the words (Samuel, 1 Dec 2026: "reduce the text by 7 in the english"). The title and
+   * the mission are his and stay word for word; the FAQ and the company table moved to /faq, the fees to /deal.
+   */
+  home: {
+    lead: "We find, check and connect the technicians and licensed contractors for the work that remains human.",
+    note: "US hires only, under a written recruiting agreement. Replacement if the hire leaves within 90 days, when the invoice was paid within 15 days (not for layoffs or a changed role).",
+    tools: [
+      { icon: "hire", label: "Request Technicians", sub: "Direct hires, US", href: "/request" },
+      { icon: "project", label: "Submit a Project", sub: "Licensed trade partners", href: "/post-project" },
+      { icon: "deal", label: "See the Deal", sub: "Fees and terms", href: "/deal" },
+      { icon: "human", label: "What Remains Human", sub: "Tasks by trade", href: "/human" },
+    ],
+    stepsLabel: "How it works",
+    stepsTitle: "Three steps.",
+    steps: [
+      { title: "Send a role or a project", text: "No charge." },
+      { title: "We find and check", text: "Technicians, or licensed and insured partners." },
+      { title: "You meet and decide", text: "Pay only on results." },
+    ],
+    projects: "Projects: you contract and pay the trade partner directly.",
+    deal: "See the full deal",
+    faq: "Questions and company",
+    join: "Apply as a technician or trade partner",
   },
   float: {
     title: "Need technicians?",

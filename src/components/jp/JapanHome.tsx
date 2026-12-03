@@ -3,25 +3,25 @@ import type { Dict } from "@/content";
 import { JP, withJapanPlatform } from "@/content/jp-platform";
 import { Footer } from "@/components/Footer";
 import { NavBar, TopBar } from "@/components/Header";
-import { ArrowIcon, PlusIcon } from "@/components/Icons";
+import { ArrowIcon } from "@/components/Icons";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
 import { FloatCta } from "@/components/FloatCta";
-import { FactsRow, FeeFlow, KeyFigures } from "@/components/HomeUI";
+import { KeyFigures } from "@/components/HomeUI";
 import { UI_JA } from "@/content/home-ui";
 import { PhaseNotice } from "@/components/jp/JpNotice";
-import { jpAiOn, jpMatchingOn } from "@/lib/jp/flags";
+import { jpAiOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
 
 const delay = (i: number) => ({ "--delay": `${i * 90}ms` }) as CSSProperties;
 
 /**
- * The Japanese home page: one problem, one solution, easy to use (Samuel, 30 Nov 2026). The problem: companies cannot
- * find workers (Japan's labour shortage). The solution: a contractor company whose licences and insurance we checked,
- * introduced within 10 business days, free for the client. Then the key figures, three steps, the fee, the FAQ and the
- * company. Everything else lives on its own page (/ja/process, /ja/disclosures, /ja/partner-program, /ja/human).
+ * The Japanese home page: one problem, one solution, easy to use (Samuel, 30 Nov 2026), in a fifth of the words
+ * (1 Dec 2026). The problem: companies cannot find workers. The solution: a contractor company whose licences and
+ * insurance we checked, introduced within 10 business days, free for the client. Then three steps, the fee in one line
+ * and the company in five rows. The FAQ and the full company table live on /ja/faq, the deal terms on /ja/process.
  */
 export function JapanHome({ base }: { base: Dict }) {
   const t = withJapanPlatform(base);
@@ -40,16 +40,15 @@ export function JapanHome({ base }: { base: Dict }) {
     knowsLanguage: ["ja", "en"],
     parentOrganization: { "@type": "Organization", name: "Kuchimoto LLC", address: { "@type": "PostalAddress", streetAddress: "30 N Gould St, Ste R", addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" } },
   };
-  // While introductions are made by a person, some answers differ, and two questions are added (jp-platform.ts).
-  const matching = jpMatchingOn();
-  const faqItems = [...JP.faq.items.map((i) => (!matching && JP.faqNow[i.q] ? { ...i, a: JP.faqNow[i.q] } : i)), ...JP.faqMore];
-  const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
   const H = UI_JA.hero;
+  const S = UI_JA.home;
+  // One note under the figures: the 10 days and the free side already read in full above them.
+  const figures = UI_JA.figures.items.map((f) => ({ ...f, note: f.unit === "%" ? "※" : "" }));
+  const companyRows = JP.company.rows.filter(([k]) => (S.companyKeys as readonly string[]).includes(k));
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <TopBar lang="ja" t={t.header} />
       <NavBar lang="ja" items={t.nav} />
       <main id="top">
@@ -73,7 +72,7 @@ export function JapanHome({ base }: { base: Dict }) {
                     </span>
                   ))}
                 </h1>
-                <p className="mt-5 max-w-[580px] text-[16px] leading-[1.85] text-ink/85 lg:text-[17.5px] lg:short:mt-3 lg:short:leading-[1.7]">{H.lead}</p>
+                <p className="mt-5 max-w-[580px] text-[16px] leading-[1.85] text-ink/85 lg:text-[17.5px] lg:short:mt-3 lg:short:leading-[1.7]">{S.lead}</p>
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:short:mt-5">
                   <a
                     href={at("/consult")}
@@ -92,78 +91,68 @@ export function JapanHome({ base }: { base: Dict }) {
               </div>
             </div>
           </div>
-          <KeyFigures items={UI_JA.figures.items} notes={UI_JA.figures.notes}>
-            <FactsRow facts={JP.facts} />
-            {/* The purpose and the mission (Samuel, 30 Nov 2026), and his question, one quiet line. */}
-            <p className="mt-4 px-1 text-[14.5px] leading-relaxed">
-              <span className="font-semibold text-navy">{JP.hero.purpose}</span> <span className="font-bold text-orange-deep">{JP.hero.mission}</span>{" "}
-              <a href={at("/human")} className="font-semibold text-navy underline underline-offset-4 hover:text-orange">
-                {JP.human.cta} →
-              </a>
-            </p>
+          <KeyFigures items={figures} notes={[S.note]}>
+            {/* The mission (Samuel, 30 Nov 2026), word for word. */}
+            <p className="mt-3 px-1 text-[14.5px] font-bold leading-relaxed text-orange-deep">{JP.hero.mission}</p>
           </KeyFigures>
-          <PhaseNotice row className="mt-10" />
+          <PhaseNotice row short={S.notice} className="mt-10" />
         </section>
 
-        {/* The problem, from published data. */}
+        {/* The problem, from published data: three numbers and their sources. */}
         <section id="problem" aria-labelledby="problem-title" className="scroll-mt-16 pt-16 lg:pt-24">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <Label>{UI_JA.problem.label}</Label>
-            <Title id="problem-title">{UI_JA.problem.title}</Title>
-            <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            <Title id="problem-title">{S.problemTitle}</Title>
+            <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {UI_JA.problem.items.map((p, i) => (
-                <li key={p.label} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
+                <li key={p.label} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
                   <p className="text-[15px] font-bold text-navy">{p.label}</p>
-                  <p className="font-display mt-3 flex items-baseline gap-1 text-navy">
-                    <span className="text-[56px] leading-none">{p.value}</span>
+                  <p className="font-display mt-2 flex items-baseline gap-1 text-navy">
+                    <span className="text-[52px] leading-none">{p.value}</span>
                     <span className="text-[22px]">{p.unit}</span>
                   </p>
-                  <p className="mt-4 text-[15px] leading-relaxed text-ink/85">{p.text}</p>
-                  <p className="mt-auto pt-4 text-[12.5px] leading-relaxed text-mute">
+                  <p className="mt-auto pt-3 text-[12.5px] leading-relaxed text-mute">
                     {p.href ? (
                       <a href={p.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-navy">
-                        {p.source}
+                        {S.sources[i]}
                       </a>
                     ) : (
-                      p.source
+                      S.sources[i]
                     )}
                   </p>
                 </li>
               ))}
             </ul>
-            <p className="font-display mt-10 text-[22px] leading-relaxed text-navy sm:text-[26px]">{UI_JA.problem.answer}</p>
           </div>
         </section>
 
-        {/* Three steps, then the one action again. */}
+        {/* Three steps, the three reasons to trust a new company, then the one action again. */}
         <section id="steps" aria-labelledby="steps-title" className="scroll-mt-16 py-16 lg:py-24">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Label>{UI_JA.steps.label}</Label>
             <Title id="steps-title">{UI_JA.steps.title}</Title>
-            <ol className="mt-10 grid gap-5 md:grid-cols-3">
+            <ol className="mt-8 grid gap-5 md:grid-cols-3">
               {UI_JA.steps.items.map((s, i) => (
-                <li key={s.title} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-7 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
+                <li key={s.title} data-reveal style={delay(i)} className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(15_39_71/0.5)] ring-1 ring-navy/10">
                   <p className="flex items-center gap-3">
                     <span className="font-display grid size-10 place-items-center rounded-full bg-navy text-[18px] text-white">{i + 1}</span>
                     <span className="font-display text-[24px] text-navy">{s.title}</span>
                     <span className="ml-auto rounded-full bg-sky px-3 py-1 text-[13px] font-bold text-orange">{s.tag}</span>
                   </p>
-                  <p className="mt-4 text-[15.5px] leading-relaxed text-ink/85">{s.text}</p>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-ink/85">{S.steps[i]}</p>
                 </li>
               ))}
             </ol>
-            <ul className="mt-6 space-y-2 text-[15px] leading-relaxed text-ink/85">
+            <ul className="mt-5 space-y-2 text-[15px] leading-relaxed text-ink/85">
               {jpAiOn() && <li className="font-semibold text-navy">{UI_JA.steps.ai}</li>}
-              <li>{UI_JA.steps.contract}</li>
+              <li>{S.contract}</li>
             </ul>
             {/* Trust without a track record or an office in Japan: three rules the site keeps. */}
-            <div className="mt-10 rounded-2xl bg-sky p-6 ring-1 ring-navy/10 sm:p-8">
-              <p className="font-display text-[22px] leading-snug text-navy sm:text-[24px]">{UI_JA.trust.title}</p>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 rounded-2xl bg-sky p-6 ring-1 ring-navy/10 sm:p-8">
+              <p className="font-display text-[20px] leading-snug text-navy sm:text-[22px]">{UI_JA.trust.title}</p>
+              <ul className="mt-4 grid gap-3 md:grid-cols-3">
                 {UI_JA.trust.items.map((x) => (
-                  <li key={x.title} className="rounded-xl bg-white p-5 ring-1 ring-navy/10">
-                    <p className="text-[16px] font-bold text-navy">{x.title}</p>
-                    <p className="mt-2 text-[14.5px] leading-relaxed text-ink/85">{x.text}</p>
+                  <li key={x.title} className="rounded-xl bg-white px-5 py-4 text-[16px] font-bold text-navy ring-1 ring-navy/10">
+                    {x.title}
                   </li>
                 ))}
               </ul>
@@ -177,88 +166,43 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
 
-        {/* The fee: free for the client; for the contractor, only once it is paid. */}
-        <section id="fees" aria-labelledby="fees-title" className="scroll-mt-16 bg-mist py-16 lg:py-24">
+        {/* The fee in one line; the full terms on /ja/process. */}
+        <section id="fees" aria-labelledby="fees-title" className="scroll-mt-16 bg-mist py-14 lg:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Label>{JP.fees.label}</Label>
             <Title id="fees-title">{JP.fees.title}</Title>
-            <div className="mt-10">
-              <FeeFlow {...UI_JA.feeFlow} />
-            </div>
+            <p className="font-display mt-5 text-[20px] leading-relaxed text-navy sm:text-[24px]">{S.fee}</p>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 py-20 lg:py-28">
-          <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <Label>{JP.faq.label}</Label>
-              <Title id="faq-title">{JP.faq.title}</Title>
-            </div>
-            <div className="divide-y divide-line border-y border-line">
-              {faqItems.map((item) => (
-                <details key={item.q} className="group">
-                  <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-[16.5px] font-semibold text-navy">
-                    <span className="flex gap-4">
-                      <span aria-hidden="true" className="font-display text-[20px] leading-none text-orange">
-                        Q
-                      </span>
-                      {item.q}
-                    </span>
-                    <span className="faq-plus grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-line transition group-hover:ring-navy">
-                      <PlusIcon />
-                    </span>
-                  </summary>
-                  <p className="flex gap-4 pb-7 pr-12 text-[15.5px] leading-relaxed text-ink/80">
-                    <span aria-hidden="true" className="font-display text-[20px] leading-none text-navy">
-                      A
-                    </span>
-                    {item.a}
-                  </p>
-                </details>
+        {/* The company in five rows; the full table and the FAQ on /ja/faq. */}
+        <section id="company" aria-labelledby="company-title" className="scroll-mt-16 py-16 lg:py-20">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Label>{JP.company.label}</Label>
+            <Title id="company-title">{JP.company.title}</Title>
+            <dl className="mt-8 max-w-[880px] overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+              {companyRows.map(([key, value]) => (
+                <div key={key} className="grid border-b border-line last:border-b-0 sm:grid-cols-[200px_1fr]">
+                  <dt className="bg-sky px-6 pb-1 pt-4 text-[14.5px] font-bold text-navy sm:py-4">{key}</dt>
+                  <dd className="px-6 pb-4 pt-1 text-[15px] leading-relaxed sm:py-4">
+                    {value === EMAIL ? (
+                      <a href={`mailto:${EMAIL}`} className="font-semibold text-navy underline underline-offset-4">
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Company */}
-        <section id="company" aria-labelledby="company-title" className="bg-mist py-20 lg:py-24">
-          <div className="mx-auto grid max-w-[1280px] gap-12 px-4 sm:px-8 lg:grid-cols-[2fr_1fr] lg:gap-14">
-            <div>
-              <Label>{JP.company.label}</Label>
-              <Title id="company-title">{JP.company.title}</Title>
-              <dl className="mt-10 overflow-hidden rounded-2xl bg-white ring-1 ring-line">
-                {JP.company.rows.map(([key, value]) => (
-                  <div key={key} className="grid border-b border-line last:border-b-0 sm:grid-cols-[200px_1fr]">
-                    <dt className="bg-sky px-6 pb-1 pt-4 text-[14.5px] font-bold text-navy sm:py-5">{key}</dt>
-                    <dd className="px-6 pb-4 pt-1 text-[15px] leading-relaxed sm:py-5">
-                      {value === EMAIL ? (
-                        <a href={`mailto:${EMAIL}`} className="font-semibold text-navy underline underline-offset-4">
-                          {value}
-                        </a>
-                      ) : (
-                        value
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <a href={at("/disclosures")} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4">
+            </dl>
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+              <a href={at("/faq")} className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
+                {S.faq} <ArrowIcon className="size-4" />
+              </a>
+              <a href={at("/disclosures")} className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
                 {JP.company.disclosures} <ArrowIcon className="size-4" />
               </a>
-            </div>
-            <div id="contact" className="scroll-mt-24 lg:pt-[92px]">
-              <div className="rounded-2xl bg-navy p-8 text-white">
-                <Label light>{JP.contact.label}</Label>
-                <p className="font-display mt-4 text-[26px] leading-tight">{JP.contact.title}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/80">
-                  {JP.contact.text.split(EMAIL)[0]}
-                  <a href={`mailto:${EMAIL}`} className="break-all font-semibold text-amber underline underline-offset-4">
-                    {EMAIL}
-                  </a>
-                  {JP.contact.text.split(EMAIL)[1] ?? ""}
-                </p>
-              </div>
             </div>
           </div>
         </section>

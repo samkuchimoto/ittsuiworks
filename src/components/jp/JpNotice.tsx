@@ -23,7 +23,7 @@ const NOTICES = {
  * What is open today and what waits for the legal review (29 Nov 2026), while JP_MATCHING is off: shown on the home
  * page, the consult and business pages and every dashboard, so no one expects an offer, quote or invoice yet.
  */
-export function PhaseNotice({ className = "", link = true, row = false }: { className?: string; link?: boolean; row?: boolean }) {
+export function PhaseNotice({ className = "", link = true, row = false, short }: { className?: string; link?: boolean; row?: boolean; short?: string }) {
   if (jpMatchingOn()) return null;
   // On the home page: one quiet row, label on the left and the link on the right (toyota.jp, 重要なお知らせ; 30 Nov 2026).
   if (row)
@@ -31,16 +31,21 @@ export function PhaseNotice({ className = "", link = true, row = false }: { clas
       <div role="note" className={`bg-mist ${className}`}>
         <div className="mx-auto grid max-w-[1280px] gap-x-10 gap-y-2 px-4 py-6 text-[14.5px] leading-relaxed sm:px-8 lg:grid-cols-[170px_1fr_auto] lg:items-start">
           <p className="font-bold text-navy">{JP.phase.label}</p>
-          <div className="text-ink/85">
-            <p>
-              <b className="text-navy">受付中：</b>
-              {JP.phase.now}
-            </p>
-            <p className="mt-1">
-              <b className="text-navy">準備中：</b>
-              {JP.phase.later}
-            </p>
-          </div>
+          {/* The home page shows one line (1 Dec 2026); the full notice stays on /ja/process and the forms. */}
+          {short ? (
+            <p className="text-ink/85">{short}</p>
+          ) : (
+            <div className="text-ink/85">
+              <p>
+                <b className="text-navy">受付中：</b>
+                {JP.phase.now}
+              </p>
+              <p className="mt-1">
+                <b className="text-navy">準備中：</b>
+                {JP.phase.later}
+              </p>
+            </div>
+          )}
           {link && (
             <a href="/ja/process" className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-navy hover:underline">
               {JP.phase.link}

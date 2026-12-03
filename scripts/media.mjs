@@ -23,6 +23,9 @@ const PHOTOS = {
   "crew-jp": ["Tokyo Engineering Team Portrait.png", [1100, 720]],
 };
 
+// hero-tokyo-1, hero-tokyo-2 and og.jpg (the link preview) are Samuel's photos of a Tokyo building site (3 Dec 2026, files
+// 1000095513 and 1000095516): a 16:9 band cut from 25% of the height, metadata (GPS included) removed. They are
+// not in this list; rerunning it leaves them as they are.
 await mkdir(out, { recursive: true });
 for (const [name, [file, widths]] of Object.entries(PHOTOS)) {
   for (const width of widths) {
@@ -32,6 +35,3 @@ for (const [name, [file, widths]] of Object.entries(PHOTOS)) {
   }
 }
 
-// Link preview: the US hero, cropped to 1200 x 630.
-await sharp(path.join(source, PHOTOS["hero-us-1"][0])).resize(1200, 630, { fit: "cover", position: "right" }).jpeg({ quality: 82 }).toFile(path.join(out, "og.jpg"));
-console.log("og.jpg done");
