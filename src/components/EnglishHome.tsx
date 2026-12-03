@@ -7,6 +7,7 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Photo } from "@/components/Photo";
 import { Cta, Label, Title } from "@/components/Typo";
 import { FloatCta } from "@/components/FloatCta";
+import { Film } from "@/components/Film";
 import { KeyFigures, ToolStrip } from "@/components/HomeUI";
 import { UI_EN } from "@/content/home-ui";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
@@ -18,6 +19,8 @@ const delay = (i: number) => ({ "--delay": `${i * 90}ms` }) as CSSProperties;
  * What a buyer needs in ten seconds: the promise, two buttons, three figures with their condition, four shortcuts,
  * three steps and the fee in one line. The fees and terms live on /deal, the FAQ and the company on /faq, the trades
  * on /technicians, the jobs on /jobs.
+ * Samuel, 3 Dec 2026: "text yes, images and videos keep for now". The two films and the four photos stay, each with
+ * its title only.
  */
 export function EnglishHome({ t }: { t: Dict }) {
   const [heroA, heroB] = t.hero.images;
@@ -101,6 +104,50 @@ export function EnglishHome({ t }: { t: Dict }) {
           </KeyFigures>
         </section>
 
+        <section aria-labelledby="bottleneck-title" className="relative mt-16 overflow-hidden bg-navy-deep text-white lg:mt-24">
+          <div className="relative h-[64svh] max-h-[760px] min-h-[420px]">
+            <Film name="film-thermal" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,27,51,0.25)_0%,rgba(10,27,51,0.1)_40%,rgba(10,27,51,0.85)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0">
+              <div className="mx-auto max-w-[1280px] px-4 pb-12 sm:px-8 lg:pb-16">
+                <Label light>{t.bottleneck.label}</Label>
+                <Title id="bottleneck-title" light className="lg:text-[58px]">
+                  {t.bottleneck.title}
+                </Title>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="talent" aria-labelledby="sectors-title" className="scroll-mt-16 bg-mist py-16 lg:py-24">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Label>{t.sectors.label}</Label>
+            <Title id="sectors-title">{t.sectors.title}</Title>
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {t.sectors.items.map((sector, i) => (
+                <article key={sector.id} id={sector.id} data-reveal style={delay(i)} className="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-42px_rgb(15_39_71/0.55)] ring-1 ring-navy/8">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <Photo name={sector.image.name} alt={sector.image.alt} sizes="(min-width: 1024px) 30vw, 100vw" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 lg:p-7">
+                    <h3 className="font-display text-[26px] leading-tight text-navy">{sector.title}</h3>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
+                      <a href={`/request?trade=${sector.id}`} className="inline-flex items-center gap-2 rounded-md bg-orange px-4 py-2.5 text-[14.5px] font-semibold text-white transition hover:bg-orange-deep">
+                        {t.sectors.request}
+                        <ArrowIcon className="size-4" />
+                      </a>
+                      <a href={`/jobs?trade=${sector.id}`} className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy/80 underline-offset-4 hover:underline">
+                        {t.sectors.jobs}
+                        <ArrowIcon className="size-4" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="how" aria-labelledby="how-title" className="scroll-mt-16 py-16 lg:py-24">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Label>{H.stepsLabel}</Label>
@@ -126,6 +173,42 @@ export function EnglishHome({ t }: { t: Dict }) {
                 {H.faq} <ArrowIcon className="size-4" />
               </a>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="film-title" className="relative bg-navy-deep text-white">
+          <div className="relative h-[72svh] max-h-[800px] min-h-[460px] overflow-hidden">
+            <Film name="film-story" alt={t.film.alt} play={t.film.play} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,27,51,0.15)_0%,rgba(10,27,51,0)_35%,rgba(10,27,51,0.88)_100%)]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0">
+              <div className="mx-auto max-w-[1280px] px-4 pb-12 sm:px-8 lg:pb-16">
+                <h2 id="film-title" className="font-display max-w-[20ch] text-[34px] leading-[1.06] sm:text-[48px] lg:text-[60px]">
+                  {t.film.title}
+                </h2>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technicians" aria-labelledby="tech-title" className="scroll-mt-16 bg-navy py-16 text-white lg:py-24">
+          <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div>
+              <Label light>{t.technicians.label}</Label>
+              <Title id="tech-title" light>
+                {t.technicians.title}
+              </Title>
+              <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                <a href="/join" className="inline-flex items-center gap-2 text-[16px] font-semibold text-amber underline-offset-4 hover:underline">
+                  {t.technicians.join}
+                  <ArrowIcon className="size-4" />
+                </a>
+                <a href="/jobs" className="inline-flex items-center gap-2 text-[16px] font-semibold text-white underline-offset-4 hover:underline">
+                  {t.technicians.browse}
+                  <ArrowIcon className="size-4" />
+                </a>
+              </div>
+            </div>
+            <Photo name={t.technicians.image.name} alt={t.technicians.image.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[16/10] w-full rounded-xl object-cover" />
           </div>
         </section>
       </main>
