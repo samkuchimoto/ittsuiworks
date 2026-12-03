@@ -761,7 +761,7 @@ export const en = {
     tagline: "Technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work, in the US and Japan.",
     service: "Ittsui Works is a private personnel service and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
     operated: "Operated by Kuchimoto LLC, a Wyoming limited liability company.",
-    ai: "The photos and film on this site were made with AI. The people shown are not our staff, clients or candidates.",
+    ai: "The building-site photos were taken in Tokyo. The other photos and the films on this site were made with AI; the people shown are not our staff, clients or candidates.",
     privacy: "Privacy policy",
     terms: "Terms",
     rights: "© 2026 Ittsui Works",
