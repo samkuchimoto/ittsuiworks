@@ -61,9 +61,9 @@ export const en = {
     talent: "Find Technical Talent",
     joinLink: "Apply Now as a Technician or Trade Partner",
     images: [
-      // Samuel's own photos, Tokyo, 3 Dec 2026 (no people, no company signs, no location data).
+      // Samuel's own photos, Tokyo, 3 and 6 Dec 2026 (no people, no company signs, no location data).
+      { name: "hero-tokyo-3", alt: "A building under construction in Tokyo, wrapped in scaffolding and mesh, with a safety platform over the street" },
       { name: "hero-tokyo-1", alt: "A house under construction in Tokyo, wrapped in scaffolding and mesh sheets" },
-      { name: "hero-tokyo-2", alt: "Two building sites side by side in Tokyo, under scaffolding and mesh sheets" },
     ],
     language: "Language",
   },

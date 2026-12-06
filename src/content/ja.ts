@@ -50,9 +50,9 @@ export const ja: Dict = {
     talent: "技術人材を探す",
     joinLink: "今すぐ技術者・協力会社として登録する",
     images: [
-      // Samuel's own photos, Tokyo, 3 Dec 2026 (no people, no company signs, no location data).
+      // Samuel's own photos, Tokyo, 3 and 6 Dec 2026 (no people, no company signs, no location data).
+      { name: "hero-tokyo-3", alt: "東京都内の工事現場。足場とメッシュシートに覆われた建物と、道路側に張り出した防護棚" },
       { name: "hero-tokyo-1", alt: "東京都内の住宅の工事現場。足場とメッシュシートに覆われた建物" },
-      { name: "hero-tokyo-2", alt: "東京都内で並んで進む2つの工事現場。足場とメッシュシート" },
     ],
     language: "言語",
   },

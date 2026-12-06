@@ -23,9 +23,9 @@ const PHOTOS = {
   "crew-jp": ["Tokyo Engineering Team Portrait.png", [1100, 720]],
 };
 
-// hero-tokyo-1, hero-tokyo-2 and og.jpg (the link preview) are Samuel's photos of a Tokyo building site (3 Dec 2026, files
-// 1000095513 and 1000095516): a 16:9 band cut from 25% of the height, metadata (GPS included) removed. They are
-// not in this list; rerunning it leaves them as they are.
+// Samuel's own photos of Tokyo building sites, metadata (GPS included) removed, not in this list (a rerun leaves them):
+// hero-tokyo-3 and og.jpg (the link preview): file 1000095696, 6 Dec 2026, a 16:9 band cut from 20% of the height.
+// hero-tokyo-1 and hero-tokyo-2: files 1000095513 and 1000095516, 3 Dec 2026, a band cut from 25% of the height.
 await mkdir(out, { recursive: true });
 for (const [name, [file, widths]] of Object.entries(PHOTOS)) {
   for (const width of widths) {
