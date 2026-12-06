@@ -13,7 +13,7 @@ export async function GET() {
   return json({
     model: "ittsui-task-model",
     version: "0.1",
-    note: "Starting values are Ittsui Works' assumptions, not measurements; tested on simulated worlds only (https://ittsuiworks.com/tests).",
+    note: "Starting values are Ittsui Works' assumptions, not measurements; tested on simulated worlds and on 151 real projects (OR&S DSLIB), where a standard method, the calibrated index, beat it (https://ittsuiworks.com/tests).",
     trades: TRADES,
     tasks: TASKS,
     factors: FACTORS,
