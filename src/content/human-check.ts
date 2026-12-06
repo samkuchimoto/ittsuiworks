@@ -25,7 +25,7 @@ export const TRADES: Trade[] = [
       t("install", "Run conduit and pull cable", "配管・配線の施工", "human", "judgment", "Every ceiling and riser is different: it takes hands and judgment.", "天井裏も配線ルートも現場ごとに違い、手と判断が要ります。"),
       t("terminate", "Terminate, test and sign off circuits", "結線・試験・竣工検査", "human", "responsibility", "The licence and the signature belong to a person.", "資格と責任は人が持ちます。"),
       t("fault", "Find a fault on a live system", "稼働中の設備の故障探し", "human", "judgment", "An unknown fault on a live system needs a person who reads it and decides.", "稼働中の未知の故障は、状況を読み、決める人が要ります。"),
-      t("metering", "Read meters and watch loads", "計量・負荷の監視", "machine", "judgment", "Smart meters and building systems do it continuously.", "スマートメーターや中央監視が常時行います。"),
+      t("metering", "Read meters and watch loads", "計量・負荷の監視", "machine", "judgment", "Smart meters record use at least every hour; about 119 million in the US (EIA, 2022).", "スマートメーターが少なくとも1時間ごとに使用量を記録します（米国で約1.19億台、EIA 2022年）。"),
       t("thermal", "Thermal inspection of panels", "分電盤の熱画像点検", "assisted", "judgment", "Fixed cameras and inspection robots scan; a person judges and repairs.", "固定カメラや点検ロボットが撮影し、判断と修理は人が行います。"),
       t("commission", "Commission switchgear, UPS and generators", "受変電設備・UPS・発電機の試運転", "human", "responsibility", "A licensed person answers for energizing equipment.", "設備に電気を通す責任は、資格を持つ人が負います。"),
     ],
@@ -37,12 +37,12 @@ export const TRADES: Trade[] = [
     en: "HVAC and refrigeration technician",
     ja: "空調・冷凍設備の技術者",
     tasks: [
-      t("monitor", "Watch temperatures and alarms", "温度・警報の監視", "machine", "judgment", "Building automation watches every sensor, day and night.", "中央監視システムが全センサーを常時監視します。"),
-      t("optimize", "Tune setpoints for energy", "省エネのための設定調整", "machine", "judgment", "AI control systems now tune cooling plants.", "AI制御が冷却設備の運転を調整します。"),
+      t("monitor", "Watch temperatures and alarms", "温度・警報の監視", "machine", "judgment", "In buildings with automation, software watches the sensors day and night.", "中央監視のある建物では、ソフトがセンサーを昼夜監視します。"),
+      t("optimize", "Tune setpoints for energy", "省エネのための設定調整", "machine", "judgment", "AI control now tunes HVAC in over 14,000 buildings; most still rely on people.", "AI制御が1万4千棟以上で空調を調整しています。多くの建物では、まだ人が行います。"),
       t("diagnose", "Diagnose a failing compressor or chiller", "圧縮機・チラーの故障診断", "assisted", "judgment", "Analytics flag the fault; a technician confirms and decides.", "分析が異常を知らせ、確認と判断は技術者が行います。"),
       t("refrigerant", "Recover and charge refrigerant", "冷媒の回収・充塡", "human", "responsibility", "Certified people only: EPA 608 in the US; registered businesses under Japan's Fluorocarbons Act.", "米国ではEPA 608の資格者、日本ではフロン排出抑制法の登録業者が行います。"),
       t("install", "Install and rig new units", "機器の据付・搬入", "human", "judgment", "Each roof, plant room and crane lift is different.", "屋上も機械室も揚重も、現場ごとに違います。"),
-      t("liquid", "Service liquid cooling (CDUs, manifolds)", "液冷設備（CDU・マニホールド）の保守", "human", "repair", "New in AI data centers; few people can do it yet.", "AIデータセンターで広がる新しい仕事で、担い手はまだ少数です。"),
+      t("liquid", "Service liquid cooling (CDUs, manifolds)", "液冷設備（CDU・マニホールド）の保守", "human", "repair", "New with AI data centers: about one in five operators uses it (Uptime, 2024).", "AIデータセンターとともに広がる新しい設備で、利用する事業者は約5社に1社です（Uptime、2024年）。"),
       t("ducts", "Inspect and clean ducts", "ダクトの点検・清掃", "assisted", "repair", "Duct robots go inside; a person plans and checks.", "ダクトロボットが内部に入り、計画と確認は人が行います。"),
     ],
     nextUs: ["Liquid cooling: CDUs and direct-to-chip", "Building automation and controls", "EPA 608 Universal"],
@@ -53,8 +53,8 @@ export const TRADES: Trade[] = [
     en: "Data center critical facilities technician",
     ja: "データセンターのファシリティ技術者",
     tasks: [
-      t("dcim", "Monitor power, cooling and space", "電源・冷却・スペースの監視", "machine", "judgment", "DCIM software watches every rack and breaker.", "DCIMが全ラックとブレーカーを監視します。"),
-      t("cooling", "Optimize cooling", "冷却の最適化", "machine", "judgment", "AI control adjusts the cooling plant in real time.", "AI制御が冷却設備をリアルタイムで調整します。"),
+      t("dcim", "Monitor power, cooling and space", "電源・冷却・スペースの監視", "machine", "judgment", "DCIM software watches power, cooling and connected equipment around the clock.", "DCIMが電源・冷却・接続機器を常時監視します。"),
+      t("cooling", "Optimize cooling", "冷却の最適化", "assisted", "judgment", "AI controls cooling at some sites, under operators who can always take over.", "一部の施設ではAIが冷却を制御し、運用者が監督して、いつでも介入できます。"),
       t("swap", "Swap failed drives and parts", "故障したディスクや部品の交換", "assisted", "repair", "Some sites test robots for swaps; most still send a person.", "交換ロボットの試験も始まっていますが、多くの現場では人が行います。"),
       t("rack", "Rack, stack and cable new servers", "サーバーのラッキング・配線", "human", "repair", "Equipment and layouts vary too much for today's robots.", "機器も構成も多様で、人の手が要ります。"),
       t("emergency", "Respond to a power or cooling failure", "電源・冷却の障害対応", "human", "responsibility", "Under a method of procedure, a person decides and acts.", "手順書に基づき、判断して動くのは人です。"),
@@ -71,8 +71,8 @@ export const TRADES: Trade[] = [
     tasks: [
       t("predict", "Spot faults before they happen", "故障の予兆の検知", "assisted", "judgment", "Predictive maintenance software flags wear; a person decides.", "予知保全ソフトが摩耗を知らせ、判断は人が行います。"),
       t("mech", "Repair gearboxes, cables and grippers", "減速機・ケーブル・ハンドの修理", "human", "repair", "Hands-on repair inside the machine.", "機械の内部に手を入れる修理です。"),
-      t("teach", "Teach or program a new task", "新しい作業の教示・プログラミング", "human", "teaching", "AI shortens it; a person still shows the robot what good work is.", "AIで短くなっても、良い仕事を示すのは人です。"),
-      t("safety", "Assess and sign off safety", "安全の評価と確認", "human", "responsibility", "Standards such as ISO 10218 put it on people; in Japan, teaching robots requires special education under the Industrial Safety and Health rules.", "日本では、産業用ロボットの教示等に特別教育が必要です（労働安全衛生規則）。"),
+      t("teach", "Teach or program a new task", "新しい作業の教示・プログラミング", "human", "teaching", "A person shows the robot what good work is; in Japan, teaching is defined work in the safety rules.", "良い仕事をロボットに示すのは人です。日本では、教示等は安全規則で定められた業務です。"),
+      t("safety", "Assess and sign off safety", "安全の評価と確認", "human", "responsibility", "ISO 10218 sets the safety rules for each robot cell; in Japan, teaching robots requires special education under the Industrial Safety and Health rules.", "日本では、産業用ロボットの教示等に特別教育が必要です（労働安全衛生規則）。"),
       t("commission", "Commission a new robot cell", "ロボットセルの立上げ", "human", "judgment", "Every line and product is different.", "ラインも製品も、現場ごとに違います。"),
       t("fleet", "Supervise a fleet of mobile robots", "搬送ロボット群の運用監視", "assisted", "judgment", "Fleet software routes them; a person handles exceptions.", "運行ソフトが経路を決め、例外対応は人が行います。"),
     ],
@@ -84,10 +84,10 @@ export const TRADES: Trade[] = [
     en: "Warehouse and logistics worker",
     ja: "物流倉庫の作業者",
     tasks: [
-      t("move", "Move shelves and totes", "棚・コンテナの搬送", "machine", "repair", "Mobile robots carry them: Amazon alone runs over a million.", "搬送ロボットが運びます。Amazonだけで100万台を超えます。"),
-      t("sort", "Sort parcels", "荷物の仕分け", "machine", "repair", "Automated sorters and robot arms do most of it.", "自動仕分け機やロボットアームが多くを担います。"),
+      t("move", "Move shelves and totes", "棚・コンテナの搬送", "machine", "repair", "Mobile robots carry them; Amazon alone has deployed over a million robots of all kinds.", "搬送ロボットが運びます。Amazonだけで、各種ロボットを100万台以上導入しています。"),
+      t("sort", "Sort parcels", "荷物の仕分け", "machine", "repair", "Automated sorters do most of it: about 63% of UPS US volume runs through automated hubs.", "自動仕分け機が多くを担います。UPSの米国の荷物の約63%は自動化された拠点を通ります。"),
       t("pick", "Pick items for orders", "ピッキング", "assisted", "judgment", "Picking robots handle more items each year; odd items still need hands.", "扱える品目は年々増えていますが、形の違う品物には人の手が要ります。"),
-      t("trucks", "Load and unload trucks", "トラックの積み下ろし", "assisted", "judgment", "Unloading robots are arriving; mixed loads stay with people.", "荷下ろしロボットが登場していますが、混載の荷物は人が扱います。"),
+      t("trucks", "Load and unload trucks", "トラックの積み下ろし", "assisted", "judgment", "Unloading robots are arriving; heavy or odd-shaped loads stay with people.", "荷下ろしロボットが登場していますが、重い荷物や形の不揃いな荷物は人が扱います。"),
       t("exceptions", "Handle damaged or wrong items", "破損品・誤出荷の対応", "human", "judgment", "Exceptions are where machines stop and people decide.", "例外こそ、機械が止まり人が判断する場面です。"),
       t("keep", "Keep the robots running", "ロボットの稼働を保つ", "human", "repair", "The new job next to the robots: reset, clear jams, first-line repair.", "ロボットの隣に生まれる新しい仕事：復旧、詰まりの除去、一次修理。"),
     ],
@@ -147,7 +147,7 @@ export const CHECK = {
     work: "Put it to work",
     share: "Copy the link to this result",
     copied: "Link copied",
-    method: "Our reading of technology deployed in 2026 (robots, AI control, monitoring software), not a forecast for your job. A task is counted 1 when it remains human, ½ when machines assist, 0 when machines do it.",
+    method: "Based on technology deployed in 2026 (robots, AI control, monitoring software), with a source under each task; 8 of 45 have no direct source and say so. Not a forecast for your job. A task is counted 1 when it remains human, ½ when machines assist, 0 when machines do it.",
     paths: {
       US: [
         { text: "Apply as a technician: work that needs a licensed person, no fee to apply", href: "/join" },
@@ -180,7 +180,7 @@ export const CHECK = {
     work: "その力を活かす",
     share: "この結果のリンクをコピー",
     copied: "コピーしました",
-    method: "2026年に実際に使われている技術（ロボット、AI制御、監視ソフト）に基づく当社の見方であり、個人の仕事の将来を予測するものではありません。人に残る作業を1、機械が補助する作業を0.5、機械が担う作業を0として計算しています。",
+    method: "2026年に実際に使われている技術（ロボット、AI制御、監視ソフト）に基づき、各作業に出典を示しています。45件のうち8件は直接の出典がなく、その旨を記載しています。個人の仕事の将来を予測するものではありません。人に残る作業を1、機械が補助する作業を0.5、機械が担う作業を0として計算しています。",
     paths: {
       US: [
         { text: "米国で働く技術者の方：資格を活かす仕事に応募（英語）", href: "/join" },

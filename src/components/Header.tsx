@@ -1,5 +1,5 @@
 import type { Dict } from "@/content";
-import { DEAL } from "@/content/deal";
+import { SITE_MODEL } from "@/content/model-site";
 import { pathFor, type Locale } from "@/lib/site";
 import { PlusIcon } from "./Icons";
 import { Wordmark } from "./Logo";
@@ -14,7 +14,9 @@ export const linkFor = (lang: Locale, href: string, onHome: boolean) => (href.st
  * 1280px only, and on phones both buttons take their own row under the logo.
  */
 export function TopBar({ lang, t, onHome = true, showDeal = true }: { lang: Locale; t: Dict["header"]; onHome?: boolean; showDeal?: boolean }) {
-  const deal = lang === "en" && showDeal;
+  // The second button (6 Dec 2026): the tests, in both languages (before: "See the Deal", English only).
+  const deal = showDeal;
+  const second = SITE_MODEL[lang].secondary;
   return (
     <header className="bg-white">
       <div className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3 sm:px-8 lg:py-4 ${deal ? "flex-wrap sm:flex-nowrap" : ""}`}>
@@ -38,10 +40,10 @@ export function TopBar({ lang, t, onHome = true, showDeal = true }: { lang: Loca
           <div className={`flex items-center gap-2 sm:gap-2.5 ${deal ? "w-full sm:w-auto" : ""}`}>
             {deal && (
               <a
-                href="/deal"
+                href={pathFor(lang, second.href)}
                 className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-navy bg-white px-4 py-[11px] text-[13.5px] font-semibold text-navy transition hover:bg-sky sm:px-6 sm:text-[14.5px]"
               >
-                {DEAL.see}
+                {second.label}
               </a>
             )}
             <a

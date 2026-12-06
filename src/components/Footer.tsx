@@ -33,7 +33,8 @@ export function Footer({ lang, t, nav, onHome = true, extra = [] }: { lang: Loca
             </a>
           </li>
           {/* Japan platform pages (28 Nov 2026): disclosures and business terms, only while the Japanese site is on (JP_SITE). */}
-          {extra.map((item) => (
+          {/* One link per address: the sourcing links and the Japan links can name the same page (/faq). */}
+          {extra.filter((item, i) => extra.findIndex((x) => x.href === item.href) === i).map((item) => (
             <li key={item.href}>
               <a href={pathFor(lang, item.href)} className="hover:text-white">
                 {item.label}
