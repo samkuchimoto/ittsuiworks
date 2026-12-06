@@ -1,0 +1,400 @@
+{
+  "ranAt": "2026-12-06T12:07:51.903Z",
+  "commit": "d602ea0",
+  "seeds": {
+    "world": 61206,
+    "history": 61207,
+    "heldOut": 61208,
+    "simulation": 61209
+  },
+  "results": {
+    "V1": {
+      "result": "same seed identical: true; other seed different: true",
+      "passed": true
+    },
+    "V2": {
+      "result": "19/19 tasks; paid hours x1.538-1.538, days x0.769-0.769",
+      "passed": true
+    },
+    "S1": {
+      "result": "3/3 examples valid; 5/5 broken records rejected for the expected field",
+      "passed": true
+    },
+    "N1": {
+      "result": "not tested: 0 field records",
+      "passed": null
+    },
+    "N2": {
+      "result": "not tested: no recordings",
+      "passed": null
+    },
+    "T1": {
+      "result": "P80 coverage 0.697",
+      "passed": false
+    },
+    "T2": {
+      "result": "MdAPE 0.245 vs 0.292 at H = 0 (ratio 0.839); noise floor 0.243",
+      "passed": false
+    },
+    "T3": {
+      "result": "P80 coverage 0.737",
+      "passed": false
+    },
+    "T4": {
+      "result": "MdAPE 0.245 vs static table 0.516 (ratio 0.475)",
+      "passed": true
+    },
+    "T5": {
+      "result": "0.923 of jobs took longer than the static table",
+      "passed": true
+    },
+    "T6": {
+      "result": "P80 coverage 0.790",
+      "passed": true
+    },
+    "T7": {
+      "result": "P90 coverage 0.827",
+      "passed": false
+    },
+    "T8": {
+      "result": "P80 coverage 0.723; learned shared spread 0.300 (true 0.6)",
+      "passed": false
+    },
+    "T9": {
+      "result": "MdAPE 0.251 vs 0.292 at H = 0 (ratio 0.860)",
+      "passed": false
+    }
+  },
+  "withJobRecords": {
+    "T1": {
+      "result": "P80 coverage 0.697",
+      "passed": false
+    },
+    "T2": {
+      "result": "MdAPE 0.243 vs 0.292 at H = 0 (ratio 0.830); noise floor 0.243",
+      "passed": false
+    },
+    "T3": {
+      "result": "P80 coverage 0.753",
+      "passed": true
+    },
+    "T4": {
+      "result": "MdAPE 0.243 vs static table 0.516 (ratio 0.470)",
+      "passed": true
+    },
+    "T5": {
+      "result": "0.923 of jobs took longer than the static table",
+      "passed": true
+    },
+    "T6": {
+      "result": "P80 coverage 0.803",
+      "passed": true
+    },
+    "T7": {
+      "result": "P90 coverage 0.817",
+      "passed": false
+    },
+    "T8": {
+      "result": "P80 coverage 0.770; learned shared spread 0.626 (true 0.6)",
+      "passed": true
+    },
+    "T9": {
+      "result": "MdAPE 0.258 vs 0.292 at H = 0 (ratio 0.884)",
+      "passed": false
+    }
+  },
+  "metrics": {
+    "W1-H0": {
+      "jobs": 300,
+      "mdape": 0.2920955771629739,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.33666666666666667,
+      "cov80": 0.6966666666666667,
+      "cov90": 0.83,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.3
+    },
+    "W1-H20": {
+      "jobs": 300,
+      "mdape": 0.25105624881773414,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.42,
+      "cov80": 0.7333333333333333,
+      "cov90": 0.84,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.3
+    },
+    "W1-H60": {
+      "jobs": 300,
+      "mdape": 0.24500779731024125,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.4266666666666667,
+      "cov80": 0.7366666666666667,
+      "cov90": 0.8466666666666667,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.3
+    },
+    "W2-H60": {
+      "jobs": 300,
+      "mdape": 0.2397678770992182,
+      "tableMdape": 0.4943116951219456,
+      "cov50": 0.4533333333333333,
+      "cov80": 0.79,
+      "cov90": 0.8866666666666667,
+      "tableExceed": 0.9166666666666666,
+      "floor": 0.23683939415692837,
+      "rho": 0.3
+    },
+    "W3-H60": {
+      "jobs": 300,
+      "mdape": 0.2654621836594049,
+      "tableMdape": 0.5416089283814205,
+      "cov50": 0.4033333333333333,
+      "cov80": 0.71,
+      "cov90": 0.8266666666666667,
+      "tableExceed": 0.9333333333333333,
+      "floor": 0.2692413012179967,
+      "rho": 0.3
+    },
+    "W4-H60": {
+      "jobs": 300,
+      "mdape": 0.280931559879381,
+      "tableMdape": 0.5049816146749092,
+      "cov50": 0.44,
+      "cov80": 0.7233333333333334,
+      "cov90": 0.84,
+      "tableExceed": 0.8966666666666666,
+      "floor": 0.25687764224565846,
+      "rho": 0.3
+    },
+    "W1-H0-job": {
+      "jobs": 300,
+      "mdape": 0.2920955771629739,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.33666666666666667,
+      "cov80": 0.6966666666666667,
+      "cov90": 0.83,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.3
+    },
+    "W1-H20-job": {
+      "jobs": 300,
+      "mdape": 0.2582183912750075,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.45,
+      "cov80": 0.77,
+      "cov90": 0.8766666666666667,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.31141197034339296
+    },
+    "W1-H60-job": {
+      "jobs": 300,
+      "mdape": 0.2425640942589325,
+      "tableMdape": 0.5159294556671474,
+      "cov50": 0.43,
+      "cov80": 0.7533333333333333,
+      "cov90": 0.8566666666666667,
+      "tableExceed": 0.9233333333333333,
+      "floor": 0.24343965541875912,
+      "rho": 0.34450024503257093
+    },
+    "W2-H60-job": {
+      "jobs": 300,
+      "mdape": 0.23412274074517941,
+      "tableMdape": 0.4943116951219456,
+      "cov50": 0.48,
+      "cov80": 0.8033333333333333,
+      "cov90": 0.8933333333333333,
+      "tableExceed": 0.9166666666666666,
+      "floor": 0.23683939415692837,
+      "rho": 0.3473879295574273
+    },
+    "W3-H60-job": {
+      "jobs": 300,
+      "mdape": 0.26085183798262573,
+      "tableMdape": 0.5416089283814205,
+      "cov50": 0.3933333333333333,
+      "cov80": 0.6966666666666667,
+      "cov90": 0.8166666666666667,
+      "tableExceed": 0.9333333333333333,
+      "floor": 0.2692413012179967,
+      "rho": 0.2613296836699091
+    },
+    "W4-H60-job": {
+      "jobs": 300,
+      "mdape": 0.26638460886350224,
+      "tableMdape": 0.5049816146749092,
+      "cov50": 0.44333333333333336,
+      "cov80": 0.77,
+      "cov90": 0.8633333333333333,
+      "tableExceed": 0.8966666666666666,
+      "floor": 0.25687764224565846,
+      "rho": 0.6258277231833851
+    }
+  },
+  "overmanning": [
+    {
+      "task": "e-conduit",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "e-pull",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "e-term",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "e-panel",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "e-commission",
+      "paidRatio": 1.538461538461538,
+      "daysRatio": 0.769230769230769,
+      "pass": true
+    },
+    {
+      "task": "h-rtu",
+      "paidRatio": 1.538461538461538,
+      "daysRatio": 0.769230769230769,
+      "pass": true
+    },
+    {
+      "task": "h-refrigerant",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "h-duct",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "h-diagnose",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "d-rack",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "d-pdu",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "d-cdu",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "d-ist",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "m-fault",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "m-pump",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "r-cell",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "r-harness",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    },
+    {
+      "task": "r-reducer",
+      "paidRatio": 1.5384615384615383,
+      "daysRatio": 0.7692307692307692,
+      "pass": true
+    },
+    {
+      "task": "r-teach",
+      "paidRatio": 1.5384615384615385,
+      "daysRatio": 0.7692307692307693,
+      "pass": true
+    }
+  ],
+  "protocol": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "rejected": [
+      {
+        "field": "consent.signedAt",
+        "found": [
+          "consent.signedAt"
+        ],
+        "pass": true
+      },
+      {
+        "field": "segments[1]",
+        "found": [
+          "segments[1]"
+        ],
+        "pass": true
+      },
+      {
+        "field": "worker.licence",
+        "found": [
+          "worker.licence"
+        ],
+        "pass": true
+      },
+      {
+        "field": "segments[0].status",
+        "found": [
+          "segments[0].status"
+        ],
+        "pass": true
+      },
+      {
+        "field": "privacy.facesBlurred",
+        "found": [
+          "privacy.facesBlurred"
+        ],
+        "pass": true
+      }
+    ]
+  }
+}
