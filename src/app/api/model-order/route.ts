@@ -63,7 +63,7 @@ export async function POST(request: Request) {
         Program: "Task model (/model)",
         Offer: TOOL.en.offers.find((o) => o.id === offer)!.title,
         "The work": scope,
-        Next: "Answer within 3 business days with a fixed price in writing; paid on delivery. Model v0.1: tested on simulated worlds only; say so.",
+        Next: "Answer within 3 business days with a fixed price in writing; paid on delivery. Model v0.1: tested on simulated worlds, and on 151 real projects where a standard method (calibrated index) beat it; say so.",
       },
     });
     const ja = lang === "ja";
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
             "",
             `受付番号：${id.toUpperCase()}`,
             "",
-            "作業モデル v0.1 の検証は、現時点ではシミュレーション上の世界のみで行っています（https://ittsuiworks.com/ja/tests）。",
+            "作業モデル v0.1 は、シミュレーション上の世界と実際の151件のプロジェクトで検証しました。実プロジェクトでは標準手法が当社モデルを上回りました（https://ittsuiworks.com/ja/tests）。",
             "",
             `ご質問は、このメールへの返信または ${CONTACT} までお寄せください。`,
             "一対ワークスは Kuchimoto LLC（米国ワイオミング州）が運営しています。",
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
             "",
             `Your reference: ${id.toUpperCase()}`,
             "",
-            "Task model v0.1 has been tested on simulated worlds only so far: https://ittsuiworks.com/tests",
+            "Task model v0.1 has been tested on simulated worlds and on 151 real projects, where a standard method beat it: https://ittsuiworks.com/tests",
             "",
             `Questions: reply to this email or write to ${CONTACT}.`,
             "Ittsui Works is operated by Kuchimoto LLC (Sheridan, WY).",

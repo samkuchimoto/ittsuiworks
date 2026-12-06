@@ -10,7 +10,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Ittsui Works bui
 
 ## The model
 - [Task model](${SITE_URL}/model): describe the work, get days, paid hours, cost and risk as distributions (P50, P80), the static-table comparison and the human / machine split. Runs in the browser. Starting values are assumptions until calibrated on a client's own records.
-- [Tests](${SITE_URL}/tests): the verification ledger, pass marks frozen and pushed before the run; 6 of 12 frozen tests passed, 6 failed, all shown. Simulated worlds only so far.
+- [Tests](${SITE_URL}/tests): the verification ledger, pass marks frozen and pushed before the run; on simulated worlds 6 of 12 frozen tests passed; on 151 real projects (OR&S DSLIB) 0 of 5 passed, and the standard calibrated index won. All failures shown.
 - [Recording protocol](${SITE_URL}/protocol): how a licensed trade task is recorded for robot and AI teams (consent, pseudonyms, segments, quality gate), with JSON Schema and validator.
 - [Capability map](${SITE_URL}/human): which tasks machines do, assist or leave to people, with a source under each task.
 - [Example report](${SITE_URL}/model/report) and [API](${SITE_URL}/model#api): POST ${SITE_URL}/api/v1/model
