@@ -1,0 +1,36 @@
+{
+  "frozen": "2026-12-07",
+  "name": "Benchmark R: the task model's principle on real projects",
+  "rule": "Written and committed before any method ran on the real data. Data rules, methods, pass marks, seed and our predictions are never edited after this commit. The run on the real data happens once, after this file is pushed; development runs use synthetic projects and seeds 1000-1999 only.",
+  "seenBeforeFreezing": "Before freezing we saw only the data agent's descriptive summary: 158 projects with activity-level planned and actual durations, 10,473 activities; activity ln(actual/planned) mean 0.146, sd 0.679, median 0, 61% exactly on time (unflagged); project-level ln ratio mean 0.106, sd 0.232; 20 projects with every activity on time. No method's result was computed on the real data before this commit.",
+  "data": {
+    "source": "OR&S DSLIB v3.4, Dynamic Scheduling empirical project library (Ghent University), the authors' GitHub release",
+    "url": "https://github.com/MarioVanhoucke/DSLIB-Dynamic-Scheduling-Empirical-Project-Library/releases/download/DSLIB_v3.4/DSLIB3.4.zip",
+    "zipSha256": "19f87632c589f5d49f72b5f071992efc6379df2beb35f1efd3a60ac1381dc277",
+    "citation": "Batselier, J. & Vanhoucke, M. (2015). Construction and evaluation framework for a real-life project database. International Journal of Project Management, 33(3), 697-710. doi:10.1016/j.ijproman.2014.09.004. Also Vanhoucke, M. (2023), The illusion of control, Springer; Vanhoucke, M. (2024), A quest for projects with scarce resources, Springer.",
+    "licence": "No licence is given; the authors ask to be cited. The data are not redistributed here: only aggregate results are published.",
+    "conversion": "Planned values from each workbook's Baseline Schedule sheet; actual values from its last tracking period, kept only for activities 100% finished there; durations in working days of the project's calendar.",
+    "rules": "An activity is used when it is not a milestone, carries no placeholder flag, and has planned > 0 and actual > 0. A project is used when it keeps at least 10 such activities. Activities are ordered by baseline start (ties by id)."
+  },
+  "question": "At checkpoint c, the first floor(c x n) activities in baseline order are done. Forecast y = (sum of the remaining activities' actual durations) / (sum of their planned durations): the remaining work content, not the finish date. Each method gives the 10th, 50th and 90th percentiles of y. Leave one project out: every method is fitted on the other projects only.",
+  "checkpoints": [0, 0.25, 0.5],
+  "methods": {
+    "B0": "Plan: y = 1.",
+    "B1": "Reference class forecasting (Flyvbjerg) at the same checkpoint: the other projects' remaining-work ratios y.",
+    "B2": "Calibrated index, the strongest standard method we know for progress-based forecasts: the project's ratio so far s = actual/planned of its done activities, times the other projects' errors y/s at the same checkpoint (earned-schedule-style index extrapolation with an empirical error distribution, in the spirit of Batselier & Vanhoucke 2017, which combines earned value with reference class forecasting). At c = 0 it equals B1.",
+    "B3": "Classic Monte Carlo schedule risk analysis: each remaining activity's ln ratio drawn independently from one normal fitted to all other projects' activities.",
+    "M": "The task model's principle: ln ratio = mu + b(project) + e(activity). mu, tau (between projects) and sigma (within) estimated by the method of moments on the other projects; the project's own b learned from its done activities (normal-normal posterior); the remaining activities simulated with b uncertain and e normal and independent.",
+    "Me": "As M, with e drawn from the other projects' within-project residuals (secondary: reported, no pass mark)."
+  },
+  "metrics": "Mean pinball loss over the 10th, 50th and 90th percentiles of y (lower is better); MdAPE of the median; P10-P90 coverage (the share of projects whose y falls inside, target 0.80). Paired bootstrap 95% intervals (2,000 resamples of projects) for the pinball difference M - B1, M - B2, M - B3, reported as information.",
+  "seed": 71207,
+  "runs": 2000,
+  "tests": [
+    { "id": "D1", "claim": "Halfway, learning the project's own effect beats the reference class.", "pass": "at c = 0.5, M's mean pinball loss is lower than B1's", "predicted": "pass" },
+    { "id": "D2", "claim": "Halfway, it beats the strongest standard method, the calibrated index.", "pass": "at c = 0.5, M's mean pinball loss is lower than B2's", "predicted": "likely fail: B2 uses the same signal (the project's own ratio) with an empirical error distribution" },
+    { "id": "D3", "claim": "Halfway, its 10-90 range means 80%.", "pass": "at c = 0.5, M's P10-P90 coverage between 0.70 and 0.90", "predicted": "uncertain: 61% of activities are exactly on time, which a normal e does not describe; coverage may exceed 0.90" },
+    { "id": "D4", "claim": "Before the start, treating activities as independent understates risk; a shared effect does not.", "pass": "at c = 0, B3's P10-P90 coverage below 0.60, and M's between 0.70 and 0.90", "predicted": "pass" },
+    { "id": "D5", "claim": "A quarter in, learning the project's own effect already beats the reference class.", "pass": "at c = 0.25, M's mean pinball loss is lower than B1's", "predicted": "pass" }
+  ],
+  "limits": "Real projects from one library, mostly Belgian construction and IT, not trade-task records; remaining work content, not finish dates; activities in progress at the checkpoint are ignored; the target uses actual durations as recorded by the projects' own tracking."
+}
