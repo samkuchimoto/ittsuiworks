@@ -17,10 +17,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   const pages = [
     ...both("/", 1),
-    ...both("/request", 0.95),
-    ...both("/post-project", 0.9),
-    ...both("/join", 0.9),
-    ...both("/jobs", 0.9),
+    // The model company (6-7 Dec 2026): the task model, its tests, the recording protocol, an example report.
+    ...both("/model", 1),
+    ...both("/tests", 0.95),
+    ...both("/protocol", 0.9),
+    ...both("/model/report", 0.8),
+    // The sourcing service stays live (footer).
+    ...both("/request", 0.7),
+    ...both("/post-project", 0.6),
+    ...both("/join", 0.6),
+    ...both("/jobs", 0.6),
     // The Human Capability Check (30 Nov 2026), English and Japanese.
     ...both("/human", 1),
     ...both("/post-job", 0.6),

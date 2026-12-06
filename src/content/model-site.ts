@@ -1,0 +1,341 @@
+/**
+ * Ittsui Works as a computational modelling company for physical trade work (Samuel, 6 Dec 2026: "stick 100% to grok
+ * recommendation"). The recommendation, in its own words: "Reorient Ittsui Works as the company that builds and verifies
+ * computational models of physical trade work. Start with the task-duration/risk model and the data-collection
+ * protocol." Recruitment and sourcing stay live but leave the front door (footer).
+ * Short on purpose (Samuel, 1 Dec 2026: a tenth of the text; details behind a click).
+ */
+import type { Locale } from "@/lib/site";
+
+const en = {
+  meta: {
+    title: "Ittsui Works | Computational models of physical trade work",
+    description:
+      "Describe electrical, HVAC, data-center, marine or robot-support work and get its duration, cost, risk and the hours that stay human as distributions, from a model tested in public, failures included.",
+  },
+  positioning: "Computational models of physical trade work: electrical, HVAC, data centers, marine and robot support.",
+  nav: [
+    { label: "Model", href: "/model" },
+    { label: "Tests", href: "/tests" },
+    { label: "Protocol", href: "/protocol" },
+    { label: "Capability map", href: "/human" },
+    { label: "Example report", href: "/model/report" },
+    { label: "API", href: "/model#api" },
+  ],
+  headerLinks: [
+    { label: "Order", href: "/model#order" },
+    { label: "Company", href: "/faq#company" },
+  ],
+  cta: "Run the model",
+  ctaHref: "/model",
+  secondary: { label: "See the tests", href: "/tests" },
+  hero: {
+    kicker: "Physical AI is here. This is the human response.",
+    title: ["Computational models", "of physical trade work."],
+    lead: "Describe the work. See how long it takes, what it costs, where the risk sits and which hours stay human.",
+    primary: "Run the model",
+    secondary: "See the tests",
+  },
+  figuresLabel: "Verification v0.1, simulated worlds, 6 Dec 2026",
+  figures: [
+    { value: "24.5%", label: "typical miss after 60 past jobs", note: "the noise floor is 24.3%" },
+    { value: "51.6%", label: "typical miss of a static labour-unit table", note: "same jobs" },
+    { value: "92%", label: "of jobs took longer than the static table", note: "test T5" },
+    { value: "6 / 12", label: "pre-registered tests passed", note: "6 failed, all shown" },
+  ],
+  figuresNote: "Simulated worlds, not field records: no client record has been modelled yet.",
+  doors: [
+    { title: "Task model", text: "Days, hours, cost and risk as distributions.", href: "/model" },
+    { title: "Tests", text: "Pass marks frozen before running. Failures stay.", href: "/tests" },
+    { title: "Recording protocol", text: "How trade work is recorded for robots and AI.", href: "/protocol" },
+    { title: "Capability map", text: "Which tasks stay human, with sources.", href: "/human" },
+  ],
+  sourcing: "Need technicians or a licensed contractor? Our sourcing service is still open.",
+  sourcingHref: "/request",
+  footerTagline: "Computational models of physical trade work: duration, cost, risk and the human part of electrical, HVAC, data-center, marine and robot-support work, in the US and Japan.",
+  footerSourcing: [
+    { label: "Request technicians", href: "/request" },
+    { label: "Submit a project", href: "/post-project" },
+    { label: "Join as a technician", href: "/join" },
+    { label: "Jobs", href: "/jobs" },
+    { label: "Sourcing terms (The Deal)", href: "/deal" },
+    { label: "Japan contractors for companies abroad", href: "/japan" },
+    { label: "Physical AI", href: "/physical-ai" },
+    { label: "FAQ", href: "/faq" },
+  ],
+};
+
+const ja: typeof en = {
+  meta: {
+    title: "一対ワークス｜電気・空調・データセンター工事の計算モデル",
+    description:
+      "電気・空調・データセンター・船舶・ロボット保守の作業を入力すると、工期・工数・費用・リスクと、人に残る作業時間を分布で示します。検証は公開し、失敗した試験も載せています。",
+  },
+  positioning: "電気・空調・データセンター・船舶・ロボット保守の作業を計算するモデル",
+  nav: [
+    { label: "モデル", href: "/model" },
+    { label: "検証", href: "/tests" },
+    { label: "記録プロトコル", href: "/protocol" },
+    { label: "人の力マップ", href: "/human" },
+    { label: "レポート例", href: "/model/report" },
+  ],
+  headerLinks: [
+    { label: "ご依頼", href: "/model#order" },
+    { label: "会社概要", href: "/faq#company" },
+  ],
+  cta: "モデルを使う",
+  ctaHref: "/model",
+  secondary: { label: "検証を見る", href: "/tests" },
+  hero: {
+    kicker: "フィジカルAIの時代への、人の答え。",
+    title: ["現場の仕事を、", "計算できるモデルに。"],
+    lead: "作業を入力すると、工期・費用・リスクの所在と、人に残る作業時間がわかります。",
+    primary: "モデルを使う",
+    secondary: "検証を見る",
+  },
+  figuresLabel: "検証 v0.1（シミュレーション上の世界、2026年12月6日）",
+  figures: [
+    { value: "24.5%", label: "過去60件で学習した後の誤差（中央値）", note: "原理的な下限は24.3%" },
+    { value: "51.6%", label: "固定の歩掛表の誤差（中央値）", note: "同じ案件で比較" },
+    { value: "92%", label: "の案件が歩掛表より長くかかった", note: "試験T5" },
+    { value: "6 / 12", label: "事前登録した試験に合格", note: "不合格の6件も公開" },
+  ],
+  figuresNote: "シミュレーション上の世界での結果で、実際の現場記録ではありません。お客様の記録でのモデル化はまだありません。",
+  doors: [
+    { title: "作業モデル", text: "工期・工数・費用・リスクを分布で。", href: "/model" },
+    { title: "検証", text: "合格基準は実行前に固定。不合格も残します。", href: "/tests" },
+    { title: "記録プロトコル", text: "ロボットとAIのための作業記録の方法。", href: "/protocol" },
+    { title: "人の力マップ", text: "人に残る作業を、出典つきで。", href: "/human" },
+  ],
+  sourcing: "協力会社のご紹介も、引き続きご相談いただけます。",
+  sourcingHref: "/consult",
+  footerTagline: "電気・空調・データセンター・船舶・ロボット保守の作業について、工期・費用・リスクと人に残る作業を計算するモデル（米国・日本）。",
+  footerSourcing: [
+    { label: "協力会社のご紹介（ご相談）", href: "/consult" },
+    { label: "協力会社登録", href: "/contractors" },
+    { label: "取引の流れ", href: "/process" },
+    { label: "ログイン", href: "/business" },
+    { label: "よくあるご質問・会社概要", href: "/faq" },
+  ],
+};
+
+export const SITE_MODEL: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
+
+/** The model page and tool. */
+const toolEn = {
+  metaTitle: "Task model | Ittsui Works",
+  metaDescription: "Describe trade work and get days, paid hours, cost, risk and the hours that stay human as distributions. Runs in your browser; learns from your records.",
+  label: "Task model v0.1",
+  title: "Describe the work.",
+  intro: "Pick an example or build your own. It runs in your browser: nothing is sent.",
+  examples: "Examples",
+  work: "The work",
+  task: "Task",
+  qty: "Quantity",
+  add: "Add a task",
+  remove: "Remove",
+  crew: "People on site",
+  experience: "Crew experience with these tasks",
+  exp: { new: "New", some: "Some", expert: "Expert" },
+  conditions: "Site",
+  access: { ground: "Floor level", ladder: "Ladders", lift: "Lifts", confined: "Confined space" },
+  congestion: { none: "No other trades", some: "Some other trades", heavy: "Crowded" },
+  live: "Live facility",
+  night: "Night shift",
+  outdoor: "Outdoors",
+  inspection: "Inspection",
+  week: "Hours a week",
+  rate: "Labour rate per hour (optional)",
+  target: "Your deadline in working days (optional)",
+  result: "Result",
+  days: "working days",
+  p50: "Half the time within",
+  p80: "8 times in 10 within",
+  range: "1 in 10 under, 1 in 10 over",
+  hours: "Paid hours",
+  cost: "Labour cost",
+  table: "A static labour-unit table says",
+  tableExceed: "of simulated jobs take longer.",
+  target_: "Chance of missing your deadline",
+  risk: "Where the risk is",
+  riskNote: "share of the job's spread in days",
+  who: "Who does the hours",
+  status: { human: "Human", assisted: "Machine-assisted", candidate: "Machine candidate" },
+  automate: "Automate first",
+  warnings: {
+    crew_below_safety_minimum: "Fewer people than a task needs for safety.",
+    people_beyond_teams: "Some people cannot work in parallel on part of the job: paid, but at 30%.",
+    uncalibrated_priors: "Starting values are our assumptions, not your records.",
+  },
+  learn: "Learn from your records",
+  learnIntro: "Paste finished lines, one per row: task id, quantity, crew, experience, paid hours, job id.",
+  learnExample: "Load simulated records",
+  learnRun: "Learn",
+  learnDone: "Learned from {n} records ({j} jobs).",
+  calibrated: "calibrated on {n} records",
+  learnBad: "No valid rows. Format: d-rack,20,4,some,140,job-1",
+  correction: "Correction to the catalogue",
+  download: "Download result (JSON)",
+  copyApi: "Copy the API call",
+  copied: "Copied",
+  order: "Order the verified report",
+  limitsTitle: "Limits",
+  limits: [
+    "Every starting number is our assumption (task catalogue v0.1), not a measurement. Your records replace them.",
+    "Tested on simulated worlds only (see Tests). No field record has been modelled yet.",
+    "Lines run one after another with the whole crew; real schedules overlap.",
+    "Noise is lognormal; published activity data have heavier tails (test T7 failed on disruptions).",
+    "Overtime factors (50 h x1.10, 60 h x1.20) have no verified published source.",
+  ],
+  sourcesTitle: "Our starting values against published data",
+  apiTitle: "API",
+  apiIntro: "Same model, same seed, same answer. Free at 30 calls an hour; keys for more on request.",
+  orderTitle: "Order",
+  offers: [
+    { id: "report", title: "Model run + verification report", text: "Your scope, calibrated on your records if you have them, checked by a person. Fixed price before any work; paid on delivery." },
+    { id: "api", title: "API key", text: "Plug the model into your estimating or planning tools." },
+    { id: "protocol", title: "Protocol licence + training", text: "Record trade work your robot or AI team can use." },
+    { id: "pilot", title: "Managed recording pilot", text: "Licensed technicians record tasks under the protocol, with consent and a written share. No recording yet." },
+  ],
+};
+
+const toolJa: typeof toolEn = {
+  metaTitle: "作業モデル｜一対ワークス",
+  metaDescription: "作業を入力すると、工期・工数・費用・リスクと人に残る作業時間を分布で示します。ブラウザ内で計算し、お手元の記録から学習します。",
+  label: "作業モデル v0.1",
+  title: "作業を入力してください。",
+  intro: "例を選ぶか、作業を追加してください。計算はブラウザ内で行い、何も送信しません。",
+  examples: "例",
+  work: "作業",
+  task: "作業",
+  qty: "数量",
+  add: "作業を追加",
+  remove: "削除",
+  crew: "現場の人数",
+  experience: "この作業の経験",
+  exp: { new: "初めて", some: "ある程度", expert: "熟練" },
+  conditions: "現場の条件",
+  access: { ground: "床面", ladder: "脚立", lift: "高所作業車", confined: "狭所" },
+  congestion: { none: "他業種なし", some: "他業種あり", heavy: "混雑" },
+  live: "稼働中の施設",
+  night: "夜間",
+  outdoor: "屋外",
+  inspection: "検査あり",
+  week: "週の労働時間",
+  rate: "1時間あたりの労務単価（任意）",
+  target: "希望工期（営業日、任意）",
+  result: "結果",
+  days: "営業日",
+  p50: "半分の確率でこの日数以内",
+  p80: "10回に8回はこの日数以内",
+  range: "これより短いのが10回に1回、長いのも10回に1回",
+  hours: "支払工数（時間）",
+  cost: "労務費",
+  table: "固定の歩掛表では",
+  tableExceed: "のシミュレーションで、それより長くかかります。",
+  target_: "希望工期を超える確率",
+  risk: "リスクの所在",
+  riskNote: "工期のばらつきに占める割合",
+  who: "作業時間の担い手",
+  status: { human: "人", assisted: "機械が補助", candidate: "機械化の候補" },
+  automate: "機械化の優先順位",
+  warnings: {
+    crew_below_safety_minimum: "安全上必要な人数より少ない作業があります。",
+    people_beyond_teams: "一部の作業では全員が並行して作業できません（費用は発生し、生産性は30%）。",
+    uncalibrated_priors: "初期値は当社の想定で、お客様の記録ではありません。",
+  },
+  learn: "お手元の記録から学習",
+  learnIntro: "完了した作業を1行ずつ貼り付けてください：作業ID、数量、人数、経験、支払工数、案件ID。",
+  learnExample: "シミュレーションの記録を読み込む",
+  learnRun: "学習",
+  learnDone: "{n}件の記録（{j}案件）から学習しました。",
+  calibrated: "{n}件の記録で補正済み",
+  learnBad: "有効な行がありません。形式：d-rack,20,4,some,140,job-1",
+  correction: "カタログへの補正",
+  download: "結果をダウンロード（JSON）",
+  copyApi: "APIの呼び出しをコピー",
+  copied: "コピーしました",
+  order: "検証レポートを依頼する",
+  limitsTitle: "限界",
+  limits: [
+    "初期値はすべて当社の想定（作業カタログ v0.1）で、実測値ではありません。お客様の記録で置き換わります。",
+    "検証はシミュレーション上の世界のみです（検証ページ参照）。実際の現場記録でのモデル化はまだありません。",
+    "作業は全員で順番に行う前提です。実際の工程は重なります。",
+    "ばらつきは対数正規分布です。公表データの裾はより重く、試験T7（突発的な遅れ）は不合格でした。",
+    "残業の係数（週50時間で1.10倍、60時間で1.20倍）には、確認できた公表データがありません。",
+  ],
+  sourcesTitle: "初期値と公表データの比較",
+  apiTitle: "API",
+  apiIntro: "同じモデル、同じシード値なら同じ結果です。1時間30回まで無料。それ以上はキーを発行します。",
+  orderTitle: "ご依頼",
+  offers: [
+    { id: "report", title: "モデル計算＋検証レポート", text: "お客様の範囲で計算し、記録があれば学習させ、担当者が確認します。作業前に固定価格をお伝えし、納品時にお支払いいただきます。" },
+    { id: "api", title: "APIキー", text: "積算や工程計画のツールにモデルを組み込めます。" },
+    { id: "protocol", title: "プロトコルのライセンスと研修", text: "ロボットやAIのチームが使える形で、作業を記録します。" },
+    { id: "pilot", title: "記録パイロットの運営", text: "資格を持つ技術者が、同意と書面の分配条件のもとでプロトコルに沿って記録します（記録の実績はまだありません）。" },
+  ],
+};
+
+export const TOOL: Record<Locale, typeof toolEn> = { en: toolEn, ja: toolJa } as Record<Locale, typeof toolEn>;
+
+/** Published data our starting values are compared with (verified on Crossref and an official copy, 6 Dec 2026). */
+export const PRIOR_SOURCES = [
+  {
+    ours: { en: "Line spread (log-sd) 0.30-0.70", ja: "作業ごとのばらつき（対数標準偏差）0.30〜0.70" },
+    found: { en: "0.32-0.60 by project type; heavy tails (kurtosis about 10); variability, not average lateness, drives delays", ja: "工事種別で0.32〜0.60。裾が重い（尖度は約10）。遅延の主因は平均的な遅れではなく、ばらつき" },
+    cite: "Ballesteros-Pérez et al. (2020), J. Constr. Eng. Manage. 146(1), 04019093: 101 projects, 5,289 activities",
+    doi: "10.1061/(ASCE)CO.1943-7862.0001739",
+  },
+  {
+    ours: { en: "Learning rate 0.85-0.98 per doubling", ja: "学習率：倍増ごとに0.85〜0.98" },
+    found: { en: "87-93% per doubling in repetitive building operations", ja: "反復的な建築作業で、倍増ごとに87〜93%" },
+    cite: "UN Economic Commission for Europe (1965), Effect of Repetition on Building Operations and Processes on Site, ST/ECE/HOU/14; curve form: Wright (1936), J. Aeronautical Sciences 3(4)",
+    doi: "10.2514/8.155",
+  },
+  {
+    ours: { en: "People beyond the teams work at 30%", ja: "班に入らない人員の生産性は30%" },
+    found: { en: "0-41% productivity loss from overmanning (54 projects)", ja: "人員過多による生産性低下は0〜41%（54案件）" },
+    cite: "Hanna, Chang, Lackney & Sullivan (2007), J. Constr. Eng. Manage. 133(1), 22-28",
+    doi: "10.1061/(ASCE)0733-9364(2007)133:1(22)",
+  },
+  {
+    ours: { en: "Night shift x1.10", ja: "夜間 1.10倍" },
+    found: { en: "-11% to +17% depending on the amount of shift work", ja: "交替勤務の量により−11%〜＋17%" },
+    cite: "Hanna, Chang, Sullivan & Lackney (2008), J. Constr. Eng. Manage. 134(3), 197-204",
+    doi: "10.1061/(ASCE)0733-9364(2008)134:3(197)",
+  },
+  {
+    ours: { en: "Expected rework 0.8-6% of a line", ja: "手戻りの期待値：作業の0.8〜6%" },
+    found: { en: "2.40% and 3.15% of contract value (case studies); 6.4% direct (survey)", ja: "契約額の2.40%・3.15%（事例）、直接費6.4%（調査）" },
+    cite: "Love & Li (2000), Constr. Manage. Econ. 18(4), 479-490; Love & Edwards (2005), Civ. Eng. Environ. Syst. 22(1), 11-27",
+    doi: "10.1080/01446190050024897",
+  },
+  {
+    ours: { en: "Lognormal noise per line", ja: "作業ごとのばらつきは対数正規" },
+    found: { en: "Lognormal core; about half of activities reported exactly on time (Parkinson effect)", ja: "対数正規を中核とするモデル。約半数の作業がちょうど予定どおりと報告（パーキンソン効果）" },
+    cite: "Vanhoucke & Batselier (2019), Entropy 21(10), 952",
+    doi: "10.3390/e21100952",
+  },
+  {
+    ours: { en: "Overtime: 50 h x1.10, 60 h x1.20", ja: "残業：週50時間で1.10倍、60時間で1.20倍" },
+    found: { en: "No published figure we could verify: our assumption", ja: "確認できた公表値なし（当社の想定）" },
+    cite: "Hanna, Taylor & Sullivan (2005), J. Constr. Eng. Manage. 131(6), 734-739 exists; its figures were not readable to us",
+    doi: "10.1061/(ASCE)0733-9364(2005)131:6(734)",
+  },
+];
+
+/**
+ * The model company's front door on every page: title, header, menu and footer line. Applied to both dictionaries
+ * (content/index.ts) and again after the Japanese platform's own menu (components/Shell.tsx). The recruitment and
+ * sourcing pages stay live, reached from the footer (SITE_MODEL[lang].footerSourcing).
+ */
+export function withModelSite<D extends { meta: { title: string; description: string }; header: object; nav: readonly { label: string; href: string }[]; footer: object }>(t: D, lang: Locale): D {
+  const S = SITE_MODEL[lang];
+  return {
+    ...t,
+    meta: { ...t.meta, title: S.meta.title, description: S.meta.description },
+    header: { ...t.header, positioning: S.positioning, links: S.headerLinks, cta: S.cta, ctaHref: S.ctaHref },
+    nav: S.nav,
+    footer: { ...t.footer, tagline: S.footerTagline },
+  };
+}

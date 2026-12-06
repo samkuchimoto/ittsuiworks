@@ -1,0 +1,29 @@
+{
+  "frozen": "2026-12-06",
+  "model": "Ittsui Works task model v0.1",
+  "rule": "Written and committed before the model code ran. Pass marks, worlds, seeds and our predictions are never edited after this commit; results are appended in results.json. Development runs use seeds 1000-1999 only; the test seeds below are run once, after this file is pushed.",
+  "worlds": {
+    "W1": "As assumed: lognormal noise, 30% of a line's spread shared by the whole job. True hours differ from the catalogue by a global, a trade and a task factor drawn uniformly (ln-ranges ±0.3, ±0.25, ±0.4); true spreads 0.7-1.4x the catalogue; true learning rates ±0.03; true condition factors x exp(N(0, 0.08)); spare-people productivity 0.2-0.4; plateau 30-50 repetitions; inspection wait median 2.5 days, 25% fail.",
+    "W2": "Different shape: as W1, but each line's own noise is gamma-distributed (same log-spread, lighter right tail, heavier left tail).",
+    "W3": "Heavy tail: as W1, plus a disruption the model does not know: each line has a 5% chance of taking 2-4x longer.",
+    "W4": "Stronger common cause: as W1, but 60% of a line's spread is shared by the whole job (the model assumes 30%)."
+  },
+  "protocol": "For each world: 300 held-out jobs (3-10 task lines from 1-2 trades, crew 1-8, random conditions). History of H past jobs (H = 0, 20, 60) gives line records (task, quantity, crew, experience, conditions, actual paid hours); the model is calibrated on them, then predicts the held-out jobs' working days with 1,000 simulations each. Static table = catalogue hours x quantity x condition factors, all people fully productive, no learning, rework or spread. MdAPE = median of |actual - P50| / actual. Coverage = share of jobs whose actual days are at or under P80 (or P90).",
+  "seeds": { "world": 61206, "history": 61207, "heldOut": 61208, "simulation": 61209 },
+  "tests": [
+    { "id": "V1", "claim": "Reproducible: the same job and seed give the same result fingerprint; another seed gives a different one.", "pass": "identical fingerprints for the same seed, different for another seed", "predicted": "pass" },
+    { "id": "V2", "claim": "Too many people on indivisible work cost more than they save.", "pass": "for every catalogue task at quantity 1, twice its team size raises median paid hours by at least 25% and cuts median days by at most 40%", "predicted": "pass" },
+    { "id": "T1", "claim": "Before any record, the model knows how unsure it is (W1, H = 0).", "pass": "P80 coverage between 0.70 and 0.90", "predicted": "pass" },
+    { "id": "T2", "claim": "It learns from records (W1, H = 60).", "pass": "MdAPE at H = 60 at most 0.6x MdAPE at H = 0", "predicted": "pass" },
+    { "id": "T3", "claim": "After learning, P80 means 80% (W1, H = 60).", "pass": "P80 coverage between 0.75 and 0.85", "predicted": "pass" },
+    { "id": "T4", "claim": "It beats a static labour-unit table (W1, H = 60).", "pass": "model MdAPE at most 0.7x the static table's", "predicted": "pass" },
+    { "id": "T5", "claim": "A static table underestimates: jobs finish later than it says more often than not (W1).", "pass": "at least 60% of held-out jobs take longer than the static table", "predicted": "pass" },
+    { "id": "T6", "claim": "Calibration holds when the noise has another shape (W2, H = 60).", "pass": "P80 coverage between 0.75 and 0.85", "predicted": "uncertain: the lighter right tail may push coverage above 0.85" },
+    { "id": "T7", "claim": "The P90 holds against disruptions the model does not know (W3, H = 60).", "pass": "P90 coverage at least 0.85", "predicted": "likely fail" },
+    { "id": "T8", "claim": "Calibration holds when more of the spread is shared by the whole job (W4, H = 60).", "pass": "P80 coverage between 0.75 and 0.85", "predicted": "fail: the model's 30% shared spread understates job-level spread" },
+    { "id": "T9", "claim": "Twenty past jobs already help (W1, H = 20).", "pass": "MdAPE at H = 20 at most 0.8x MdAPE at H = 0", "predicted": "pass" },
+    { "id": "S1", "claim": "The trade-work recording schema accepts good records and rejects broken ones.", "pass": "3 example records valid; 5 broken records each rejected for the expected field", "predicted": "pass" },
+    { "id": "N1", "claim": "Accuracy on real field records.", "pass": "not tested: 0 field records on 6 Dec 2026", "predicted": "not tested" },
+    { "id": "N2", "claim": "Two annotators label the same recording the same way (protocol).", "pass": "not tested: no recordings yet", "predicted": "not tested" }
+  ]
+}

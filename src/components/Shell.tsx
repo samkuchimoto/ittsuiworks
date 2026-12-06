@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Dict } from "@/content";
 import { withJapanPlatform } from "@/content/jp-platform";
+import { SITE_MODEL, withModelSite } from "@/content/model-site";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import type { Locale } from "@/lib/site";
@@ -15,13 +16,14 @@ import { Label } from "./Typo";
  */
 export function Shell({ lang, t: base, current, children }: { lang: Locale; t: Dict; current?: string; children: ReactNode }) {
   const jp = lang === "ja" && jpSiteOn();
-  const t = jp ? withJapanPlatform(base) : base;
+  // The Japanese platform brings its own menu; the model company's front door goes back on top (6 Dec 2026).
+  const t = jp ? withModelSite(withJapanPlatform(base), lang) : base;
   return (
     <>
-      <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/deal"} />
+      <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/tests"} />
       <NavBar lang={lang} items={t.nav} onHome={false} current={current} />
       <main id="top">{children}</main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={jp ? jpFooterLinks() : []} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={[...SITE_MODEL[lang].footerSourcing, ...(jp ? jpFooterLinks() : [])]} />
     </>
   );
 }

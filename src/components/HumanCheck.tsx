@@ -1,8 +1,32 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { EVIDENCE, REVIEWED, type Evidence } from "@/content/capability-sources";
 import { CHECK, TRADES, type Capability, type Status, type Task } from "@/content/human-check";
 import { ArrowIcon, CheckIcon } from "./Icons";
+
+const EV = {
+  en: { source: "Source", our: "Our reading: no direct source found", conf: { high: "high confidence", medium: "medium confidence", low: "low confidence" }, part: "supports the note in part", reviewed: "Sources checked" },
+  ja: { source: "出典", our: "当社の判断（直接の出典なし）", conf: { high: "確度 高", medium: "確度 中", low: "確度 低" }, part: "記述の一部を裏付け", reviewed: "出典の確認日" },
+};
+
+/** The evidence under one task (6 Dec 2026): the source behind a click, or "our reading" when there is none. */
+function Proof({ ev, lang }: { ev: Evidence | null | undefined; lang: "en" | "ja" }) {
+  const E = EV[lang];
+  if (!ev) return <span className="mt-0.5 block text-[12.5px] italic text-mute">{E.our}</span>;
+  return (
+    <details className="mt-0.5 text-[12.5px] text-mute">
+      <summary className="cursor-pointer select-none hover:text-navy">
+        {E.source} · {E.conf[ev.conf]}
+        {ev.part ? ` · ${E.part}` : ""}
+      </summary>
+      <span className="mt-1 block border-l-2 border-line pl-3 text-ink/75">“{ev.quote}”</span>
+      <a href={ev.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block pl-3 font-semibold text-navy underline underline-offset-2">
+        {ev.title} ↗
+      </a>
+    </details>
+  );
+}
 
 const WEIGHT: Record<Status, number> = { human: 1, assisted: 0.5, machine: 0 };
 const ORDER: Status[] = ["human", "assisted", "machine"];
@@ -182,6 +206,7 @@ export function HumanCheck({ lang }: { lang: "en" | "ja" }) {
                         <b className="text-navy">{name(task)}</b>
                         {status !== "machine" && <span className="ml-2 text-[12.5px] font-semibold text-orange">{L.caps[task.cap]}</span>}
                         <span className="block text-ink/75">{note(task)}</span>
+                        <Proof ev={EVIDENCE[`${trade.id}.${task.id}`]} lang={lang} />
                       </li>
                     ))}
                   </ul>
@@ -222,7 +247,9 @@ export function HumanCheck({ lang }: { lang: "en" | "ja" }) {
                 {copied ? L.copied : L.share}
               </button>
             </div>
-            <p className="text-[13px] leading-relaxed text-mute">{L.method}</p>
+            <p className="text-[13px] leading-relaxed text-mute">
+              {L.method} {EV[lang].reviewed}: {REVIEWED}.
+            </p>
           </div>
         )}
       </section>
