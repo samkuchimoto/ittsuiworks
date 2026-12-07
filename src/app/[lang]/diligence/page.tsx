@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Shell } from "@/components/Shell";
-import { Paper } from "@/components/hdph/Paper";
+import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { DILIGENCE } from "@/content/hdph-site";
 import { SITE_URL, isLocale } from "@/lib/site";
@@ -30,7 +30,28 @@ export default async function Diligence({ params }: PageProps<"/[lang]/diligence
   return (
     <Shell lang="en" t={t} current="/diligence">
       <Paper label={DILIGENCE.label} title={DILIGENCE.title} intro={DILIGENCE.intro}>
-        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+        {/* 8 Dec 2026: a reviewer sent to evaluate checks the public record first, on their own, before any NDA. */}
+        <H2>{DILIGENCE.checkTitle}</H2>
+        <ul className="mt-4 divide-y divide-[#121417]/10 rounded-2xl bg-white ring-1 ring-[#121417]/10">
+          {DILIGENCE.checks.map((c) => (
+            <li key={c.href} className="px-5 py-4 text-[15.5px]">
+              <a href={c.href} className="font-semibold underline underline-offset-2">
+                {c.label}
+              </a>
+              {c.text && <span className="text-[#121417]/65">: {c.text}</span>}
+              {c.sha && (
+                <p className="mt-1.5">
+                  <span className="mr-2 text-[12.5px] text-[#121417]/55">SHA-256</span>
+                  <Hash value={c.sha} />
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[13.5px] text-[#121417]/65">{DILIGENCE.checkNote}</p>
+
+        <H2>{DILIGENCE.ndaTitle}</H2>
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <ol className="divide-y divide-[#121417]/10 rounded-2xl bg-white ring-1 ring-[#121417]/10">
             {DILIGENCE.contents.map((c, i) => (
               <li key={c} className="flex gap-4 px-5 py-4 text-[15.5px]">

@@ -14,6 +14,8 @@ type Summary = Record<string, Record<string, unknown>>;
 const t0 = day0.tests.t0 as unknown as { criteria: Crit[]; summary: Summary; report_sha256: string; started_tokyo: string; csv: { path: string; sha256: string } };
 const t0b = day0.tests.t0b as unknown as { criteria: Crit[]; summary: Summary; report_sha256: string; started_tokyo: string; csv: { path: string; sha256: string } };
 
+const MP4 = (day0.media as Record<string, { path: string; sha256: string }>)["day0_side_by_side.mp4"];
+
 const num = (s: Summary, c: string, k: string) => s[c][k] as number;
 const lat = (s: Summary, c: string) => (s[c].latency_kernel_ms as { p99: number }).p99;
 export const DAY0 = {
@@ -58,7 +60,7 @@ export const KERNEL = {
   meta: {
     title: "Ittsui Works | Energy-bounded control for contact-rich physical work",
     description:
-      "HDPH-SE3: a control kernel that keeps a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
+      "HDPH-SE3: a control kernel built to keep a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
   },
   title: ["Energy-bounded control", "for contact-rich physical work."],
   lead: "HDPH-SE3 sits between a robot's AI and its motors. Its job: whatever the AI asks, the robot never releases energy it has not stored.",
@@ -76,7 +78,7 @@ export const KERNEL = {
   challenges: [
     { title: "Energy balance at every sample", status: "tested", text: "Held in 50/50 runs. A stricter continuous check failed in 4/50, each time at a torque limit." },
     { title: "Unknown loads and sensor bias", status: "passed", text: `Final error ${mm(DAY0.v02.errV02)} mm against ${mm(DAY0.v02.errV01)} mm, with no energy created.` },
-    { title: "0.15 mm insertion, 150 ms AI delay", status: "not run", text: "Our test bench failed its own check first. Fixed before any comparison." },
+    { title: "0.15 mm insertion, 150 ms AI delay", status: "not run", text: "Our test bench failed its own check first. To be fixed before any comparison." },
     { title: "Same kernel on another arm (UR5e)", status: "not built", text: "Next, after the insertion bench." },
   ],
   doors: [
@@ -200,8 +202,17 @@ export const DILIGENCE = {
     "IP: human conception record, prior art",
     "EU 2023/1230 note",
     "Company, capital and grant facts",
-    "21-day plan and hardware validation",
+    "21-day plan and hardware validation plan",
   ],
+  checkTitle: "Check first, without an NDA",
+  checkNote: "Download a file, compute its SHA-256, compare it with the hash shown here.",
+  checks: [
+    { label: "Technical Note 00", text: "Every criterion and the lock hash", href: "/notes/00-day0-audit" },
+    { label: "T0 per-run data (CSV)", href: t0.csv.path, sha: t0.csv.sha256 },
+    { label: "T0b per-run data (CSV)", href: t0b.csv.path, sha: t0b.csv.sha256 },
+    { label: "Recorded official run (MP4)", href: MP4.path, sha: MP4.sha256 },
+  ] as { label: string; href: string; text?: string; sha?: string }[],
+  ndaTitle: "Under NDA",
   write: "Request access",
   email: "samuel@kuchimoto.com",
   subject: "Ittsui Works data room",

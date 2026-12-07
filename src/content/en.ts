@@ -762,7 +762,7 @@ export const en = {
     // 6 Dec 2026: the model company first; the sourcing service is still offered.
     service: "Ittsui Works develops HDPH-SE3, control software for robots, and models of trade work; it also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
     operated: "Operated by Kuchimoto LLC, a Wyoming limited liability company.",
-    ai: "The building-site photos were taken in Tokyo. The other photos and the films on this site were made with AI; the people shown are not our staff, clients or candidates.",
+    ai: "The building-site photos were taken in Tokyo.",
     privacy: "Privacy policy",
     terms: "Terms",
     rights: "© 2026 Ittsui Works",
