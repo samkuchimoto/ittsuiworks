@@ -14,6 +14,8 @@ import { PhaseNotice } from "@/components/jp/JpNotice";
 import { jpAiOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
+import { DAY0, JA_RESEARCH, SIM_JA } from "@/content/hdph-site";
+import { SITE_MODEL } from "@/content/model-site";
 
 const delay = (i: number) => ({ "--delay": `${i * 90}ms` }) as CSSProperties;
 
@@ -174,6 +176,26 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
 
+        {/* Research (7 Dec 2026): the simulation result with its limits, word for word; no method detail. */}
+        <section id="research" aria-labelledby="research-title" className="scroll-mt-16 border-t border-line pt-14 lg:pt-16">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Label>{JA_RESEARCH.label}</Label>
+            <h2 id="research-title" className="font-display mt-4 text-[26px] leading-snug text-navy sm:text-[30px]">
+              {JA_RESEARCH.title}
+            </h2>
+            <p className="mt-4 max-w-[46rem] text-[16px] leading-relaxed text-ink/85">
+              <span className="font-display mr-2 text-[22px] text-navy">
+                {DAY0.passed} / {DAY0.total}
+              </span>
+              {JA_RESEARCH.text}
+            </p>
+            <p className="mt-2 max-w-[46rem] text-[14.5px] leading-relaxed text-mute">{SIM_JA}</p>
+            <a href={at("/notes/00-day0-audit")} className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
+              {JA_RESEARCH.link} <ArrowIcon className="size-4" />
+            </a>
+          </div>
+        </section>
+
         {/* The company in five rows; the full table and the FAQ on /ja/faq. */}
         <section id="company" aria-labelledby="company-title" className="scroll-mt-16 py-16 lg:py-20">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
@@ -206,7 +228,7 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
       </main>
-      <Footer lang="ja" t={t.footer} nav={t.nav} extra={jpFooterLinks()} />
+      <Footer lang="ja" t={t.footer} nav={t.nav} extra={[...SITE_MODEL.ja.footerSourcing, ...jpFooterLinks()]} />
       <FloatCta {...UI_JA.float} />
     </>
   );

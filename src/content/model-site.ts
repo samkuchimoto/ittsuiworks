@@ -84,7 +84,8 @@ const ja: typeof en = {
   ],
   cta: "モデルを使う",
   ctaHref: "/model",
-  secondary: { label: "検証を見る", href: "/tests" },
+  // Japanese header (7 Dec 2026): the partner-company platform leads; research sits one click away.
+  secondary: { label: "研究開発", href: "/notes/00-day0-audit" },
   hero: {
     kicker: "フィジカルAIの時代への、人の答え。",
     title: ["現場の仕事を、", "計算できるモデルに。"],
@@ -109,11 +110,13 @@ const ja: typeof en = {
   sourcing: "協力会社のご紹介も、引き続きご相談いただけます。",
   sourcingHref: "/consult",
   footerTagline: "電気・空調・データセンター・船舶・ロボット保守の作業について、工期・費用・リスクと人に残る作業を計算するモデル（米国・日本）。",
+  // The platform's own menu carries the partner-company pages; the footer keeps the research pages reachable.
   footerSourcing: [
-    { label: "協力会社のご紹介（ご相談）", href: "/consult" },
-    { label: "協力会社登録", href: "/contractors" },
-    { label: "取引の流れ", href: "/process" },
-    { label: "ログイン", href: "/business" },
+    { label: "技術ノート00（研究開発）", href: "/notes/00-day0-audit" },
+    { label: "作業モデル", href: "/model" },
+    { label: "作業モデルの検証", href: "/tests" },
+    { label: "記録プロトコル", href: "/protocol" },
+    { label: "人の力マップ", href: "/human" },
     { label: "よくあるご質問・会社概要", href: "/faq" },
   ],
 };

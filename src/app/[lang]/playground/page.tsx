@@ -69,7 +69,41 @@ export default async function Playground({ params }: PageProps<"/[lang]/playgrou
     <Shell lang="en" t={t} current="/playground">
       <Paper label={PLAYGROUND.label} title={PLAYGROUND.title} intro={PLAYGROUND.intro}>
         <ReplayConsole t={PLAYGROUND} />
-        <p className="mt-3 text-[13.5px] text-[#121417]/60">{SIM}</p>
+
+        {/* The result of the official runs and the plain limit, in full, beside the replay (7 Dec 2026). */}
+        <section aria-labelledby="result" className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-[#121417]/10 sm:p-7">
+          <h2 id="result" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
+            {PLAYGROUND.resultLabel}
+          </h2>
+          <p className="mt-3 flex items-baseline gap-3">
+            <span className="font-display text-[44px] leading-none">
+              {DAY0.passed} / {DAY0.total}
+            </span>
+            <span className="text-[15px] text-[#121417]/75">{PLAYGROUND.passedOf}</span>
+          </p>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <div>
+              <h3 className="text-[14px] font-bold text-[#a5370f]">{PLAYGROUND.failedTitle}</h3>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[#121417]/80">
+                {PLAYGROUND.failedList.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-[14px] font-bold text-[#121417]/70">{PLAYGROUND.notRunTitle}</h3>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[#121417]/80">
+                {PLAYGROUND.notRunList.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/65">{PLAYGROUND.notRunWhy}</p>
+            </div>
+          </div>
+          <p role="note" className="mt-5 border-l-4 border-[#c8461b] pl-4 text-[15.5px] font-semibold">
+            {SIM}
+          </p>
+        </section>
 
         <H2>{PLAYGROUND.allLabel}</H2>
         <p className="mt-2 text-[15px] text-[#121417]/75">{PLAYGROUND.allIntro}</p>

@@ -50,7 +50,9 @@ export const DAY0 = {
 const pct = (a: number, b: number) => Math.round((1 - a / b) * 100);
 const mm = (x: number) => x.toFixed(2);
 
-export const SIM = "Simulation: Franka Research 3 model (7 axes) in MuJoCo. Hardware validation on a real FR3 is planned, not done.";
+// The plain limit, word for word wherever a result is shown (7 Dec 2026).
+export const SIM = "Recorded MuJoCo FR3 simulation runs only. No hardware test has been performed. Kernel source is not public.";
+export const SIM_JA = "記録済みのMuJoCo FR3シミュレーションによる結果のみです。実機での試験は行っていません。カーネルのソースコードは公開していません。";
 
 export const KERNEL = {
   meta: {
@@ -102,6 +104,19 @@ export const PLAYGROUND = {
   allLabel: "All 50 runs",
   allIntro: "Energy created from nothing, worst sample of each run.",
   sliders: "Wall stiffness, friction, sensor bias and AI delay sliders need the kernel running in your browser. That code stays private until a patent is filed.",
+  resultLabel: "Result of the official runs",
+  passedOf: "of 8 frozen pass marks met",
+  failedTitle: "Failed (2)",
+  failedList: [
+    "Stricter energy check: a tiny excess in 4 of 50 runs (worst 0.000004 J), each on a single 1 ms step where the arm hit a joint torque limit.",
+    "Controller step time: 3.13 ms at the 99th percentile against a 0.30 ms mark, on a shared laptop.",
+  ],
+  notRunTitle: "Not run (2)",
+  notRunList: [
+    "T1, 0.15 mm insertion under a 150 ms AI delay.",
+    "T2, hidden angle and recovery from a stall.",
+  ],
+  notRunWhy: "Why: our insertion bench failed its own check with every nuisance off, so a comparison would have measured the bench, not the controllers.",
 };
 
 export const NOTE00 = {
@@ -134,7 +149,7 @@ export const NOTE00 = {
     { text: "T0b passes both error marks and the energy checks", outcome: "Right." },
   ],
   notRun: "Not run",
-  notRunText: "T1 (0.15 mm insertion) and T2 (hidden angle, empty tank): our insertion bench failed its own check with every nuisance off (fixed-gain 1 of 4, v0.2 0 of 4). A bench that fails in easy conditions measures itself, not the controllers. They get their own lock once it passes.",
+  notRunText: "T1 (0.15 mm insertion) and T2 (hidden angle, recovery from a stall): our insertion bench failed its own check with every nuisance off (fixed-gain 1 of 4, v0.2 0 of 4). A bench that fails in easy conditions measures itself, not the controllers. They get their own lock once it passes.",
   data: "Data",
   dataNote: "Per-run outcomes as CSV (outcome columns only).",
   limits: "Limits",
@@ -191,4 +206,75 @@ export const DILIGENCE = {
   email: "samuel@kuchimoto.com",
   subject: "Ittsui Works data room",
   note: "Ittsui Works is a service of Kuchimoto LLC, a Wyoming limited liability company. Patent applications are not yet filed.",
+};
+
+/** Japanese: the research section of the Japanese home and Technical Note 00 in Japanese (7 Dec 2026). Results and
+ * limits only; no implementation, energy-accounting method or controller detail. */
+export const JA_RESEARCH = {
+  label: "研究開発",
+  title: "ロボット制御ソフトウェアの検証（シミュレーション）",
+  text: "事前に固定した8項目の合格基準のうち、6項目を満たしました（2項目は不合格）。",
+  link: "技術ノート00を読む",
+};
+
+export const NOTE00_JA = {
+  metaTitle: "技術ノート00：Day 0 監査（シミュレーション）｜一対ワークス",
+  metaDescription: "ロボット制御ソフトウェアHDPH-SE3 v0.2のシミュレーション結果です。事前に固定した8項目の合格基準のうち6項目を満たし、2項目は不合格でした。記録済みのMuJoCo FR3シミュレーションのみで、実機での試験は行っていません。",
+  label: "技術ノート00・2026年12月7日",
+  title: "Day 0 監査（シミュレーション）",
+  intro: "合格基準・コード・予測は、実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格の結果もそのまま掲載しています。",
+  passedOf: "8項目の合格基準のうち、満たした項目",
+  lock: "ロック（SHA-256）",
+  lockNote: "固定したファイル、コード、報告書の全文は、秘密保持契約のもとで開示します。後から変更できないよう、ハッシュ値を本日公開しています。",
+  tests: {
+    t0: { title: "T0・押し付け中に壁が消える試験", text: "制御器ごとに50回。7軸アームが50 kN/mの板を押し、上位のAIが最大80 Nの不利な指令を送ります。モードの切り替えは毎秒20回、センサーのバイアス・ドリフト・ノイズと未知の0.5 kgの負荷を加えています。1.5秒の時点で板が消えます。" },
+    t0b: { title: "T0b・未知の負荷とセンサーのバイアス", text: "制御器ごとに30回。未知の0.5 kgの負荷、力覚センサーのバイアスとドリフト、関節摩擦0.7〜1.3倍の条件で、20 mmの移動を行います。" },
+  },
+  criteria: "固定した基準（原文）",
+  passed: "合格",
+  failed: "不合格",
+  compare: "比較対象",
+  failedTitle: "不合格の2項目と、そこから得たこと",
+  failedList: [
+    "より厳しい連続時間のエネルギー検査：50回中4回で、わずかな超過がありました（最大0.000004 J）。実行後の再現で、いずれもアームが関節トルクの上限に達した1 msの1ステップで生じたことを確認しました。次は、トルク上限での対処を加え、新しいロックのもとで試験します。",
+    "制御周期の処理時間：99パーセンタイルで3.13 ms（基準は0.30 ms）。他の処理と共用のノートPCで測定し、最も単純な制御器でも1.34 msでした。次は、他の処理のない環境で、独立したロックのもとで測定します。",
+  ],
+  notRunTitle: "実行していない試験（2項目）",
+  notRunText: "T1（AIの遅延150 msのもとでの0.15 mmの挿入）とT2（見えない角度と、停滞からの回復）。外乱をすべて切った易しい条件でも、挿入用の試験環境が自らの確認に通りませんでした（固定ゲイン制御で4回中1回、v0.2で4回中0回）。この状態で比較すると、制御器ではなく試験環境を測ることになるため、試験環境が確認に通った後、独立したロックのもとで実行します。",
+  predicted: "実行前の予測",
+  predictions: [
+    { text: "T0のエネルギー検査は合格する", outcome: "外れ：連続時間の検査が50回中4回で不合格。" },
+    { text: "T0の最高速度は0.5 m/s未満", outcome: "的中。" },
+    { text: "T0の処理時間は、共用PCのため不合格のおそれ", outcome: "不合格（懸念どおり）。" },
+    { text: "T0bは誤差の基準とエネルギー検査に合格する", outcome: "的中。" },
+  ],
+  figures: "図",
+  playground: "T0は、英語版のプレイグラウンドで、エピソード1を4つの制御器について再生できます。",
+  data: "データ",
+  dataNote: "試行ごとの結果のCSVです（結果の列のみ）。",
+  limits: "前提と限界",
+  limitList: [
+    SIM_JA,
+    "ロボットモデル：MuJoCo MenagerieのFR3（Google DeepMind、Apache-2.0）を固定した版で使用。センサー・工具・外乱のモデルは当社によるものです。",
+    "単一モードの比較手法は、GUFIC（Seo ほか、arXiv:2504.17080）の方式に沿った当社の再実装で、著者のコードではありません。",
+    "測定は1台のノートPCで行い、実行中は他の処理と共用でした（実行前にロックに記載）。",
+  ],
+  run: "実行（東京時間）",
+  labels: {
+    osc_fixed: "固定ゲインのインピーダンス制御（OSC）",
+    gufic_se3: "単一モードの比較手法（GUFIC方式、当社による再実装）",
+    hdph_naive: "HDPH-SE3＋単純なオブザーバー",
+    hdph_v01: "HDPH-SE3 v0.1",
+    hdph_v02: "HDPH-SE3 v0.2",
+  } as Record<string, string>,
+  cols: {
+    disc: "サンプル時点の収支・最悪値 (J)",
+    cont: "連続時間の検査・最悪値 (J)",
+    nonzero: "0を超えた回数（連続時間）",
+    speed: "接触喪失後の最高速度 (m/s)",
+    p99: "処理時間 P99 (ms)",
+    err: "最終誤差・中央値 (mm)",
+    lat: "横方向の誤差・中央値 (mm)",
+    noTank: "対象外",
+  },
 };

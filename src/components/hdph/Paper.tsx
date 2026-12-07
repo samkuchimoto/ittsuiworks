@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { LangSwitch } from "@/components/LangSwitch";
+import type { Locale } from "@/lib/site";
 
-/** The paper page of the HDPH-SE3 pages (#FAFAF8 prose, graphite #121417 for data). English only: the switch leads to /ja. */
-export function Paper({ label, title, intro, children }: { label: string; title: string; intro?: string; children: ReactNode }) {
+/** The paper page of the HDPH-SE3 pages (#FAFAF8 prose, graphite #121417 for data). English-only pages switch to /ja. */
+export function Paper({ label, title, intro, children, lang = "en", path = "/" }: { label: string; title: string; intro?: string; children: ReactNode; lang?: Locale; path?: string }) {
   return (
     <div className="bg-[#FAFAF8] text-[#121417]">
       <section className="mx-auto max-w-[1280px] px-4 pb-10 pt-8 sm:px-8 lg:pb-14 lg:pt-12">
         <div className="flex justify-end">
-          <LangSwitch lang="en" path="/" label="Language" />
+          <LangSwitch lang={lang} path={path} label={lang === "ja" ? "言語" : "Language"} />
         </div>
         <div className="mt-2 max-w-[860px]">
           <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">{label}</p>
