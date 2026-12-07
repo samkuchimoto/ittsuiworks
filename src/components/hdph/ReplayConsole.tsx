@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The graphite console: the recorded official T0 episode 1 (MuJoCo FR3), replayed in sync with its video. The visitor
@@ -45,7 +45,7 @@ export function ReplayConsole({ t, compact = false, src = "/hdph/day0-t0-traces.
   const [shown, setShown] = useState<Record<string, boolean>>({ osc_fixed: true, gufic_se3: !compact, hdph_naive: !compact, hdph_v02: true });
   const vid = useRef<HTMLVideoElement>(null);
   const raf = useRef(0);
-  const last = useRef(0);
+  const clock = useRef({ time: 0, removed: false, last: 0, videoOk: false });
 
   useEffect(() => {
     fetch(src)
@@ -57,59 +57,70 @@ export function ReplayConsole({ t, compact = false, src = "/hdph/day0-t0-traces.
   const end = data ? data.series.hdph_v02.speed_mps.length * data.dt : 3;
   const vanish = data?.vanish_s ?? 1.5;
 
-  const tick = useCallback(
-    (now: number) => {
+  // One loop per play: it reschedules itself every frame and reads the clock from refs, so it keeps running while the
+  // video is still loading (its time then stays put, and the chart waits with it). Without a playable video, wall time.
+  useEffect(() => {
+    if (!playing) return;
+    const c = clock.current;
+    c.last = 0;
+    const frame = (now: number) => {
       const v = vid.current;
-      let next: number;
-      if (v && !v.paused) next = v.currentTime;
-      else {
-        const dt = last.current ? (now - last.current) / 1000 : 0;
-        next = time + dt;
-      }
-      last.current = now;
-      if (!removed && next >= vanish) {
+      let next = c.time;
+      if (v && c.videoOk) next = v.currentTime;
+      else if (c.last) next = c.time + (now - c.last) / 1000;
+      c.last = now;
+      let stop = false;
+      if (!c.removed && next >= vanish) {
         next = vanish;
-        setPlaying(false);
-        v?.pause();
-        if (v) v.currentTime = vanish;
+        stop = true;
+        if (v) {
+          v.pause();
+          v.currentTime = vanish;
+        }
       }
       if (next >= end) {
         next = end;
-        setPlaying(false);
+        stop = true;
         v?.pause();
       }
+      c.time = next;
       setTime(next);
-    },
-    [time, removed, vanish, end],
-  );
-
-  useEffect(() => {
-    if (!playing) {
-      last.current = 0;
-      return;
-    }
-    raf.current = requestAnimationFrame(tick);
+      if (stop) setPlaying(false);
+      else raf.current = requestAnimationFrame(frame);
+    };
+    raf.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf.current);
-  }, [playing, tick]);
+  }, [playing, vanish, end]);
 
+  const startVideo = () => {
+    const v = vid.current;
+    if (!v) return;
+    clock.current.videoOk = true;
+    v.play().catch(() => {
+      clock.current.videoOk = false;
+    });
+  };
+  const restart = () => {
+    clock.current.time = 0;
+    clock.current.removed = false;
+    setRemoved(false);
+    setTime(0);
+    if (vid.current) vid.current.currentTime = 0;
+  };
   const play = () => {
-    if (time >= end) restart();
+    if (clock.current.time >= end) restart();
+    startVideo();
     setPlaying(true);
-    vid.current?.play().catch(() => undefined);
   };
   const pause = () => {
     setPlaying(false);
     vid.current?.pause();
   };
-  const restart = () => {
-    setRemoved(false);
-    setTime(0);
-    if (vid.current) vid.current.currentTime = 0;
-  };
   const remove = () => {
+    clock.current.removed = true;
     setRemoved(true);
+    startVideo();
     setPlaying(true);
-    vid.current?.play().catch(() => undefined);
   };
 
   const waiting = !removed && time >= vanish - 1e-6;
