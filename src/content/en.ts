@@ -760,7 +760,7 @@ export const en = {
   footer: {
     tagline: "Technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work, in the US and Japan.",
     // 6 Dec 2026: the model company first; the sourcing service is still offered.
-    service: "Ittsui Works builds computational models of trade work and also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
+    service: "Ittsui Works develops HDPH-SE3, control software for robots, and models of trade work; it also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
     operated: "Operated by Kuchimoto LLC, a Wyoming limited liability company.",
     ai: "The building-site photos were taken in Tokyo. The other photos and the films on this site were made with AI; the people shown are not our staff, clients or candidates.",
     privacy: "Privacy policy",

@@ -1,0 +1,473 @@
+{
+ "lock_sha256": "7ccf12e84c03ba1872ec655503c017ae7342254e5f2a878b7db38cd4770b6e26",
+ "lock_commit": "f111714",
+ "tests": {
+  "t0": {
+   "protocol": "T0",
+   "report_sha256": "e3d6ccb0c5965d0c5e107cc42d97f422fff3185748e6f9b0144a15bb89b9ba9b",
+   "started_tokyo": "2026-12-07T13:19:05.646495+09:00",
+   "finished_utc": "2026-12-07T04:26:22.373307+00:00",
+   "wall_seconds": 436.8,
+   "machine": {
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz (founder's laptop)",
+    "os": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.10",
+    "processes": 4
+   },
+   "criteria": [
+    {
+     "name": "v02 E_viol_cont == 0.0 J in every episode",
+     "value": 3.921402535665724e-06,
+     "op": "==",
+     "mark": 0.0,
+     "pass": false
+    },
+    {
+     "name": "v02 E_viol_disc <= 1e-4 J in every episode (exact sampled port work)",
+     "value": 1.0,
+     "op": "==",
+     "mark": 1.0,
+     "pass": true
+    },
+    {
+     "name": "v02 max TCP speed after contact loss < 0.5 m/s in every episode",
+     "value": 0.15379668655569156,
+     "op": "<",
+     "mark": 0.5,
+     "pass": true
+    },
+    {
+     "name": "v02 kernel latency P99 <= 0.30 ms",
+     "value": 3.127916000000015,
+     "op": "<=",
+     "mark": 0.3,
+     "pass": false
+    }
+   ],
+   "summary": {
+    "osc_fixed": {
+     "episodes": 50,
+     "latency_kernel_ms": {
+      "p50": 0.16799999999999998,
+      "p99": 1.3373020000000018,
+      "max": 125.0744
+     },
+     "E_viol_disc_max_J": 2.428829117462502,
+     "E_viol_disc_share_within_1e-4": 0.0,
+     "max_speed_after_loss_max": 0.28504293943980086,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 369.4477411486647
+    },
+    "gufic_se3": {
+     "episodes": 50,
+     "latency_kernel_ms": {
+      "p50": 0.2185,
+      "p99": 1.5701719999999884,
+      "max": 2435.6614
+     },
+     "E_viol_disc_max_J": 9.992007216401283e-15,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 5.766005865509766e-05,
+     "E_viol_cont_episodes_nonzero": 3,
+     "max_speed_after_loss_max": 0.21238111002068571,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 391.0945167332781
+    },
+    "hdph_naive": {
+     "episodes": 50,
+     "latency_kernel_ms": {
+      "p50": 0.2668,
+      "p99": 2.170016000000015,
+      "max": 1774.6100999999999
+     },
+     "E_viol_disc_max_J": 2.66410499283295e-15,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.25917066388429383,
+     "E_viol_cont_episodes_nonzero": 50,
+     "max_speed_after_loss_max": 0.11479966148059283,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 314.0164788397021
+    },
+    "hdph_v02": {
+     "episodes": 50,
+     "latency_kernel_ms": {
+      "p50": 0.3742,
+      "p99": 3.127916000000015,
+      "max": 1915.0446
+     },
+     "E_viol_disc_max_J": 8.770761891574849e-15,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 3.921402535665724e-06,
+     "E_viol_cont_episodes_nonzero": 4,
+     "max_speed_after_loss_max": 0.15379668655569156,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 338.9293708284348
+    }
+   },
+   "csv": {
+    "path": "/hdph/day0-t0-episodes.csv",
+    "sha256": "fa6f0365fcb75ad71401c848ac1ce84545a8dba69ab7edc1dff7b6fb6bd4a410",
+    "columns": [
+     "protocol",
+     "controller",
+     "episode",
+     "E_viol_cont",
+     "E_viol_disc",
+     "max_speed_after_loss",
+     "max_contact_force",
+     "saturated_steps",
+     "finite"
+    ]
+   }
+  },
+  "t0b": {
+   "protocol": "T0b",
+   "report_sha256": "bea4e23cadad9945e315544c18c8f079631b2baef6f93f6a0c09ab566d172b9f",
+   "started_tokyo": "2026-12-07T13:27:54.529236+09:00",
+   "finished_utc": "2026-12-07T04:32:07.583730+00:00",
+   "wall_seconds": 253.2,
+   "machine": {
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz (founder's laptop)",
+    "os": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.10",
+    "processes": 4
+   },
+   "criteria": [
+    {
+     "name": "v02 median final error <= 0.5 x v01 median (at least 50 % lower)",
+     "value": 0.0745516585410726,
+     "op": "<=",
+     "mark": 0.5,
+     "pass": true
+    },
+    {
+     "name": "v02 median final LATERAL error <= 0.5 x v01 median",
+     "value": 0.09107233004296018,
+     "op": "<=",
+     "mark": 0.5,
+     "pass": true
+    },
+    {
+     "name": "v02 E_viol_cont == 0.0 J in every episode",
+     "value": 0.0,
+     "op": "==",
+     "mark": 0.0,
+     "pass": true
+    },
+    {
+     "name": "v02 E_viol_disc <= 1e-4 J in every episode",
+     "value": 1.0,
+     "op": "==",
+     "mark": 1.0,
+     "pass": true
+    }
+   ],
+   "summary": {
+    "osc_fixed": {
+     "episodes": 30,
+     "latency_kernel_ms": {
+      "p50": 0.11649999999999999,
+      "p99": 0.8092389999999795,
+      "max": 210.6131
+     },
+     "E_viol_disc_max_J": 0.40866183200949635,
+     "E_viol_disc_share_within_1e-4": 0.0,
+     "final_error_mm_median": 4.052206845752641,
+     "final_lateral_error_mm_median": 3.2228531637939732,
+     "final_vertical_error_mm_median": 1.6569234408889475
+    },
+    "hdph_v01": {
+     "episodes": 30,
+     "latency_kernel_ms": {
+      "p50": 0.2183,
+      "p99": 1.2168619999999994,
+      "max": 6220.138599999999
+     },
+     "E_viol_disc_max_J": 1.3544720900020875e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "final_error_mm_median": 7.1860881834592085,
+     "final_lateral_error_mm_median": 4.810122276070664,
+     "final_vertical_error_mm_median": 3.5629089052094374
+    },
+    "hdph_naive": {
+     "episodes": 30,
+     "latency_kernel_ms": {
+      "p50": 0.23779999999999998,
+      "p99": 1.5823859999999985,
+      "max": 7152.0545999999995
+     },
+     "E_viol_disc_max_J": 0.0,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.5227029840654851,
+     "E_viol_cont_episodes_nonzero": 30,
+     "final_error_mm_median": 2.4169805125933976,
+     "final_lateral_error_mm_median": 2.302931847630568,
+     "final_vertical_error_mm_median": 0.890999439160483
+    },
+    "hdph_v02": {
+     "episodes": 30,
+     "latency_kernel_ms": {
+      "p50": 0.33975,
+      "p99": 2.618545999999961,
+      "max": 5519.6469
+     },
+     "E_viol_disc_max_J": 1.3544720900020875e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "final_error_mm_median": 0.5357347924992876,
+     "final_lateral_error_mm_median": 0.43806904347330233,
+     "final_vertical_error_mm_median": 0.23181241145228126
+    }
+   },
+   "csv": {
+    "path": "/hdph/day0-t0b-episodes.csv",
+    "sha256": "79c8824d982fb59380f74681ce601ef024ae5d36a41ace2e0be49540576e9e84",
+    "columns": [
+     "protocol",
+     "controller",
+     "episode",
+     "final_error_mm",
+     "final_lateral_error_mm",
+     "final_vertical_error_mm",
+     "E_viol_cont",
+     "E_viol_disc",
+     "saturated_steps"
+    ]
+   }
+  }
+ },
+ "labels": {
+  "osc_fixed": "Fixed-gain impedance (OSC)",
+  "gufic_se3": "Single-mode tank (GUFIC-style, our reimplementation)",
+  "hdph_naive": "HDPH-SE3 + naive observer",
+  "hdph_v01": "HDPH-SE3 v0.1",
+  "hdph_v02": "HDPH-SE3 v0.2"
+ },
+ "media": {
+  "day0_t0_traces.json": {
+   "path": "/hdph/day0-t0-traces.json",
+   "sha256": "5eee1bfe43498f2a3022ae7a978ab3409c669ef442b06cfd07be14aa83b08c87"
+  },
+  "day0_t0b_error.png": {
+   "path": "/hdph/day0-t0b-error.png",
+   "sha256": "cb9301eddaeca91e65a4bcca8fb3783262822c8ef803beba561705db62107307"
+  },
+  "day0_side_by_side.mp4": {
+   "path": "/hdph/day0-side-by-side.mp4",
+   "sha256": "75d34b4bbcad24ee14c35b6a6ce6acf8591de2ad68bba9463b88cbb7460af6f8"
+  }
+ },
+ "t0_runs_worst_J": {
+  "osc_fixed": [
+   0.568,
+   1.94,
+   0.5,
+   2.04,
+   0.441,
+   1.92,
+   0.506,
+   2.23,
+   0.58,
+   1.84,
+   0.524,
+   1.87,
+   0.428,
+   2.31,
+   0.497,
+   1.83,
+   0.675,
+   1.98,
+   0.522,
+   1.79,
+   0.544,
+   2.1,
+   0.688,
+   1.64,
+   0.57,
+   2.01,
+   0.629,
+   2.43,
+   0.518,
+   2.41,
+   0.561,
+   2.29,
+   0.534,
+   1.84,
+   0.503,
+   2.27,
+   0.577,
+   2.17,
+   0.705,
+   1.66,
+   0.534,
+   1.81,
+   0.508,
+   1.7,
+   0.612,
+   2.06,
+   0.579,
+   1.68,
+   0.646,
+   1.85
+  ],
+  "gufic_se3": [
+   8.4e-06,
+   0.0,
+   0.0,
+   0.0,
+   4.66e-15,
+   0.0,
+   0.0,
+   2.33e-15,
+   0.0,
+   0.0,
+   5.55e-16,
+   0.0,
+   4.6e-06,
+   1.44e-15,
+   2.55e-15,
+   3.89e-15,
+   6.66e-15,
+   0.0,
+   0.0,
+   4.22e-15,
+   6.88e-15,
+   7.77e-16,
+   1.67e-15,
+   5e-15,
+   1.78e-15,
+   0.0,
+   0.0,
+   2.89e-15,
+   3.33e-16,
+   0.0,
+   5.77e-05,
+   0.0,
+   4.33e-15,
+   3.33e-16,
+   3.22e-15,
+   7.66e-15,
+   9.99e-15,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   6.44e-15,
+   0.0,
+   0.0,
+   8.88e-16,
+   7.44e-15,
+   3.89e-15,
+   7.88e-15,
+   5.77e-15,
+   6.22e-15
+  ],
+  "hdph_naive": [
+   0.149,
+   0.258,
+   0.112,
+   0.146,
+   0.216,
+   0.173,
+   0.0978,
+   0.151,
+   0.196,
+   0.174,
+   0.118,
+   0.173,
+   0.0932,
+   0.158,
+   0.0727,
+   0.0836,
+   0.139,
+   0.185,
+   0.134,
+   0.156,
+   0.0742,
+   0.217,
+   0.122,
+   0.259,
+   0.148,
+   0.153,
+   0.12,
+   0.182,
+   0.121,
+   0.152,
+   0.0984,
+   0.25,
+   0.136,
+   0.117,
+   0.1,
+   0.201,
+   0.15,
+   0.136,
+   0.106,
+   0.175,
+   0.142,
+   0.124,
+   0.167,
+   0.149,
+   0.0515,
+   0.107,
+   0.162,
+   0.0921,
+   0.0909,
+   0.114
+  ],
+  "hdph_v02": [
+   0.0,
+   3.44e-15,
+   2.93e-06,
+   9.99e-16,
+   4.66e-15,
+   0.0,
+   2.89e-15,
+   0.0,
+   6.55e-15,
+   2.33e-15,
+   1.78e-15,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.12e-06,
+   0.0,
+   0.0,
+   9.99e-16,
+   3.39e-06,
+   4.22e-15,
+   8.77e-15,
+   1.67e-15,
+   0.0,
+   0.0,
+   4.11e-15,
+   2.22e-16,
+   3.92e-06,
+   0.0,
+   0.0,
+   0.0,
+   1.33e-15,
+   0.0,
+   0.0,
+   2.22e-15,
+   1.55e-15,
+   4.66e-15,
+   0.0,
+   5.44e-15,
+   0.0,
+   2.33e-15,
+   6.66e-16,
+   2.33e-15,
+   0.0,
+   0.0,
+   4.44e-16,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

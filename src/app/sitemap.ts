@@ -17,6 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   const pages = [
     ...both("/", 1),
+    // HDPH-SE3 (7 Dec 2026), English only.
+    { url: `${SITE_URL}/playground`, priority: 0.95 },
+    { url: `${SITE_URL}/notes/00-day0-audit`, priority: 0.95 },
+    { url: `${SITE_URL}/eu-2027`, priority: 0.8 },
+    { url: `${SITE_URL}/diligence`, priority: 0.8 },
     // The model company (6-7 Dec 2026): the task model, its tests, the recording protocol, an example report.
     ...both("/model", 1),
     ...both("/tests", 0.95),

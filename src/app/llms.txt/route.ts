@@ -4,31 +4,22 @@ import { SITE_URL } from "@/lib/site";
 export function GET() {
   const body = `# Ittsui Works (一対ワークス)
 
-> Computational models of physical trade work: how long a licensed task takes, what it costs, where the risk sits and which hours stay human, for electrical, HVAC, data-center, marine and robot-support work in the US and Japan. Every claim is tested in a public, pre-registered ledger, failures included.
+> HDPH-SE3: an energy-bounded control kernel for robots doing contact-rich physical work. It sits between a robot's AI policy and its motors; its job is that the robot never releases energy it has not stored, through contact, contact loss and unknown loads. Results so far are in simulation (Franka Research 3 model in MuJoCo); hardware validation is planned, not done. Every claim is tested against pass marks frozen before the run, failures included.
 
-Operated by Kuchimoto LLC, a Wyoming limited liability company. Ittsui Works builds models of trade work and runs a private personnel and subcontractor sourcing service; it does not perform electrical, HVAC or other contracting work. Contact: contact@ittsuiworks.com
+Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact@ittsuiworks.com. Data room under NDA: samuel@kuchimoto.com. No patent application is filed yet; the kernel code is private.
 
-## The model
-- [Task model](${SITE_URL}/model): describe the work, get days, paid hours, cost and risk as distributions (P50, P80), the static-table comparison and the human / machine split. Runs in the browser. Starting values are assumptions until calibrated on a client's own records.
-- [Tests](${SITE_URL}/tests): the verification ledger, pass marks frozen and pushed before the run; on simulated worlds 6 of 12 frozen tests passed; on 151 real projects (OR&S DSLIB) 0 of 5 passed, and the standard calibrated index won. All failures shown.
-- [Recording protocol](${SITE_URL}/protocol): how a licensed trade task is recorded for robot and AI teams (consent, pseudonyms, segments, quality gate), with JSON Schema and validator.
-- [Capability map](${SITE_URL}/human): which tasks machines do, assist or leave to people, with a source under each task.
-- [Example report](${SITE_URL}/model/report) and [API](${SITE_URL}/model#api): POST ${SITE_URL}/api/v1/model
+## HDPH-SE3
+- [Kernel](${SITE_URL}/): Day 0 (7 Dec 2026): 6 of 8 frozen pass marks met. Sampled energy balance held in 50 of 50 push-and-contact-loss runs; top speed after contact loss 0.15 m/s (mark 0.5); with an unknown load and sensor bias, final error 0.54 mm against 7.19 mm for v0.1. Failed: a stricter continuous energy check (4 of 50 runs, each at a joint torque limit, worst 0.000004 J) and the 0.30 ms step-time mark (3.1 ms on a shared laptop).
+- [Playground](${SITE_URL}/playground): the recorded official run, replayed: remove the plate and compare four controllers.
+- [Technical Note 00](${SITE_URL}/notes/00-day0-audit): every criterion, the lock hash, per-run CSV.
+- [EU 2027](${SITE_URL}/eu-2027): Regulation (EU) 2023/1230 applies from 20 January 2027; machine-learning safety functions need a notified body. No conformity is claimed.
+- [Diligence](${SITE_URL}/diligence): what the data room holds and how to request it.
 
-## Sourcing service (still open)
-### For employers
-- [Request technicians](${SITE_URL}/request): direct hire (US). A person sources and screens; identity, work history and any license the role requires are checked before anyone is presented, and only with the technician's consent. Placement fees are agreed in writing before the first introduction; nothing is charged on the site.
-
-### For facility owners and general contractors
-- [Submit a commercial project](${SITE_URL}/post-project): matched with trade companies licensed for the work, after their license and insurance are checked. The licensed contractor signs with the owner directly.
-
-### For technicians and trade companies
-- [Apply](${SITE_URL}/join): introductions to employers hiring the trade and to commercial projects that fit the license, for individual technicians (HVAC, electrical, data center, marine) and licensed subcontractors. No fee to join or apply.
-- [Jobs](${SITE_URL}/jobs): live technician jobs and job alerts by email. No fee to apply.
+## Earlier work: the task model of trade work
+- [Task model](${SITE_URL}/model), [tests](${SITE_URL}/tests) (on 151 real projects 0 of 5 passed; a standard method won), [recording protocol](${SITE_URL}/protocol), [capability map](${SITE_URL}/human).
 
 ## Other
 - [Japanese site](${SITE_URL}/ja)
-- [Job feed (XML)](${SITE_URL}/jobs.xml)
 - [Terms](${SITE_URL}/terms) and [Privacy](${SITE_URL}/privacy)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -7,28 +7,30 @@
  */
 import type { Locale } from "@/lib/site";
 
+// English (7 Dec 2026 blueprint, Samuel: implement it): the HDPH-SE3 kernel at the front
+// door, five links (Kernel | Playground | Notes | EU 2027 | Diligence). The task model moves to the footer as earlier
+// work; the sourcing pages stay reachable by address but leave the menus. Japanese stays as it was.
 const en = {
   meta: {
-    title: "Ittsui Works | Computational models of physical trade work",
+    title: "Ittsui Works | Energy-bounded control for contact-rich physical work",
     description:
-      "Describe electrical, HVAC, data-center, marine or robot-support work and get its duration, cost, risk and the hours that stay human as distributions, from a model tested in public, failures included.",
+      "HDPH-SE3: a control kernel that keeps a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
   },
-  positioning: "Computational models of physical trade work: electrical, HVAC, data centers, marine and robot support.",
+  positioning: "HDPH-SE3: energy-bounded control for robots doing contact-rich physical work.",
   nav: [
-    { label: "Model", href: "/model" },
-    { label: "Tests", href: "/tests" },
-    { label: "Protocol", href: "/protocol" },
-    { label: "Capability map", href: "/human" },
-    { label: "Example report", href: "/model/report" },
-    { label: "API", href: "/model#api" },
+    { label: "Kernel", href: "/" },
+    { label: "Playground", href: "/playground" },
+    { label: "Notes", href: "/notes/00-day0-audit" },
+    { label: "EU 2027", href: "/eu-2027" },
+    { label: "Diligence", href: "/diligence" },
   ],
   headerLinks: [
-    { label: "Order", href: "/model#order" },
+    { label: "Earlier work", href: "/model" },
     { label: "Company", href: "/faq#company" },
   ],
-  cta: "Run the model",
-  ctaHref: "/model",
-  secondary: { label: "See the tests", href: "/tests" },
+  cta: "Data room",
+  ctaHref: "/diligence",
+  secondary: { label: "Technical Note 00", href: "/notes/00-day0-audit" },
   hero: {
     kicker: "Physical AI is here. This is the human response.",
     title: ["Computational models", "of physical trade work."],
@@ -52,16 +54,13 @@ const en = {
   ],
   sourcing: "Need technicians or a licensed contractor? Our sourcing service is still open.",
   sourcingHref: "/request",
-  footerTagline: "Computational models of physical trade work: duration, cost, risk and the human part of electrical, HVAC, data-center, marine and robot-support work, in the US and Japan.",
+  footerTagline: "HDPH-SE3, an energy-bounded control kernel for contact-rich physical work. Results published with their failures; simulation today, hardware next.",
   footerSourcing: [
-    { label: "Request technicians", href: "/request" },
-    { label: "Submit a project", href: "/post-project" },
-    { label: "Join as a technician", href: "/join" },
-    { label: "Jobs", href: "/jobs" },
-    { label: "Sourcing terms (The Deal)", href: "/deal" },
-    { label: "Japan contractors for companies abroad", href: "/japan" },
-    { label: "Physical AI", href: "/physical-ai" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Earlier work: task model", href: "/model" },
+    { label: "Task model tests", href: "/tests" },
+    { label: "Recording protocol", href: "/protocol" },
+    { label: "Capability map", href: "/human" },
+    { label: "FAQ and company", href: "/faq" },
   ],
 };
 

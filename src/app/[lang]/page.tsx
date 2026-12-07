@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { ModelHome } from "@/components/ModelHome";
+import { KernelHome } from "@/components/hdph/KernelHome";
 import { withJapanPlatform } from "@/content/jp-platform";
 import { SITE_MODEL, withModelSite } from "@/content/model-site";
 import { jpSiteOn } from "@/lib/jp/flags";
@@ -27,6 +28,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
-  // The model company's home (6 Dec 2026). The recruitment homes (EnglishHome, JapanHome) stay in the code, unused.
+  // English (7 Dec 2026): the HDPH-SE3 kernel landing (7 Dec 2026 blueprint). Japanese: the model company's home (6 Dec 2026).
+  // The recruitment homes (EnglishHome, JapanHome) stay in the code, unused.
+  if (lang === "en") return <KernelHome t={t} />;
   return <ModelHome t={lang === "ja" && jpSiteOn() ? withModelSite(withJapanPlatform(t), "ja") : t} lang={lang} />;
 }

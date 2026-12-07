@@ -24,7 +24,8 @@ export function proxy(request: NextRequest) {
  * 28 Nov 2026: a browser set to Japanese (Samuel in Japan, a Japanese partner) was sent to /ja/admin, a 404. /japan
  * (30 Nov 2026) is the English page for companies outside Japan.
  */
-const ENGLISH_ONLY = new Set(["/deal", "/japan", "/physical-ai", "/admin", "/admin/japan"]);
+// The HDPH-SE3 pages (7 Dec 2026) are English only too.
+const ENGLISH_ONLY = new Set(["/deal", "/japan", "/physical-ai", "/admin", "/admin/japan", "/playground", "/notes", "/notes/00-day0-audit", "/eu-2027", "/diligence"]);
 
 function prefersJapanese(request: NextRequest) {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
