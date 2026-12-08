@@ -14,8 +14,8 @@ import { PhaseNotice } from "@/components/jp/JpNotice";
 import { jpAiOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL } from "@/lib/site";
-import { DAY0, JA_RESEARCH, SIM_JA } from "@/content/hdph-site";
-import { SITE_MODEL } from "@/content/model-site";
+import { JA_RESEARCH, SIM_JA } from "@/content/hdph-site";
+import { R1, RESEARCH } from "@/content/research-site";
 
 const delay = (i: number) => ({ "--delay": `${i * 90}ms` }) as CSSProperties;
 
@@ -61,7 +61,7 @@ export function JapanHome({ base }: { base: Dict }) {
               <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.93)_30%,rgba(255,255,255,0.6)_48%,rgba(255,255,255,0)_66%)] lg:block" />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent lg:hidden" />
             </div>
-            <LangSwitch lang="ja" label={base.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
+            <LangSwitch lang="ja" path="/services" label={base.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
             <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-32 lg:pt-12 lg:short:pb-28 lg:short:pt-6">
               <div className="max-w-[760px]">
                 <p className="inline-block bg-navy px-4 py-2 text-[14px] font-bold tracking-[0.12em] text-white sm:text-[15.5px]">{H.badge}</p>
@@ -176,7 +176,7 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
 
-        {/* Research (7 Dec 2026): the simulation result with its limits, word for word; no method detail. */}
+        {/* Research (7 Dec 2026; R1 from 8 Dec 2026): the simulation result with its limits, word for word; no method detail. */}
         <section id="research" aria-labelledby="research-title" className="scroll-mt-16 border-t border-line pt-14 lg:pt-16">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
             <Label>{JA_RESEARCH.label}</Label>
@@ -185,12 +185,12 @@ export function JapanHome({ base }: { base: Dict }) {
             </h2>
             <p className="mt-4 max-w-[46rem] text-[16px] leading-relaxed text-ink/85">
               <span className="font-display mr-2 text-[22px] text-navy">
-                {DAY0.passed} / {DAY0.total}
+                {R1.passed} / {R1.total}
               </span>
               {JA_RESEARCH.text}
             </p>
             <p className="mt-2 max-w-[46rem] text-[14.5px] leading-relaxed text-mute">{SIM_JA}</p>
-            <a href={at("/notes/00-day0-audit")} className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
+            <a href={at("/results")} className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-orange">
               {JA_RESEARCH.link} <ArrowIcon className="size-4" />
             </a>
           </div>
@@ -228,7 +228,7 @@ export function JapanHome({ base }: { base: Dict }) {
           </div>
         </section>
       </main>
-      <Footer lang="ja" t={t.footer} nav={t.nav} extra={[...SITE_MODEL.ja.footerSourcing, ...jpFooterLinks()]} />
+      <Footer lang="ja" t={t.footer} nav={t.nav} extra={[...RESEARCH.ja.footerLinks, ...jpFooterLinks()]} />
       <FloatCta {...UI_JA.float} />
     </>
   );

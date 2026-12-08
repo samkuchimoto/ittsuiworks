@@ -6,6 +6,7 @@
  * Short on purpose (Samuel, 1 Dec 2026: a tenth of the text; details behind a click).
  */
 import type { Locale } from "@/lib/site";
+import { RESEARCH } from "./research-site";
 
 // English (7 Dec 2026 blueprint, Samuel: implement it): the HDPH-SE3 kernel at the front
 // door, five links (Kernel | Playground | Notes | EU 2027 | Diligence). The task model moves to the footer as earlier
@@ -334,17 +335,19 @@ export const PRIOR_SOURCES = [
 ];
 
 /**
- * The model company's front door on every page: title, header, menu and footer line. Applied to both dictionaries
- * (content/index.ts) and again after the Japanese platform's own menu (components/Shell.tsx). The recruitment and
- * sourcing pages stay live, reached from the footer (SITE_MODEL[lang].footerSourcing).
+ * The front door on every page: title, header, menu and footer line. Since 8 Dec 2026 (Samuel, founder-approved, see
+ * CLAUDE.md) the research and invention company's (content/research-site.ts); before, the kernel's and the model
+ * company's (SITE_MODEL above, still read by the task-model pages). Applied to both dictionaries (content/index.ts);
+ * the Japanese partner platform's pages put their own menu on top (components/Shell.tsx). The services stay live,
+ * reached from /services, the header and the footer.
  */
 export function withModelSite<D extends { meta: { title: string; description: string }; header: object; nav: readonly { label: string; href: string }[]; footer: object }>(t: D, lang: Locale): D {
-  const S = SITE_MODEL[lang];
+  const R = RESEARCH[lang];
   return {
     ...t,
-    meta: { ...t.meta, title: S.meta.title, description: S.meta.description },
-    header: { ...t.header, positioning: S.positioning, links: S.headerLinks, cta: S.cta, ctaHref: S.ctaHref },
-    nav: S.nav,
-    footer: { ...t.footer, tagline: S.footerTagline },
+    meta: { ...t.meta, title: R.meta.title, description: R.meta.description },
+    header: { ...t.header, positioning: R.positioning, links: R.headerLinks, cta: R.cta, ctaHref: R.ctaHref },
+    nav: R.nav,
+    footer: { ...t.footer, tagline: R.footerTagline },
   };
 }

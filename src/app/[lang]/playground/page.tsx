@@ -100,6 +100,12 @@ export default async function Playground({ params }: PageProps<"/[lang]/playgrou
               <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/65">{PLAYGROUND.notRunWhy}</p>
             </div>
           </div>
+          <p className="mt-5 text-[15px] leading-relaxed text-[#121417]/80">
+            {PLAYGROUND.since}{" "}
+            <a href="/results#r1" className="font-semibold text-[#121417] underline underline-offset-2">
+              {PLAYGROUND.sinceLink} →
+            </a>
+          </p>
           <p role="note" className="mt-5 border-l-4 border-[#c8461b] pl-4 text-[15.5px] font-semibold">
             {SIM}
           </p>

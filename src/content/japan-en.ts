@@ -16,7 +16,8 @@ export const JAPAN_EN = {
   title: "Licensed Japanese contractors for your work in Japan. You pay only when we deliver.",
   intro:
     "Commercial electrical, HVAC and refrigeration, data centers, industrial plant and marine work. We find and check Japanese companies for your scope, in Japanese, and report to you in English.",
-  mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
+  // 8 Dec 2026 (Samuel, founder-approved): one mission for the company, word for word; supersedes the 30 Nov line.
+  mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
   facts: [`US$${usd.toLocaleString("en-US")} flat, on delivery`, `${companies} companies or you pay nothing`, `${businessDays} business days`, "You contract with them directly"],
   problem: {
     label: "The problem",

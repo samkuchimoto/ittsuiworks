@@ -1,22 +1,29 @@
+import { DAY0 } from "@/content/hdph-site";
+import { R1 } from "@/content/research-site";
 import { SITE_URL } from "@/lib/site";
 
 /** A plain summary for AI assistants and answer engines (llmstxt.org), so they can point people to the right page. */
 export function GET() {
   const body = `# Ittsui Works (一対ワークス)
 
-> HDPH-SE3: an energy-bounded control kernel for robots doing contact-rich physical work. It sits between a robot's AI policy and its motors; its job is that the robot never releases energy it has not stored, through contact, contact loss and unknown loads. Results so far are in simulation (Franka Research 3 model in MuJoCo); hardware validation is planned, not done. Every claim is tested against pass marks frozen before the run, failures included.
+> Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention. We pursue Level 5 (the top of Altshuller's five levels of invention: a new discovery, not an improvement) across physical intelligence, robotics, computation and engineering, without predetermined technological boundaries. That is the ambition, not a result: no result of ours is Level 5 yet, and no hardware test has been performed.
 
-Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact@ittsuiworks.com. Data room under NDA: samuel@kuchimoto.com. No patent application is filed yet; the kernel code is private.
+Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact@ittsuiworks.com. Data room under NDA: samuel@kuchimoto.com. No patent application is filed yet; research code is private.
 
-## HDPH-SE3
-- [Kernel](${SITE_URL}/): Day 0 (7 Dec 2026): 6 of 8 frozen pass marks met. Sampled energy balance held in 50 of 50 push-and-contact-loss runs; top speed after contact loss 0.15 m/s (mark 0.5); with an unknown load and sensor bias, final error 0.54 mm against 7.19 mm for v0.1. Failed: a stricter continuous energy check (4 of 50 runs, each at a joint torque limit, worst 0.000004 J) and the 0.30 ms step-time mark (3.1 ms on a shared laptop).
-- [Playground](${SITE_URL}/playground): the recorded official run, replayed: remove the plate and compare four controllers.
-- [Technical Note 00](${SITE_URL}/notes/00-day0-audit): every criterion, the lock hash, per-run CSV.
-- [EU 2027](${SITE_URL}/eu-2027): Regulation (EU) 2023/1230 applies from 20 January 2027; machine-learning safety functions need a notified body. No conformity is claimed.
-- [Diligence](${SITE_URL}/diligence): what the data room holds and how to request it.
+## Verified so far (simulation and public data only)
+- [Results](${SITE_URL}/results): every pre-registered result, failures included, with lock and report hashes and per-run CSVs.
+- R1, 8 Dec 2026, robotics: ${R1.kernel}, an energy-bounding control kernel, met ${R1.passed} of ${R1.total} frozen pass marks in recorded MuJoCo FR3 simulation (continuous energy check 0 J in all ${R1.runs.t0} push-and-contact-loss runs, ${R1.atLimit} of them at a joint torque limit). Step time was not a mark; the 0.30 ms mark failed at Day 0 and has not been retested.
+- Day 0, 7 Dec 2026: HDPH-SE3 v0.2 met ${DAY0.passed} of ${DAY0.total}; 2 failed ([Technical Note 00](${SITE_URL}/notes/00-day0-audit)).
+- 6-7 Dec 2026, computation: a task model of trade work passed 6 of 17 pre-registered tests; on 151 real projects 0 of 5, a standard method won ([tests](${SITE_URL}/tests)).
+- Physical intelligence and engineering: no result yet.
 
-## Earlier work: the task model of trade work
-- [Task model](${SITE_URL}/model), [tests](${SITE_URL}/tests) (on 151 real projects 0 of 5 passed; a standard method won), [recording protocol](${SITE_URL}/protocol), [capability map](${SITE_URL}/human).
+## Research
+- [Research](${SITE_URL}/research): the four fields and where each stands.
+- [HDPH-SE3 kernel](${SITE_URL}/kernel), [playground](${SITE_URL}/playground), [EU 2027](${SITE_URL}/eu-2027) (Regulation (EU) 2023/1230 from 20 January 2027; no conformity claimed).
+- [Data room](${SITE_URL}/diligence): what it holds, public hashes to check first.
+
+## Services (still open, apart from the research)
+- [Services](${SITE_URL}/services): technician recruiting (US hires), licensed subcontractor sourcing, contractors in Japan ([Japanese partner platform](${SITE_URL}/ja/services)).
 
 ## Other
 - [Japanese site](${SITE_URL}/ja)

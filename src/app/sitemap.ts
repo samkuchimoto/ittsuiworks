@@ -17,8 +17,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
   const pages = [
     ...both("/", 1),
-    // HDPH-SE3 (7 Dec 2026), English only.
-    { url: `${SITE_URL}/playground`, priority: 0.95 },
+    // The research and invention company (8 Dec 2026): research, verified results, services.
+    ...both("/research", 0.95),
+    ...both("/results", 0.95),
+    ...both("/services", 0.7),
+    // HDPH-SE3 (7 Dec 2026), English only; the kernel page since 8 Dec 2026.
+    { url: `${SITE_URL}/kernel`, priority: 0.85 },
+    { url: `${SITE_URL}/playground`, priority: 0.85 },
     ...both("/notes/00-day0-audit", 0.95),
     { url: `${SITE_URL}/eu-2027`, priority: 0.8 },
     { url: `${SITE_URL}/diligence`, priority: 0.8 },

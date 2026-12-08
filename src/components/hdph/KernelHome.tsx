@@ -6,41 +6,30 @@ import { LangSwitch } from "@/components/LangSwitch";
 import { Photo } from "@/components/Photo";
 import { ReplayConsole } from "@/components/hdph/ReplayConsole";
 import { KERNEL, PLAYGROUND, SIM } from "@/content/hdph-site";
-import { SITE_MODEL } from "@/content/model-site";
-import { BRAND, EMAIL, SITE_URL, pathFor } from "@/lib/site";
+import { RESEARCH } from "@/content/research-site";
+import { pathFor } from "@/lib/site";
 
 /**
- * The English home page as the 7 Dec 2026 blueprint's kernel landing (7 Dec 2026): paper for the prose, graphite for the
- * recorded runs, only Day-0 numbers, labelled as simulation. Samuel's kicker, his mission and his Tokyo photos stay.
+ * /kernel: HDPH-SE3, one research line in robotics (the English home from 7 to 8 Dec 2026; moved when the home became
+ * the research mission). Paper for the prose, graphite for the recorded runs, R1 numbers, labelled as simulation,
+ * failures included. His Tokyo photos stay.
  */
 const STATUS: Record<string, string> = {
   passed: "bg-[#e6f4ea] text-[#1e6b3a]",
   tested: "bg-[#fff4e0] text-[#8a5a00]",
   "not run": "bg-[#f1f1ee] text-[#55585e]",
   "not built": "bg-[#f1f1ee] text-[#55585e]",
+  failed: "bg-[#fde8e4] text-[#9b2c17]",
 };
 
 export function KernelHome({ t }: { t: Dict }) {
   const lang = "en" as const;
-  const S = SITE_MODEL.en;
   const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: BRAND,
-    alternateName: "一対ワークス",
-    url: SITE_URL,
-    logo: `${SITE_URL}/apple-icon.png`,
-    email: EMAIL,
-    description: KERNEL.meta.description,
-    parentOrganization: { "@type": "Organization", name: "Kuchimoto LLC" },
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-      <TopBar lang={lang} t={t.header} />
-      <NavBar lang={lang} items={t.nav} />
+      <TopBar lang={lang} t={t.header} onHome={false} />
+      <NavBar lang={lang} items={t.nav} onHome={false} current="/research" />
       <main id="top" className="bg-[#FAFAF8]">
         <section aria-labelledby="hero-title" className="relative">
           <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(520px,calc(100svh-250px),660px)] lg:flex-col">
@@ -53,7 +42,7 @@ export function KernelHome({ t }: { t: Dict }) {
             <LangSwitch lang={lang} label={t.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
             <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-36 lg:pt-12">
               <div className="max-w-[720px]">
-                <p className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-orange">{S.hero.kicker}</p>
+                <p className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-orange">{KERNEL.kicker}</p>
                 <h1 id="hero-title" className="font-display mt-4 text-[36px] leading-[1.06] tracking-[-0.015em] text-[#121417] sm:text-[50px] lg:text-[58px]">
                   {KERNEL.title.map((line) => (
                     <span key={line} className="block">
@@ -100,15 +89,15 @@ export function KernelHome({ t }: { t: Dict }) {
           </dl>
           <p className="mt-3 text-[13.5px] text-[#121417]/60">
             {SIM} {KERNEL.scope}{" "}
-            <a href={at("/notes/00-day0-audit")} className="font-semibold text-[#121417] underline underline-offset-2">
-              {KERNEL.secondary}
+            <a href={at("/results#r1")} className="font-semibold text-[#121417] underline underline-offset-2">
+              {KERNEL.doors[0].title}
             </a>
           </p>
         </section>
 
         <section aria-labelledby="challenges" className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-8 lg:pt-20">
           <h2 id="challenges" className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#121417]/55">{KERNEL.challengesLabel}</h2>
-          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {KERNEL.challenges.map((c, n) => (
               <li key={c.title} className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-[#121417]/10">
                 <span className="font-mono text-[12px] text-[#121417]/45">0{n + 1}</span>
@@ -132,20 +121,14 @@ export function KernelHome({ t }: { t: Dict }) {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-[15.5px] font-semibold text-orange-deep">{t.hero.mission}</p>
-          <p className="mt-3 text-[16px] font-semibold text-[#121417]">
-            <a href={at(KERNEL.people.href)} className="underline underline-offset-2 hover:text-black">
-              {KERNEL.people.label} →
-            </a>
-          </p>
-          <p className="mt-2 text-[15px] text-[#121417]/60">
-            <a href={at("/model")} className="underline underline-offset-2 hover:text-[#121417]">
-              {KERNEL.earlier} →
+          <p className="mt-10 text-[16px] font-semibold text-[#121417]">
+            <a href={at("/research")} className="underline underline-offset-2 hover:text-black">
+              ← {KERNEL.back}
             </a>
           </p>
         </section>
       </main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} extra={S.footerSourcing} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} extra={RESEARCH.en.footerLinks} />
     </>
   );
 }

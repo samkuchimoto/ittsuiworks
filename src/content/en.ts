@@ -50,7 +50,8 @@ export const en = {
     kicker: "The AI age is built by hand.",
     question: "What do we do with the human capabilities that are left? Our answer",
     // Samuel, 30 Nov 2026. A mission, never a present claim (FTC and 景品表示法 rules on "number one").
-    mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
+    // 8 Dec 2026 (Samuel, founder-approved): one mission for the company, word for word; supersedes the 30 Nov line.
+    mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
     // Samuel, 30 Nov 2026 ("push towards that direction"). Before: "Specialized Technical Workforce & Contractor Sourcing."
     // Samuel, 30 Nov 2026: "physical AI is now, ittsuiworks should be the human response to that".
     title: ["Physical AI is here.", "This is the human response."],
@@ -265,7 +266,8 @@ export const en = {
       ["Name", "Ittsui Works (一対ワークス)"],
       ["Operated by", "Kuchimoto LLC, a Wyoming limited liability company"],
       ["Founded", "November 2026"],
-      ["Business", "Technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work"],
+      ["Mission", "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention."],
+      ["Business", "Research and invention in physical intelligence, robotics, computation and engineering. Services: technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work"],
       ["Markets", "United States and Japan"],
       ["Languages", "English and Japanese"],
       ["Contact", "contact@ittsuiworks.com"],
@@ -760,7 +762,7 @@ export const en = {
   footer: {
     tagline: "Technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work, in the US and Japan.",
     // 6 Dec 2026: the model company first; the sourcing service is still offered.
-    service: "Ittsui Works develops HDPH-SE3, control software for robots, and models of trade work; it also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
+    service: "Ittsui Works does research and invention in physical intelligence, robotics, computation and engineering; it also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
     operated: "Operated by Kuchimoto LLC, a Wyoming limited liability company.",
     ai: "The building-site photos were taken in Tokyo.",
     privacy: "Privacy policy",

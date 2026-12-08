@@ -81,7 +81,8 @@ export const JP = {
     leadMore: "ご相談から、見積、合意内容の記録、請求までを、ひとつの画面で。",
     purpose: "ふたつでひと組の「一対」のように。発注する会社と、施工する会社の、長く続く関係のために。",
     // Samuel, 30 Nov 2026: the mission, stated as an aim (景品表示法: never a present No.1 claim).
-    mission: "私たちの使命：フィジカルAIを支える、世界一の「人の力」になること。まず日本と米国から。",
+    // 8 Dec 2026 (Samuel, founder-approved): one mission for the company, word for word; supersedes the 30 Nov line.
+    mission: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。",
     consult: "案件を相談する",
     register: "協力会社として登録する",
     partner: "紹介・代理店パートナーの方へ",
@@ -304,7 +305,7 @@ export const JP = {
       ["登記", REGISTRATION],
       ["所在地", "30 N Gould St, Ste R, Sheridan, WY 82801, USA"],
       ["日本国内の拠点", "ありません（オンラインで対応しています）"],
-      ["事業内容", "法人向け案件の案内と協力会社のマッチングを行うプラットフォームの運営（日本）、海外企業向けの日本の協力会社候補の提示、米国での技術者の人材紹介（米国での採用に限る）"],
+      ["事業内容", "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの研究と発明。法人向け案件の案内と協力会社のマッチングを行うプラットフォームの運営（日本）、海外企業向けの日本の協力会社候補の提示、米国での技術者の人材紹介（米国での採用に限る）"],
       ["日本での許認可", "当社は、建設業許可、労働者派遣事業・職業紹介事業の許可を保有していません。工事は、必要な許可を持つ協力会社が行います。"],
       ["対応言語", "日本語・英語"],
       ["お問い合わせ", "contact@ittsuiworks.com"],
@@ -480,7 +481,8 @@ export const JP = {
 export function withJapanPlatform(t: Dict): Dict {
   return {
     ...t,
-    header: { ...t.header, ...JP.header, links: [...JP.header.links] },
+    // Its home moved to /ja/services (8 Dec 2026): in-page links point there from every platform page.
+    header: { ...t.header, ...JP.header, links: JP.header.links.map((l) => (l.href.startsWith("#") ? { ...l, href: `/services${l.href}` } : l)) },
     nav: [...JP.nav],
     footer: { ...t.footer, tagline: JP.footer.tagline, service: JP.footer.service },
   };

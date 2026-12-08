@@ -1,0 +1,241 @@
+{
+ "id": "R1",
+ "lock_sha256": "1bb6375a9bf13a7b660e2587d9187a17d937560e63152795c4bf277010e22bc6",
+ "lock_commit": "fdaac80",
+ "kernel": "HDPH-SE3 v0.3",
+ "tests": {
+  "t0": {
+   "protocol": "T0",
+   "report_sha256": "63183ac0de2b672d9ff2983cd2e67b3ef5f04dd773bc8095ddec4c4d62cfd6cd",
+   "started_tokyo": "2026-12-08T13:01:09.601878+09:00",
+   "finished_utc": "2026-12-08T04:06:29.537354+00:00",
+   "criteria": [
+    {
+     "en": "Continuous energy check: 0 J in every run",
+     "ja": "連続時間のエネルギー検査：全試行で0 J",
+     "value": 0.0,
+     "op": "==",
+     "mark": 0.0,
+     "pass": true
+    },
+    {
+     "en": "Energy balance at every sample: within 0.0001 J in every run",
+     "ja": "サンプル時点のエネルギー収支：全試行で0.0001 J以内",
+     "value": 1.0,
+     "op": "==",
+     "mark": 1.0,
+     "pass": true
+    },
+    {
+     "en": "Top speed after contact loss: under 0.5 m/s in every run",
+     "ja": "接触喪失後の最高速度：全試行で0.5 m/s未満",
+     "value": 0.15279098554879025,
+     "op": "<",
+     "mark": 0.5,
+     "pass": true
+    }
+   ],
+   "validity": {
+    "value": 15,
+    "mark": 5,
+    "met": true
+   },
+   "summary": {
+    "osc_fixed": {
+     "episodes": 50,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.1588,
+      "p99": 0.3051100000000093,
+      "max": 63.6796
+     },
+     "E_viol_disc_max_J": 2.920101911687688,
+     "E_viol_disc_share_within_1e-4": 0.0,
+     "saturated_episodes": 50,
+     "max_speed_after_loss_max": 0.31285235530756794,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 365.7061765835532
+    },
+    "hdph_v02": {
+     "episodes": 50,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.3428,
+      "p99": 0.9386040000000038,
+      "max": 2402.7951
+     },
+     "E_viol_disc_max_J": 1.2434500554627312e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 4.14149372105975e-05,
+     "E_viol_cont_episodes_nonzero": 2,
+     "saturated_episodes": 15,
+     "max_speed_after_loss_max": 0.15279098554879025,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 329.60035024763937
+    },
+    "hdph_v03": {
+     "episodes": 50,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.3669,
+      "p99": 1.2103330000000307,
+      "max": 3192.4447999999998
+     },
+     "E_viol_disc_max_J": 1.2434500554627312e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "saturated_episodes": 15,
+     "max_speed_after_loss_max": 0.15279098554879025,
+     "share_speed_after_loss_over_0.5": 0.0,
+     "max_contact_force_max": 329.60035024763937
+    }
+   },
+   "csv": {
+    "path": "/hdph/r1-t0-episodes.csv",
+    "sha256": "2fecd8161519fa9e73538cd80ae6ae8693f5f7e396dc45ca4e8990afdd79f62f",
+    "columns": [
+     "protocol",
+     "controller",
+     "episode",
+     "E_viol_cont",
+     "E_viol_disc",
+     "max_speed_after_loss",
+     "max_contact_force",
+     "saturated_steps",
+     "finite"
+    ]
+   }
+  },
+  "t0b": {
+   "protocol": "T0b",
+   "report_sha256": "c2709bb834e395ff54546be2cf28d0fd8038543869bcc7487337039b89d7948a",
+   "started_tokyo": "2026-12-08T13:07:16.752860+09:00",
+   "finished_utc": "2026-12-08T04:10:44.502131+00:00",
+   "criteria": [
+    {
+     "en": "Final error: at least 50% lower than v0.1 (median)",
+     "ja": "最終誤差：v0.1より50%以上小さい（中央値）",
+     "value": 0.0996386620875338,
+     "op": "<=",
+     "mark": 0.5,
+     "pass": true
+    },
+    {
+     "en": "Final lateral error: at least 50% lower than v0.1 (median)",
+     "ja": "横方向の最終誤差：v0.1より50%以上小さい（中央値）",
+     "value": 0.10061780708437246,
+     "op": "<=",
+     "mark": 0.5,
+     "pass": true
+    },
+    {
+     "en": "Continuous energy check: 0 J in every run",
+     "ja": "連続時間のエネルギー検査：全試行で0 J",
+     "value": 0.0,
+     "op": "==",
+     "mark": 0.0,
+     "pass": true
+    },
+    {
+     "en": "Energy balance at every sample: within 0.0001 J in every run",
+     "ja": "サンプル時点のエネルギー収支：全試行で0.0001 J以内",
+     "value": 1.0,
+     "op": "==",
+     "mark": 1.0,
+     "pass": true
+    }
+   ],
+   "validity": null,
+   "summary": {
+    "osc_fixed": {
+     "episodes": 30,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.11259999999999999,
+      "p99": 0.19880199999999895,
+      "max": 46.909
+     },
+     "E_viol_disc_max_J": 0.4149284176782184,
+     "E_viol_disc_share_within_1e-4": 0.0,
+     "saturated_episodes": 0,
+     "final_error_mm_median": 3.9725924709363314,
+     "final_lateral_error_mm_median": 2.8346599468109233,
+     "final_vertical_error_mm_median": 3.031526308298918
+    },
+    "hdph_v01": {
+     "episodes": 30,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.2105,
+      "p99": 0.5039099999999976,
+      "max": 3597.3354999999997
+     },
+     "E_viol_disc_max_J": 1.1435297158161799e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "saturated_episodes": 0,
+     "final_error_mm_median": 5.933951095805238,
+     "final_lateral_error_mm_median": 4.756293432932299,
+     "final_vertical_error_mm_median": 4.516942249588855
+    },
+    "hdph_v02": {
+     "episodes": 30,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.31529999999999997,
+      "p99": 1.4176439999999944,
+      "max": 3927.4519
+     },
+     "E_viol_disc_max_J": 1.1435297158161799e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "saturated_episodes": 0,
+     "final_error_mm_median": 0.591250948078889,
+     "final_lateral_error_mm_median": 0.4785678150714497,
+     "final_vertical_error_mm_median": 0.22869696765162595
+    },
+    "hdph_v03": {
+     "episodes": 30,
+     "crashed_episodes": 0,
+     "latency_kernel_ms": {
+      "p50": 0.3453,
+      "p99": 1.7895029999999734,
+      "max": 2939.2001
+     },
+     "E_viol_disc_max_J": 1.1435297158161799e-14,
+     "E_viol_disc_share_within_1e-4": 1.0,
+     "E_viol_cont_max_J": 0.0,
+     "E_viol_cont_episodes_nonzero": 0,
+     "saturated_episodes": 0,
+     "final_error_mm_median": 0.591250948078889,
+     "final_lateral_error_mm_median": 0.4785678150714497,
+     "final_vertical_error_mm_median": 0.22869696765162595
+    }
+   },
+   "csv": {
+    "path": "/hdph/r1-t0b-episodes.csv",
+    "sha256": "7df5398053aab84b45bf90594ab9ec629c202d7775072e749466d0bf2ffa16c0",
+    "columns": [
+     "protocol",
+     "controller",
+     "episode",
+     "final_error_mm",
+     "final_lateral_error_mm",
+     "final_vertical_error_mm",
+     "E_viol_cont",
+     "E_viol_disc",
+     "saturated_steps"
+    ]
+   }
+  }
+ },
+ "labels": {
+  "osc_fixed": "Fixed-gain impedance (OSC)",
+  "hdph_v01": "HDPH-SE3 v0.1",
+  "hdph_v02": "HDPH-SE3 v0.2",
+  "hdph_v03": "HDPH-SE3 v0.3"
+ }
+}

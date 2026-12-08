@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Dict } from "@/content";
 import { withJapanPlatform } from "@/content/jp-platform";
-import { SITE_MODEL } from "@/content/model-site";
+import { RESEARCH, RESEARCH_PATHS } from "@/content/research-site";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import type { Locale } from "@/lib/site";
@@ -11,19 +11,20 @@ import { LangSwitch } from "./LangSwitch";
 import { Label } from "./Typo";
 
 /**
- * Every page other than home: the same white bar, navy menu and footer. Japanese pages take the Japan platform's menu
- * while the Japanese site is on (JP_SITE, 28 Nov 2026); English pages never change.
+ * Every page other than home: the same white bar, navy menu and footer. Research pages carry the research menu in
+ * both languages (8 Dec 2026); the other Japanese pages keep the partner platform's menu while the Japanese site is on
+ * (JP_SITE, 28 Nov 2026), and its disclosure links stay in every Japanese footer.
  */
 export function Shell({ lang, t: base, current, children }: { lang: Locale; t: Dict; current?: string; children: ReactNode }) {
-  const jp = lang === "ja" && jpSiteOn();
-  // The Japanese platform brings its own menu (again from 7 Dec 2026, with the Japanese home); research pages in the footer.
+  const jpOn = lang === "ja" && jpSiteOn();
+  const jp = jpOn && !RESEARCH_PATHS.includes(current ?? "");
   const t = jp ? withJapanPlatform(base) : base;
   return (
     <>
       <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/tests"} />
       <NavBar lang={lang} items={t.nav} onHome={false} current={current} />
       <main id="top">{children}</main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={[...SITE_MODEL[lang].footerSourcing, ...(jp ? jpFooterLinks() : [])]} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
     </>
   );
 }

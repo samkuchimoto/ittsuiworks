@@ -5,6 +5,7 @@ import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { DAY0, NOTE00, NOTE00_JA, SIM, SIM_JA } from "@/content/hdph-site";
+import { R1 } from "@/content/research-site";
 import day0 from "@/lib/hdph/day0.json";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor, type Locale } from "@/lib/site";
@@ -195,6 +196,15 @@ export default async function Note00({ params }: PageProps<"/[lang]/notes/00-day
   return (
     <Shell lang={lang} t={t} current={PATH}>
       <Paper lang={lang} path={PATH} label={T.label} title={T.title} intro={T.intro}>
+        {/* 8 Dec 2026: this note stays as written on 7 Dec; one line points to what came after. */}
+        <p className="mb-6 rounded-xl bg-[#fff4e0] px-5 py-4 text-[15px] leading-relaxed text-[#121417]">
+          {lang === "ja"
+            ? `その後：R1（v0.3、2026年12月8日）で、事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成しました。処理時間は再試験していません。`
+            : `Since then: R1 (v0.3, 8 Dec 2026) met ${R1.passed} of ${R1.total} frozen pass marks. Step time not retested.`}{" "}
+          <a href={pathFor(lang, "/results#r1")} className="font-semibold underline underline-offset-2">
+            {lang === "ja" ? "検証済みの結果" : "Verified results"} →
+          </a>
+        </p>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl bg-[#121417] p-5 text-white sm:col-span-1">
             <p className="font-display text-[44px] leading-none">

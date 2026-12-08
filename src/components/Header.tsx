@@ -1,5 +1,5 @@
 import type { Dict } from "@/content";
-import { SITE_MODEL } from "@/content/model-site";
+import { RESEARCH } from "@/content/research-site";
 import { pathFor, type Locale } from "@/lib/site";
 import { PlusIcon } from "./Icons";
 import { Wordmark } from "./Logo";
@@ -14,9 +14,9 @@ export const linkFor = (lang: Locale, href: string, onHome: boolean) => (href.st
  * 1280px only, and on phones both buttons take their own row under the logo.
  */
 export function TopBar({ lang, t, onHome = true, showDeal = true }: { lang: Locale; t: Dict["header"]; onHome?: boolean; showDeal?: boolean }) {
-  // The second button (6 Dec 2026): the tests, in both languages (before: "See the Deal", English only).
+  // The second button: the verified results, in both languages (8 Dec 2026; before: the tests, "See the Deal").
   const deal = showDeal;
-  const second = SITE_MODEL[lang].secondary;
+  const second = RESEARCH[lang].secondary;
   return (
     <header className="bg-white">
       <div className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3 sm:px-8 lg:py-4 ${deal ? "flex-wrap sm:flex-nowrap" : ""}`}>

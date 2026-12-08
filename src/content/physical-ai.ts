@@ -21,7 +21,8 @@ export const PHYSICAL_AI = {
   cta: "Put human capability to work",
   // The working tool (30 Nov 2026): /human.
   check: "Check what remains human in your work",
-  mission: "Our mission: to become the number one physical AI human force in the world. Test markets: the United States and Japan.",
+  // 8 Dec 2026 (Samuel, founder-approved): one mission for the company, word for word; supersedes the 30 Nov line.
+  mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
   facts: [
     { big: "542,000", text: "industrial robots installed in 2024; 4.66 million now at work, about a tenth of them in Japan and nearly as many in the US", source: "IFR, World Robotics 2025", href: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years" },
     { big: "1,000,000", text: "robots in Amazon's warehouses by July 2025; the millionth went to a fulfillment center in Japan", source: "TechCrunch", href: "https://techcrunch.com/2025/07/01/amazon-deploys-its-one-millionth-robot-releases-generative-ai-model" },

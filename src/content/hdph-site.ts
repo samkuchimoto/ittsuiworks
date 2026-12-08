@@ -7,6 +7,7 @@
  * Samuel's kicker, his mission and his Tokyo photos stay. English only; the Japanese site is unchanged.
  */
 import day0 from "@/lib/hdph/day0.json";
+import r1 from "@/lib/hdph/r1.json";
 
 type Crit = { name: string; value: number; op: string; mark: number; pass: boolean };
 type Summary = Record<string, Record<string, unknown>>;
@@ -52,46 +53,60 @@ export const DAY0 = {
 const pct = (a: number, b: number) => Math.round((1 - a / b) * 100);
 const mm = (x: number) => x.toFixed(2);
 
+// R1, 8 Dec 2026 (v0.3, its own lock): the kernel page's figures. The full record is on /results.
+const r1t0 = r1.tests.t0.summary as unknown as Summary;
+const r1t0b = r1.tests.t0b.summary as unknown as Summary;
+const R1K = {
+  passed: [...r1.tests.t0.criteria, ...r1.tests.t0b.criteria].filter((c) => c.pass).length,
+  total: r1.tests.t0.criteria.length + r1.tests.t0b.criteria.length,
+  runs: num(r1t0, "hdph_v03", "episodes"),
+  atLimit: r1.tests.t0.validity.value,
+  speed: num(r1t0, "hdph_v03", "max_speed_after_loss_max"),
+  err: num(r1t0b, "hdph_v03", "final_error_mm_median"),
+  errV01: num(r1t0b, "hdph_v01", "final_error_mm_median"),
+};
+
 // The plain limit, word for word wherever a result is shown (7 Dec 2026).
 export const SIM = "Recorded MuJoCo FR3 simulation runs only. No hardware test has been performed. Kernel source is not public.";
 export const SIM_JA = "記録済みのMuJoCo FR3シミュレーションによる結果のみです。実機での試験は行っていません。カーネルのソースコードは公開していません。";
 
 export const KERNEL = {
   meta: {
-    title: "Ittsui Works | Energy-bounded control for contact-rich physical work",
+    title: "HDPH-SE3: energy-bounded control for contact-rich physical work | Ittsui Works",
     description:
       "HDPH-SE3: a control kernel built to keep a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
   },
+  // 8 Dec 2026 (Samuel, founder-approved): one research line in robotics, at /kernel; the home is the mission.
+  kicker: "Research · Robotics · HDPH-SE3",
   title: ["Energy-bounded control", "for contact-rich physical work."],
   lead: "HDPH-SE3 sits between a robot's AI and its motors. Its job: whatever the AI asks, the robot never releases energy it has not stored.",
   // 8 Dec 2026: what it is not, beside the simulation limit (no certified hardware; one layer, energy).
   scope: "Not a certified safety controller: it bounds energy and does not judge what the AI decides.",
   primary: "Open the playground",
   secondary: "Technical Note 00",
-  consoleLabel: "Recorded official run, T0 episode 1",
-  figuresLabel: "Day 0, 7 Dec 2026",
+  consoleLabel: "Recorded official Day-0 run (v0.2), T0 episode 1",
+  figuresLabel: "R1, 8 Dec 2026 (v0.3)",
   figures: [
-    { value: `${DAY0.passed} / ${DAY0.total}`, label: "frozen pass marks met", note: "2 failed, both shown" },
-    { value: "50 / 50", label: "runs where the energy balance held", note: "push, then the wall vanishes" },
-    { value: `${DAY0.v02.speedAfterLoss.toFixed(2)} m/s`, label: "top speed after contact loss", note: "mark: under 0.5 m/s" },
-    { value: `−${pct(DAY0.v02.errV02, DAY0.v02.errV01)}%`, label: "final error with an unknown load", note: `${mm(DAY0.v02.errV02)} mm against ${mm(DAY0.v02.errV01)} mm (v0.1)` },
+    { value: `${R1K.passed} / ${R1K.total}`, label: "frozen pass marks met", note: `Day 0 (v0.2): ${DAY0.passed} / ${DAY0.total}` },
+    { value: "0 J", label: `continuous energy check, ${R1K.runs} / ${R1K.runs} runs`, note: `${R1K.atLimit} of them at a torque limit` },
+    { value: `${R1K.speed.toFixed(2)} m/s`, label: "top speed after contact loss", note: "mark: under 0.5 m/s" },
+    { value: `−${pct(R1K.err, R1K.errV01)}%`, label: "final error with an unknown load", note: `${mm(R1K.err)} mm against ${mm(R1K.errV01)} mm (v0.1)` },
   ],
-  challengesLabel: "Four open challenges",
+  challengesLabel: "Challenges",
   challenges: [
-    { title: "Energy balance at every sample", status: "tested", text: "Held in 50/50 runs. A stricter continuous check failed in 4/50, each time at a torque limit." },
-    { title: "Unknown loads and sensor bias", status: "passed", text: `Final error ${mm(DAY0.v02.errV02)} mm against ${mm(DAY0.v02.errV01)} mm, with no energy created.` },
+    { title: "Energy at every sample and between samples", status: "passed", text: `R1: 0 J in ${R1K.runs}/${R1K.runs} runs, ${R1K.atLimit} at a torque limit. Day 0 (v0.2) failed it in 4/50.` },
+    { title: "Unknown loads and sensor bias", status: "passed", text: `R1: final error ${mm(R1K.err)} mm against ${mm(R1K.errV01)} mm, with no energy created.` },
+    { title: "Step time under 0.30 ms", status: "failed", text: `Day 0: ${DAY0.v02.latencyP99.toFixed(2)} ms on a shared laptop. Not retested.` },
     { title: "0.15 mm insertion, 150 ms AI delay", status: "not run", text: "Our test bench failed its own check first. To be fixed before any comparison." },
-    { title: "Same kernel on another arm (UR5e)", status: "not built", text: "Next, after the insertion bench." },
+    { title: "Same kernel on another arm (UR5e)", status: "not built", text: "After the insertion bench." },
   ],
   doors: [
+    { title: "Results", text: "R1 in full: every mark, hashes, per-run data.", href: "/results#r1" },
     { title: "Playground", text: "Remove the wall yourself. Recorded runs, not a cartoon.", href: "/playground" },
-    { title: "Technical Note 00", text: "Every number, the lock hash, the data.", href: "/notes/00-day0-audit" },
+    { title: "Technical Note 00", text: "Day 0: every number, the lock hash, the data.", href: "/notes/00-day0-audit" },
     { title: "EU 2027", text: "Machine learning in safety functions: a third party from 20 Jan 2027.", href: "/eu-2027" },
-    { title: "Diligence", text: "Data room under NDA.", href: "/diligence" },
   ],
-  // 8 Dec 2026: the people door under his mission line (the menu's sixth tab is off-screen on phones).
-  people: { label: "Short of licensed technicians? Request them", href: "/request" },
-  earlier: "Earlier work: the task model of trade work, failures included",
+  back: "All research",
 };
 
 export const PLAYGROUND = {
@@ -110,7 +125,10 @@ export const PLAYGROUND = {
   allLabel: "All 50 runs",
   allIntro: "Energy created from nothing, worst sample of each run.",
   sliders: "Wall stiffness, friction, sensor bias and AI delay sliders need the kernel running in your browser. That code stays private until a patent is filed.",
-  resultLabel: "Result of the official runs",
+  resultLabel: "Result of the official Day-0 runs (v0.2, 7 Dec 2026)",
+  // 8 Dec 2026: what changed since, one line, with the record.
+  since: `Since then, R1 (v0.3, 8 Dec 2026): ${R1K.passed} of ${R1K.total} frozen marks met, continuous check 0 J in all ${R1K.runs} runs. Step time not retested.`,
+  sinceLink: "Verified results",
   passedOf: "of 8 frozen pass marks met",
   failedTitle: "Failed (2)",
   failedList: [
@@ -203,8 +221,8 @@ export const DILIGENCE = {
   intro: "For investors and technical reviewers. Write to the founder; access follows a signed NDA.",
   contents: [
     "Three-page preview",
-    "Technical Note 00, full reports, lock and code hashes",
-    "Kernel specification v0.2 (confidential)",
+    "Technical Note 00 and R1: full reports, locks and code hashes",
+    "Kernel specification (confidential)",
     "Evidence register: every claim, its source, its status",
     "IP: human conception record, prior art",
     "EU 2023/1230 note",
@@ -214,9 +232,12 @@ export const DILIGENCE = {
   checkTitle: "Check first, without an NDA",
   checkNote: "Download a file, compute its SHA-256, compare it with the hash shown here.",
   checks: [
-    { label: "Technical Note 00", text: "Every criterion and the lock hash", href: "/notes/00-day0-audit" },
-    { label: "T0 per-run data (CSV)", href: t0.csv.path, sha: t0.csv.sha256 },
-    { label: "T0b per-run data (CSV)", href: t0b.csv.path, sha: t0b.csv.sha256 },
+    { label: "Verified results", text: "R1 (8 Dec 2026): every mark, the lock and report hashes", href: "/results" },
+    { label: "R1 T0 per-run data (CSV)", href: r1.tests.t0.csv.path, sha: r1.tests.t0.csv.sha256 },
+    { label: "R1 T0b per-run data (CSV)", href: r1.tests.t0b.csv.path, sha: r1.tests.t0b.csv.sha256 },
+    { label: "Technical Note 00", text: "Day 0: every criterion and the lock hash", href: "/notes/00-day0-audit" },
+    { label: "Day 0 T0 per-run data (CSV)", href: t0.csv.path, sha: t0.csv.sha256 },
+    { label: "Day 0 T0b per-run data (CSV)", href: t0b.csv.path, sha: t0b.csv.sha256 },
     { label: "Recorded official run (MP4)", href: MP4.path, sha: MP4.sha256 },
   ] as { label: string; href: string; text?: string; sha?: string }[],
   ndaTitle: "Under NDA",
@@ -231,8 +252,9 @@ export const DILIGENCE = {
 export const JA_RESEARCH = {
   label: "研究開発",
   title: "ロボット制御ソフトウェアの検証（シミュレーション）",
-  text: "事前に固定した8項目の合格基準のうち、6項目を満たしました（2項目は不合格）。",
-  link: "技術ノート00を読む",
+  // 8 Dec 2026: R1 (v0.3) under its own lock; Day 0 (v0.2) stays on the results page.
+  text: "v0.3（2026年12月8日）：事前に固定した7項目の合格基準をすべて満たしました。12月7日のv0.2は8項目中6項目でした。",
+  link: "検証済みの結果を見る",
 };
 
 export const NOTE00_JA = {
