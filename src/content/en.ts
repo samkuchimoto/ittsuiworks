@@ -764,7 +764,8 @@ export const en = {
     // 6 Dec 2026: the model company first; the sourcing service is still offered.
     service: "Ittsui Works does research and invention in physical intelligence, robotics, computation and engineering; it also runs a private personnel and subcontractor sourcing service. It does not perform electrical, HVAC or other contracting work.",
     operated: "Operated by Kuchimoto LLC, a Wyoming limited liability company.",
-    ai: "The building-site photos were taken in Tokyo.",
+    // 8 Dec 2026: the research site's photographs are by others (src/content/imagery.ts); the Tokyo photos are on /archive.
+    ai: "Photographs by others are credited where they appear. They show the fields we work in, not our laboratories, equipment or prototypes.",
     privacy: "Privacy policy",
     terms: "Terms",
     rights: "© 2026 Ittsui Works",

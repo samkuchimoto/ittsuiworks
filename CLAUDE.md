@@ -36,6 +36,24 @@ defines our future.
   or the main menu.
 - Minimal text, plain words. Never remove images or videos when cutting text.
 
+## Imagery (the founder's words, 8 December 2026)
+
+> Replace legacy construction and recruitment imagery with authentic, appropriately licensed scientific, technological
+> and advanced engineering photography. [...] Prioritize institutional sophistication, visual restraint and
+> originality. Never imply that third-party laboratories, equipment or prototypes belong to us. Preserve my original
+> photographs in the archive.
+
+- Photographs by others: public domain or an open licence only (CC0, CC BY, CC BY-SA), listed in
+  `src/content/imagery.ts` with author, licence, source and changes, and always shown through `components/Plate`,
+  whose caption credits them and says "Not our work." All of them are on `/credits`. Originals and their licence
+  records stay outside this repository; `scripts/imagery.mjs` makes the web sizes.
+- Our own images are renders of our simulations (the link preview, `public/media/og.jpg`, from the open engine), and
+  say "simulation". No photograph of hardware we do not have.
+- The founder's Tokyo photographs are kept on `/archive` (files unchanged in `public/media`). The Japanese partner
+  platform (`/ja/services`), a building-trade service, still uses them.
+- One palette for every page: graphite `#121417`, paper `#FAFAF8`, one orange `#c8461b`. The theme's old token
+  names (navy, sky) now hold these values.
+
 ## Execution
 
 Choosing new investigations, computational architectures, physical intelligence systems and engineering
@@ -52,8 +70,9 @@ detail, no pre-registered prediction text.
 `npm run check:directive` (scripts/check-directive.mjs) runs before every push. It fails on Hebrew text, religious
 terms or level labels in public files, on a services link in the main menu, when an exported result no longer
 matches its published hash, when a lab result export lacks `where`, `limitations`, `prior_art` or its SHA-256 lock,
-when a private mechanism word appears in a lab export, and when the Impact lab's open engine no longer reproduces the
-private simulator's parity cases. Loosening a rule needs the founder's explicit authorization; adding one does not.
+when a private mechanism word appears in a lab export, when the Impact lab's open engine no longer reproduces the
+private simulator's parity cases, when a photograph by others lacks its credit, licence or source, and when a research
+page shows construction or recruitment imagery. Loosening a rule needs the founder's explicit authorization; adding one does not.
 
 ## Where things are
 

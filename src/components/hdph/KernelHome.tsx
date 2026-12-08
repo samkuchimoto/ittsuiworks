@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { NavBar, TopBar } from "@/components/Header";
 import { ArrowIcon } from "@/components/Icons";
 import { LangSwitch } from "@/components/LangSwitch";
-import { Photo } from "@/components/Photo";
+import { Plate } from "@/components/Plate";
 import { ReplayConsole } from "@/components/hdph/ReplayConsole";
 import { KERNEL, PLAYGROUND, SIM } from "@/content/hdph-site";
 import { RESEARCH } from "@/content/research-site";
@@ -12,7 +12,7 @@ import { pathFor } from "@/lib/site";
 /**
  * /kernel: HDPH-SE3, one research line in robotics (the English home from 7 to 8 Dec 2026; moved when the home became
  * the research mission). Paper for the prose, graphite for the recorded runs, R1 numbers, labelled as simulation,
- * failures included. His Tokyo photos stay.
+ * failures included. Its photograph is someone else's robot, credited and marked not ours (components/Plate).
  */
 const STATUS: Record<string, string> = {
   passed: "bg-[#e6f4ea] text-[#1e6b3a]",
@@ -24,7 +24,6 @@ const STATUS: Record<string, string> = {
 
 export function KernelHome({ t }: { t: Dict }) {
   const lang = "en" as const;
-  const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
   return (
     <>
@@ -32,15 +31,11 @@ export function KernelHome({ t }: { t: Dict }) {
       <NavBar lang={lang} items={t.nav} onHome={false} current="/research" />
       <main id="top" className="bg-[#FAFAF8]">
         <section aria-labelledby="hero-title" className="relative">
-          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(520px,calc(100svh-250px),660px)] lg:flex-col">
-            <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
-              <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
-              <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
-              <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,#FAFAF8_0%,rgba(250,250,248,0.95)_32%,rgba(250,250,248,0.6)_50%,rgba(250,250,248,0)_68%)] lg:block" />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAFAF8] to-transparent lg:hidden" />
+          <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 lg:pb-14 lg:pt-8">
+            <div className="flex justify-end">
+              <LangSwitch lang={lang} label={t.hero.language} />
             </div>
-            <LangSwitch lang={lang} label={t.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-36 lg:pt-12">
+            <div className="mt-4 grid gap-10 lg:mt-2 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
               <div className="max-w-[720px]">
                 <p className="text-[13.5px] font-bold uppercase tracking-[0.16em] text-orange">{KERNEL.kicker}</p>
                 <h1 id="hero-title" className="font-display mt-4 text-[36px] leading-[1.06] tracking-[-0.015em] text-[#121417] sm:text-[50px] lg:text-[58px]">
@@ -66,11 +61,12 @@ export function KernelHome({ t }: { t: Dict }) {
                   </a>
                 </div>
               </div>
+              <Plate id="astrobee" lang={lang} priority sizes="(min-width: 1024px) 34vw, 100vw" imgClassName="aspect-[4/3] w-full rounded-2xl object-cover" />
             </div>
           </div>
         </section>
 
-        <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:-mt-28">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
           <p className="mb-2 text-[12.5px] font-semibold uppercase tracking-[0.16em] text-[#121417]/55">{KERNEL.consoleLabel}</p>
           <ReplayConsole t={PLAYGROUND} compact />
         </div>

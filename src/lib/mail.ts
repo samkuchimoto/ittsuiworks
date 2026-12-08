@@ -20,7 +20,7 @@ export type Mail = {
 };
 
 const escape = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const linkify = (v: string) => escape(v).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0f2747">$1</a>');
+const linkify = (v: string) => escape(v).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#121417">$1</a>');
 
 /** Test hook: the local end-to-end script reads the last emails from here. */
 declare global {

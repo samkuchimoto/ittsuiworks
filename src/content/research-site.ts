@@ -210,6 +210,8 @@ const en = {
     { label: "Task model", href: "/model" },
     { label: "Task model tests", href: "/tests" },
     { label: "FAQ and company", href: "/faq" },
+    { label: "Image credits", href: "/credits" },
+    { label: "Archive", href: "/archive" },
   ],
   home: {
     kicker: "Ittsui Works · Research and invention",
@@ -407,6 +409,8 @@ const ja: typeof en = {
     { label: "作業モデルの検証", href: "/tests" },
     { label: "記録プロトコル", href: "/protocol" },
     { label: "よくあるご質問・会社概要", href: "/faq" },
+    { label: "画像クレジット", href: "/credits" },
+    { label: "アーカイブ", href: "/archive" },
   ],
   home: {
     kicker: "一対ワークス・研究と発明",
@@ -567,4 +571,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];

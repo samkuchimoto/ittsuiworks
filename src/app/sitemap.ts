@@ -22,6 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/results", 0.95),
     ...both("/lab", 0.95),
     ...both("/services", 0.7),
+    // Image credits and the archive of the founder's earlier photographs (8 Dec 2026).
+    ...both("/credits", 0.3),
+    ...both("/archive", 0.3),
     // HDPH-SE3 (7 Dec 2026), English only; the kernel page since 8 Dec 2026.
     { url: `${SITE_URL}/kernel`, priority: 0.85 },
     { url: `${SITE_URL}/playground`, priority: 0.85 },

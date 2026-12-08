@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fill, getDictionary } from "@/content";
+import { IMAGERY } from "@/content/imagery";
 import { ApplyForm } from "@/components/Forms";
 import { JobCard } from "@/components/JobCard";
 import { LangSwitch } from "@/components/LangSwitch";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/jobs/[id]"
     alternates: alternates(lang, `/jobs/${job.id}`, job.lang === "ja" ? "ja" : "en"),
     robots: isLive(job) ? undefined : { index: false, follow: true },
     // A page's openGraph replaces the layout's, so the link preview image is repeated here.
-    openGraph: { title, description, type: "website", siteName: "Ittsui Works", images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: t.hero.images[0].alt }] },
+    openGraph: { title, description, type: "website", siteName: "Ittsui Works", images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: IMAGERY[lang].ogAlt }] },
   };
 }
 

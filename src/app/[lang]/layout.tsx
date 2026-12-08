@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
+import { IMAGERY } from "@/content/imagery";
 import { Attribution } from "@/components/Attribution";
 import { Reveal } from "@/components/Reveal";
 import { BRAND, SITE_URL, isLocale, locales } from "@/lib/site";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: t.meta.title,
       description: t.meta.description,
       locale: lang === "ja" ? "ja_JP" : "en_US",
-      images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: t.hero.images[0].alt }],
+      images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: IMAGERY[lang].ogAlt }],
     },
     twitter: { card: "summary_large_image" },
   };

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary } from "@/content";
 import { ResearchHome } from "@/components/ResearchHome";
+import { getDictionary } from "@/content";
+import { IMAGERY } from "@/content/imagery";
 import { RESEARCH } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
     title: M.title,
     description: M.description,
     alternates: alternates(lang, "/"),
-    openGraph: { title: M.title, description: M.description, locale: lang === "ja" ? "ja_JP" : "en_US", images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: getDictionary(lang).hero.images[0].alt }] },
+    openGraph: { title: M.title, description: M.description, locale: lang === "ja" ? "ja_JP" : "en_US", images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: IMAGERY[lang].ogAlt }] },
   };
 }
 

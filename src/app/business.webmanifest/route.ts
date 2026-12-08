@@ -14,7 +14,7 @@ export function GET() {
       scope: "/ja/",
       display: "standalone",
       background_color: "#ffffff",
-      theme_color: "#0f2747",
+      theme_color: "#121417",
       icons: [
         { src: "/icons/app-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "/icons/app-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

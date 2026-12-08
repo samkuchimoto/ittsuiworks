@@ -120,8 +120,31 @@ if (existsSync(base)) {
   }
 }
 
+// 7. Imagery (Samuel, 8 Dec 2026): photographs by others are licensed, credited and marked not ours; the research
+// pages carry no construction or recruitment imagery (the founder's Tokyo photos stay on /archive).
+{
+  const { PLATES, IMAGERY } = await import(pathToFileURL(join(root, "src/content/imagery.ts")).href);
+  const LICENSES = new Set(["Public domain", "CC0", "CC BY 4.0", "CC BY-SA 4.0"]);
+  for (const [key, p] of Object.entries(PLATES)) {
+    if (!p.credit || !/^https:\/\//.test(p.source ?? "")) fail(`imagery.ts: ${key} has no credit or source`);
+    if (!LICENSES.has(p.license)) fail(`imagery.ts: ${key} licence "${p.license}" is not an open licence we accept`);
+    if (p.license.startsWith("CC") && !/^https:\/\/creativecommons\.org\//.test(p.licenseUrl ?? "")) fail(`imagery.ts: ${key} has no licence link`);
+    if (!p.changes?.en || !p.changes?.ja || !p.what?.en || !p.what?.ja) fail(`imagery.ts: ${key} needs what it shows and the changes made, in both languages`);
+    for (const w of p.widths) if (!existsSync(join(root, `public/media/${p.name}-${w}.webp`))) fail(`imagery.ts: public/media/${p.name}-${w}.webp is missing`);
+  }
+  if (!IMAGERY.en.notOurs || !IMAGERY.ja.notOurs) fail("imagery.ts: the \"not our work\" line is missing");
+  const plate = readFileSync(join(root, "src/components/Plate.tsx"), "utf8");
+  if (!plate.includes("<figcaption") || !plate.includes("notOurs")) fail("components/Plate.tsx: a photograph by others must show its credit and \"not our work\"");
+  const IDENTITY = ["src/components/ResearchHome.tsx", "src/components/hdph/KernelHome.tsx", "src/app/[lang]/research/page.tsx", "src/app/[lang]/results/page.tsx", "src/app/[lang]/lab/page.tsx", "src/app/[lang]/page.tsx"];
+  for (const rel of IDENTITY) {
+    const src = readFileSync(join(root, rel), "utf8");
+    if (/hero\.images|hero-tokyo|hero-us-|hero-jp-|crew-|hvac-|<Photo\b/.test(src)) fail(`${rel}: construction or recruitment imagery on a research page`);
+  }
+  if (!existsSync(join(root, "src/app/[lang]/archive/page.tsx"))) fail("the archive of the founder's photographs (/archive) is missing");
+}
+
 if (failures.length) {
   console.error(`check:directive failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity).`);
+console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity, imagery credits).`);

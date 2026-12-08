@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
+/* One palette for the whole site (8 Dec 2026): the research pages' graphite, paper and one orange. The token names are
+   the old corporate ones (navy, sky...), kept so every page changes at once; their values are no longer blue. */
 @theme {
-  --color-navy: #0f2747;
-  --color-navy-deep: #0a1b33;
-  --color-ink: #0d2140;
-  --color-mute: #4b5e79;
+  --color-navy: #121417;
+  --color-navy-deep: #0b0c0e;
+  --color-ink: #121417;
+  --color-mute: #5b5f66;
   --color-orange: #c8461b;
   --color-orange-deep: #a5370f;
   --color-amber: #e59a3c;
-  --color-sky: #eef4fa;
-  --color-mist: #f6f9fc;
-  --color-line: #d6e0ec;
+  --color-sky: #f1f1ee;
+  --color-mist: #f7f7f4;
+  --color-line: #e2e2dc;
 
   --font-display: var(--font-newsreader), "Shippori Mincho", Georgia, serif;
   --font-sans: var(--font-plex), var(--font-plex-jp), system-ui, sans-serif;
@@ -100,12 +102,12 @@ p { text-wrap: pretty; }
   color: var(--color-ink);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.field:hover { border-color: #aebfd3; }
-.field:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 3px rgb(15 39 71 / 0.12); }
+.field:hover { border-color: #b9b9b2; }
+.field:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 3px rgb(18 20 23 / 0.12); }
 .field[aria-invalid="true"] { border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(200 70 27 / 0.12); }
 select.field {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%230f2747' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23121417' stroke-width='1.6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
   padding-right: 2.4rem;
@@ -119,8 +121,8 @@ details[open] .faq-plus { transform: rotate(45deg); }
 /* A fine blueprint grid, used behind the pair section. */
 .blueprint {
   background-image:
-    linear-gradient(rgb(15 39 71 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 39 71 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(18 20 23 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(18 20 23 / 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

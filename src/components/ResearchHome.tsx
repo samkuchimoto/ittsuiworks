@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { NavBar, TopBar } from "@/components/Header";
 import { ArrowIcon } from "@/components/Icons";
 import { LangSwitch } from "@/components/LangSwitch";
-import { Photo } from "@/components/Photo";
+import { Plate } from "@/components/Plate";
+import { FIELD_PLATES } from "@/content/imagery";
 import { RESEARCH } from "@/content/research-site";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
@@ -12,7 +13,8 @@ import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
 /**
  * The home page in both languages (the founder's directives, 8 Dec 2026): his mission word for word, the ambition
  * beside only what has been verified, with dates and where it was tested, then the four fields and where each stands.
- * No level labels or religious references on public pages. His Tokyo photos stay.
+ * No level labels or religious references on public pages. Imagery (8 Dec 2026): photographs by others, each credited
+ * and marked not ours (components/Plate); the founder's Tokyo photos are on /archive.
  */
 export const FIELD_STATUS: Record<string, string> = {
   open: "bg-[#f1f1ee] text-[#55585e]",
@@ -23,7 +25,6 @@ export const FIELD_STATUS: Record<string, string> = {
 export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
   const R = RESEARCH[lang];
   const H = R.home;
-  const [heroA, heroB] = t.hero.images;
   const at = (path: string) => pathFor(lang, path);
   const organization = {
     "@context": "https://schema.org",
@@ -43,15 +44,11 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
       <NavBar lang={lang} items={t.nav} current="/" />
       <main id="top" className="bg-[#FAFAF8] text-[#121417]">
         <section aria-labelledby="hero-title" className="relative">
-          <div className="relative overflow-hidden lg:flex lg:min-h-[clamp(540px,calc(100svh-250px),680px)] lg:flex-col">
-            <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
-              <Photo name={heroA.name} alt={heroA.alt} priority sizes="100vw" className="hero-a absolute inset-0 size-full object-cover object-[72%_center]" />
-              <Photo name={heroB.name} alt="" sizes="100vw" className="hero-b absolute inset-0 size-full object-cover object-[72%_center]" />
-              <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,#FAFAF8_0%,rgba(250,250,248,0.96)_36%,rgba(250,250,248,0.65)_54%,rgba(250,250,248,0)_72%)] lg:block" />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAFAF8] to-transparent lg:hidden" />
+          <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 lg:pb-16 lg:pt-8">
+            <div className="flex justify-end">
+              <LangSwitch lang={lang} label={t.hero.language} />
             </div>
-            <LangSwitch lang={lang} label={t.hero.language} className="absolute right-4 top-4 z-10 sm:right-8 lg:top-7" />
-            <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-40 lg:pt-12">
+            <div className="mt-4 grid gap-10 lg:mt-2 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
               <div className="max-w-[720px]">
                 <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/60">{H.kicker}</p>
                 <h1 id="hero-title" className={`font-display mt-4 leading-[1.12] tracking-[-0.01em] [word-break:auto-phrase] ${lang === "ja" ? "text-[26px] leading-[1.35] sm:text-[32px] lg:text-[36px]" : "text-[28px] sm:text-[38px] lg:text-[42px]"}`}>
@@ -73,22 +70,27 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
                   </a>
                 </div>
               </div>
+              <Plate id="nanolattice" lang={lang} priority sizes="(min-width: 1024px) 34vw, 100vw" imgClassName="aspect-[1600/1381] w-full rounded-2xl bg-[#e9e9e5] object-cover" />
             </div>
           </div>
         </section>
 
-        {/* Ambition and verified results, side by side and never mixed. */}
-        <section aria-label={`${H.ambitionLabel} / ${H.verifiedLabel}`} className="relative z-10 mx-auto grid max-w-[1280px] gap-4 px-4 sm:px-8 lg:-mt-28 lg:grid-cols-[1fr_1.6fr]">
-          <div className="flex flex-col rounded-2xl bg-[#121417] p-6 text-white sm:p-8">
-            <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">
-              {H.ambitionLabel}
-              <span className="rounded-full bg-white/10 px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#ffb08a]">{H.ambitionTag}</span>
-            </p>
-            <p className="font-display mt-5 text-[52px] leading-none">{H.ambitionTitle}</p>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-white/75">{H.ambitionText}</p>
-            <a href={at("/research")} className="mt-auto pt-6 text-[14.5px] font-semibold text-white underline underline-offset-2">
-              {H.levelsLink} →
-            </a>
+        {/* Ambition and verified results, one above the other and never mixed. */}
+        <section aria-label={`${H.ambitionLabel} / ${H.verifiedLabel}`} className="mx-auto grid max-w-[1280px] gap-4 px-4 sm:px-8">
+          <div className="grid gap-4 rounded-2xl bg-[#121417] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-10">
+            <div>
+              <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">
+                {H.ambitionLabel}
+                <span className="rounded-full bg-white/10 px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#ffb08a]">{H.ambitionTag}</span>
+              </p>
+              <p className="font-display mt-4 text-[38px] leading-none [word-break:auto-phrase] sm:text-[48px]">{H.ambitionTitle}</p>
+            </div>
+            <div>
+              <p className="text-[15.5px] leading-relaxed text-white/75">{H.ambitionText}</p>
+              <a href={at("/research")} className="mt-3 inline-block text-[14.5px] font-semibold text-white underline underline-offset-2">
+                {H.levelsLink} →
+              </a>
+            </div>
           </div>
           <div className="rounded-2xl bg-white p-6 ring-1 ring-[#121417]/10 sm:p-8">
             <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
@@ -122,12 +124,14 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
           <h2 id="fields" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">{H.fieldsLabel}</h2>
           <p className="font-display mt-3 max-w-[860px] text-[22px] leading-snug [word-break:auto-phrase] sm:text-[26px]">{H.fieldsLine}</p>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {R.fields.map((f) => (
-              <li key={f.name}>
-                <a href={at("/research")} className="flex h-full flex-col rounded-2xl bg-white p-4 ring-1 ring-[#121417]/10 transition hover:-translate-y-0.5 sm:p-6">
-                  <span className="font-display text-[18px] leading-tight [word-break:auto-phrase] sm:text-[22px]">{f.name}</span>
+            {R.fields.map((f, i) => (
+              <li key={f.name} className="relative rounded-2xl bg-white p-3 ring-1 ring-[#121417]/10 transition hover:-translate-y-0.5 sm:p-4">
+                <Plate id={FIELD_PLATES[i]} lang={lang} short sizes="(min-width: 1024px) 22vw, 46vw" className="flex h-full flex-col" imgClassName="aspect-[4/3] w-full rounded-xl object-cover">
+                  <a href={at("/research")} className="font-display mt-3 text-[18px] leading-tight [word-break:auto-phrase] after:absolute after:inset-0 after:rounded-2xl sm:text-[22px]">
+                    {f.name}
+                  </a>
                   <span className={`mt-3 self-start rounded-full px-2.5 py-1 text-[12px] font-semibold ${FIELD_STATUS[f.status]}`}>{R.status[f.status]}</span>
-                </a>
+                </Plate>
               </li>
             ))}
           </ul>
