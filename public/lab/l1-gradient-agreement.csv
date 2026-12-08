@@ -1,0 +1,145 @@
+regime,material,impact_speed,source,agreement_stiffness,agreement_damping
+near_linear,0,0.0289,L1,0.850264,0.955658
+near_linear,1,0.0210,L1,0.999965,0.993312
+near_linear,2,0.0250,L1,0.999858,0.988237
+near_linear,3,0.0292,L1,0.995091,0.985550
+near_linear,4,0.0233,L1,0.999957,0.996204
+near_linear,5,0.0271,L1,0.999465,0.992877
+near_linear,6,0.0212,L1,0.999369,0.980082
+near_linear,7,0.0239,L1,0.997217,0.985708
+near_linear,8,0.0245,L1,0.999711,0.989965
+near_linear,9,0.0229,L1,0.999795,0.984355
+near_linear,10,0.0289,L1,0.999811,0.992642
+near_linear,11,0.0246,L1,0.992273,0.972458
+near_linear,12,0.0281,L1,0.999617,0.992312
+near_linear,13,0.0256,L1,0.996996,0.984283
+near_linear,14,0.0237,L1,0.998123,0.989708
+near_linear,15,0.0285,L1,0.999756,0.987055
+near_linear,0,0.0289,Li & Mao 2026 (outside its linear setting),0.101801,0.756423
+near_linear,1,0.0210,Li & Mao 2026 (outside its linear setting),-0.464749,0.777542
+near_linear,2,0.0250,Li & Mao 2026 (outside its linear setting),-0.328730,0.899285
+near_linear,3,0.0292,Li & Mao 2026 (outside its linear setting),0.206144,0.905647
+near_linear,4,0.0233,Li & Mao 2026 (outside its linear setting),0.376037,0.761719
+near_linear,5,0.0271,Li & Mao 2026 (outside its linear setting),-0.344891,0.703824
+near_linear,6,0.0212,Li & Mao 2026 (outside its linear setting),-0.517583,0.848091
+near_linear,7,0.0239,Li & Mao 2026 (outside its linear setting),-0.452083,0.830311
+near_linear,8,0.0245,Li & Mao 2026 (outside its linear setting),0.080357,0.670921
+near_linear,9,0.0229,Li & Mao 2026 (outside its linear setting),-0.036266,0.912521
+near_linear,10,0.0289,Li & Mao 2026 (outside its linear setting),-0.385756,0.740893
+near_linear,11,0.0246,Li & Mao 2026 (outside its linear setting),0.008423,0.762064
+near_linear,12,0.0281,Li & Mao 2026 (outside its linear setting),-0.186861,0.638794
+near_linear,13,0.0256,Li & Mao 2026 (outside its linear setting),0.420150,0.956912
+near_linear,14,0.0237,Li & Mao 2026 (outside its linear setting),0.288999,0.864253
+near_linear,15,0.0285,Li & Mao 2026 (outside its linear setting),-0.245548,0.780118
+near_linear,0,0.0289,SPSA,0.063146,0.034721
+near_linear,1,0.0210,SPSA,0.060352,-0.007279
+near_linear,2,0.0250,SPSA,0.162355,-0.114984
+near_linear,3,0.0292,SPSA,0.006039,0.045164
+near_linear,4,0.0233,SPSA,-0.048095,0.196862
+near_linear,5,0.0271,SPSA,0.003765,0.129146
+near_linear,6,0.0212,SPSA,-0.035706,0.215514
+near_linear,7,0.0239,SPSA,0.073574,0.203465
+near_linear,8,0.0245,SPSA,0.079817,-0.011467
+near_linear,9,0.0229,SPSA,0.158674,-0.079484
+near_linear,10,0.0289,SPSA,0.029131,0.155840
+near_linear,11,0.0246,SPSA,0.012637,0.024501
+near_linear,12,0.0281,SPSA,0.137566,-0.056830
+near_linear,13,0.0256,SPSA,-0.005392,0.028128
+near_linear,14,0.0237,SPSA,0.103274,-0.011885
+near_linear,15,0.0285,SPSA,0.102706,0.091277
+moderate,0,0.4568,L1,0.978631,0.906754
+moderate,1,0.6168,L1,-0.268458,0.091075
+moderate,2,0.6702,L1,0.609304,0.856480
+moderate,3,0.4723,L1,0.826237,-0.069918
+moderate,4,0.5354,L1,0.593278,0.401812
+moderate,5,0.4776,L1,0.943477,0.844203
+moderate,6,0.4432,L1,0.955849,0.948522
+moderate,7,0.4607,L1,0.772843,0.487623
+moderate,8,0.6048,L1,0.538047,0.375125
+moderate,9,0.6058,L1,0.815706,0.773353
+moderate,10,0.6940,L1,0.007689,0.528246
+moderate,11,0.6299,L1,0.671971,0.309721
+moderate,12,0.6542,L1,0.250670,0.023046
+moderate,13,0.5765,L1,0.961756,0.849778
+moderate,14,0.5571,L1,0.898533,0.908170
+moderate,15,0.4550,L1,0.975177,0.922953
+moderate,0,0.4568,Li & Mao 2026 (outside its linear setting),0.100755,0.862453
+moderate,1,0.6168,Li & Mao 2026 (outside its linear setting),0.065373,0.095741
+moderate,2,0.6702,Li & Mao 2026 (outside its linear setting),-0.135441,0.765569
+moderate,3,0.4723,Li & Mao 2026 (outside its linear setting),0.408875,0.424117
+moderate,4,0.5354,Li & Mao 2026 (outside its linear setting),0.298940,0.327466
+moderate,5,0.4776,Li & Mao 2026 (outside its linear setting),-0.277477,0.799744
+moderate,6,0.4432,Li & Mao 2026 (outside its linear setting),0.417945,0.717484
+moderate,7,0.4607,Li & Mao 2026 (outside its linear setting),-0.313422,0.931607
+moderate,8,0.6048,Li & Mao 2026 (outside its linear setting),0.022162,0.639475
+moderate,9,0.6058,Li & Mao 2026 (outside its linear setting),0.017112,0.564110
+moderate,10,0.6940,Li & Mao 2026 (outside its linear setting),0.063670,0.513147
+moderate,11,0.6299,Li & Mao 2026 (outside its linear setting),0.358994,0.618998
+moderate,12,0.6542,Li & Mao 2026 (outside its linear setting),0.340266,0.206412
+moderate,13,0.5765,Li & Mao 2026 (outside its linear setting),0.427779,0.714391
+moderate,14,0.5571,Li & Mao 2026 (outside its linear setting),0.154321,0.771235
+moderate,15,0.4550,Li & Mao 2026 (outside its linear setting),0.184596,0.457457
+moderate,0,0.4568,SPSA,0.168786,0.002031
+moderate,1,0.6168,SPSA,-0.091673,0.060273
+moderate,2,0.6702,SPSA,0.120699,-0.106987
+moderate,3,0.4723,SPSA,0.082608,0.049527
+moderate,4,0.5354,SPSA,0.102655,-0.142887
+moderate,5,0.4776,SPSA,0.083994,-0.028991
+moderate,6,0.4432,SPSA,0.059504,0.052134
+moderate,7,0.4607,SPSA,0.041315,0.015401
+moderate,8,0.6048,SPSA,0.033985,0.136311
+moderate,9,0.6058,SPSA,0.062800,-0.039353
+moderate,10,0.6940,SPSA,0.000723,-0.009664
+moderate,11,0.6299,SPSA,0.099235,-0.039776
+moderate,12,0.6542,SPSA,0.080041,0.106608
+moderate,13,0.5765,SPSA,0.091991,0.097664
+moderate,14,0.5571,SPSA,0.124990,0.081596
+moderate,15,0.4550,SPSA,0.043643,-0.000540
+deep,0,0.8314,L1,0.106848,-0.175346
+deep,1,0.7685,L1,-0.333537,0.225272
+deep,2,0.8878,L1,0.050302,-0.040825
+deep,3,0.8199,L1,0.940615,0.718075
+deep,4,0.8936,L1,0.250112,-0.058802
+deep,5,0.7872,L1,-0.003641,-0.438735
+deep,6,0.8534,L1,0.420214,0.674689
+deep,7,0.7023,L1,0.193999,-0.461868
+deep,8,0.7883,L1,0.683416,0.814174
+deep,9,0.8604,L1,0.008883,-0.041764
+deep,10,0.8550,L1,-0.758138,-0.450608
+deep,11,0.8006,L1,0.302726,0.119512
+deep,12,0.8638,L1,0.134222,0.019952
+deep,13,0.7586,L1,0.830711,0.011158
+deep,14,0.8305,L1,-0.062938,0.116524
+deep,15,0.7639,L1,0.743365,0.798097
+deep,0,0.8314,Li & Mao 2026 (outside its linear setting),0.049398,0.623493
+deep,1,0.7685,Li & Mao 2026 (outside its linear setting),0.072287,0.143793
+deep,2,0.8878,Li & Mao 2026 (outside its linear setting),0.329285,-0.147163
+deep,3,0.8199,Li & Mao 2026 (outside its linear setting),0.406018,0.739068
+deep,4,0.8936,Li & Mao 2026 (outside its linear setting),0.127992,0.760064
+deep,5,0.7872,Li & Mao 2026 (outside its linear setting),0.306530,0.657141
+deep,6,0.8534,Li & Mao 2026 (outside its linear setting),0.070453,0.338390
+deep,7,0.7023,Li & Mao 2026 (outside its linear setting),0.477946,-0.081643
+deep,8,0.7883,Li & Mao 2026 (outside its linear setting),0.258167,0.808737
+deep,9,0.8604,Li & Mao 2026 (outside its linear setting),0.229858,0.285559
+deep,10,0.8550,Li & Mao 2026 (outside its linear setting),0.261672,0.053722
+deep,11,0.8006,Li & Mao 2026 (outside its linear setting),0.349506,0.574435
+deep,12,0.8638,Li & Mao 2026 (outside its linear setting),0.225852,0.263484
+deep,13,0.7586,Li & Mao 2026 (outside its linear setting),0.632601,0.374913
+deep,14,0.8305,Li & Mao 2026 (outside its linear setting),-0.045055,0.246024
+deep,15,0.7639,Li & Mao 2026 (outside its linear setting),-0.274852,0.516141
+deep,0,0.8314,SPSA,0.113858,0.043164
+deep,1,0.7685,SPSA,0.037453,0.090286
+deep,2,0.8878,SPSA,0.074211,0.153005
+deep,3,0.8199,SPSA,0.122132,-0.030674
+deep,4,0.8936,SPSA,-0.061335,-0.119851
+deep,5,0.7872,SPSA,0.042311,0.015485
+deep,6,0.8534,SPSA,0.034304,0.112140
+deep,7,0.7023,SPSA,0.121788,-0.075079
+deep,8,0.7883,SPSA,0.065750,-0.044031
+deep,9,0.8604,SPSA,0.077512,-0.085409
+deep,10,0.8550,SPSA,0.062111,0.032315
+deep,11,0.8006,SPSA,0.044832,0.209833
+deep,12,0.8638,SPSA,0.202373,0.115549
+deep,13,0.7586,SPSA,0.074999,-0.018087
+deep,14,0.8305,SPSA,0.177726,-0.061497
+deep,15,0.7639,SPSA,0.084130,-0.062531

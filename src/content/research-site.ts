@@ -5,6 +5,7 @@
  * results apart. Results are outcomes only (this repository is public).
  */
 import r1 from "@/lib/hdph/r1.json";
+import l1 from "@/lib/lab/l1.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -35,6 +36,44 @@ export const R1 = {
   errV01: n(t0b.summary, "hdph_v01", "final_error_mm_median"),
   latV03: n(t0b.summary, "hdph_v03", "final_lateral_error_mm_median"),
   latV01: n(t0b.summary, "hdph_v01", "final_lateral_error_mm_median"),
+};
+
+/** L1 (8 Dec 2026): a simulated protective lattice that changes itself from the impacts it receives. Outcomes only. */
+const M1 = l1.marks;
+export const L1 = {
+  lockSha: l1.lock_sha256,
+  passed: l1.passed,
+  total: l1.total,
+  peak: M1.T3.l1,
+  bestUniform: M1.T3.best_uniform,
+  atBudget: l1.uniform_at_budget,
+  cut: Math.round((1 - M1.T3.ratio) * 100),
+  cutBudget: Math.round((1 - M1.T3.l1 / l1.uniform_at_budget) * 100),
+  oracleRatio: M1.T5.ratio,
+  deep: l1.deep,
+  impacts: l1.heldout_impacts,
+  materials: l1.materials_per_method,
+  csv: l1.csv,
+  marks: [
+    { key: "T1", pass: M1.T1.pass, value: `${M1.T1.l1_cos_k.toFixed(4)} / ${M1.T1.l1_cos_c.toFixed(4)}`,
+      en: "Small impacts: agreement with the exact gradient, stiffness ≥ 0.98, damping ≥ 0.95",
+      ja: "小さな衝撃：正確な勾配との一致度（剛性 0.98以上、減衰 0.95以上）" },
+    { key: "T2", pass: M1.T2.pass, value: `${M1.T2.l1_cos_k.toFixed(2)} (Li & Mao ${M1.T2.lm_cos_k.toFixed(2)})`,
+      en: "Moderate impacts: stiffness agreement ≥ 0.85, and ≥ 0.30 above Li & Mao's method",
+      ja: "中程度の衝撃：剛性の一致度 0.85以上、かつ Li & Mao の方法より 0.30以上高い" },
+    { key: "T3", pass: M1.T3.pass, value: `−${Math.round((1 - M1.T3.ratio) * 100)}%`,
+      en: "Peak force on 32 unseen impacts: at most 90% of the best uniform material",
+      ja: "未経験の32回の衝撃でのピーク力：最良の均一な材料の90%以下" },
+    { key: "T4", pass: M1.T4.pass, value: `${M1.T4.l1.toFixed(2)} < ${M1.T4.lm.toFixed(2)}, ${M1.T4.spsa.toFixed(2)}`,
+      en: "Lower peak force than Li & Mao's method and than SPSA, with the same number of impacts",
+      ja: "同じ衝撃回数で、Li & Mao の方法と SPSA よりピーク力が低い" },
+    { key: "T5", pass: M1.T5.pass, value: `${M1.T5.ratio.toFixed(2)}×`,
+      en: "At most 1.10 × the peak force of a reference that uses the exact gradient",
+      ja: "正確な勾配を使う参照のピーク力の1.10倍以下" },
+    { key: "T6", pass: M1.T6.pass, value: `${M1.T6.inverted_impacts}`,
+      en: "Cells crushed through, in any unseen impact: none",
+      ja: "未経験のどの衝撃でも、セルが潰れて裏返らない" },
+  ],
 };
 
 /** One criterion's result in plain units: J, runs, m/s or the change against v0.1. */
@@ -98,13 +137,19 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "8 Dec 2026", what: "L1, a material that learns from impacts", result: `${L1.passed} / ${L1.total} frozen pass marks met, 1 failed`, where: "simulation", href: "/results#l1" },
     { date: "8 Dec 2026", what: `${R1.kernel}, robot control`, result: `${R1.passed} / ${R1.total} frozen pass marks met`, where: "simulation", href: "/results#r1" },
     { date: "7 Dec 2026", what: "HDPH-SE3 v0.2, robot control", result: `${DAY0.passed} / ${DAY0.total} met, 2 failed`, where: "simulation", href: "/notes/00-day0-audit" },
     { date: "6-7 Dec 2026", what: "Task model of trade work", result: "0 / 5 on 151 real projects", where: "a standard method won", href: "/tests" },
   ],
   status: { open: "open", simulation: "simulation only", failed: "failed on real data" } as Record<string, string>,
   fields: [
-    { name: "Physical intelligence", status: "open", now: "No result yet.", links: [] as { label: string; href: string }[] },
+    {
+      name: "Physical intelligence",
+      status: "simulation",
+      now: `L1, a simulated protective material that changes itself from the impacts it receives: ${L1.passed} of ${L1.total} frozen marks met; peak force −${L1.cut}% against the best uniform material.`,
+      links: [{ label: "Results", href: "/results#l1" }] as { label: string; href: string }[],
+    },
     {
       name: "Robotics",
       status: "simulation",
@@ -149,12 +194,23 @@ const en = {
   },
   results: {
     metaTitle: "Verified results | Ittsui Works",
-    metaDescription: `Every pre-registered result, failures included. R1, 8 Dec 2026: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. No hardware test. No fundamental invention claimed yet.`,
+    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. No hardware test. No fundamental invention claimed yet.`,
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
     notTitle: "Not achieved",
     not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
+    l1Label: "L1 · 8 Dec 2026",
+    l1Title: `A simulated material that learns from its own impacts: ${L1.passed} of ${L1.total} frozen pass marks met.`,
+    l1Intro: "A protective lattice of springs and dampers, in simulation. After each impact, every bond changes its own stiffness and damping from what it recorded itself, plus one force signal from the floor and one shared scale. The goal: a lower peak force on impacts it has never seen.",
+    l1Notes: [
+      `Peak force on ${L1.impacts} unseen impacts, median of ${L1.materials} materials: ${L1.peak.toFixed(2)}, against ${L1.bestUniform.toFixed(2)} for the best uniform material (−${L1.cut}%) and ${L1.atBudget.toFixed(2)} for the uniform material with the same budget (−${L1.cutBudget}%).`,
+      `Failed: on moderate impacts, agreement with the exact gradient was ${M1.T2.l1_cos_k.toFixed(2)} for stiffness; the frozen mark was 0.85.`,
+      `On the hardest impacts (about half the pad crushed) agreement fell to ${L1.deep.l1_k.toFixed(2)} and ${L1.deep.l1_c.toFixed(2)}, below Li & Mao's method (${L1.deep.lm_k.toFixed(2)}, ${L1.deep.lm_c.toFixed(2)}). Information only, no mark.`,
+      `Unexplained: the material learned a lower peak force than the exact-gradient reference (${L1.oracleRatio.toFixed(2)}×), with the same impacts. Our next test asks why.`,
+    ],
+    l1Credit: "Closest published work: Li & Mao (arXiv 2609.05977, 2026), exact for linear networks, compared here outside that setting; Bösch et al. (arXiv 2608.11585, 2026); López-Pastor & Marquardt (Phys. Rev. X 13, 031020, 2023). We claim no novelty over them. Simulation only; no hardware.",
+    l1Data: { heldout: "Unseen impacts, every material (CSV)", agreement: "Gradient agreement, every material (CSV)" },
     r1Label: "R1 · 8 Dec 2026",
     r1Title: `${R1.kernel}: ${R1.passed} of ${R1.total} frozen pass marks met.`,
     r1Intro: "Same tests as Day 0, new seeds, its own lock. Recorded MuJoCo FR3 simulation.",
@@ -245,13 +301,19 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月8日", what: "L1：衝撃から学ぶ材料", result: `事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成、1項目は不合格`, where: "シミュレーション", href: "/results#l1" },
     { date: "2026年12月8日", what: `${R1.kernel}（ロボット制御）`, result: `事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成`, where: "シミュレーション", href: "/results#r1" },
     { date: "2026年12月7日", what: "HDPH-SE3 v0.2（ロボット制御）", result: `${DAY0.total}項目中${DAY0.passed}項目、2項目は不合格`, where: "シミュレーション", href: "/notes/00-day0-audit" },
     { date: "2026年12月6〜7日", what: "現場作業の作業モデル", result: "実際の151件で5試験中0", where: "標準手法が上回りました", href: "/tests" },
   ],
   status: { open: "これから", simulation: "シミュレーションのみ", failed: "実データで不合格" },
   fields: [
-    { name: "フィジカル・インテリジェンス", status: "open", now: "結果はまだありません。", links: [] },
+    {
+      name: "フィジカル・インテリジェンス",
+      status: "simulation",
+      now: `L1：受けた衝撃から自らを変える、保護材料のシミュレーション。事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成。最良の均一な材料よりピーク力が${L1.cut}%低下。`,
+      links: [{ label: "結果", href: "/results#l1" }],
+    },
     {
       name: "ロボティクス",
       status: "simulation",
@@ -288,12 +350,23 @@ const ja: typeof en = {
   },
   results: {
     metaTitle: "検証済みの結果｜一対ワークス",
-    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。R1（2026年12月8日）：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。実機での試験はなく、根本的な発明の達成も主張していません。`,
+    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。実機での試験はなく、根本的な発明の達成も主張していません。`,
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
     notTitle: "未達成",
     not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
+    l1Label: "L1・2026年12月8日",
+    l1Title: `自らの衝撃から学ぶ材料（シミュレーション）：事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成。`,
+    l1Intro: "ばねとダンパーでできた保護用の格子を、シミュレーションで試験しました。衝撃を受けるたびに、各結合は自ら記録したものと、床からの一つの力の信号、共通の一つの尺度だけを使って、自分の剛性と減衰を変えます。目標は、経験していない衝撃でのピーク力を下げることです。",
+    l1Notes: [
+      `経験していない${L1.impacts}回の衝撃でのピーク力（${L1.materials}個の材料の中央値）：${L1.peak.toFixed(2)}。最良の均一な材料は${L1.bestUniform.toFixed(2)}（−${L1.cut}%）、同じ予算の均一な材料は${L1.atBudget.toFixed(2)}（−${L1.cutBudget}%）。`,
+      `不合格：中程度の衝撃で、剛性の勾配の一致度は${M1.T2.l1_cos_k.toFixed(2)}でした。固定した基準は0.85です。`,
+      `最も強い衝撃（パッドの約半分がつぶれる）では一致度が${L1.deep.l1_k.toFixed(2)}と${L1.deep.l1_c.toFixed(2)}に下がり、Li & Mao の方法（${L1.deep.lm_k.toFixed(2)}、${L1.deep.lm_c.toFixed(2)}）を下回りました。参考値で、基準はありません。`,
+      `未解明：同じ衝撃で、正確な勾配を使う参照よりも低いピーク力を学習しました（${L1.oracleRatio.toFixed(2)}倍）。次の試験でその理由を調べます。`,
+    ],
+    l1Credit: "最も近い既存研究：Li & Mao（arXiv 2609.05977、2026年。線形のネットワークで正確。ここではその範囲外で比較）、Bösch ほか（arXiv 2608.11585、2026年）、López-Pastor & Marquardt（Phys. Rev. X 13, 031020、2023年）。これらに対する新規性は主張しません。シミュレーションのみで、実機の試験はありません。",
+    l1Data: { heldout: "未経験の衝撃、全材料（CSV）", agreement: "勾配の一致度、全材料（CSV）" },
     r1Label: "R1・2026年12月8日",
     r1Title: `${R1.kernel}：事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成。`,
     r1Intro: "Day 0と同じ試験を、新しいシード値と独立したロックのもとで実行しました。記録済みのMuJoCo FR3シミュレーションです。",

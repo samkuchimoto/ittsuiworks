@@ -1,5 +1,5 @@
 import { DAY0 } from "@/content/hdph-site";
-import { R1 } from "@/content/research-site";
+import { L1, R1 } from "@/content/research-site";
 import { SITE_URL } from "@/lib/site";
 
 /** A plain summary for AI assistants and answer engines (llmstxt.org), so they can point people to the right page. */
@@ -14,6 +14,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 
 ## Verified so far (simulation and public data only)
 - [Results](${SITE_URL}/results): every pre-registered result, failures included, with lock and report hashes and per-run CSVs.
+- L1, 8 Dec 2026, physical intelligence: a simulated protective material that changes its own stiffness and damping from the impacts it receives met ${L1.passed} of ${L1.total} frozen pass marks. Peak force on unseen impacts ${L1.cut}% below the best uniform material. Failed: gradient agreement on moderate impacts (frozen mark 0.85). Closest published work: Li & Mao, arXiv 2609.05977 (2026); no novelty claimed. Simulation only.
 - R1, 8 Dec 2026, robotics: ${R1.kernel}, an energy-bounding control kernel, met ${R1.passed} of ${R1.total} frozen pass marks in recorded MuJoCo FR3 simulation (continuous energy check 0 J in all ${R1.runs.t0} push-and-contact-loss runs, ${R1.atLimit} of them at a joint torque limit). Step time was not a mark; the 0.30 ms mark failed at Day 0 and has not been retested.
 - Day 0, 7 Dec 2026: HDPH-SE3 v0.2 met ${DAY0.passed} of ${DAY0.total}; 2 failed ([Technical Note 00](${SITE_URL}/notes/00-day0-audit)).
 - 6-7 Dec 2026, computation: a task model of trade work passed 6 of 17 pre-registered tests; on 151 real projects 0 of 5, a standard method won ([tests](${SITE_URL}/tests)).

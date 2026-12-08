@@ -1,7 +1,7 @@
 // The founder's directives (8 Dec 2026), enforced before every push (npm run check:directive).
 // Loosening a rule here needs the founder's explicit authorization; adding a rule does not. See CLAUDE.md.
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = process.cwd();
@@ -60,6 +60,20 @@ for (const name of ["day0.json", "r1.json"]) {
   const items = [...Object.values(data.tests ?? {}).map((t) => t.csv), ...Object.values(data.media ?? {})].filter(Boolean);
   for (const { path, sha256 } of items) {
     const bytes = readFileSync(join(root, "public", path));
+    const got = createHash("sha256").update(bytes).digest("hex");
+    if (got !== sha256) fail(`${path}: SHA-256 ${got.slice(0, 12)}… does not match the published ${sha256.slice(0, 12)}…`);
+  }
+}
+
+// 4. Lab investigations (src/lib/lab/*.json): exported files match their hashes; no private mechanism words.
+const LAB_PRIVATE = /replay|echo|nudg|virtual[- ]mass|time[- ]revers/i;
+const labDir = join(root, "src/lib/lab");
+for (const name of existsSync(labDir) ? readdirSync(labDir).filter((f) => f.endsWith(".json")) : []) {
+  const raw = readFileSync(join(labDir, name), "utf8");
+  if (LAB_PRIVATE.test(raw)) fail(`src/lib/lab/${name}: private mechanism word in a public export`);
+  for (const { path, sha256 } of Object.values(JSON.parse(raw).csv ?? {})) {
+    const bytes = readFileSync(join(root, "public", path));
+    if (LAB_PRIVATE.test(bytes.toString("utf8"))) fail(`${path}: private mechanism word in a public export`);
     const got = createHash("sha256").update(bytes).digest("hex");
     if (got !== sha256) fail(`${path}: SHA-256 ${got.slice(0, 12)}… does not match the published ${sha256.slice(0, 12)}…`);
   }

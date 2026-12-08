@@ -1,0 +1,65 @@
+{
+ "id": "L1",
+ "date": "2026-12-08",
+ "lock_sha256": "71156c0571bdbd551900fa2e4a34d180147bd97d1dad391491e03815740a4957",
+ "lock_commit": "508a19b",
+ "passed": 5,
+ "total": 6,
+ "marks": {
+  "T1": {
+   "pass": true,
+   "l1_cos_k": 0.999541,
+   "l1_cos_c": 0.987646
+  },
+  "T2": {
+   "pass": false,
+   "l1_cos_k": 0.7942745,
+   "lm_cos_k": 0.127538,
+   "l1_cos_c": 0.6507995,
+   "lm_cos_c": 0.6292365
+  },
+  "T3": {
+   "pass": true,
+   "l1": 1.0035207073323154,
+   "best_uniform": 1.1254413318798822,
+   "best_uniform_name": "uniform stiffness x0.5 damping x1.0",
+   "ratio": 0.8916686093766287
+  },
+  "T4": {
+   "pass": true,
+   "l1": 1.0035207073323154,
+   "lm": 1.1706154069407344,
+   "spsa": 1.1485350314948963
+  },
+  "T5": {
+   "pass": true,
+   "l1": 1.0035207073323154,
+   "oracle": 1.0712319759428999,
+   "ratio": 0.9367912178396421
+  },
+  "T6": {
+   "pass": true,
+   "inverted_impacts": 0
+  }
+ },
+ "deep": {
+  "l1_k": 0.1641105,
+  "l1_c": 0.015555,
+  "lm_k": 0.2440125,
+  "lm_c": 0.3566515
+ },
+ "uniform_at_budget": 1.3830190373908502,
+ "materials_per_method": 8,
+ "heldout_impacts": 32,
+ "runs_per_material": 400,
+ "csv": {
+  "heldout": {
+   "path": "/lab/l1-heldout.csv",
+   "sha256": "aa932c2b5c2b3c46b70529441c1b7e34bb054a6ba1ae0c8fe8b34373cc26abe9"
+  },
+  "agreement": {
+   "path": "/lab/l1-gradient-agreement.csv",
+   "sha256": "f42107712bdfb4bb5208d435d64146caefff39c51236a7875901307d8076cbdd"
+  }
+ }
+}

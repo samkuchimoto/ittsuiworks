@@ -1,2 +1,6 @@
 # HDPH-SE3 public outcome files are served byte for byte, so their published SHA-256 matches what a reviewer downloads.
 public/hdph/** -text
+
+# Lab outcome files (L1 onward): byte for byte, same reason.
+public/lab/** -text
+src/lib/lab/** -text
