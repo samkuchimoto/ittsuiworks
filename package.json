@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "media": "node scripts/media.mjs",
-    "check:live": "node scripts/check-live.mjs"
+    "check:live": "node scripts/check-live.mjs",
+    "check:directive": "node scripts/check-directive.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

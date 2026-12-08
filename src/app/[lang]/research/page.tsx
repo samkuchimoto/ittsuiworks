@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/research">
 }
 
 /**
- * Research (the founder's directive, 8 Dec 2026, CLAUDE.md): his mission paragraph, his five levels with Level 5 marked
- * as the ambition, then where each field stands, the demonstrations and how results are kept.
+ * Research (the founder's directives, 8 Dec 2026): his mission paragraph, then where each field stands, the
+ * demonstrations and how results are kept. The internal framework stays off public pages.
  */
 export default async function Research({ params }: PageProps<"/[lang]/research">) {
   const { lang } = await params;
@@ -33,29 +33,7 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
   return (
     <Shell lang={lang} t={t} current="/research">
       <Paper lang={lang} path="/research" label={P.label} title={P.title} intro={P.intro}>
-        <section id="levels" aria-labelledby="levels-title" className="scroll-mt-20">
-          <h2 id="levels-title" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
-            {P.levelsTitle}
-          </h2>
-          <ol className="mt-4 flex flex-col-reverse gap-2">
-            {P.levels.map((text, i) => {
-              const top = i === P.levels.length - 1;
-              return (
-                <li
-                  key={text}
-                  className={`grid gap-1 rounded-2xl px-5 py-4 sm:grid-cols-[7rem_1fr_auto] sm:items-baseline sm:gap-4 ${top ? "bg-[#121417] text-white" : "bg-white ring-1 ring-[#121417]/10"}`}
-                >
-                  <span className={`font-mono text-[13px] ${top ? "text-white/60" : "text-[#121417]/50"}`}>
-                    {P.level} {i + 1}
-                  </span>
-                  <span className={`text-[15.5px] leading-relaxed [word-break:auto-phrase] ${top ? "font-semibold" : "text-[#121417]/75"}`}>{text}</span>
-                  {top && <span className="self-start justify-self-start rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-[#ffb08a]">{P.ours}</span>}
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-3 max-w-[46rem] text-[14.5px] leading-relaxed text-[#121417]/65">{R.home.pursue}</p>
-        </section>
+        <p className="-mt-4 mb-2 max-w-[46rem] text-[15px] leading-relaxed text-[#121417]/65">{R.home.pursue}</p>
 
         <H2>{P.fieldsTitle}</H2>
         <ul className="mt-4 grid gap-4 lg:grid-cols-2">

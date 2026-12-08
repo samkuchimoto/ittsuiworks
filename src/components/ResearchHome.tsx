@@ -10,9 +10,9 @@ import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
 
 /**
- * The home page in both languages (the founder's directive, 8 Dec 2026, CLAUDE.md): his mission word for word, Level 5
- * as the ambition, and beside it only what has been verified, with dates and where it was tested. Then the four fields
- * and where each stands. His Tokyo photos stay.
+ * The home page in both languages (the founder's directives, 8 Dec 2026): his mission word for word, the ambition
+ * beside only what has been verified, with dates and where it was tested, then the four fields and where each stands.
+ * No level labels or religious references on public pages. His Tokyo photos stay.
  */
 export const FIELD_STATUS: Record<string, string> = {
   open: "bg-[#f1f1ee] text-[#55585e]",
@@ -58,7 +58,6 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
                   {H.mission}
                 </h1>
                 <p className="mt-6 max-w-[580px] text-[17px] leading-[1.7] text-[#121417]/80 [word-break:auto-phrase] lg:text-[18px]">{H.pursue}</p>
-                <p className="mt-3 max-w-[580px] text-[13.5px] leading-relaxed text-[#121417]/55">{H.level5}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a href={at("/results")} className="group flex items-center justify-between gap-6 rounded-lg bg-[#121417] px-6 py-[18px] text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black">
                     {H.primary}
@@ -87,7 +86,7 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
             </p>
             <p className="font-display mt-5 text-[52px] leading-none">{H.ambitionTitle}</p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-white/75">{H.ambitionText}</p>
-            <a href={at("/research#levels")} className="mt-auto pt-6 text-[14.5px] font-semibold text-white underline underline-offset-2">
+            <a href={at("/research")} className="mt-auto pt-6 text-[14.5px] font-semibold text-white underline underline-offset-2">
               {H.levelsLink} →
             </a>
           </div>

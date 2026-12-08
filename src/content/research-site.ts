@@ -1,8 +1,8 @@
 /**
- * Ittsui Works as a research and invention company: the founder's permanent directive of 8 Dec 2026, in full in
- * CLAUDE.md (mission, his five levels, Level 5 as ambition, not a claim). His words are used as written; "Investigate"
- * reads "We investigate" on the page. Every page keeps ambition and verified results apart. Results are outcomes only
- * (this repository is public).
+ * Ittsui Works as a research and invention company (the founder's directives of 8 Dec 2026; the internal framework is
+ * in the global and private CLAUDE.md files, never on public pages). Public wording: the mission in his words, the
+ * work, the tests and the results. No level labels, no religious references. Every page keeps ambition and verified
+ * results apart. Results are outcomes only (this repository is public).
  */
 import r1 from "@/lib/hdph/r1.json";
 import { DAY0 } from "./hdph-site";
@@ -52,7 +52,7 @@ const en = {
   meta: {
     title: "Ittsui Works | Research and invention for humanity's physical capabilities",
     description:
-      "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. Ambition and verified results, shown apart.",
+      "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention. Ambition and verified results, shown apart.",
   },
   positioning: "Research and invention: physical intelligence, robotics, computation, engineering.",
   nav: [
@@ -81,16 +81,15 @@ const en = {
   ],
   home: {
     kicker: "Ittsui Works · Research and invention",
-    mission: "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention.",
-    pursue: "Level 5 means investigating what does not yet exist, rather than exclusively improving what already exists. It is our ambition, not a claim of achieved technological superiority.",
-    level5: "Level 5: fundamental invention of new computational principles, architectures, algorithms and scientific or engineering methodologies.",
+    mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
+    pursue: "We investigate what does not yet exist, rather than exclusively improving what already exists. It is our ambition, not a claim of achieved technological superiority.",
     primary: "Verified results",
     secondary: "Research",
     ambitionLabel: "Ambition",
     ambitionTag: "not achieved",
-    ambitionTitle: "Level 5.",
-    ambitionText: "No result of ours is Level 5 yet.",
-    levelsLink: "The five levels",
+    ambitionTitle: "What does not yet exist.",
+    ambitionText: "Our ambition. No result of ours reaches it yet.",
+    levelsLink: "What we investigate",
     verifiedLabel: "Verified so far",
     verifiedTag: "simulation and public data",
     all: "All results",
@@ -134,17 +133,7 @@ const en = {
     label: "Research",
     title: "Where each field stands.",
     intro:
-      "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries. We have moved beyond recruitment. Neither labour shortages nor the existing robotic kernel defines our future.",
-    levelsTitle: "Five levels",
-    levels: [
-      "Conventional digital services and marketplaces.",
-      "Software engineering and automation.",
-      "Advanced applied intelligence.",
-      "Proprietary foundational technology and computational engines.",
-      "Fundamental invention of new computational principles, architectures, algorithms and scientific or engineering methodologies.",
-    ],
-    level: "Level",
-    ours: "Our ambition · not achieved",
+      "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention. We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries. We have moved beyond recruitment. Neither labour shortages nor the existing robotic kernel defines our future.",
     fieldsTitle: "Where each field stands",
     demosTitle: "Demonstrations",
     demos: [
@@ -160,12 +149,12 @@ const en = {
   },
   results: {
     metaTitle: "Verified results | Ittsui Works",
-    metaDescription: `Every pre-registered result, failures included. R1, 8 Dec 2026: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. No hardware test. No Level 5 result.`,
+    metaDescription: `Every pre-registered result, failures included. R1, 8 Dec 2026: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. No hardware test. No fundamental invention claimed yet.`,
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
     notTitle: "Not achieved",
-    not: ["Level 5.", "Any hardware test.", "Any result outside simulation and public project data."],
+    not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
     r1Label: "R1 · 8 Dec 2026",
     r1Title: `${R1.kernel}: ${R1.passed} of ${R1.total} frozen pass marks met.`,
     r1Intro: "Same tests as Day 0, new seeds, its own lock. Recorded MuJoCo FR3 simulation.",
@@ -212,7 +201,7 @@ const en = {
 const ja: typeof en = {
   meta: {
     title: "一対ワークス｜人類の物理的な能力を高める、研究と発明",
-    description: "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。目標と、検証済みの結果を分けて示します。",
+    description: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。目標と、検証済みの結果を分けて示します。",
   },
   positioning: "研究と発明：フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリング",
   nav: [
@@ -239,16 +228,15 @@ const ja: typeof en = {
   ],
   home: {
     kicker: "一対ワークス・研究と発明",
-    mission: "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル⁠5を目指します。",
-    pursue: "レベル5とは、既にあるものの改良だけにとどまらず、まだ存在しないものを探究することです。これは私たちの目標であり、技術的な優位を達成したという主張ではありません。",
-    level5: "レベル5：新しい計算原理、アーキテクチャ、アルゴリズム、科学・工学の方法論の根本的な発明。",
+    mission: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。",
+    pursue: "既にあるものの改良だけにとどまらず、まだ存在しないものを探究します。これは私たちの目標であり、技術的な優位を達成したという主張ではありません。",
     primary: "検証済みの結果",
     secondary: "研究",
     ambitionLabel: "目標",
     ambitionTag: "未達成",
-    ambitionTitle: "レベル5。",
-    ambitionText: "レベル5に達した結果は、まだありません。",
-    levelsLink: "5つのレベル",
+    ambitionTitle: "まだ存在しないもの。",
+    ambitionText: "私たちの目標です。まだ達成した結果はありません。",
+    levelsLink: "研究の内容",
     verifiedLabel: "これまでに検証したこと",
     verifiedTag: "シミュレーションと公開データのみ",
     all: "すべての結果",
@@ -288,17 +276,7 @@ const ja: typeof en = {
     label: "研究",
     title: "各領域の現在地。",
     intro:
-      "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル⁠5を目指します。フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を決めるものではありません。",
-    levelsTitle: "5つのレベル",
-    levels: [
-      "従来型のデジタルサービスとマーケットプレイス。",
-      "ソフトウェア開発と自動化。",
-      "高度な応用知能。",
-      "独自の基盤技術と計算エンジン。",
-      "新しい計算原理、アーキテクチャ、アルゴリズム、科学・工学の方法論の根本的な発明。",
-    ],
-    level: "レベル",
-    ours: "私たちの目標・未達成",
+      "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を決めるものではありません。",
     fieldsTitle: "各領域の現在地",
     demosTitle: "デモンストレーション",
     demos: [
@@ -310,12 +288,12 @@ const ja: typeof en = {
   },
   results: {
     metaTitle: "検証済みの結果｜一対ワークス",
-    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。R1（2026年12月8日）：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。実機での試験はなく、レベル5の結果もありません。`,
+    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。R1（2026年12月8日）：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。実機での試験はなく、根本的な発明の達成も主張していません。`,
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
     notTitle: "未達成",
-    not: ["レベル5。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
+    not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
     r1Label: "R1・2026年12月8日",
     r1Title: `${R1.kernel}：事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成。`,
     r1Intro: "Day 0と同じ試験を、新しいシード値と独立したロックのもとで実行しました。記録済みのMuJoCo FR3シミュレーションです。",

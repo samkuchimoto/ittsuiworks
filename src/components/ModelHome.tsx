@@ -12,7 +12,7 @@ import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
 
 /**
  * The home page of Ittsui Works as a computational modelling company for physical trade work (Samuel, 6 Dec 2026:
- * "stick 100% to grok recommendation"; 7 Dec: Level 5 invention, Manakael's standard, industrial identity kept).
+ * "stick 100% to grok recommendation"; 7 Dec: fundamental invention, Manakael's standard, industrial identity kept).
  * First second: the title, and the model answering one tap away. Then the evidence (from results.json via the
  * content), the four doors, his mission word for word, and the sourcing service one line down.
  * His Tokyo photos stay in the hero (3 and 6 Dec 2026).
