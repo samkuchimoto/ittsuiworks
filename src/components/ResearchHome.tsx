@@ -79,10 +79,7 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
         <section aria-label={`${H.ambitionLabel} / ${H.verifiedLabel}`} className="mx-auto grid max-w-[1280px] gap-4 px-4 sm:px-8">
           <div className="grid gap-4 rounded-2xl bg-[#121417] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-10">
             <div>
-              <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">
-                {H.ambitionLabel}
-                <span className="rounded-full bg-white/10 px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#ffb08a]">{H.ambitionTag}</span>
-              </p>
+              <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">{H.ambitionLabel}</p>
               <p className="font-display mt-4 text-[38px] leading-none [word-break:auto-phrase] sm:text-[48px]">{H.ambitionTitle}</p>
             </div>
             <div>

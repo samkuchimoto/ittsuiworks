@@ -339,7 +339,7 @@ export const PRIOR_SOURCES = [
  * CLAUDE.md) the research and invention company's (content/research-site.ts); before, the kernel's and the model
  * company's (SITE_MODEL above, still read by the task-model pages). Applied to both dictionaries (content/index.ts);
  * the Japanese partner platform's pages put their own menu on top (components/Shell.tsx). The services stay live,
- * reached from /services, the header and the footer.
+ * reached from /services and the footer only (8 Dec 2026: out of the header).
  */
 export function withModelSite<D extends { meta: { title: string; description: string }; header: object; nav: readonly { label: string; href: string }[]; footer: object }>(t: D, lang: Locale): D {
   const R = RESEARCH[lang];
