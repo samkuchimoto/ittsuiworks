@@ -1,0 +1,97 @@
+{
+ "id": "L2",
+ "date": "2026-12-08",
+ "where": "simulation",
+ "lock_sha256": "f2cd6ce3c7b74c8ad8a27f75a4d462c0aa36fd7e6de192df86a18f48a55ba6eb",
+ "lock_commit": "45087f1",
+ "question": "Why did the learned pad in L1 beat the exact-gradient reference (0.94x)?",
+ "rules": {
+  "R0": {
+   "holds": false,
+   "ratio": 0.9837239427349141,
+   "mark": 0.97
+  },
+  "R1": {
+   "holds": false,
+   "ratio": 1.0148723431027853,
+   "mark": 0.97
+  },
+  "H1": {
+   "holds": false,
+   "ratio": 1.0546197562743924,
+   "mark": 0.97
+  },
+  "H2": {
+   "holds": false,
+   "ratio": 1.02905964562049,
+   "mark": 0.97
+  },
+  "H3": {
+   "holds": false,
+   "learned_k": 0.414543,
+   "exact_k": 0.408485,
+   "learned_c": 0.240953,
+   "exact_c": 0.2243015,
+   "margin": 0.03
+  },
+  "H4": {
+   "holds": false,
+   "learned_rise": -0.000367,
+   "exact_rise": -0.00041200000000000004,
+   "margin": 0.01
+  },
+  "V": {
+   "holds": true,
+   "inverted_impacts": 0
+  }
+ },
+ "median_mean_peak": {
+  "learned from its own impacts, smooth peak": 1.144594368159146,
+  "learned from its own impacts, true peak": 1.24533353486102,
+  "exact gradient, smooth peak": 1.1635320829713522,
+  "exact gradient, true peak": 1.2270839217606837,
+  "exact gradient with matched random error, smooth peak": 1.1973439129705703,
+  "uniform stiffness x0.5 damping x0.25": 2.0305549658313367,
+  "uniform stiffness x0.5 damping x0.5": 1.5846688938561433,
+  "uniform stiffness x0.5 damping x1.0": 1.354608198182782,
+  "uniform stiffness x0.75 damping x0.25": 1.9720878144959928,
+  "uniform stiffness x0.75 damping x0.5": 1.5917641317485485,
+  "uniform stiffness x0.75 damping x1.0": 1.4036329871921507,
+  "uniform stiffness x1.0 damping x0.25": 2.0742097404418436,
+  "uniform stiffness x1.0 damping x0.5": 1.739032900170334,
+  "uniform stiffness x1.0 damping x1.0": 1.5487597211602016
+ },
+ "learned": 1.144594368159146,
+ "exact": 1.1635320829713522,
+ "best_uniform": 1.354608198182782,
+ "uniform_at_budget": 1.5487597211602016,
+ "materials_per_condition": 8,
+ "heldout_impacts": 32,
+ "training_impacts": 100,
+ "limitations": [
+  "Simulation only; nothing built or tested in hardware.",
+  "Two dimensions, model units, linear dampers.",
+  "Eight materials per condition, one training sequence each.",
+  "The held-out set is harder than L1's, so peak forces are not comparable across L1 and L2."
+ ],
+ "prior_art": [
+  "Suh, Simchowitz, Zhang & Tedrake, Do differentiable simulators give better policy gradients?, ICML 2022, arXiv 2202.00817",
+  "Suh et al., Bundled gradients through contact via randomized smoothing, arXiv 2109.05143",
+  "Metz et al., Gradients are not all you need, 2021",
+  "Li & Mao, In situ local learning of dynamic network materials, arXiv 2609.05977, 2026"
+ ],
+ "csv": {
+  "heldout": {
+   "path": "/lab/l2-heldout.csv",
+   "sha256": "ee529b9a32ca26dbcc891a4340507cf9857393f7bc4f17d1ad2c0eb41739de2c"
+  },
+  "agreement": {
+   "path": "/lab/l2-population-agreement.csv",
+   "sha256": "769f5dc3b6ef722fed87be0dad0032f3697ffbd80086e7019beaf3e1137fd7e6"
+  },
+  "perturbation": {
+   "path": "/lab/l2-perturbation.csv",
+   "sha256": "335505b3929e65cfb93261e6443efa8bcc591feb971bc30a9b40bd38bad44697"
+  }
+ }
+}

@@ -1,0 +1,1569 @@
+material_type,material,impact,peak_force,min_cell_area_ratio,compression
+"learned from its own impacts, smooth peak",0,0,0.531901,0.310098,0.434075
+"learned from its own impacts, smooth peak",0,1,0.762092,0.320331,0.590451
+"learned from its own impacts, smooth peak",0,2,2.608251,0.268839,0.788575
+"learned from its own impacts, smooth peak",0,3,1.284747,0.225655,0.542959
+"learned from its own impacts, smooth peak",0,4,1.079557,0.300933,0.675575
+"learned from its own impacts, smooth peak",0,5,3.572419,0.246252,0.765519
+"learned from its own impacts, smooth peak",0,6,1.267621,0.248004,0.647491
+"learned from its own impacts, smooth peak",0,7,0.578282,0.326963,0.514027
+"learned from its own impacts, smooth peak",0,8,0.530020,0.318036,0.418595
+"learned from its own impacts, smooth peak",0,9,0.905654,0.253476,0.615748
+"learned from its own impacts, smooth peak",0,10,1.394077,0.227886,0.662674
+"learned from its own impacts, smooth peak",0,11,0.642904,0.296792,0.485935
+"learned from its own impacts, smooth peak",0,12,0.649775,0.282705,0.555112
+"learned from its own impacts, smooth peak",0,13,1.235545,0.300396,0.709148
+"learned from its own impacts, smooth peak",0,14,1.110861,0.241216,0.656116
+"learned from its own impacts, smooth peak",0,15,0.628712,0.314964,0.455921
+"learned from its own impacts, smooth peak",0,16,0.583351,0.326793,0.486934
+"learned from its own impacts, smooth peak",0,17,0.944627,0.272780,0.630741
+"learned from its own impacts, smooth peak",0,18,0.961976,0.304537,0.652038
+"learned from its own impacts, smooth peak",0,19,0.937066,0.272211,0.541908
+"learned from its own impacts, smooth peak",0,20,0.651247,0.274745,0.481571
+"learned from its own impacts, smooth peak",0,21,0.904396,0.313535,0.637325
+"learned from its own impacts, smooth peak",0,22,1.467469,0.283388,0.721331
+"learned from its own impacts, smooth peak",0,23,1.141563,0.299686,0.677384
+"learned from its own impacts, smooth peak",0,24,2.218342,0.247409,0.767018
+"learned from its own impacts, smooth peak",0,25,1.042362,0.272274,0.574611
+"learned from its own impacts, smooth peak",0,26,0.547359,0.330129,0.501135
+"learned from its own impacts, smooth peak",0,27,2.239860,0.262996,0.736642
+"learned from its own impacts, smooth peak",0,28,0.400480,0.342468,0.356469
+"learned from its own impacts, smooth peak",0,29,0.521276,0.291831,0.363939
+"learned from its own impacts, smooth peak",0,30,0.784276,0.299623,0.518309
+"learned from its own impacts, smooth peak",0,31,2.612455,0.233165,0.793378
+"learned from its own impacts, smooth peak",1,0,0.579085,0.306392,0.425798
+"learned from its own impacts, smooth peak",1,1,0.736512,0.286361,0.600126
+"learned from its own impacts, smooth peak",1,2,2.626824,0.266948,0.783021
+"learned from its own impacts, smooth peak",1,3,0.852113,0.277696,0.615365
+"learned from its own impacts, smooth peak",1,4,1.280039,0.277148,0.696783
+"learned from its own impacts, smooth peak",1,5,3.481245,0.220238,0.786543
+"learned from its own impacts, smooth peak",1,6,1.120789,0.297913,0.677257
+"learned from its own impacts, smooth peak",1,7,0.583396,0.327173,0.500175
+"learned from its own impacts, smooth peak",1,8,0.418518,0.324179,0.456394
+"learned from its own impacts, smooth peak",1,9,0.936632,0.261389,0.649640
+"learned from its own impacts, smooth peak",1,10,1.183664,0.237246,0.684492
+"learned from its own impacts, smooth peak",1,11,0.586916,0.314113,0.534632
+"learned from its own impacts, smooth peak",1,12,0.692813,0.282610,0.580018
+"learned from its own impacts, smooth peak",1,13,1.668345,0.290483,0.736447
+"learned from its own impacts, smooth peak",1,14,1.189134,0.277165,0.689752
+"learned from its own impacts, smooth peak",1,15,0.520113,0.324105,0.499399
+"learned from its own impacts, smooth peak",1,16,0.542409,0.327117,0.495901
+"learned from its own impacts, smooth peak",1,17,0.850207,0.274306,0.625673
+"learned from its own impacts, smooth peak",1,18,1.025714,0.280897,0.664605
+"learned from its own impacts, smooth peak",1,19,0.729415,0.309821,0.588481
+"learned from its own impacts, smooth peak",1,20,0.606335,0.284907,0.534095
+"learned from its own impacts, smooth peak",1,21,0.840148,0.309857,0.629877
+"learned from its own impacts, smooth peak",1,22,1.286229,0.284061,0.738047
+"learned from its own impacts, smooth peak",1,23,0.978866,0.285026,0.689249
+"learned from its own impacts, smooth peak",1,24,2.692944,0.235042,0.790263
+"learned from its own impacts, smooth peak",1,25,0.795989,0.257117,0.588857
+"learned from its own impacts, smooth peak",1,26,0.501802,0.321523,0.544716
+"learned from its own impacts, smooth peak",1,27,2.427179,0.271468,0.741984
+"learned from its own impacts, smooth peak",1,28,0.384292,0.343864,0.375701
+"learned from its own impacts, smooth peak",1,29,0.383770,0.315133,0.398586
+"learned from its own impacts, smooth peak",1,30,0.549310,0.315408,0.532673
+"learned from its own impacts, smooth peak",1,31,2.997305,0.278451,0.816970
+"learned from its own impacts, smooth peak",2,0,0.568548,0.318986,0.434027
+"learned from its own impacts, smooth peak",2,1,0.964299,0.287504,0.581873
+"learned from its own impacts, smooth peak",2,2,2.020147,0.253499,0.747536
+"learned from its own impacts, smooth peak",2,3,1.112850,0.243275,0.567513
+"learned from its own impacts, smooth peak",2,4,1.477331,0.290851,0.675000
+"learned from its own impacts, smooth peak",2,5,3.926967,0.230185,0.771717
+"learned from its own impacts, smooth peak",2,6,1.054874,0.272104,0.669927
+"learned from its own impacts, smooth peak",2,7,0.570930,0.325049,0.481311
+"learned from its own impacts, smooth peak",2,8,0.490993,0.327134,0.389033
+"learned from its own impacts, smooth peak",2,9,0.937785,0.248448,0.629778
+"learned from its own impacts, smooth peak",2,10,1.235578,0.223291,0.676859
+"learned from its own impacts, smooth peak",2,11,0.640025,0.309946,0.493355
+"learned from its own impacts, smooth peak",2,12,0.753697,0.270629,0.543968
+"learned from its own impacts, smooth peak",2,13,1.951006,0.302730,0.722586
+"learned from its own impacts, smooth peak",2,14,1.120694,0.255676,0.670571
+"learned from its own impacts, smooth peak",2,15,0.539978,0.326794,0.462758
+"learned from its own impacts, smooth peak",2,16,0.496573,0.309826,0.473230
+"learned from its own impacts, smooth peak",2,17,0.872696,0.257675,0.606840
+"learned from its own impacts, smooth peak",2,18,1.106270,0.307324,0.623430
+"learned from its own impacts, smooth peak",2,19,0.849915,0.298570,0.545792
+"learned from its own impacts, smooth peak",2,20,0.674062,0.271944,0.486670
+"learned from its own impacts, smooth peak",2,21,0.771692,0.315470,0.590780
+"learned from its own impacts, smooth peak",2,22,1.340432,0.286897,0.717551
+"learned from its own impacts, smooth peak",2,23,1.149060,0.294341,0.652201
+"learned from its own impacts, smooth peak",2,24,2.092937,0.264856,0.756722
+"learned from its own impacts, smooth peak",2,25,0.831709,0.290244,0.564766
+"learned from its own impacts, smooth peak",2,26,0.582388,0.319889,0.502290
+"learned from its own impacts, smooth peak",2,27,2.486928,0.250285,0.721687
+"learned from its own impacts, smooth peak",2,28,0.424554,0.339509,0.342546
+"learned from its own impacts, smooth peak",2,29,0.489242,0.298631,0.336701
+"learned from its own impacts, smooth peak",2,30,0.594889,0.311884,0.504241
+"learned from its own impacts, smooth peak",2,31,2.863283,0.251210,0.812976
+"learned from its own impacts, smooth peak",3,0,0.546915,0.315876,0.430941
+"learned from its own impacts, smooth peak",3,1,0.735547,0.302646,0.562538
+"learned from its own impacts, smooth peak",3,2,3.412075,0.272815,0.776712
+"learned from its own impacts, smooth peak",3,3,0.972973,0.228154,0.578474
+"learned from its own impacts, smooth peak",3,4,1.204718,0.305373,0.683887
+"learned from its own impacts, smooth peak",3,5,3.501053,0.242083,0.787502
+"learned from its own impacts, smooth peak",3,6,1.215615,0.249201,0.663927
+"learned from its own impacts, smooth peak",3,7,0.513264,0.328300,0.503862
+"learned from its own impacts, smooth peak",3,8,0.435048,0.332295,0.428401
+"learned from its own impacts, smooth peak",3,9,1.071230,0.272617,0.645313
+"learned from its own impacts, smooth peak",3,10,1.356073,0.246007,0.683095
+"learned from its own impacts, smooth peak",3,11,0.559156,0.310332,0.513573
+"learned from its own impacts, smooth peak",3,12,0.663200,0.303452,0.575743
+"learned from its own impacts, smooth peak",3,13,1.514715,0.309364,0.722549
+"learned from its own impacts, smooth peak",3,14,1.313954,0.255797,0.671966
+"learned from its own impacts, smooth peak",3,15,0.450265,0.316214,0.487858
+"learned from its own impacts, smooth peak",3,16,0.469067,0.322140,0.499086
+"learned from its own impacts, smooth peak",3,17,0.743273,0.298006,0.650800
+"learned from its own impacts, smooth peak",3,18,1.092759,0.267828,0.661692
+"learned from its own impacts, smooth peak",3,19,0.701980,0.272230,0.565984
+"learned from its own impacts, smooth peak",3,20,0.557447,0.296426,0.508866
+"learned from its own impacts, smooth peak",3,21,0.766593,0.316605,0.646072
+"learned from its own impacts, smooth peak",3,22,1.261673,0.268908,0.739864
+"learned from its own impacts, smooth peak",3,23,1.193925,0.279790,0.705202
+"learned from its own impacts, smooth peak",3,24,2.700693,0.230266,0.791137
+"learned from its own impacts, smooth peak",3,25,0.759244,0.252070,0.603695
+"learned from its own impacts, smooth peak",3,26,0.503963,0.329294,0.514036
+"learned from its own impacts, smooth peak",3,27,3.243741,0.286639,0.750880
+"learned from its own impacts, smooth peak",3,28,0.369191,0.528989,0.357494
+"learned from its own impacts, smooth peak",3,29,0.425088,0.329073,0.365649
+"learned from its own impacts, smooth peak",3,30,0.555274,0.296655,0.541206
+"learned from its own impacts, smooth peak",3,31,2.197394,0.236189,0.799011
+"learned from its own impacts, smooth peak",4,0,0.609805,0.320590,0.425733
+"learned from its own impacts, smooth peak",4,1,0.837111,0.315490,0.574892
+"learned from its own impacts, smooth peak",4,2,2.324114,0.271945,0.786905
+"learned from its own impacts, smooth peak",4,3,0.910259,0.254684,0.598541
+"learned from its own impacts, smooth peak",4,4,1.090574,0.304617,0.695063
+"learned from its own impacts, smooth peak",4,5,3.766710,0.240531,0.789014
+"learned from its own impacts, smooth peak",4,6,1.092302,0.275841,0.685018
+"learned from its own impacts, smooth peak",4,7,0.527408,0.330175,0.526566
+"learned from its own impacts, smooth peak",4,8,0.426566,0.341640,0.452119
+"learned from its own impacts, smooth peak",4,9,0.886360,0.282314,0.641977
+"learned from its own impacts, smooth peak",4,10,1.164436,0.256649,0.688978
+"learned from its own impacts, smooth peak",4,11,0.732576,0.309936,0.533117
+"learned from its own impacts, smooth peak",4,12,0.678928,0.312230,0.574647
+"learned from its own impacts, smooth peak",4,13,1.170393,0.300966,0.734010
+"learned from its own impacts, smooth peak",4,14,1.038314,0.283252,0.679795
+"learned from its own impacts, smooth peak",4,15,0.549430,0.328251,0.501086
+"learned from its own impacts, smooth peak",4,16,0.549240,0.327479,0.483067
+"learned from its own impacts, smooth peak",4,17,0.896705,0.277968,0.639185
+"learned from its own impacts, smooth peak",4,18,1.070665,0.299470,0.662495
+"learned from its own impacts, smooth peak",4,19,0.745795,0.297196,0.574737
+"learned from its own impacts, smooth peak",4,20,0.600970,0.306317,0.520659
+"learned from its own impacts, smooth peak",4,21,0.807683,0.307690,0.639831
+"learned from its own impacts, smooth peak",4,22,1.343947,0.299450,0.734414
+"learned from its own impacts, smooth peak",4,23,1.230308,0.288614,0.676020
+"learned from its own impacts, smooth peak",4,24,2.011680,0.258581,0.773303
+"learned from its own impacts, smooth peak",4,25,0.994101,0.285651,0.577798
+"learned from its own impacts, smooth peak",4,26,0.543508,0.333285,0.509285
+"learned from its own impacts, smooth peak",4,27,2.641978,0.271764,0.721846
+"learned from its own impacts, smooth peak",4,28,0.379586,0.344456,0.366029
+"learned from its own impacts, smooth peak",4,29,0.404310,0.334056,0.408644
+"learned from its own impacts, smooth peak",4,30,0.595861,0.321687,0.524496
+"learned from its own impacts, smooth peak",4,31,2.816971,0.264142,0.808453
+"learned from its own impacts, smooth peak",5,0,0.632780,0.318006,0.430546
+"learned from its own impacts, smooth peak",5,1,1.011001,0.267482,0.571169
+"learned from its own impacts, smooth peak",5,2,2.560531,0.244912,0.793887
+"learned from its own impacts, smooth peak",5,3,1.322579,0.252048,0.578164
+"learned from its own impacts, smooth peak",5,4,1.187626,0.254297,0.641699
+"learned from its own impacts, smooth peak",5,5,2.890752,0.203854,0.729823
+"learned from its own impacts, smooth peak",5,6,1.372746,0.282093,0.636231
+"learned from its own impacts, smooth peak",5,7,0.557716,0.322219,0.506295
+"learned from its own impacts, smooth peak",5,8,0.525242,0.343222,0.435858
+"learned from its own impacts, smooth peak",5,9,0.963893,0.283375,0.627348
+"learned from its own impacts, smooth peak",5,10,1.375172,0.257609,0.663782
+"learned from its own impacts, smooth peak",5,11,0.684952,0.325673,0.528734
+"learned from its own impacts, smooth peak",5,12,0.844152,0.283841,0.524553
+"learned from its own impacts, smooth peak",5,13,1.405445,0.264595,0.687217
+"learned from its own impacts, smooth peak",5,14,1.178252,0.282298,0.674348
+"learned from its own impacts, smooth peak",5,15,0.593718,0.336141,0.493195
+"learned from its own impacts, smooth peak",5,16,0.543062,0.302176,0.482174
+"learned from its own impacts, smooth peak",5,17,0.977351,0.249261,0.615427
+"learned from its own impacts, smooth peak",5,18,0.882322,0.259099,0.634044
+"learned from its own impacts, smooth peak",5,19,0.931216,0.303547,0.563032
+"learned from its own impacts, smooth peak",5,20,0.719106,0.309559,0.511204
+"learned from its own impacts, smooth peak",5,21,0.757683,0.309720,0.622627
+"learned from its own impacts, smooth peak",5,22,1.194838,0.259830,0.713456
+"learned from its own impacts, smooth peak",5,23,0.922237,0.273897,0.679523
+"learned from its own impacts, smooth peak",5,24,2.198557,0.226348,0.764718
+"learned from its own impacts, smooth peak",5,25,0.841660,0.247787,0.553860
+"learned from its own impacts, smooth peak",5,26,0.610047,0.329465,0.519752
+"learned from its own impacts, smooth peak",5,27,2.734142,0.243559,0.733473
+"learned from its own impacts, smooth peak",5,28,0.449040,0.330408,0.348188
+"learned from its own impacts, smooth peak",5,29,0.507076,0.340184,0.388292
+"learned from its own impacts, smooth peak",5,30,0.743573,0.312573,0.510322
+"learned from its own impacts, smooth peak",5,31,2.395052,0.260247,0.787141
+"learned from its own impacts, smooth peak",6,0,0.566227,0.319039,0.397448
+"learned from its own impacts, smooth peak",6,1,0.662344,0.296995,0.589209
+"learned from its own impacts, smooth peak",6,2,2.611865,0.288012,0.801176
+"learned from its own impacts, smooth peak",6,3,0.880904,0.226637,0.586058
+"learned from its own impacts, smooth peak",6,4,0.957647,0.290864,0.680999
+"learned from its own impacts, smooth peak",6,5,3.597589,0.237082,0.768629
+"learned from its own impacts, smooth peak",6,6,1.192010,0.252225,0.674813
+"learned from its own impacts, smooth peak",6,7,0.594435,0.323187,0.454515
+"learned from its own impacts, smooth peak",6,8,0.477894,0.319839,0.403234
+"learned from its own impacts, smooth peak",6,9,0.933352,0.261423,0.632606
+"learned from its own impacts, smooth peak",6,10,1.206691,0.234893,0.679229
+"learned from its own impacts, smooth peak",6,11,0.579910,0.299164,0.499013
+"learned from its own impacts, smooth peak",6,12,0.709581,0.293528,0.539213
+"learned from its own impacts, smooth peak",6,13,1.127444,0.299942,0.712751
+"learned from its own impacts, smooth peak",6,14,1.308222,0.246528,0.682467
+"learned from its own impacts, smooth peak",6,15,0.512758,0.318254,0.483920
+"learned from its own impacts, smooth peak",6,16,0.494103,0.337267,0.472847
+"learned from its own impacts, smooth peak",6,17,0.837342,0.291986,0.631388
+"learned from its own impacts, smooth peak",6,18,1.034020,0.276375,0.646324
+"learned from its own impacts, smooth peak",6,19,0.727573,0.275401,0.585296
+"learned from its own impacts, smooth peak",6,20,0.665365,0.280585,0.492838
+"learned from its own impacts, smooth peak",6,21,0.761201,0.310910,0.628232
+"learned from its own impacts, smooth peak",6,22,1.324991,0.278417,0.732759
+"learned from its own impacts, smooth peak",6,23,1.013934,0.282885,0.691118
+"learned from its own impacts, smooth peak",6,24,2.902633,0.234652,0.780461
+"learned from its own impacts, smooth peak",6,25,0.723473,0.258821,0.561883
+"learned from its own impacts, smooth peak",6,26,0.553362,0.324060,0.503128
+"learned from its own impacts, smooth peak",6,27,2.569655,0.282149,0.749412
+"learned from its own impacts, smooth peak",6,28,0.403600,0.587251,0.323844
+"learned from its own impacts, smooth peak",6,29,0.451965,0.294088,0.351650
+"learned from its own impacts, smooth peak",6,30,0.539144,0.304481,0.535589
+"learned from its own impacts, smooth peak",6,31,2.758179,0.234797,0.815536
+"learned from its own impacts, smooth peak",7,0,0.733473,0.318588,0.435841
+"learned from its own impacts, smooth peak",7,1,0.762028,0.283066,0.535222
+"learned from its own impacts, smooth peak",7,2,2.961637,0.243131,0.803901
+"learned from its own impacts, smooth peak",7,3,1.041528,0.233215,0.592533
+"learned from its own impacts, smooth peak",7,4,1.198268,0.282023,0.669498
+"learned from its own impacts, smooth peak",7,5,3.914403,0.222732,0.771503
+"learned from its own impacts, smooth peak",7,6,1.033404,0.254009,0.693569
+"learned from its own impacts, smooth peak",7,7,0.533516,0.314236,0.535725
+"learned from its own impacts, smooth peak",7,8,0.414374,0.342515,0.430735
+"learned from its own impacts, smooth peak",7,9,0.951478,0.306346,0.649440
+"learned from its own impacts, smooth peak",7,10,1.256183,0.286610,0.697606
+"learned from its own impacts, smooth peak",7,11,0.527591,0.322941,0.514773
+"learned from its own impacts, smooth peak",7,12,0.638466,0.320285,0.563561
+"learned from its own impacts, smooth peak",7,13,1.287304,0.297359,0.710762
+"learned from its own impacts, smooth peak",7,14,1.062245,0.258589,0.677639
+"learned from its own impacts, smooth peak",7,15,0.456672,0.318000,0.474921
+"learned from its own impacts, smooth peak",7,16,0.529103,0.298398,0.513250
+"learned from its own impacts, smooth peak",7,17,1.023970,0.249483,0.641232
+"learned from its own impacts, smooth peak",7,18,1.072924,0.257622,0.652513
+"learned from its own impacts, smooth peak",7,19,0.748675,0.276396,0.579899
+"learned from its own impacts, smooth peak",7,20,0.548105,0.314136,0.536399
+"learned from its own impacts, smooth peak",7,21,0.933046,0.301276,0.652575
+"learned from its own impacts, smooth peak",7,22,1.317538,0.260659,0.735251
+"learned from its own impacts, smooth peak",7,23,1.351238,0.259912,0.679152
+"learned from its own impacts, smooth peak",7,24,2.706547,0.211522,0.781090
+"learned from its own impacts, smooth peak",7,25,1.067092,0.234469,0.579696
+"learned from its own impacts, smooth peak",7,26,0.513728,0.334634,0.518932
+"learned from its own impacts, smooth peak",7,27,3.236062,0.242574,0.737255
+"learned from its own impacts, smooth peak",7,28,0.440128,0.331591,0.375300
+"learned from its own impacts, smooth peak",7,29,0.378898,0.341444,0.386610
+"learned from its own impacts, smooth peak",7,30,0.540103,0.298924,0.547494
+"learned from its own impacts, smooth peak",7,31,2.791910,0.241497,0.798020
+"learned from its own impacts, true peak",0,0,0.517733,0.310349,0.435665
+"learned from its own impacts, true peak",0,1,0.839689,0.315724,0.611598
+"learned from its own impacts, true peak",0,2,3.616035,0.267595,0.789810
+"learned from its own impacts, true peak",0,3,0.776916,0.239937,0.614280
+"learned from its own impacts, true peak",0,4,1.286270,0.308685,0.695688
+"learned from its own impacts, true peak",0,5,2.997727,0.259422,0.791624
+"learned from its own impacts, true peak",0,6,1.426014,0.261559,0.697003
+"learned from its own impacts, true peak",0,7,0.592133,0.333660,0.527083
+"learned from its own impacts, true peak",0,8,0.471963,0.324398,0.421169
+"learned from its own impacts, true peak",0,9,0.968007,0.252000,0.652466
+"learned from its own impacts, true peak",0,10,1.203659,0.227135,0.699520
+"learned from its own impacts, true peak",0,11,0.549568,0.311583,0.523736
+"learned from its own impacts, true peak",0,12,0.638711,0.274848,0.589759
+"learned from its own impacts, true peak",0,13,1.334600,0.298531,0.737180
+"learned from its own impacts, true peak",0,14,1.075690,0.259404,0.699294
+"learned from its own impacts, true peak",0,15,0.502413,0.320515,0.502292
+"learned from its own impacts, true peak",0,16,0.571891,0.333832,0.520128
+"learned from its own impacts, true peak",0,17,0.897504,0.268787,0.653981
+"learned from its own impacts, true peak",0,18,0.853650,0.308927,0.696363
+"learned from its own impacts, true peak",0,19,0.710382,0.285207,0.606770
+"learned from its own impacts, true peak",0,20,0.571598,0.274262,0.514828
+"learned from its own impacts, true peak",0,21,0.821819,0.310446,0.656497
+"learned from its own impacts, true peak",0,22,2.083641,0.295012,0.769469
+"learned from its own impacts, true peak",0,23,1.689673,0.307477,0.722433
+"learned from its own impacts, true peak",0,24,3.646016,0.262899,0.811667
+"learned from its own impacts, true peak",0,25,0.790726,0.284386,0.629351
+"learned from its own impacts, true peak",0,26,0.528794,0.324056,0.516212
+"learned from its own impacts, true peak",0,27,3.346138,0.256582,0.754542
+"learned from its own impacts, true peak",0,28,0.428793,0.437024,0.375677
+"learned from its own impacts, true peak",0,29,0.422098,0.299992,0.363363
+"learned from its own impacts, true peak",0,30,0.628963,0.312142,0.548780
+"learned from its own impacts, true peak",0,31,3.461921,0.250306,0.819542
+"learned from its own impacts, true peak",1,0,0.527821,0.329865,0.443341
+"learned from its own impacts, true peak",1,1,0.716009,0.297420,0.590997
+"learned from its own impacts, true peak",1,2,3.308327,0.262989,0.784255
+"learned from its own impacts, true peak",1,3,0.823451,0.252005,0.628052
+"learned from its own impacts, true peak",1,4,1.001386,0.293386,0.688456
+"learned from its own impacts, true peak",1,5,3.296161,0.235279,0.770781
+"learned from its own impacts, true peak",1,6,1.091205,0.267905,0.725455
+"learned from its own impacts, true peak",1,7,0.600452,0.317100,0.523122
+"learned from its own impacts, true peak",1,8,0.490581,0.343368,0.438421
+"learned from its own impacts, true peak",1,9,1.013616,0.306099,0.665470
+"learned from its own impacts, true peak",1,10,1.377043,0.285220,0.713868
+"learned from its own impacts, true peak",1,11,0.595096,0.318752,0.531239
+"learned from its own impacts, true peak",1,12,0.677173,0.319563,0.561727
+"learned from its own impacts, true peak",1,13,1.551191,0.306590,0.729668
+"learned from its own impacts, true peak",1,14,0.961501,0.293304,0.709486
+"learned from its own impacts, true peak",1,15,0.562013,0.318978,0.484229
+"learned from its own impacts, true peak",1,16,0.603675,0.321215,0.520906
+"learned from its own impacts, true peak",1,17,0.902981,0.266488,0.683062
+"learned from its own impacts, true peak",1,18,1.044666,0.267829,0.711624
+"learned from its own impacts, true peak",1,19,0.788826,0.293133,0.599620
+"learned from its own impacts, true peak",1,20,0.611535,0.319209,0.524216
+"learned from its own impacts, true peak",1,21,0.888029,0.299317,0.674198
+"learned from its own impacts, true peak",1,22,1.938911,0.272258,0.774868
+"learned from its own impacts, true peak",1,23,1.848978,0.263608,0.731313
+"learned from its own impacts, true peak",1,24,3.718272,0.217309,0.818059
+"learned from its own impacts, true peak",1,25,0.837575,0.240036,0.627417
+"learned from its own impacts, true peak",1,26,0.572350,0.335242,0.509458
+"learned from its own impacts, true peak",1,27,3.781284,0.258216,0.772992
+"learned from its own impacts, true peak",1,28,0.472049,0.388789,0.370172
+"learned from its own impacts, true peak",1,29,0.461340,0.339855,0.392384
+"learned from its own impacts, true peak",1,30,0.692294,0.312939,0.562580
+"learned from its own impacts, true peak",1,31,4.051671,0.266511,0.829501
+"learned from its own impacts, true peak",2,0,0.536583,0.323571,0.378056
+"learned from its own impacts, true peak",2,1,0.760088,0.301727,0.598986
+"learned from its own impacts, true peak",2,2,2.948816,0.275695,0.785252
+"learned from its own impacts, true peak",2,3,0.863330,0.231599,0.612523
+"learned from its own impacts, true peak",2,4,1.208173,0.292537,0.685726
+"learned from its own impacts, true peak",2,5,4.176002,0.237444,0.773370
+"learned from its own impacts, true peak",2,6,1.029103,0.251648,0.715360
+"learned from its own impacts, true peak",2,7,0.575120,0.333319,0.486088
+"learned from its own impacts, true peak",2,8,0.452915,0.501974,0.406023
+"learned from its own impacts, true peak",2,9,0.947775,0.308187,0.664936
+"learned from its own impacts, true peak",2,10,1.219833,0.292026,0.714422
+"learned from its own impacts, true peak",2,11,0.518558,0.328604,0.547971
+"learned from its own impacts, true peak",2,12,0.652437,0.319306,0.564172
+"learned from its own impacts, true peak",2,13,1.510009,0.305376,0.721699
+"learned from its own impacts, true peak",2,14,1.155247,0.268183,0.720370
+"learned from its own impacts, true peak",2,15,0.487295,0.326527,0.455218
+"learned from its own impacts, true peak",2,16,0.550073,0.335534,0.469204
+"learned from its own impacts, true peak",2,17,0.837451,0.281636,0.639453
+"learned from its own impacts, true peak",2,18,0.925136,0.298374,0.683326
+"learned from its own impacts, true peak",2,19,0.675035,0.277562,0.579914
+"learned from its own impacts, true peak",2,20,0.593714,0.317177,0.523804
+"learned from its own impacts, true peak",2,21,0.861982,0.318472,0.646038
+"learned from its own impacts, true peak",2,22,1.353220,0.278798,0.767497
+"learned from its own impacts, true peak",2,23,1.318320,0.304521,0.708968
+"learned from its own impacts, true peak",2,24,3.489251,0.256049,0.799593
+"learned from its own impacts, true peak",2,25,0.784517,0.278674,0.600897
+"learned from its own impacts, true peak",2,26,0.508319,0.337716,0.509122
+"learned from its own impacts, true peak",2,27,2.266425,0.272799,0.757873
+"learned from its own impacts, true peak",2,28,0.421012,0.505390,0.334713
+"learned from its own impacts, true peak",2,29,0.405541,0.525442,0.358833
+"learned from its own impacts, true peak",2,30,0.619855,0.302762,0.523203
+"learned from its own impacts, true peak",2,31,3.656587,0.243201,0.830856
+"learned from its own impacts, true peak",3,0,0.491203,0.331378,0.423858
+"learned from its own impacts, true peak",3,1,0.809606,0.313306,0.591112
+"learned from its own impacts, true peak",3,2,3.026668,0.285967,0.810485
+"learned from its own impacts, true peak",3,3,0.867320,0.232658,0.573178
+"learned from its own impacts, true peak",3,4,1.110568,0.302650,0.681453
+"learned from its own impacts, true peak",3,5,3.890167,0.246067,0.775030
+"learned from its own impacts, true peak",3,6,1.117370,0.246838,0.676813
+"learned from its own impacts, true peak",3,7,0.592742,0.318958,0.533362
+"learned from its own impacts, true peak",3,8,0.496120,0.333946,0.407306
+"learned from its own impacts, true peak",3,9,0.883268,0.296584,0.640028
+"learned from its own impacts, true peak",3,10,1.207499,0.274813,0.697080
+"learned from its own impacts, true peak",3,11,0.612865,0.320110,0.512103
+"learned from its own impacts, true peak",3,12,0.711698,0.314040,0.535454
+"learned from its own impacts, true peak",3,13,1.133179,0.312020,0.720449
+"learned from its own impacts, true peak",3,14,1.092209,0.286994,0.675144
+"learned from its own impacts, true peak",3,15,0.516067,0.324600,0.476915
+"learned from its own impacts, true peak",3,16,0.598470,0.314456,0.523836
+"learned from its own impacts, true peak",3,17,0.965978,0.289971,0.658449
+"learned from its own impacts, true peak",3,18,0.940633,0.258702,0.657869
+"learned from its own impacts, true peak",3,19,0.740573,0.275473,0.556783
+"learned from its own impacts, true peak",3,20,0.621477,0.317721,0.500082
+"learned from its own impacts, true peak",3,21,0.861729,0.308031,0.647206
+"learned from its own impacts, true peak",3,22,1.216493,0.262565,0.737455
+"learned from its own impacts, true peak",3,23,1.188007,0.259803,0.687077
+"learned from its own impacts, true peak",3,24,2.987791,0.212217,0.794516
+"learned from its own impacts, true peak",3,25,0.905442,0.233883,0.581030
+"learned from its own impacts, true peak",3,26,0.570608,0.336906,0.482842
+"learned from its own impacts, true peak",3,27,2.785903,0.283341,0.751894
+"learned from its own impacts, true peak",3,28,0.388825,0.428673,0.380788
+"learned from its own impacts, true peak",3,29,0.446331,0.333387,0.373341
+"learned from its own impacts, true peak",3,30,0.642813,0.291413,0.526425
+"learned from its own impacts, true peak",3,31,3.293720,0.252320,0.812884
+"learned from its own impacts, true peak",4,0,0.572743,0.330608,0.428411
+"learned from its own impacts, true peak",4,1,0.743780,0.322495,0.602904
+"learned from its own impacts, true peak",4,2,2.967674,0.249895,0.777859
+"learned from its own impacts, true peak",4,3,0.827561,0.258387,0.631340
+"learned from its own impacts, true peak",4,4,0.952149,0.301146,0.706059
+"learned from its own impacts, true peak",4,5,4.466331,0.263492,0.787266
+"learned from its own impacts, true peak",4,6,1.208002,0.276700,0.712162
+"learned from its own impacts, true peak",4,7,0.620240,0.321499,0.512979
+"learned from its own impacts, true peak",4,8,0.450329,0.315128,0.411582
+"learned from its own impacts, true peak",4,9,1.153015,0.248874,0.664460
+"learned from its own impacts, true peak",4,10,1.764064,0.224232,0.712172
+"learned from its own impacts, true peak",4,11,0.525126,0.302491,0.534758
+"learned from its own impacts, true peak",4,12,0.638046,0.268454,0.557918
+"learned from its own impacts, true peak",4,13,1.754834,0.288229,0.743936
+"learned from its own impacts, true peak",4,14,1.583003,0.250267,0.719645
+"learned from its own impacts, true peak",4,15,0.497671,0.324542,0.514553
+"learned from its own impacts, true peak",4,16,0.585083,0.304090,0.491608
+"learned from its own impacts, true peak",4,17,0.930191,0.257146,0.629887
+"learned from its own impacts, true peak",4,18,0.923131,0.279919,0.687258
+"learned from its own impacts, true peak",4,19,0.735554,0.299918,0.605922
+"learned from its own impacts, true peak",4,20,0.561950,0.269870,0.509755
+"learned from its own impacts, true peak",4,21,0.841422,0.309478,0.629003
+"learned from its own impacts, true peak",4,22,1.550452,0.282561,0.770339
+"learned from its own impacts, true peak",4,23,1.364065,0.283602,0.700834
+"learned from its own impacts, true peak",4,24,2.640763,0.236809,0.802114
+"learned from its own impacts, true peak",4,25,0.906585,0.256858,0.595736
+"learned from its own impacts, true peak",4,26,0.545676,0.322318,0.503704
+"learned from its own impacts, true peak",4,27,2.880922,0.254541,0.710704
+"learned from its own impacts, true peak",4,28,0.418252,0.338388,0.363831
+"learned from its own impacts, true peak",4,29,0.409179,0.291276,0.363064
+"learned from its own impacts, true peak",4,30,0.597553,0.322253,0.568722
+"learned from its own impacts, true peak",4,31,3.935288,0.273537,0.841493
+"learned from its own impacts, true peak",5,0,0.666402,0.339953,0.383829
+"learned from its own impacts, true peak",5,1,0.749555,0.320542,0.593960
+"learned from its own impacts, true peak",5,2,3.758141,0.267370,0.814826
+"learned from its own impacts, true peak",5,3,0.903837,0.274273,0.639787
+"learned from its own impacts, true peak",5,4,1.096517,0.306621,0.689541
+"learned from its own impacts, true peak",5,5,3.771373,0.246064,0.785378
+"learned from its own impacts, true peak",5,6,1.280366,0.298688,0.700619
+"learned from its own impacts, true peak",5,7,0.531959,0.317411,0.485576
+"learned from its own impacts, true peak",5,8,0.490837,0.340563,0.416983
+"learned from its own impacts, true peak",5,9,1.005561,0.274668,0.622466
+"learned from its own impacts, true peak",5,10,1.213977,0.246364,0.673281
+"learned from its own impacts, true peak",5,11,0.669716,0.319155,0.514888
+"learned from its own impacts, true peak",5,12,0.699670,0.307040,0.569682
+"learned from its own impacts, true peak",5,13,1.303095,0.293782,0.731723
+"learned from its own impacts, true peak",5,14,1.018423,0.272935,0.703282
+"learned from its own impacts, true peak",5,15,0.535695,0.327565,0.473349
+"learned from its own impacts, true peak",5,16,0.552920,0.315839,0.478743
+"learned from its own impacts, true peak",5,17,0.911299,0.272817,0.660397
+"learned from its own impacts, true peak",5,18,0.953777,0.272563,0.682771
+"learned from its own impacts, true peak",5,19,0.813700,0.323799,0.604107
+"learned from its own impacts, true peak",5,20,0.680540,0.298639,0.491793
+"learned from its own impacts, true peak",5,21,0.732237,0.300753,0.647836
+"learned from its own impacts, true peak",5,22,1.559171,0.275746,0.749493
+"learned from its own impacts, true peak",5,23,1.246021,0.275727,0.710033
+"learned from its own impacts, true peak",5,24,3.439585,0.227444,0.788912
+"learned from its own impacts, true peak",5,25,0.742217,0.250316,0.583986
+"learned from its own impacts, true peak",5,26,0.605038,0.336129,0.510136
+"learned from its own impacts, true peak",5,27,3.028433,0.268164,0.767594
+"learned from its own impacts, true peak",5,28,0.427866,0.385923,0.348903
+"learned from its own impacts, true peak",5,29,0.501439,0.329751,0.369751
+"learned from its own impacts, true peak",5,30,0.637140,0.337166,0.558661
+"learned from its own impacts, true peak",5,31,3.799280,0.274326,0.816027
+"learned from its own impacts, true peak",6,0,0.498437,0.334261,0.441641
+"learned from its own impacts, true peak",6,1,0.767359,0.309880,0.597399
+"learned from its own impacts, true peak",6,2,3.061938,0.255389,0.774278
+"learned from its own impacts, true peak",6,3,0.811730,0.265985,0.598902
+"learned from its own impacts, true peak",6,4,0.993808,0.292052,0.682128
+"learned from its own impacts, true peak",6,5,3.687956,0.245466,0.765392
+"learned from its own impacts, true peak",6,6,1.203213,0.286506,0.694094
+"learned from its own impacts, true peak",6,7,0.585632,0.338749,0.491889
+"learned from its own impacts, true peak",6,8,0.490517,0.311132,0.387259
+"learned from its own impacts, true peak",6,9,0.826076,0.240708,0.640161
+"learned from its own impacts, true peak",6,10,1.332160,0.216344,0.699507
+"learned from its own impacts, true peak",6,11,0.578546,0.299276,0.495600
+"learned from its own impacts, true peak",6,12,0.677711,0.258497,0.526965
+"learned from its own impacts, true peak",6,13,1.435955,0.278031,0.722135
+"learned from its own impacts, true peak",6,14,1.090580,0.244498,0.706446
+"learned from its own impacts, true peak",6,15,0.538890,0.327635,0.459063
+"learned from its own impacts, true peak",6,16,0.548090,0.311963,0.474922
+"learned from its own impacts, true peak",6,17,0.883938,0.261750,0.641945
+"learned from its own impacts, true peak",6,18,0.961360,0.306767,0.659042
+"learned from its own impacts, true peak",6,19,0.701971,0.309522,0.555804
+"learned from its own impacts, true peak",6,20,0.601844,0.263242,0.480906
+"learned from its own impacts, true peak",6,21,0.804326,0.315302,0.633514
+"learned from its own impacts, true peak",6,22,1.482132,0.304712,0.746589
+"learned from its own impacts, true peak",6,23,1.323974,0.300138,0.701802
+"learned from its own impacts, true peak",6,24,3.658366,0.260517,0.773766
+"learned from its own impacts, true peak",6,25,0.862531,0.283598,0.592661
+"learned from its own impacts, true peak",6,26,0.570947,0.315881,0.488431
+"learned from its own impacts, true peak",6,27,3.114251,0.255828,0.747815
+"learned from its own impacts, true peak",6,28,0.436077,0.382560,0.354316
+"learned from its own impacts, true peak",6,29,0.440165,0.286653,0.338926
+"learned from its own impacts, true peak",6,30,0.611560,0.312828,0.493603
+"learned from its own impacts, true peak",6,31,3.868574,0.275311,0.831112
+"learned from its own impacts, true peak",7,0,0.523895,0.318467,0.457765
+"learned from its own impacts, true peak",7,1,0.729485,0.290197,0.556732
+"learned from its own impacts, true peak",7,2,3.207435,0.281754,0.783100
+"learned from its own impacts, true peak",7,3,0.847220,0.305867,0.618319
+"learned from its own impacts, true peak",7,4,0.984799,0.287684,0.677239
+"learned from its own impacts, true peak",7,5,3.914907,0.228489,0.767460
+"learned from its own impacts, true peak",7,6,1.006872,0.300857,0.703951
+"learned from its own impacts, true peak",7,7,0.560299,0.326803,0.510102
+"learned from its own impacts, true peak",7,8,0.459841,0.466769,0.382902
+"learned from its own impacts, true peak",7,9,0.942845,0.312071,0.644168
+"learned from its own impacts, true peak",7,10,1.157958,0.295384,0.693475
+"learned from its own impacts, true peak",7,11,0.529027,0.334023,0.502474
+"learned from its own impacts, true peak",7,12,0.638474,0.310061,0.544655
+"learned from its own impacts, true peak",7,13,1.349109,0.301610,0.716321
+"learned from its own impacts, true peak",7,14,0.982459,0.300007,0.694875
+"learned from its own impacts, true peak",7,15,0.480134,0.338083,0.448357
+"learned from its own impacts, true peak",7,16,0.573609,0.321317,0.501930
+"learned from its own impacts, true peak",7,17,0.865874,0.282885,0.654608
+"learned from its own impacts, true peak",7,18,0.829234,0.284700,0.696830
+"learned from its own impacts, true peak",7,19,0.712648,0.322619,0.581421
+"learned from its own impacts, true peak",7,20,0.578984,0.318397,0.505394
+"learned from its own impacts, true peak",7,21,0.753209,0.307301,0.648596
+"learned from its own impacts, true peak",7,22,1.569410,0.289759,0.756175
+"learned from its own impacts, true peak",7,23,1.275363,0.279847,0.716719
+"learned from its own impacts, true peak",7,24,3.539518,0.231849,0.812188
+"learned from its own impacts, true peak",7,25,0.783395,0.255208,0.593372
+"learned from its own impacts, true peak",7,26,0.515713,0.346560,0.486466
+"learned from its own impacts, true peak",7,27,3.402160,0.271207,0.768663
+"learned from its own impacts, true peak",7,28,0.424649,0.342751,0.388956
+"learned from its own impacts, true peak",7,29,0.420605,0.542572,0.340645
+"learned from its own impacts, true peak",7,30,0.597139,0.333659,0.544343
+"learned from its own impacts, true peak",7,31,3.310772,0.291993,0.817345
+"exact gradient, smooth peak",0,0,0.904536,0.327949,0.436237
+"exact gradient, smooth peak",0,1,1.013390,0.276621,0.575294
+"exact gradient, smooth peak",0,2,3.049069,0.286488,0.809359
+"exact gradient, smooth peak",0,3,0.763606,0.324853,0.636893
+"exact gradient, smooth peak",0,4,1.234175,0.263198,0.692924
+"exact gradient, smooth peak",0,5,3.948098,0.212859,0.766024
+"exact gradient, smooth peak",0,6,1.155254,0.317776,0.691301
+"exact gradient, smooth peak",0,7,0.529713,0.329233,0.511555
+"exact gradient, smooth peak",0,8,0.403377,0.480749,0.395400
+"exact gradient, smooth peak",0,9,1.064649,0.306026,0.663134
+"exact gradient, smooth peak",0,10,1.235119,0.299804,0.707263
+"exact gradient, smooth peak",0,11,0.531451,0.336801,0.507037
+"exact gradient, smooth peak",0,12,0.731785,0.291519,0.579484
+"exact gradient, smooth peak",0,13,1.519660,0.271898,0.731069
+"exact gradient, smooth peak",0,14,1.035791,0.309812,0.710676
+"exact gradient, smooth peak",0,15,0.429455,0.342380,0.445784
+"exact gradient, smooth peak",0,16,0.502815,0.332082,0.517240
+"exact gradient, smooth peak",0,17,0.831395,0.284281,0.646170
+"exact gradient, smooth peak",0,18,0.960426,0.314323,0.621767
+"exact gradient, smooth peak",0,19,0.671122,0.335854,0.580070
+"exact gradient, smooth peak",0,20,0.620013,0.334339,0.552661
+"exact gradient, smooth peak",0,21,0.777650,0.315932,0.646139
+"exact gradient, smooth peak",0,22,1.427297,0.308565,0.704020
+"exact gradient, smooth peak",0,23,1.069981,0.301973,0.670878
+"exact gradient, smooth peak",0,24,2.918197,0.256681,0.768752
+"exact gradient, smooth peak",0,25,0.805216,0.281187,0.553694
+"exact gradient, smooth peak",0,26,0.525711,0.341524,0.523440
+"exact gradient, smooth peak",0,27,2.798464,0.270008,0.728216
+"exact gradient, smooth peak",0,28,0.416206,0.476823,0.377122
+"exact gradient, smooth peak",0,29,0.385665,0.582247,0.349258
+"exact gradient, smooth peak",0,30,0.594215,0.332303,0.496654
+"exact gradient, smooth peak",0,31,3.478812,0.297869,0.804470
+"exact gradient, smooth peak",1,0,0.960620,0.289127,0.428157
+"exact gradient, smooth peak",1,1,0.695035,0.311771,0.568778
+"exact gradient, smooth peak",1,2,2.386488,0.228110,0.710709
+"exact gradient, smooth peak",1,3,0.863004,0.297289,0.594416
+"exact gradient, smooth peak",1,4,1.069325,0.314939,0.688485
+"exact gradient, smooth peak",1,5,3.461382,0.266241,0.788591
+"exact gradient, smooth peak",1,6,1.072517,0.307226,0.681679
+"exact gradient, smooth peak",1,7,0.590295,0.308948,0.436307
+"exact gradient, smooth peak",1,8,0.435050,0.344433,0.412970
+"exact gradient, smooth peak",1,9,0.922486,0.306742,0.626816
+"exact gradient, smooth peak",1,10,1.311113,0.284181,0.684872
+"exact gradient, smooth peak",1,11,0.519908,0.328456,0.501179
+"exact gradient, smooth peak",1,12,0.705317,0.323480,0.557710
+"exact gradient, smooth peak",1,13,1.597318,0.322019,0.726834
+"exact gradient, smooth peak",1,14,1.249410,0.288224,0.647022
+"exact gradient, smooth peak",1,15,0.450269,0.334750,0.469045
+"exact gradient, smooth peak",1,16,0.554671,0.282009,0.453457
+"exact gradient, smooth peak",1,17,0.966590,0.232323,0.587752
+"exact gradient, smooth peak",1,18,0.826996,0.253953,0.632382
+"exact gradient, smooth peak",1,19,0.747430,0.305230,0.558304
+"exact gradient, smooth peak",1,20,0.655157,0.323191,0.485157
+"exact gradient, smooth peak",1,21,0.731895,0.292618,0.577557
+"exact gradient, smooth peak",1,22,1.158474,0.256667,0.726865
+"exact gradient, smooth peak",1,23,1.323712,0.262160,0.689283
+"exact gradient, smooth peak",1,24,2.564855,0.213337,0.775095
+"exact gradient, smooth peak",1,25,0.828497,0.236003,0.526274
+"exact gradient, smooth peak",1,26,0.532091,0.342573,0.470303
+"exact gradient, smooth peak",1,27,2.233507,0.224693,0.720261
+"exact gradient, smooth peak",1,28,0.433539,0.311522,0.332926
+"exact gradient, smooth peak",1,29,0.395776,0.346462,0.374535
+"exact gradient, smooth peak",1,30,0.601361,0.319011,0.510753
+"exact gradient, smooth peak",1,31,2.459641,0.285362,0.786668
+"exact gradient, smooth peak",2,0,0.534649,0.325599,0.418175
+"exact gradient, smooth peak",2,1,0.852009,0.282441,0.534731
+"exact gradient, smooth peak",2,2,2.867088,0.306185,0.758667
+"exact gradient, smooth peak",2,3,1.004539,0.233312,0.571191
+"exact gradient, smooth peak",2,4,1.228653,0.266293,0.644084
+"exact gradient, smooth peak",2,5,3.330753,0.215821,0.733450
+"exact gradient, smooth peak",2,6,1.424591,0.252567,0.666213
+"exact gradient, smooth peak",2,7,0.542216,0.322366,0.467413
+"exact gradient, smooth peak",2,8,0.464721,0.339483,0.435527
+"exact gradient, smooth peak",2,9,1.201605,0.305828,0.632616
+"exact gradient, smooth peak",2,10,1.602859,0.300205,0.668154
+"exact gradient, smooth peak",2,11,0.658327,0.319390,0.511961
+"exact gradient, smooth peak",2,12,0.734245,0.294903,0.523166
+"exact gradient, smooth peak",2,13,1.549920,0.275795,0.667273
+"exact gradient, smooth peak",2,14,1.225974,0.264547,0.674042
+"exact gradient, smooth peak",2,15,0.588774,0.323524,0.459466
+"exact gradient, smooth peak",2,16,0.506361,0.324907,0.474897
+"exact gradient, smooth peak",2,17,0.941060,0.314489,0.609891
+"exact gradient, smooth peak",2,18,0.958178,0.262226,0.653666
+"exact gradient, smooth peak",2,19,0.826918,0.276448,0.547383
+"exact gradient, smooth peak",2,20,0.704649,0.324022,0.539143
+"exact gradient, smooth peak",2,21,0.841661,0.303362,0.593388
+"exact gradient, smooth peak",2,22,1.418762,0.263881,0.727864
+"exact gradient, smooth peak",2,23,1.091560,0.269520,0.678952
+"exact gradient, smooth peak",2,24,2.600853,0.220694,0.766092
+"exact gradient, smooth peak",2,25,0.772567,0.243310,0.585883
+"exact gradient, smooth peak",2,26,0.590707,0.335428,0.507657
+"exact gradient, smooth peak",2,27,3.166017,0.294489,0.723090
+"exact gradient, smooth peak",2,28,0.387789,0.539520,0.357905
+"exact gradient, smooth peak",2,29,0.455517,0.338444,0.398816
+"exact gradient, smooth peak",2,30,0.655273,0.298150,0.517185
+"exact gradient, smooth peak",2,31,2.224942,0.245331,0.785467
+"exact gradient, smooth peak",3,0,0.706408,0.300176,0.397869
+"exact gradient, smooth peak",3,1,0.807386,0.312730,0.544975
+"exact gradient, smooth peak",3,2,2.760860,0.286564,0.752257
+"exact gradient, smooth peak",3,3,0.863517,0.280315,0.639218
+"exact gradient, smooth peak",3,4,1.346611,0.304427,0.679879
+"exact gradient, smooth peak",3,5,3.842710,0.239875,0.756290
+"exact gradient, smooth peak",3,6,1.187632,0.298047,0.674712
+"exact gradient, smooth peak",3,7,0.570706,0.332724,0.472508
+"exact gradient, smooth peak",3,8,0.455418,0.428764,0.417782
+"exact gradient, smooth peak",3,9,1.160069,0.309095,0.649138
+"exact gradient, smooth peak",3,10,1.530137,0.293573,0.685455
+"exact gradient, smooth peak",3,11,0.610684,0.325840,0.524735
+"exact gradient, smooth peak",3,12,0.826888,0.319803,0.600588
+"exact gradient, smooth peak",3,13,1.600152,0.302900,0.712506
+"exact gradient, smooth peak",3,14,1.180401,0.305232,0.696191
+"exact gradient, smooth peak",3,15,0.455646,0.343171,0.492494
+"exact gradient, smooth peak",3,16,0.538572,0.330037,0.472336
+"exact gradient, smooth peak",3,17,1.093402,0.295459,0.631818
+"exact gradient, smooth peak",3,18,1.282938,0.295640,0.605278
+"exact gradient, smooth peak",3,19,0.661145,0.325730,0.609017
+"exact gradient, smooth peak",3,20,0.672855,0.329296,0.531189
+"exact gradient, smooth peak",3,21,0.868676,0.323076,0.611471
+"exact gradient, smooth peak",3,22,1.444274,0.289791,0.675150
+"exact gradient, smooth peak",3,23,1.376667,0.308501,0.660747
+"exact gradient, smooth peak",3,24,2.633121,0.254255,0.721476
+"exact gradient, smooth peak",3,25,0.902970,0.280183,0.564367
+"exact gradient, smooth peak",3,26,0.549255,0.337749,0.507434
+"exact gradient, smooth peak",3,27,3.117111,0.289334,0.730219
+"exact gradient, smooth peak",3,28,0.410209,0.342859,0.359175
+"exact gradient, smooth peak",3,29,0.403130,0.440862,0.378803
+"exact gradient, smooth peak",3,30,0.556825,0.330530,0.518620
+"exact gradient, smooth peak",3,31,2.752255,0.288592,0.802609
+"exact gradient, smooth peak",4,0,0.993096,0.325998,0.375200
+"exact gradient, smooth peak",4,1,0.749260,0.319976,0.573902
+"exact gradient, smooth peak",4,2,2.352123,0.269388,0.796969
+"exact gradient, smooth peak",4,3,0.858182,0.305882,0.606341
+"exact gradient, smooth peak",4,4,0.969400,0.308891,0.691814
+"exact gradient, smooth peak",4,5,3.056129,0.263115,0.805592
+"exact gradient, smooth peak",4,6,1.031941,0.314553,0.681725
+"exact gradient, smooth peak",4,7,0.578781,0.325739,0.504660
+"exact gradient, smooth peak",4,8,0.406588,0.577158,0.373860
+"exact gradient, smooth peak",4,9,0.906939,0.307862,0.668641
+"exact gradient, smooth peak",4,10,1.176193,0.298673,0.715382
+"exact gradient, smooth peak",4,11,0.585477,0.333004,0.483195
+"exact gradient, smooth peak",4,12,0.581513,0.316696,0.571693
+"exact gradient, smooth peak",4,13,1.180709,0.302772,0.739906
+"exact gradient, smooth peak",4,14,1.231045,0.276150,0.652428
+"exact gradient, smooth peak",4,15,0.511290,0.341471,0.424693
+"exact gradient, smooth peak",4,16,0.565790,0.310861,0.477418
+"exact gradient, smooth peak",4,17,1.111786,0.269070,0.601687
+"exact gradient, smooth peak",4,18,0.861278,0.307044,0.683833
+"exact gradient, smooth peak",4,19,0.669630,0.331410,0.570677
+"exact gradient, smooth peak",4,20,0.521381,0.342362,0.517537
+"exact gradient, smooth peak",4,21,0.863919,0.310094,0.637573
+"exact gradient, smooth peak",4,22,1.440432,0.295289,0.749447
+"exact gradient, smooth peak",4,23,1.182771,0.299920,0.690048
+"exact gradient, smooth peak",4,24,2.198397,0.265227,0.790643
+"exact gradient, smooth peak",4,25,0.751986,0.286261,0.609486
+"exact gradient, smooth peak",4,26,0.490014,0.353933,0.486064
+"exact gradient, smooth peak",4,27,2.621686,0.257511,0.714021
+"exact gradient, smooth peak",4,28,0.460027,0.323225,0.344569
+"exact gradient, smooth peak",4,29,0.485921,0.611881,0.332466
+"exact gradient, smooth peak",4,30,0.594202,0.339069,0.522529
+"exact gradient, smooth peak",4,31,2.755500,0.279599,0.767475
+"exact gradient, smooth peak",5,0,0.695682,0.313497,0.419438
+"exact gradient, smooth peak",5,1,0.743739,0.263851,0.581705
+"exact gradient, smooth peak",5,2,2.438224,0.287481,0.765771
+"exact gradient, smooth peak",5,3,0.848855,0.296910,0.612286
+"exact gradient, smooth peak",5,4,1.127958,0.251672,0.644107
+"exact gradient, smooth peak",5,5,3.006859,0.200020,0.735521
+"exact gradient, smooth peak",5,6,1.080478,0.287950,0.658085
+"exact gradient, smooth peak",5,7,0.519292,0.331650,0.470888
+"exact gradient, smooth peak",5,8,0.494204,0.336852,0.429472
+"exact gradient, smooth peak",5,9,1.100476,0.291736,0.640138
+"exact gradient, smooth peak",5,10,1.430402,0.265836,0.671133
+"exact gradient, smooth peak",5,11,0.612067,0.324249,0.544472
+"exact gradient, smooth peak",5,12,0.823873,0.283225,0.537144
+"exact gradient, smooth peak",5,13,1.484647,0.262961,0.686828
+"exact gradient, smooth peak",5,14,1.304400,0.300527,0.698609
+"exact gradient, smooth peak",5,15,0.509548,0.333781,0.482977
+"exact gradient, smooth peak",5,16,0.507665,0.331941,0.465217
+"exact gradient, smooth peak",5,17,0.851899,0.296925,0.606018
+"exact gradient, smooth peak",5,18,1.062638,0.302184,0.643273
+"exact gradient, smooth peak",5,19,0.751739,0.320287,0.566686
+"exact gradient, smooth peak",5,20,0.631123,0.316724,0.509994
+"exact gradient, smooth peak",5,21,0.778331,0.322950,0.635795
+"exact gradient, smooth peak",5,22,1.376067,0.291562,0.714623
+"exact gradient, smooth peak",5,23,1.099385,0.316253,0.697781
+"exact gradient, smooth peak",5,24,2.601527,0.294474,0.771797
+"exact gradient, smooth peak",5,25,0.792343,0.319538,0.605865
+"exact gradient, smooth peak",5,26,0.630583,0.330483,0.519494
+"exact gradient, smooth peak",5,27,2.750567,0.285734,0.751637
+"exact gradient, smooth peak",5,28,0.401886,0.594281,0.343577
+"exact gradient, smooth peak",5,29,0.445113,0.348964,0.389798
+"exact gradient, smooth peak",5,30,0.645331,0.326286,0.498965
+"exact gradient, smooth peak",5,31,2.965416,0.298589,0.817160
+"exact gradient, smooth peak",6,0,0.571357,0.342720,0.410171
+"exact gradient, smooth peak",6,1,0.803751,0.260726,0.540614
+"exact gradient, smooth peak",6,2,2.911544,0.307516,0.784441
+"exact gradient, smooth peak",6,3,0.889811,0.266967,0.604046
+"exact gradient, smooth peak",6,4,1.189632,0.245823,0.645314
+"exact gradient, smooth peak",6,5,2.555980,0.195999,0.733471
+"exact gradient, smooth peak",6,6,1.238897,0.293262,0.672093
+"exact gradient, smooth peak",6,7,0.531924,0.331894,0.484395
+"exact gradient, smooth peak",6,8,0.469708,0.331442,0.422018
+"exact gradient, smooth peak",6,9,0.982550,0.275487,0.621168
+"exact gradient, smooth peak",6,10,1.322275,0.249875,0.680239
+"exact gradient, smooth peak",6,11,0.664157,0.315805,0.494715
+"exact gradient, smooth peak",6,12,0.749110,0.276634,0.516521
+"exact gradient, smooth peak",6,13,1.334410,0.255964,0.690107
+"exact gradient, smooth peak",6,14,1.184916,0.262653,0.649554
+"exact gradient, smooth peak",6,15,0.514410,0.330464,0.468635
+"exact gradient, smooth peak",6,16,0.487026,0.334439,0.487097
+"exact gradient, smooth peak",6,17,0.955393,0.314021,0.634756
+"exact gradient, smooth peak",6,18,1.102085,0.302657,0.669071
+"exact gradient, smooth peak",6,19,0.784036,0.315760,0.577091
+"exact gradient, smooth peak",6,20,0.610255,0.297988,0.490785
+"exact gradient, smooth peak",6,21,0.888602,0.318003,0.615884
+"exact gradient, smooth peak",6,22,1.380060,0.293687,0.726983
+"exact gradient, smooth peak",6,23,1.340882,0.305032,0.676492
+"exact gradient, smooth peak",6,24,2.502067,0.256980,0.774406
+"exact gradient, smooth peak",6,25,0.816965,0.283216,0.605224
+"exact gradient, smooth peak",6,26,0.516378,0.334614,0.505220
+"exact gradient, smooth peak",6,27,2.798362,0.296710,0.734036
+"exact gradient, smooth peak",6,28,0.401373,0.572718,0.344279
+"exact gradient, smooth peak",6,29,0.411560,0.320211,0.369521
+"exact gradient, smooth peak",6,30,0.588394,0.318340,0.537779
+"exact gradient, smooth peak",6,31,1.906315,0.269695,0.772687
+"exact gradient, smooth peak",7,0,0.834746,0.334112,0.366502
+"exact gradient, smooth peak",7,1,0.996030,0.280367,0.544582
+"exact gradient, smooth peak",7,2,2.775513,0.292548,0.765482
+"exact gradient, smooth peak",7,3,0.953001,0.237760,0.567854
+"exact gradient, smooth peak",7,4,1.657123,0.267083,0.635253
+"exact gradient, smooth peak",7,5,4.669492,0.215337,0.724674
+"exact gradient, smooth peak",7,6,1.260327,0.256166,0.684883
+"exact gradient, smooth peak",7,7,0.553239,0.332085,0.472275
+"exact gradient, smooth peak",7,8,0.526604,0.332941,0.429971
+"exact gradient, smooth peak",7,9,1.342423,0.279240,0.600198
+"exact gradient, smooth peak",7,10,1.751384,0.254174,0.637313
+"exact gradient, smooth peak",7,11,0.671534,0.319393,0.500841
+"exact gradient, smooth peak",7,12,0.820296,0.301309,0.528571
+"exact gradient, smooth peak",7,13,1.847308,0.276903,0.662401
+"exact gradient, smooth peak",7,14,1.138627,0.264508,0.653065
+"exact gradient, smooth peak",7,15,0.618085,0.321770,0.470265
+"exact gradient, smooth peak",7,16,0.571209,0.327868,0.448351
+"exact gradient, smooth peak",7,17,1.058300,0.316035,0.604182
+"exact gradient, smooth peak",7,18,1.072035,0.300519,0.664248
+"exact gradient, smooth peak",7,19,0.841936,0.282084,0.552173
+"exact gradient, smooth peak",7,20,0.715368,0.299913,0.528276
+"exact gradient, smooth peak",7,21,0.793667,0.319629,0.600552
+"exact gradient, smooth peak",7,22,1.314511,0.287176,0.739688
+"exact gradient, smooth peak",7,23,1.151969,0.317404,0.684683
+"exact gradient, smooth peak",7,24,2.268738,0.270824,0.789177
+"exact gradient, smooth peak",7,25,0.846207,0.287265,0.597638
+"exact gradient, smooth peak",7,26,0.643960,0.333386,0.521608
+"exact gradient, smooth peak",7,27,3.100584,0.308453,0.745918
+"exact gradient, smooth peak",7,28,0.450679,0.346033,0.334738
+"exact gradient, smooth peak",7,29,0.503268,0.318536,0.381943
+"exact gradient, smooth peak",7,30,0.658653,0.303223,0.535089
+"exact gradient, smooth peak",7,31,2.002686,0.247836,0.776560
+"exact gradient, true peak",0,0,0.572517,0.326097,0.381988
+"exact gradient, true peak",0,1,0.828306,0.283830,0.608700
+"exact gradient, true peak",0,2,2.807704,0.263226,0.807423
+"exact gradient, true peak",0,3,0.932993,0.239749,0.624414
+"exact gradient, true peak",0,4,1.173150,0.270670,0.686409
+"exact gradient, true peak",0,5,3.255536,0.216304,0.767612
+"exact gradient, true peak",0,6,1.124948,0.263816,0.701337
+"exact gradient, true peak",0,7,0.536347,0.310900,0.501571
+"exact gradient, true peak",0,8,0.448181,0.342356,0.457374
+"exact gradient, true peak",0,9,1.193089,0.290533,0.647477
+"exact gradient, true peak",0,10,1.494476,0.262714,0.693957
+"exact gradient, true peak",0,11,0.557594,0.313772,0.531655
+"exact gradient, true peak",0,12,0.790297,0.305712,0.595681
+"exact gradient, true peak",0,13,1.293022,0.281915,0.721467
+"exact gradient, true peak",0,14,1.147601,0.256748,0.707926
+"exact gradient, true peak",0,15,0.477552,0.323794,0.494065
+"exact gradient, true peak",0,16,0.553818,0.314383,0.490730
+"exact gradient, true peak",0,17,0.871157,0.271166,0.622391
+"exact gradient, true peak",0,18,1.012932,0.251637,0.686544
+"exact gradient, true peak",0,19,0.701558,0.283253,0.605014
+"exact gradient, true peak",0,20,0.674268,0.312697,0.557444
+"exact gradient, true peak",0,21,0.806619,0.299976,0.628169
+"exact gradient, true peak",0,22,1.417172,0.254835,0.765523
+"exact gradient, true peak",0,23,1.201732,0.255947,0.704903
+"exact gradient, true peak",0,24,3.235681,0.209464,0.810344
+"exact gradient, true peak",0,25,0.763265,0.229823,0.602945
+"exact gradient, true peak",0,26,0.588263,0.333969,0.546254
+"exact gradient, true peak",0,27,2.444317,0.267736,0.750628
+"exact gradient, true peak",0,28,0.442179,0.328755,0.362908
+"exact gradient, true peak",0,29,0.407500,0.336214,0.408513
+"exact gradient, true peak",0,30,0.555063,0.308769,0.559149
+"exact gradient, true peak",0,31,3.075833,0.244410,0.815269
+"exact gradient, true peak",1,0,0.633925,0.311131,0.362296
+"exact gradient, true peak",1,1,0.982820,0.272067,0.541357
+"exact gradient, true peak",1,2,2.588907,0.309289,0.798750
+"exact gradient, true peak",1,3,0.900064,0.320494,0.586676
+"exact gradient, true peak",1,4,1.069162,0.259426,0.650841
+"exact gradient, true peak",1,5,4.025744,0.212409,0.745259
+"exact gradient, true peak",1,6,1.108157,0.316571,0.683576
+"exact gradient, true peak",1,7,0.575083,0.332866,0.454356
+"exact gradient, true peak",1,8,0.447947,0.348013,0.389681
+"exact gradient, true peak",1,9,0.925196,0.303406,0.623609
+"exact gradient, true peak",1,10,1.136515,0.298804,0.687575
+"exact gradient, true peak",1,11,0.517263,0.338622,0.482121
+"exact gradient, true peak",1,12,0.710645,0.285556,0.500931
+"exact gradient, true peak",1,13,1.666092,0.267795,0.706873
+"exact gradient, true peak",1,14,1.106433,0.305797,0.685779
+"exact gradient, true peak",1,15,0.472094,0.340213,0.441993
+"exact gradient, true peak",1,16,0.559582,0.331319,0.432599
+"exact gradient, true peak",1,17,1.181898,0.333518,0.632431
+"exact gradient, true peak",1,18,1.114275,0.300842,0.630422
+"exact gradient, true peak",1,19,0.750026,0.327180,0.541380
+"exact gradient, true peak",1,20,0.631539,0.325661,0.500342
+"exact gradient, true peak",1,21,0.904632,0.330034,0.616442
+"exact gradient, true peak",1,22,1.519012,0.293477,0.746756
+"exact gradient, true peak",1,23,1.233099,0.322542,0.694502
+"exact gradient, true peak",1,24,3.385293,0.294854,0.773936
+"exact gradient, true peak",1,25,0.855268,0.314452,0.560365
+"exact gradient, true peak",1,26,0.550828,0.342255,0.493040
+"exact gradient, true peak",1,27,3.344253,0.304239,0.743175
+"exact gradient, true peak",1,28,0.461265,0.343486,0.331797
+"exact gradient, true peak",1,29,0.415769,0.521283,0.349001
+"exact gradient, true peak",1,30,0.652501,0.329088,0.469928
+"exact gradient, true peak",1,31,3.713605,0.296880,0.794861
+"exact gradient, true peak",2,0,0.507704,0.306397,0.435740
+"exact gradient, true peak",2,1,0.751389,0.278662,0.572259
+"exact gradient, true peak",2,2,2.816801,0.271030,0.807766
+"exact gradient, true peak",2,3,1.182385,0.308430,0.631066
+"exact gradient, true peak",2,4,1.220465,0.266514,0.694451
+"exact gradient, true peak",2,5,4.021307,0.214895,0.770682
+"exact gradient, true peak",2,6,1.417218,0.312349,0.684381
+"exact gradient, true peak",2,7,0.574952,0.323974,0.479930
+"exact gradient, true peak",2,8,0.481264,0.340882,0.423230
+"exact gradient, true peak",2,9,1.147084,0.304146,0.663020
+"exact gradient, true peak",2,10,1.421673,0.278126,0.704826
+"exact gradient, true peak",2,11,0.693026,0.325839,0.507616
+"exact gradient, true peak",2,12,0.829925,0.295956,0.571905
+"exact gradient, true peak",2,13,1.612256,0.276680,0.728199
+"exact gradient, true peak",2,14,1.533301,0.296793,0.682308
+"exact gradient, true peak",2,15,0.547702,0.330458,0.455316
+"exact gradient, true peak",2,16,0.534304,0.320992,0.466361
+"exact gradient, true peak",2,17,0.870282,0.276306,0.621353
+"exact gradient, true peak",2,18,0.940544,0.307528,0.638067
+"exact gradient, true peak",2,19,0.884756,0.328303,0.603707
+"exact gradient, true peak",2,20,0.711135,0.329775,0.534557
+"exact gradient, true peak",2,21,0.870888,0.324167,0.605984
+"exact gradient, true peak",2,22,1.473600,0.297013,0.718847
+"exact gradient, true peak",2,23,1.335334,0.299687,0.656419
+"exact gradient, true peak",2,24,3.378482,0.271370,0.766329
+"exact gradient, true peak",2,25,0.914232,0.291105,0.557799
+"exact gradient, true peak",2,26,0.629247,0.334951,0.527226
+"exact gradient, true peak",2,27,2.039363,0.269011,0.731451
+"exact gradient, true peak",2,28,0.423498,0.336426,0.361032
+"exact gradient, true peak",2,29,0.438474,0.341088,0.382897
+"exact gradient, true peak",2,30,0.641041,0.334645,0.537599
+"exact gradient, true peak",2,31,3.309875,0.295192,0.788982
+"exact gradient, true peak",3,0,0.570438,0.307657,0.385901
+"exact gradient, true peak",3,1,0.874768,0.319037,0.551053
+"exact gradient, true peak",3,2,2.436330,0.296916,0.779732
+"exact gradient, true peak",3,3,1.061836,0.321279,0.636220
+"exact gradient, true peak",3,4,1.135297,0.318864,0.690469
+"exact gradient, true peak",3,5,3.690303,0.288545,0.783783
+"exact gradient, true peak",3,6,1.262721,0.306417,0.678408
+"exact gradient, true peak",3,7,0.563449,0.330423,0.459794
+"exact gradient, true peak",3,8,0.441323,0.341441,0.405637
+"exact gradient, true peak",3,9,1.170839,0.322609,0.646788
+"exact gradient, true peak",3,10,1.491647,0.306088,0.694400
+"exact gradient, true peak",3,11,0.561464,0.329434,0.503337
+"exact gradient, true peak",3,12,0.747118,0.319869,0.543291
+"exact gradient, true peak",3,13,1.238371,0.313291,0.727077
+"exact gradient, true peak",3,14,1.221989,0.309417,0.724187
+"exact gradient, true peak",3,15,0.500092,0.331219,0.453785
+"exact gradient, true peak",3,16,0.567687,0.330934,0.453950
+"exact gradient, true peak",3,17,1.019077,0.321119,0.604124
+"exact gradient, true peak",3,18,0.964931,0.262863,0.643485
+"exact gradient, true peak",3,19,0.838854,0.325730,0.602133
+"exact gradient, true peak",3,20,0.704695,0.332888,0.504680
+"exact gradient, true peak",3,21,0.896224,0.314404,0.581796
+"exact gradient, true peak",3,22,1.321918,0.265416,0.711046
+"exact gradient, true peak",3,23,1.177590,0.262745,0.661129
+"exact gradient, true peak",3,24,3.221463,0.215964,0.762769
+"exact gradient, true peak",3,25,0.866070,0.238014,0.547534
+"exact gradient, true peak",3,26,0.638258,0.337811,0.474970
+"exact gradient, true peak",3,27,2.648893,0.296656,0.740650
+"exact gradient, true peak",3,28,0.391262,0.345013,0.348301
+"exact gradient, true peak",3,29,0.417551,0.342084,0.364036
+"exact gradient, true peak",3,30,0.693044,0.320241,0.529828
+"exact gradient, true peak",3,31,3.515274,0.290158,0.823208
+"exact gradient, true peak",4,0,0.774757,0.339305,0.382156
+"exact gradient, true peak",4,1,0.759018,0.269507,0.553891
+"exact gradient, true peak",4,2,2.940620,0.250416,0.766355
+"exact gradient, true peak",4,3,0.781258,0.301811,0.616998
+"exact gradient, true peak",4,4,1.008326,0.263099,0.666737
+"exact gradient, true peak",4,5,3.909134,0.209338,0.765889
+"exact gradient, true peak",4,6,0.981334,0.298736,0.713062
+"exact gradient, true peak",4,7,0.578800,0.318016,0.461503
+"exact gradient, true peak",4,8,0.431618,0.399955,0.376735
+"exact gradient, true peak",4,9,0.878771,0.319159,0.673076
+"exact gradient, true peak",4,10,1.193223,0.310760,0.728357
+"exact gradient, true peak",4,11,0.559062,0.339908,0.492319
+"exact gradient, true peak",4,12,0.691860,0.297942,0.521175
+"exact gradient, true peak",4,13,1.382187,0.273951,0.720628
+"exact gradient, true peak",4,14,1.059158,0.308738,0.725899
+"exact gradient, true peak",4,15,0.479663,0.362529,0.434314
+"exact gradient, true peak",4,16,0.552582,0.307590,0.439998
+"exact gradient, true peak",4,17,1.001189,0.254782,0.610916
+"exact gradient, true peak",4,18,0.865673,0.297944,0.660679
+"exact gradient, true peak",4,19,0.671229,0.316918,0.572418
+"exact gradient, true peak",4,20,0.632806,0.328029,0.492872
+"exact gradient, true peak",4,21,0.773372,0.313794,0.597674
+"exact gradient, true peak",4,22,1.310966,0.301575,0.761612
+"exact gradient, true peak",4,23,0.980470,0.295412,0.712133
+"exact gradient, true peak",4,24,2.874655,0.252182,0.805460
+"exact gradient, true peak",4,25,0.762488,0.278067,0.579760
+"exact gradient, true peak",4,26,0.533725,0.342064,0.485782
+"exact gradient, true peak",4,27,2.250852,0.247011,0.735207
+"exact gradient, true peak",4,28,0.458026,0.351781,0.325392
+"exact gradient, true peak",4,29,0.408180,0.525995,0.335220
+"exact gradient, true peak",4,30,0.584051,0.328501,0.507932
+"exact gradient, true peak",4,31,3.274896,0.294943,0.830401
+"exact gradient, true peak",5,0,0.563827,0.374187,0.373209
+"exact gradient, true peak",5,1,0.672644,0.314067,0.595435
+"exact gradient, true peak",5,2,3.369250,0.291931,0.795015
+"exact gradient, true peak",5,3,0.988357,0.247517,0.603357
+"exact gradient, true peak",5,4,1.044499,0.306666,0.687505
+"exact gradient, true peak",5,5,3.460903,0.267923,0.788843
+"exact gradient, true peak",5,6,1.102177,0.270220,0.696222
+"exact gradient, true peak",5,7,0.619389,0.333650,0.472769
+"exact gradient, true peak",5,8,0.509455,0.336152,0.417878
+"exact gradient, true peak",5,9,0.906310,0.287021,0.642662
+"exact gradient, true peak",5,10,1.311998,0.258028,0.685776
+"exact gradient, true peak",5,11,0.615341,0.313172,0.511518
+"exact gradient, true peak",5,12,0.664603,0.314278,0.564638
+"exact gradient, true peak",5,13,1.390292,0.307052,0.719650
+"exact gradient, true peak",5,14,0.990684,0.277297,0.695320
+"exact gradient, true peak",5,15,0.553080,0.315945,0.478831
+"exact gradient, true peak",5,16,0.618728,0.341217,0.455043
+"exact gradient, true peak",5,17,1.000710,0.314831,0.628659
+"exact gradient, true peak",5,18,0.942953,0.280324,0.681938
+"exact gradient, true peak",5,19,0.823032,0.293193,0.566741
+"exact gradient, true peak",5,20,0.614215,0.308347,0.519372
+"exact gradient, true peak",5,21,0.857819,0.318379,0.611783
+"exact gradient, true peak",5,22,1.704300,0.282964,0.745891
+"exact gradient, true peak",5,23,1.419505,0.283769,0.704068
+"exact gradient, true peak",5,24,3.239800,0.234583,0.793407
+"exact gradient, true peak",5,25,0.861022,0.257106,0.588703
+"exact gradient, true peak",5,26,0.585245,0.335390,0.503472
+"exact gradient, true peak",5,27,3.275124,0.292303,0.758559
+"exact gradient, true peak",5,28,0.464764,0.543358,0.321093
+"exact gradient, true peak",5,29,0.445267,0.326700,0.366205
+"exact gradient, true peak",5,30,0.667962,0.315592,0.527280
+"exact gradient, true peak",5,31,3.399341,0.256767,0.810026
+"exact gradient, true peak",6,0,0.570404,0.330097,0.389965
+"exact gradient, true peak",6,1,0.698987,0.297545,0.541118
+"exact gradient, true peak",6,2,2.797399,0.288203,0.760584
+"exact gradient, true peak",6,3,0.816730,0.228806,0.592030
+"exact gradient, true peak",6,4,0.918480,0.284036,0.676128
+"exact gradient, true peak",6,5,4.024505,0.234397,0.773243
+"exact gradient, true peak",6,6,1.061447,0.252066,0.691115
+"exact gradient, true peak",6,7,0.654175,0.337412,0.490349
+"exact gradient, true peak",6,8,0.480480,0.309896,0.392883
+"exact gradient, true peak",6,9,0.812961,0.240425,0.652969
+"exact gradient, true peak",6,10,1.711824,0.216410,0.702814
+"exact gradient, true peak",6,11,0.587340,0.294935,0.481671
+"exact gradient, true peak",6,12,0.649819,0.254527,0.509898
+"exact gradient, true peak",6,13,1.434689,0.280884,0.725165
+"exact gradient, true peak",6,14,1.115882,0.241845,0.672296
+"exact gradient, true peak",6,15,0.526333,0.309684,0.443108
+"exact gradient, true peak",6,16,0.613740,0.336140,0.479728
+"exact gradient, true peak",6,17,0.973761,0.301047,0.622041
+"exact gradient, true peak",6,18,0.963735,0.303127,0.671321
+"exact gradient, true peak",6,19,0.669504,0.273108,0.557537
+"exact gradient, true peak",6,20,0.647647,0.263245,0.467342
+"exact gradient, true peak",6,21,0.920134,0.324709,0.612246
+"exact gradient, true peak",6,22,1.284864,0.284001,0.743185
+"exact gradient, true peak",6,23,1.254703,0.302577,0.688286
+"exact gradient, true peak",6,24,2.975242,0.262344,0.792425
+"exact gradient, true peak",6,25,0.743399,0.287791,0.601500
+"exact gradient, true peak",6,26,0.519026,0.311093,0.474035
+"exact gradient, true peak",6,27,3.134716,0.287537,0.736896
+"exact gradient, true peak",6,28,0.449581,0.446021,0.342673
+"exact gradient, true peak",6,29,0.460381,0.285850,0.343296
+"exact gradient, true peak",6,30,0.605004,0.298348,0.502339
+"exact gradient, true peak",6,31,3.366219,0.235444,0.828730
+"exact gradient, true peak",7,0,0.850064,0.338445,0.383356
+"exact gradient, true peak",7,1,0.886963,0.298803,0.525254
+"exact gradient, true peak",7,2,2.752522,0.288555,0.776099
+"exact gradient, true peak",7,3,0.985971,0.259275,0.579072
+"exact gradient, true peak",7,4,1.154305,0.294583,0.645280
+"exact gradient, true peak",7,5,4.278794,0.234605,0.766204
+"exact gradient, true peak",7,6,1.220754,0.276436,0.660778
+"exact gradient, true peak",7,7,0.628441,0.339711,0.502141
+"exact gradient, true peak",7,8,0.476145,0.569170,0.378280
+"exact gradient, true peak",7,9,1.090808,0.312933,0.634074
+"exact gradient, true peak",7,10,1.341526,0.304667,0.700021
+"exact gradient, true peak",7,11,0.612614,0.325023,0.499138
+"exact gradient, true peak",7,12,0.800245,0.326234,0.529673
+"exact gradient, true peak",7,13,1.503803,0.308734,0.695143
+"exact gradient, true peak",7,14,1.194834,0.292893,0.696739
+"exact gradient, true peak",7,15,0.552507,0.331877,0.425463
+"exact gradient, true peak",7,16,0.586719,0.339555,0.479274
+"exact gradient, true peak",7,17,1.025096,0.311419,0.658762
+"exact gradient, true peak",7,18,0.964553,0.301733,0.651040
+"exact gradient, true peak",7,19,0.821833,0.301202,0.547745
+"exact gradient, true peak",7,20,0.626902,0.338584,0.491867
+"exact gradient, true peak",7,21,1.003395,0.328822,0.650821
+"exact gradient, true peak",7,22,1.272479,0.302454,0.718969
+"exact gradient, true peak",7,23,1.272271,0.309460,0.694080
+"exact gradient, true peak",7,24,2.629116,0.256240,0.774425
+"exact gradient, true peak",7,25,0.911353,0.282948,0.617137
+"exact gradient, true peak",7,26,0.517055,0.342321,0.465072
+"exact gradient, true peak",7,27,3.476739,0.299481,0.739292
+"exact gradient, true peak",7,28,0.479272,0.527957,0.329907
+"exact gradient, true peak",7,29,0.442337,0.589072,0.335638
+"exact gradient, true peak",7,30,0.646203,0.321569,0.518345
+"exact gradient, true peak",7,31,2.953254,0.271341,0.816202
+"exact gradient with matched random error, smooth peak",0,0,0.860996,0.337763,0.376591
+"exact gradient with matched random error, smooth peak",0,1,0.824449,0.311477,0.569643
+"exact gradient with matched random error, smooth peak",0,2,2.770727,0.280948,0.768555
+"exact gradient with matched random error, smooth peak",0,3,0.849130,0.320071,0.624966
+"exact gradient with matched random error, smooth peak",0,4,1.547424,0.317826,0.692072
+"exact gradient with matched random error, smooth peak",0,5,3.884110,0.254730,0.779975
+"exact gradient with matched random error, smooth peak",0,6,1.502624,0.305344,0.681952
+"exact gradient with matched random error, smooth peak",0,7,0.555295,0.340361,0.471583
+"exact gradient with matched random error, smooth peak",0,8,0.452748,0.341902,0.389026
+"exact gradient with matched random error, smooth peak",0,9,0.986596,0.270562,0.610007
+"exact gradient with matched random error, smooth peak",0,10,1.187216,0.245281,0.671164
+"exact gradient with matched random error, smooth peak",0,11,0.533687,0.329523,0.478683
+"exact gradient with matched random error, smooth peak",0,12,0.807745,0.298265,0.561286
+"exact gradient with matched random error, smooth peak",0,13,1.646227,0.305940,0.729841
+"exact gradient with matched random error, smooth peak",0,14,1.070688,0.267992,0.656900
+"exact gradient with matched random error, smooth peak",0,15,0.477557,0.335168,0.450065
+"exact gradient with matched random error, smooth peak",0,16,0.549542,0.344125,0.476161
+"exact gradient with matched random error, smooth peak",0,17,0.952770,0.299238,0.626098
+"exact gradient with matched random error, smooth peak",0,18,1.037105,0.305256,0.634901
+"exact gradient with matched random error, smooth peak",0,19,0.704179,0.332710,0.597249
+"exact gradient with matched random error, smooth peak",0,20,0.652719,0.292776,0.467927
+"exact gradient with matched random error, smooth peak",0,21,1.025227,0.315072,0.627245
+"exact gradient with matched random error, smooth peak",0,22,1.368140,0.296556,0.712969
+"exact gradient with matched random error, smooth peak",0,23,1.510230,0.309270,0.652132
+"exact gradient with matched random error, smooth peak",0,24,2.335462,0.266647,0.735882
+"exact gradient with matched random error, smooth peak",0,25,0.796658,0.286567,0.562066
+"exact gradient with matched random error, smooth peak",0,26,0.584356,0.330959,0.469987
+"exact gradient with matched random error, smooth peak",0,27,3.364420,0.292504,0.716074
+"exact gradient with matched random error, smooth peak",0,28,0.458804,0.673174,0.319696
+"exact gradient with matched random error, smooth peak",0,29,0.447844,0.317310,0.340707
+"exact gradient with matched random error, smooth peak",0,30,0.592668,0.333000,0.535489
+"exact gradient with matched random error, smooth peak",0,31,3.219997,0.296823,0.761934
+"exact gradient with matched random error, smooth peak",1,0,0.673270,0.340916,0.405165
+"exact gradient with matched random error, smooth peak",1,1,0.768452,0.281308,0.500102
+"exact gradient with matched random error, smooth peak",1,2,3.004332,0.261870,0.786000
+"exact gradient with matched random error, smooth peak",1,3,0.909543,0.277325,0.601085
+"exact gradient with matched random error, smooth peak",1,4,1.031618,0.272277,0.612874
+"exact gradient with matched random error, smooth peak",1,5,3.006543,0.218041,0.760731
+"exact gradient with matched random error, smooth peak",1,6,1.103733,0.292137,0.665033
+"exact gradient with matched random error, smooth peak",1,7,0.592026,0.310563,0.479186
+"exact gradient with matched random error, smooth peak",1,8,0.506516,0.319762,0.409121
+"exact gradient with matched random error, smooth peak",1,9,0.989562,0.270230,0.601403
+"exact gradient with matched random error, smooth peak",1,10,1.313215,0.244489,0.646313
+"exact gradient with matched random error, smooth peak",1,11,0.588055,0.311262,0.496666
+"exact gradient with matched random error, smooth peak",1,12,0.734444,0.298715,0.505415
+"exact gradient with matched random error, smooth peak",1,13,1.304650,0.285056,0.663952
+"exact gradient with matched random error, smooth peak",1,14,1.430090,0.271959,0.666325
+"exact gradient with matched random error, smooth peak",1,15,0.533571,0.320405,0.470786
+"exact gradient with matched random error, smooth peak",1,16,0.561302,0.311754,0.473594
+"exact gradient with matched random error, smooth peak",1,17,1.272469,0.265416,0.629349
+"exact gradient with matched random error, smooth peak",1,18,1.142449,0.252272,0.651475
+"exact gradient with matched random error, smooth peak",1,19,0.705833,0.308906,0.584573
+"exact gradient with matched random error, smooth peak",1,20,0.640168,0.290837,0.484044
+"exact gradient with matched random error, smooth peak",1,21,0.989153,0.300801,0.617996
+"exact gradient with matched random error, smooth peak",1,22,1.459470,0.254230,0.733506
+"exact gradient with matched random error, smooth peak",1,23,1.188283,0.257522,0.674981
+"exact gradient with matched random error, smooth peak",1,24,2.305634,0.211349,0.782080
+"exact gradient with matched random error, smooth peak",1,25,0.833885,0.232192,0.583870
+"exact gradient with matched random error, smooth peak",1,26,0.596948,0.318038,0.484468
+"exact gradient with matched random error, smooth peak",1,27,2.576016,0.258507,0.745124
+"exact gradient with matched random error, smooth peak",1,28,0.457212,0.331537,0.366505
+"exact gradient with matched random error, smooth peak",1,29,0.460663,0.313569,0.353147
+"exact gradient with matched random error, smooth peak",1,30,0.601379,0.312751,0.532745
+"exact gradient with matched random error, smooth peak",1,31,2.142943,0.282656,0.793335
+"exact gradient with matched random error, smooth peak",2,0,0.596820,0.345500,0.376323
+"exact gradient with matched random error, smooth peak",2,1,1.032337,0.308000,0.557721
+"exact gradient with matched random error, smooth peak",2,2,3.068028,0.282085,0.762984
+"exact gradient with matched random error, smooth peak",2,3,0.985765,0.327927,0.609696
+"exact gradient with matched random error, smooth peak",2,4,1.087291,0.306818,0.655217
+"exact gradient with matched random error, smooth peak",2,5,3.590006,0.247408,0.759413
+"exact gradient with matched random error, smooth peak",2,6,1.468403,0.316231,0.663311
+"exact gradient with matched random error, smooth peak",2,7,0.566134,0.334568,0.441197
+"exact gradient with matched random error, smooth peak",2,8,0.452155,0.550027,0.363800
+"exact gradient with matched random error, smooth peak",2,9,1.048207,0.312462,0.623319
+"exact gradient with matched random error, smooth peak",2,10,1.509733,0.306403,0.661513
+"exact gradient with matched random error, smooth peak",2,11,0.523302,0.335406,0.475003
+"exact gradient with matched random error, smooth peak",2,12,0.689100,0.325635,0.538231
+"exact gradient with matched random error, smooth peak",2,13,1.446458,0.295518,0.696743
+"exact gradient with matched random error, smooth peak",2,14,1.169114,0.301148,0.678580
+"exact gradient with matched random error, smooth peak",2,15,0.476060,0.342197,0.417016
+"exact gradient with matched random error, smooth peak",2,16,0.608576,0.325979,0.430351
+"exact gradient with matched random error, smooth peak",2,17,1.122453,0.306836,0.571113
+"exact gradient with matched random error, smooth peak",2,18,0.967436,0.319858,0.663806
+"exact gradient with matched random error, smooth peak",2,19,0.727684,0.336011,0.564718
+"exact gradient with matched random error, smooth peak",2,20,0.574297,0.339069,0.484829
+"exact gradient with matched random error, smooth peak",2,21,0.849255,0.320302,0.591005
+"exact gradient with matched random error, smooth peak",2,22,1.587358,0.312918,0.731222
+"exact gradient with matched random error, smooth peak",2,23,1.360314,0.315657,0.700498
+"exact gradient with matched random error, smooth peak",2,24,3.284500,0.257134,0.777880
+"exact gradient with matched random error, smooth peak",2,25,0.854274,0.284442,0.551591
+"exact gradient with matched random error, smooth peak",2,26,0.561864,0.338489,0.453464
+"exact gradient with matched random error, smooth peak",2,27,2.415304,0.291981,0.720260
+"exact gradient with matched random error, smooth peak",2,28,0.467110,0.523492,0.317639
+"exact gradient with matched random error, smooth peak",2,29,0.440975,0.617422,0.322843
+"exact gradient with matched random error, smooth peak",2,30,0.588841,0.340367,0.482652
+"exact gradient with matched random error, smooth peak",2,31,2.290852,0.300604,0.797527
+"exact gradient with matched random error, smooth peak",3,0,0.619806,0.342288,0.361485
+"exact gradient with matched random error, smooth peak",3,1,1.016393,0.325775,0.502801
+"exact gradient with matched random error, smooth peak",3,2,2.509673,0.274611,0.748291
+"exact gradient with matched random error, smooth peak",3,3,1.077558,0.242187,0.606303
+"exact gradient with matched random error, smooth peak",3,4,1.152645,0.324334,0.666239
+"exact gradient with matched random error, smooth peak",3,5,3.724549,0.297948,0.758814
+"exact gradient with matched random error, smooth peak",3,6,1.404835,0.262699,0.682895
+"exact gradient with matched random error, smooth peak",3,7,0.664648,0.328407,0.497822
+"exact gradient with matched random error, smooth peak",3,8,0.489603,0.361308,0.403591
+"exact gradient with matched random error, smooth peak",3,9,1.124370,0.325195,0.636001
+"exact gradient with matched random error, smooth peak",3,10,1.455914,0.314544,0.681066
+"exact gradient with matched random error, smooth peak",3,11,0.562672,0.328445,0.529314
+"exact gradient with matched random error, smooth peak",3,12,0.806020,0.330843,0.521086
+"exact gradient with matched random error, smooth peak",3,13,1.404150,0.320263,0.703030
+"exact gradient with matched random error, smooth peak",3,14,1.526338,0.254105,0.674321
+"exact gradient with matched random error, smooth peak",3,15,0.488760,0.326610,0.484061
+"exact gradient with matched random error, smooth peak",3,16,0.538574,0.330392,0.482029
+"exact gradient with matched random error, smooth peak",3,17,1.111514,0.291728,0.591181
+"exact gradient with matched random error, smooth peak",3,18,1.110344,0.296123,0.677196
+"exact gradient with matched random error, smooth peak",3,19,0.809976,0.284570,0.587873
+"exact gradient with matched random error, smooth peak",3,20,0.605463,0.336758,0.504163
+"exact gradient with matched random error, smooth peak",3,21,0.920881,0.317349,0.607142
+"exact gradient with matched random error, smooth peak",3,22,1.679004,0.288008,0.746820
+"exact gradient with matched random error, smooth peak",3,23,1.279756,0.301691,0.690340
+"exact gradient with matched random error, smooth peak",3,24,2.901190,0.251723,0.790192
+"exact gradient with matched random error, smooth peak",3,25,0.872401,0.276626,0.609179
+"exact gradient with matched random error, smooth peak",3,26,0.590047,0.340619,0.456925
+"exact gradient with matched random error, smooth peak",3,27,2.870264,0.287887,0.736997
+"exact gradient with matched random error, smooth peak",3,28,0.422448,0.451501,0.349667
+"exact gradient with matched random error, smooth peak",3,29,0.447607,0.452661,0.376385
+"exact gradient with matched random error, smooth peak",3,30,0.633249,0.307788,0.554963
+"exact gradient with matched random error, smooth peak",3,31,2.812129,0.245160,0.789701
+"exact gradient with matched random error, smooth peak",4,0,0.594152,0.312552,0.402399
+"exact gradient with matched random error, smooth peak",4,1,0.630400,0.316351,0.591052
+"exact gradient with matched random error, smooth peak",4,2,3.223435,0.279726,0.787169
+"exact gradient with matched random error, smooth peak",4,3,0.972060,0.241156,0.587423
+"exact gradient with matched random error, smooth peak",4,4,1.069720,0.301238,0.687259
+"exact gradient with matched random error, smooth peak",4,5,3.384537,0.270031,0.792498
+"exact gradient with matched random error, smooth peak",4,6,1.113587,0.261713,0.645708
+"exact gradient with matched random error, smooth peak",4,7,0.578677,0.296147,0.508147
+"exact gradient with matched random error, smooth peak",4,8,0.516542,0.323330,0.404106
+"exact gradient with matched random error, smooth peak",4,9,0.926415,0.250484,0.626178
+"exact gradient with matched random error, smooth peak",4,10,1.266391,0.226716,0.677601
+"exact gradient with matched random error, smooth peak",4,11,0.579305,0.303262,0.502278
+"exact gradient with matched random error, smooth peak",4,12,0.661435,0.271922,0.537156
+"exact gradient with matched random error, smooth peak",4,13,1.226645,0.293596,0.724554
+"exact gradient with matched random error, smooth peak",4,14,1.100197,0.257737,0.650897
+"exact gradient with matched random error, smooth peak",4,15,0.542848,0.324527,0.478535
+"exact gradient with matched random error, smooth peak",4,16,0.553189,0.320295,0.496161
+"exact gradient with matched random error, smooth peak",4,17,1.032502,0.281204,0.637367
+"exact gradient with matched random error, smooth peak",4,18,1.124586,0.246376,0.611736
+"exact gradient with matched random error, smooth peak",4,19,0.847210,0.285030,0.563655
+"exact gradient with matched random error, smooth peak",4,20,0.663915,0.273386,0.482467
+"exact gradient with matched random error, smooth peak",4,21,0.931553,0.284859,0.641225
+"exact gradient with matched random error, smooth peak",4,22,1.585128,0.248671,0.680468
+"exact gradient with matched random error, smooth peak",4,23,1.290745,0.247632,0.655226
+"exact gradient with matched random error, smooth peak",4,24,2.192432,0.201644,0.734108
+"exact gradient with matched random error, smooth peak",4,25,0.971762,0.223931,0.546697
+"exact gradient with matched random error, smooth peak",4,26,0.530396,0.324151,0.482678
+"exact gradient with matched random error, smooth peak",4,27,3.363469,0.266706,0.717134
+"exact gradient with matched random error, smooth peak",4,28,0.453851,0.348074,0.385536
+"exact gradient with matched random error, smooth peak",4,29,0.495694,0.300341,0.345676
+"exact gradient with matched random error, smooth peak",4,30,0.727821,0.307978,0.503851
+"exact gradient with matched random error, smooth peak",4,31,2.284230,0.248110,0.774610
+"exact gradient with matched random error, smooth peak",5,0,0.819256,0.306126,0.381692
+"exact gradient with matched random error, smooth peak",5,1,0.828787,0.280482,0.543137
+"exact gradient with matched random error, smooth peak",5,2,2.235316,0.281819,0.742765
+"exact gradient with matched random error, smooth peak",5,3,0.882816,0.301999,0.607222
+"exact gradient with matched random error, smooth peak",5,4,1.075265,0.267793,0.655917
+"exact gradient with matched random error, smooth peak",5,5,4.574256,0.214884,0.765467
+"exact gradient with matched random error, smooth peak",5,6,1.128645,0.298574,0.669520
+"exact gradient with matched random error, smooth peak",5,7,0.592012,0.330989,0.482270
+"exact gradient with matched random error, smooth peak",5,8,0.499814,0.331846,0.388158
+"exact gradient with matched random error, smooth peak",5,9,0.970266,0.263471,0.624853
+"exact gradient with matched random error, smooth peak",5,10,1.181024,0.240758,0.675143
+"exact gradient with matched random error, smooth peak",5,11,0.596822,0.331431,0.488095
+"exact gradient with matched random error, smooth peak",5,12,0.807555,0.276334,0.509853
+"exact gradient with matched random error, smooth peak",5,13,1.341809,0.277452,0.695411
+"exact gradient with matched random error, smooth peak",5,14,1.174045,0.276321,0.646980
+"exact gradient with matched random error, smooth peak",5,15,0.528393,0.341052,0.463542
+"exact gradient with matched random error, smooth peak",5,16,0.592784,0.331584,0.469762
+"exact gradient with matched random error, smooth peak",5,17,0.983781,0.298888,0.604454
+"exact gradient with matched random error, smooth peak",5,18,0.998076,0.278522,0.649712
+"exact gradient with matched random error, smooth peak",5,19,0.686578,0.312574,0.588329
+"exact gradient with matched random error, smooth peak",5,20,0.641833,0.285698,0.472574
+"exact gradient with matched random error, smooth peak",5,21,0.803463,0.323816,0.607855
+"exact gradient with matched random error, smooth peak",5,22,1.352832,0.280901,0.713244
+"exact gradient with matched random error, smooth peak",5,23,1.286936,0.281264,0.674224
+"exact gradient with matched random error, smooth peak",5,24,2.675433,0.234187,0.761356
+"exact gradient with matched random error, smooth peak",5,25,0.832080,0.255360,0.564789
+"exact gradient with matched random error, smooth peak",5,26,0.619269,0.317043,0.486142
+"exact gradient with matched random error, smooth peak",5,27,2.267701,0.290721,0.707158
+"exact gradient with matched random error, smooth peak",5,28,0.423063,0.346173,0.354127
+"exact gradient with matched random error, smooth peak",5,29,0.440358,0.318238,0.328644
+"exact gradient with matched random error, smooth peak",5,30,0.625062,0.332849,0.522414
+"exact gradient with matched random error, smooth peak",5,31,2.777401,0.297986,0.777883
+"exact gradient with matched random error, smooth peak",6,0,0.555349,0.295794,0.381729
+"exact gradient with matched random error, smooth peak",6,1,0.784981,0.318651,0.553397
+"exact gradient with matched random error, smooth peak",6,2,3.138191,0.281695,0.782407
+"exact gradient with matched random error, smooth peak",6,3,1.133518,0.278789,0.602329
+"exact gradient with matched random error, smooth peak",6,4,1.178925,0.299028,0.643575
+"exact gradient with matched random error, smooth peak",6,5,2.514659,0.256731,0.739075
+"exact gradient with matched random error, smooth peak",6,6,1.428201,0.302121,0.660046
+"exact gradient with matched random error, smooth peak",6,7,0.642262,0.327905,0.445123
+"exact gradient with matched random error, smooth peak",6,8,0.503114,0.331853,0.402800
+"exact gradient with matched random error, smooth peak",6,9,1.034367,0.252542,0.617325
+"exact gradient with matched random error, smooth peak",6,10,1.383247,0.229456,0.657861
+"exact gradient with matched random error, smooth peak",6,11,0.691459,0.314384,0.481929
+"exact gradient with matched random error, smooth peak",6,12,0.757946,0.267305,0.528167
+"exact gradient with matched random error, smooth peak",6,13,1.469882,0.284815,0.683721
+"exact gradient with matched random error, smooth peak",6,14,1.258457,0.247854,0.632908
+"exact gradient with matched random error, smooth peak",6,15,0.641377,0.330747,0.475853
+"exact gradient with matched random error, smooth peak",6,16,0.611186,0.331401,0.432260
+"exact gradient with matched random error, smooth peak",6,17,0.894934,0.281232,0.559491
+"exact gradient with matched random error, smooth peak",6,18,1.321422,0.274424,0.623237
+"exact gradient with matched random error, smooth peak",6,19,1.099501,0.317296,0.590182
+"exact gradient with matched random error, smooth peak",6,20,0.703305,0.275215,0.472591
+"exact gradient with matched random error, smooth peak",6,21,1.004099,0.313431,0.569872
+"exact gradient with matched random error, smooth peak",6,22,2.279502,0.274396,0.689425
+"exact gradient with matched random error, smooth peak",6,23,1.585920,0.282894,0.630392
+"exact gradient with matched random error, smooth peak",6,24,2.660881,0.236542,0.742488
+"exact gradient with matched random error, smooth peak",6,25,0.970989,0.256712,0.538081
+"exact gradient with matched random error, smooth peak",6,26,0.601311,0.332585,0.486679
+"exact gradient with matched random error, smooth peak",6,27,2.036587,0.268441,0.712938
+"exact gradient with matched random error, smooth peak",6,28,0.495736,0.333477,0.333883
+"exact gradient with matched random error, smooth peak",6,29,0.461832,0.303104,0.357162
+"exact gradient with matched random error, smooth peak",6,30,0.650438,0.323535,0.544968
+"exact gradient with matched random error, smooth peak",6,31,3.050347,0.274413,0.762736
+"exact gradient with matched random error, smooth peak",7,0,0.763961,0.313903,0.387041
+"exact gradient with matched random error, smooth peak",7,1,1.373088,0.329857,0.481450
+"exact gradient with matched random error, smooth peak",7,2,2.316134,0.265725,0.743373
+"exact gradient with matched random error, smooth peak",7,3,1.011563,0.219954,0.528878
+"exact gradient with matched random error, smooth peak",7,4,1.189346,0.314064,0.565907
+"exact gradient with matched random error, smooth peak",7,5,4.066776,0.254412,0.734501
+"exact gradient with matched random error, smooth peak",7,6,1.152641,0.240203,0.654527
+"exact gradient with matched random error, smooth peak",7,7,0.653095,0.323002,0.497059
+"exact gradient with matched random error, smooth peak",7,8,0.458123,0.347265,0.362654
+"exact gradient with matched random error, smooth peak",7,9,1.044770,0.317262,0.587488
+"exact gradient with matched random error, smooth peak",7,10,1.506065,0.319737,0.653747
+"exact gradient with matched random error, smooth peak",7,11,0.573722,0.314301,0.439470
+"exact gradient with matched random error, smooth peak",7,12,0.748094,0.321569,0.459330
+"exact gradient with matched random error, smooth peak",7,13,1.531755,0.308272,0.624077
+"exact gradient with matched random error, smooth peak",7,14,1.383185,0.246902,0.643854
+"exact gradient with matched random error, smooth peak",7,15,0.507846,0.307729,0.406056
+"exact gradient with matched random error, smooth peak",7,16,0.612710,0.321071,0.472583
+"exact gradient with matched random error, smooth peak",7,17,0.905376,0.269945,0.618788
+"exact gradient with matched random error, smooth peak",7,18,1.113099,0.267366,0.631775
+"exact gradient with matched random error, smooth peak",7,19,0.800645,0.264278,0.523337
+"exact gradient with matched random error, smooth peak",7,20,0.657728,0.330525,0.434473
+"exact gradient with matched random error, smooth peak",7,21,0.876702,0.307540,0.611841
+"exact gradient with matched random error, smooth peak",7,22,1.646508,0.270223,0.703030
+"exact gradient with matched random error, smooth peak",7,23,1.439423,0.269642,0.670279
+"exact gradient with matched random error, smooth peak",7,24,1.906096,0.221605,0.752417
+"exact gradient with matched random error, smooth peak",7,25,0.995652,0.244467,0.575826
+"exact gradient with matched random error, smooth peak",7,26,0.545039,0.340231,0.417916
+"exact gradient with matched random error, smooth peak",7,27,2.647519,0.258286,0.722383
+"exact gradient with matched random error, smooth peak",7,28,0.431473,0.348897,0.358938
+"exact gradient with matched random error, smooth peak",7,29,0.438753,0.419263,0.321282
+"exact gradient with matched random error, smooth peak",7,30,0.676785,0.287910,0.510823
+"exact gradient with matched random error, smooth peak",7,31,2.246326,0.231187,0.778638
+uniform stiffness x0.5 damping x0.25,0,0,1.006914,0.280725,0.412844
+uniform stiffness x0.5 damping x0.25,0,1,0.918672,0.267172,0.530212
+uniform stiffness x0.5 damping x0.25,0,2,5.362730,0.238004,0.740148
+uniform stiffness x0.5 damping x0.25,0,3,2.284357,0.214311,0.511768
+uniform stiffness x0.5 damping x0.25,0,4,1.630036,0.255601,0.615704
+uniform stiffness x0.5 damping x0.25,0,5,4.516634,0.200853,0.711406
+uniform stiffness x0.5 damping x0.25,0,6,2.176858,0.236806,0.630442
+uniform stiffness x0.5 damping x0.25,0,7,0.856947,0.299983,0.464561
+uniform stiffness x0.5 damping x0.25,0,8,0.758130,0.320964,0.383564
+uniform stiffness x0.5 damping x0.25,0,9,1.809318,0.242245,0.593977
+uniform stiffness x0.5 damping x0.25,0,10,3.527146,0.216181,0.623453
+uniform stiffness x0.5 damping x0.25,0,11,0.852179,0.303622,0.464449
+uniform stiffness x0.5 damping x0.25,0,12,1.017705,0.267238,0.478543
+uniform stiffness x0.5 damping x0.25,0,13,2.366223,0.268304,0.667340
+uniform stiffness x0.5 damping x0.25,0,14,3.200292,0.244925,0.636909
+uniform stiffness x0.5 damping x0.25,0,15,0.806071,0.307519,0.444817
+uniform stiffness x0.5 damping x0.25,0,16,0.852056,0.297653,0.442774
+uniform stiffness x0.5 damping x0.25,0,17,1.581816,0.240330,0.590063
+uniform stiffness x0.5 damping x0.25,0,18,2.578817,0.242713,0.572731
+uniform stiffness x0.5 damping x0.25,0,19,1.107868,0.261938,0.532112
+uniform stiffness x0.5 damping x0.25,0,20,0.908001,0.266022,0.466081
+uniform stiffness x0.5 damping x0.25,0,21,1.275059,0.288190,0.587138
+uniform stiffness x0.5 damping x0.25,0,22,2.867908,0.246481,0.680361
+uniform stiffness x0.5 damping x0.25,0,23,2.524842,0.243248,0.644958
+uniform stiffness x0.5 damping x0.25,0,24,4.927568,0.193931,0.709173
+uniform stiffness x0.5 damping x0.25,0,25,1.402777,0.216579,0.494432
+uniform stiffness x0.5 damping x0.25,0,26,0.811517,0.317232,0.483630
+uniform stiffness x0.5 damping x0.25,0,27,3.698814,0.232675,0.712340
+uniform stiffness x0.5 damping x0.25,0,28,0.709253,0.331773,0.349304
+uniform stiffness x0.5 damping x0.25,0,29,0.708889,0.291587,0.333301
+uniform stiffness x0.5 damping x0.25,0,30,0.866625,0.288257,0.486209
+uniform stiffness x0.5 damping x0.25,0,31,5.065737,0.225215,0.763340
+uniform stiffness x0.5 damping x0.5,0,0,0.735241,0.294252,0.430474
+uniform stiffness x0.5 damping x0.5,0,1,0.889968,0.280000,0.568202
+uniform stiffness x0.5 damping x0.5,0,2,3.882776,0.249638,0.770628
+uniform stiffness x0.5 damping x0.5,0,3,1.217273,0.228386,0.549275
+uniform stiffness x0.5 damping x0.5,0,4,1.285443,0.267912,0.655765
+uniform stiffness x0.5 damping x0.5,0,5,3.635535,0.212095,0.752111
+uniform stiffness x0.5 damping x0.5,0,6,1.644299,0.249917,0.673841
+uniform stiffness x0.5 damping x0.5,0,7,0.767808,0.313312,0.483589
+uniform stiffness x0.5 damping x0.5,0,8,0.677905,0.326854,0.385641
+uniform stiffness x0.5 damping x0.5,0,9,1.245340,0.254745,0.610461
+uniform stiffness x0.5 damping x0.5,0,10,1.676270,0.229146,0.672062
+uniform stiffness x0.5 damping x0.5,0,11,0.780860,0.316133,0.483223
+uniform stiffness x0.5 damping x0.5,0,12,0.889609,0.279532,0.507166
+uniform stiffness x0.5 damping x0.5,0,13,2.122723,0.280309,0.700975
+uniform stiffness x0.5 damping x0.5,0,14,2.352317,0.256320,0.674931
+uniform stiffness x0.5 damping x0.5,0,15,0.717386,0.320648,0.449188
+uniform stiffness x0.5 damping x0.5,0,16,0.774886,0.309772,0.470201
+uniform stiffness x0.5 damping x0.5,0,17,1.129409,0.253053,0.606242
+uniform stiffness x0.5 damping x0.5,0,18,1.426512,0.254949,0.624239
+uniform stiffness x0.5 damping x0.5,0,19,0.998840,0.274379,0.554399
+uniform stiffness x0.5 damping x0.5,0,20,0.801346,0.277971,0.478098
+uniform stiffness x0.5 damping x0.5,0,21,1.015573,0.300782,0.613773
+uniform stiffness x0.5 damping x0.5,0,22,2.395135,0.258634,0.715090
+uniform stiffness x0.5 damping x0.5,0,23,1.934054,0.255512,0.676496
+uniform stiffness x0.5 damping x0.5,0,24,3.589459,0.207321,0.746374
+uniform stiffness x0.5 damping x0.5,0,25,1.110991,0.230388,0.537381
+uniform stiffness x0.5 damping x0.5,0,26,0.742197,0.318705,0.481494
+uniform stiffness x0.5 damping x0.5,0,27,2.954620,0.244556,0.744221
+uniform stiffness x0.5 damping x0.5,0,28,0.638850,0.331488,0.355778
+uniform stiffness x0.5 damping x0.5,0,29,0.649066,0.304584,0.343665
+uniform stiffness x0.5 damping x0.5,0,30,0.801252,0.299753,0.512981
+uniform stiffness x0.5 damping x0.5,0,31,5.226464,0.236771,0.787728
+uniform stiffness x0.5 damping x1.0,0,0,0.600762,0.315446,0.425855
+uniform stiffness x0.5 damping x1.0,0,1,0.794948,0.302285,0.561417
+uniform stiffness x0.5 damping x1.0,0,2,3.006003,0.271519,0.777235
+uniform stiffness x0.5 damping x1.0,0,3,1.057930,0.249480,0.583847
+uniform stiffness x0.5 damping x1.0,0,4,1.164032,0.289129,0.660649
+uniform stiffness x0.5 damping x1.0,0,5,4.162609,0.234520,0.770632
+uniform stiffness x0.5 damping x1.0,0,6,1.378677,0.271906,0.672026
+uniform stiffness x0.5 damping x1.0,0,7,0.721969,0.324910,0.479171
+uniform stiffness x0.5 damping x1.0,0,8,0.646185,0.339015,0.381272
+uniform stiffness x0.5 damping x1.0,0,9,1.157476,0.276203,0.623489
+uniform stiffness x0.5 damping x1.0,0,10,1.360854,0.250015,0.675935
+uniform stiffness x0.5 damping x1.0,0,11,0.773221,0.313026,0.485778
+uniform stiffness x0.5 damping x1.0,0,12,0.832578,0.301068,0.517008
+uniform stiffness x0.5 damping x1.0,0,13,1.485557,0.300240,0.701542
+uniform stiffness x0.5 damping x1.0,0,14,1.292883,0.276992,0.670368
+uniform stiffness x0.5 damping x1.0,0,15,0.684807,0.325542,0.447610
+uniform stiffness x0.5 damping x1.0,0,16,0.686946,0.324268,0.471701
+uniform stiffness x0.5 damping x1.0,0,17,1.060504,0.274922,0.623367
+uniform stiffness x0.5 damping x1.0,0,18,1.126602,0.276032,0.638678
+uniform stiffness x0.5 damping x1.0,0,19,0.868328,0.295252,0.557365
+uniform stiffness x0.5 damping x1.0,0,20,0.765949,0.299752,0.469514
+uniform stiffness x0.5 damping x1.0,0,21,0.928597,0.307313,0.611297
+uniform stiffness x0.5 damping x1.0,0,22,1.917871,0.279121,0.720039
+uniform stiffness x0.5 damping x1.0,0,23,1.266343,0.276651,0.678302
+uniform stiffness x0.5 damping x1.0,0,24,3.504719,0.228910,0.765623
+uniform stiffness x0.5 damping x1.0,0,25,1.002319,0.251244,0.576100
+uniform stiffness x0.5 damping x1.0,0,26,0.690920,0.333780,0.462548
+uniform stiffness x0.5 damping x1.0,0,27,2.639532,0.266503,0.749770
+uniform stiffness x0.5 damping x1.0,0,28,0.583463,0.421837,0.345330
+uniform stiffness x0.5 damping x1.0,0,29,0.607900,0.328149,0.339256
+uniform stiffness x0.5 damping x1.0,0,30,0.782748,0.319060,0.500958
+uniform stiffness x0.5 damping x1.0,0,31,3.794230,0.258099,0.792395
+uniform stiffness x0.75 damping x0.25,0,0,0.957152,0.294079,0.345698
+uniform stiffness x0.75 damping x0.25,0,1,1.188016,0.278716,0.473878
+uniform stiffness x0.75 damping x0.25,0,2,3.715905,0.247005,0.686969
+uniform stiffness x0.75 damping x0.25,0,3,1.781499,0.223632,0.467580
+uniform stiffness x0.75 damping x0.25,0,4,1.647403,0.265789,0.560071
+uniform stiffness x0.75 damping x0.25,0,5,4.040829,0.208806,0.674434
+uniform stiffness x0.75 damping x0.25,0,6,2.012460,0.246681,0.587457
+uniform stiffness x0.75 damping x0.25,0,7,1.151832,0.309503,0.401428
+uniform stiffness x0.75 damping x0.25,0,8,0.965231,0.327698,0.335055
+uniform stiffness x0.75 damping x0.25,0,9,1.541544,0.252086,0.522384
+uniform stiffness x0.75 damping x0.25,0,10,2.604057,0.224988,0.569230
+uniform stiffness x0.75 damping x0.25,0,11,1.204190,0.310244,0.419654
+uniform stiffness x0.75 damping x0.25,0,12,1.244582,0.278468,0.418982
+uniform stiffness x0.75 damping x0.25,0,13,2.116983,0.279819,0.606055
+uniform stiffness x0.75 damping x0.25,0,14,3.895196,0.253958,0.542681
+uniform stiffness x0.75 damping x0.25,0,15,1.072879,0.317318,0.373272
+uniform stiffness x0.75 damping x0.25,0,16,1.182052,0.309238,0.387993
+uniform stiffness x0.75 damping x0.25,0,17,1.471898,0.250273,0.522632
+uniform stiffness x0.75 damping x0.25,0,18,1.966139,0.252505,0.525782
+uniform stiffness x0.75 damping x0.25,0,19,1.423664,0.272871,0.474702
+uniform stiffness x0.75 damping x0.25,0,20,1.250025,0.277724,0.394309
+uniform stiffness x0.75 damping x0.25,0,21,1.359706,0.296331,0.522183
+uniform stiffness x0.75 damping x0.25,0,22,3.810073,0.256243,0.618753
+uniform stiffness x0.75 damping x0.25,0,23,1.769129,0.253094,0.590716
+uniform stiffness x0.75 damping x0.25,0,24,4.871225,0.202156,0.678788
+uniform stiffness x0.75 damping x0.25,0,25,1.632551,0.225747,0.447832
+uniform stiffness x0.75 damping x0.25,0,26,1.084604,0.326778,0.400098
+uniform stiffness x0.75 damping x0.25,0,27,2.920772,0.241686,0.665775
+uniform stiffness x0.75 damping x0.25,0,28,0.921597,0.374326,0.302407
+uniform stiffness x0.75 damping x0.25,0,29,0.950602,0.305965,0.290374
+uniform stiffness x0.75 damping x0.25,0,30,1.283851,0.302688,0.428382
+uniform stiffness x0.75 damping x0.25,0,31,4.069164,0.233925,0.707499
+uniform stiffness x0.75 damping x0.5,0,0,0.881847,0.307427,0.357312
+uniform stiffness x0.75 damping x0.5,0,1,1.107375,0.291318,0.479851
+uniform stiffness x0.75 damping x0.5,0,2,2.766333,0.258476,0.717807
+uniform stiffness x0.75 damping x0.5,0,3,1.464112,0.236366,0.501274
+uniform stiffness x0.75 damping x0.5,0,4,1.388635,0.277706,0.584851
+uniform stiffness x0.75 damping x0.5,0,5,3.769945,0.220044,0.711145
+uniform stiffness x0.75 damping x0.5,0,6,1.689762,0.259585,0.602824
+uniform stiffness x0.75 damping x0.5,0,7,1.051464,0.322596,0.410039
+uniform stiffness x0.75 damping x0.5,0,8,0.909017,0.347271,0.335769
+uniform stiffness x0.75 damping x0.5,0,9,1.356098,0.264461,0.551778
+uniform stiffness x0.75 damping x0.5,0,10,1.690126,0.236984,0.598813
+uniform stiffness x0.75 damping x0.5,0,11,1.042643,0.313052,0.428185
+uniform stiffness x0.75 damping x0.5,0,12,1.130434,0.291382,0.447954
+uniform stiffness x0.75 damping x0.5,0,13,1.531052,0.291143,0.631908
+uniform stiffness x0.75 damping x0.5,0,14,2.286424,0.266560,0.573576
+uniform stiffness x0.75 damping x0.5,0,15,0.969822,0.331858,0.389520
+uniform stiffness x0.75 damping x0.5,0,16,1.037778,0.319517,0.397719
+uniform stiffness x0.75 damping x0.5,0,17,1.322635,0.262885,0.553205
+uniform stiffness x0.75 damping x0.5,0,18,1.481317,0.264784,0.546945
+uniform stiffness x0.75 damping x0.5,0,19,1.208745,0.285157,0.475379
+uniform stiffness x0.75 damping x0.5,0,20,1.115165,0.289716,0.399286
+uniform stiffness x0.75 damping x0.5,0,21,1.277139,0.302363,0.535918
+uniform stiffness x0.75 damping x0.5,0,22,1.946191,0.268667,0.654023
+uniform stiffness x0.75 damping x0.5,0,23,1.604233,0.265210,0.602910
+uniform stiffness x0.75 damping x0.5,0,24,3.446606,0.214742,0.701737
+uniform stiffness x0.75 damping x0.5,0,25,1.388852,0.238358,0.481481
+uniform stiffness x0.75 damping x0.5,0,26,0.986446,0.344163,0.401722
+uniform stiffness x0.75 damping x0.5,0,27,2.487627,0.253717,0.698889
+uniform stiffness x0.75 damping x0.5,0,28,0.831688,0.452341,0.300602
+uniform stiffness x0.75 damping x0.5,0,29,0.887417,0.320183,0.292781
+uniform stiffness x0.75 damping x0.5,0,30,1.113894,0.314732,0.430346
+uniform stiffness x0.75 damping x0.5,0,31,3.765630,0.245522,0.732316
+uniform stiffness x0.75 damping x1.0,0,0,0.860632,0.332358,0.358262
+uniform stiffness x0.75 damping x1.0,0,1,1.037337,0.314124,0.476462
+uniform stiffness x0.75 damping x1.0,0,2,2.381182,0.280141,0.726733
+uniform stiffness x0.75 damping x1.0,0,3,1.249369,0.257905,0.510413
+uniform stiffness x0.75 damping x1.0,0,4,1.374136,0.300230,0.588401
+uniform stiffness x0.75 damping x1.0,0,5,3.129414,0.242956,0.729089
+uniform stiffness x0.75 damping x1.0,0,6,1.551918,0.280323,0.607445
+uniform stiffness x0.75 damping x1.0,0,7,0.948530,0.339380,0.409369
+uniform stiffness x0.75 damping x1.0,0,8,0.855244,0.472221,0.322012
+uniform stiffness x0.75 damping x1.0,0,9,1.225319,0.286912,0.553253
+uniform stiffness x0.75 damping x1.0,0,10,1.669007,0.259354,0.613687
+uniform stiffness x0.75 damping x1.0,0,11,0.960355,0.335851,0.424031
+uniform stiffness x0.75 damping x1.0,0,12,1.081160,0.313984,0.454841
+uniform stiffness x0.75 damping x1.0,0,13,1.480221,0.296646,0.633742
+uniform stiffness x0.75 damping x1.0,0,14,1.519591,0.284810,0.587731
+uniform stiffness x0.75 damping x1.0,0,15,0.925411,0.390292,0.376423
+uniform stiffness x0.75 damping x1.0,0,16,0.914230,0.339415,0.403734
+uniform stiffness x0.75 damping x1.0,0,17,1.119620,0.285759,0.553544
+uniform stiffness x0.75 damping x1.0,0,18,1.354694,0.286496,0.565347
+uniform stiffness x0.75 damping x1.0,0,19,1.143453,0.307515,0.468609
+uniform stiffness x0.75 damping x1.0,0,20,1.044905,0.313067,0.395387
+uniform stiffness x0.75 damping x1.0,0,21,1.171791,0.308022,0.539849
+uniform stiffness x0.75 damping x1.0,0,22,1.759720,0.289254,0.653946
+uniform stiffness x0.75 damping x1.0,0,23,1.520525,0.287506,0.608756
+uniform stiffness x0.75 damping x1.0,0,24,2.895237,0.236091,0.721788
+uniform stiffness x0.75 damping x1.0,0,25,1.196325,0.260561,0.485089
+uniform stiffness x0.75 damping x1.0,0,26,0.934126,0.401927,0.388095
+uniform stiffness x0.75 damping x1.0,0,27,1.963885,0.276826,0.704202
+uniform stiffness x0.75 damping x1.0,0,28,0.765584,0.525551,0.290554
+uniform stiffness x0.75 damping x1.0,0,29,0.826313,0.384255,0.296767
+uniform stiffness x0.75 damping x1.0,0,30,1.033503,0.320688,0.428360
+uniform stiffness x0.75 damping x1.0,0,31,3.023516,0.265979,0.740623
+uniform stiffness x1.0 damping x0.25,0,0,1.218790,0.308797,0.316005
+uniform stiffness x1.0 damping x0.25,0,1,1.532358,0.291788,0.417587
+uniform stiffness x1.0 damping x0.25,0,2,3.220061,0.256534,0.657762
+uniform stiffness x1.0 damping x0.25,0,3,2.043288,0.232551,0.442364
+uniform stiffness x1.0 damping x0.25,0,4,1.890984,0.277528,0.511564
+uniform stiffness x1.0 damping x0.25,0,5,4.281823,0.216498,0.640020
+uniform stiffness x1.0 damping x0.25,0,6,2.113023,0.255989,0.527865
+uniform stiffness x1.0 damping x0.25,0,7,1.436216,0.333253,0.367660
+uniform stiffness x1.0 damping x0.25,0,8,1.161491,0.416650,0.296117
+uniform stiffness x1.0 damping x0.25,0,9,1.798968,0.262996,0.481498
+uniform stiffness x1.0 damping x0.25,0,10,2.305343,0.233421,0.535700
+uniform stiffness x1.0 damping x0.25,0,11,1.397451,0.323134,0.388806
+uniform stiffness x1.0 damping x0.25,0,12,1.505268,0.290024,0.395658
+uniform stiffness x1.0 damping x0.25,0,13,1.916309,0.285536,0.560422
+uniform stiffness x1.0 damping x0.25,0,14,3.143402,0.262564,0.498497
+uniform stiffness x1.0 damping x0.25,0,15,1.315972,0.370748,0.343287
+uniform stiffness x1.0 damping x0.25,0,16,1.419015,0.326270,0.354128
+uniform stiffness x1.0 damping x0.25,0,17,1.807629,0.259604,0.472505
+uniform stiffness x1.0 damping x0.25,0,18,1.960389,0.261690,0.481244
+uniform stiffness x1.0 damping x0.25,0,19,1.820145,0.285245,0.415745
+uniform stiffness x1.0 damping x0.25,0,20,1.506925,0.290669,0.350090
+uniform stiffness x1.0 damping x0.25,0,21,1.765425,0.294239,0.488287
+uniform stiffness x1.0 damping x0.25,0,22,3.000995,0.265496,0.573302
+uniform stiffness x1.0 damping x0.25,0,23,2.121387,0.263955,0.549646
+uniform stiffness x1.0 damping x0.25,0,24,4.913742,0.210116,0.648218
+uniform stiffness x1.0 damping x0.25,0,25,1.993101,0.234521,0.420602
+uniform stiffness x1.0 damping x0.25,0,26,1.299235,0.388034,0.352019
+uniform stiffness x1.0 damping x0.25,0,27,2.740831,0.251273,0.631773
+uniform stiffness x1.0 damping x0.25,0,28,1.037014,0.486460,0.265852
+uniform stiffness x1.0 damping x0.25,0,29,1.155961,0.325854,0.259867
+uniform stiffness x1.0 damping x0.25,0,30,1.552133,0.313936,0.377863
+uniform stiffness x1.0 damping x0.25,0,31,4.000039,0.243000,0.668364
+uniform stiffness x1.0 damping x0.5,0,0,1.136784,0.324665,0.324096
+uniform stiffness x1.0 damping x0.5,0,1,1.411844,0.304642,0.418863
+uniform stiffness x1.0 damping x0.5,0,2,3.320124,0.269115,0.684659
+uniform stiffness x1.0 damping x0.5,0,3,1.708277,0.245360,0.459322
+uniform stiffness x1.0 damping x0.5,0,4,1.726045,0.289488,0.529802
+uniform stiffness x1.0 damping x0.5,0,5,2.798400,0.228263,0.676457
+uniform stiffness x1.0 damping x0.5,0,6,1.775210,0.268761,0.553976
+uniform stiffness x1.0 damping x0.5,0,7,1.303962,0.348063,0.373991
+uniform stiffness x1.0 damping x0.5,0,8,1.068942,0.476939,0.295017
+uniform stiffness x1.0 damping x0.5,0,9,1.657221,0.273648,0.490969
+uniform stiffness x1.0 damping x0.5,0,10,1.888817,0.245713,0.558266
+uniform stiffness x1.0 damping x0.5,0,11,1.261428,0.340419,0.392838
+uniform stiffness x1.0 damping x0.5,0,12,1.345744,0.303955,0.408780
+uniform stiffness x1.0 damping x0.5,0,13,1.883332,0.286976,0.577474
+uniform stiffness x1.0 damping x0.5,0,14,1.942102,0.274917,0.517849
+uniform stiffness x1.0 damping x0.5,0,15,1.225321,0.409865,0.342405
+uniform stiffness x1.0 damping x0.5,0,16,1.278243,0.355722,0.366722
+uniform stiffness x1.0 damping x0.5,0,17,1.668433,0.272021,0.483231
+uniform stiffness x1.0 damping x0.5,0,18,1.725500,0.273800,0.507078
+uniform stiffness x1.0 damping x0.5,0,19,1.597473,0.296652,0.415882
+uniform stiffness x1.0 damping x0.5,0,20,1.372375,0.302354,0.356039
+uniform stiffness x1.0 damping x0.5,0,21,1.603998,0.304889,0.500224
+uniform stiffness x1.0 damping x0.5,0,22,2.073375,0.277705,0.595760
+uniform stiffness x1.0 damping x0.5,0,23,1.864343,0.275163,0.566787
+uniform stiffness x1.0 damping x0.5,0,24,3.286995,0.221924,0.671009
+uniform stiffness x1.0 damping x0.5,0,25,1.712058,0.247123,0.435327
+uniform stiffness x1.0 damping x0.5,0,26,1.222367,0.445331,0.349548
+uniform stiffness x1.0 damping x0.5,0,27,2.121809,0.262338,0.654214
+uniform stiffness x1.0 damping x0.5,0,28,0.973207,0.523989,0.265916
+uniform stiffness x1.0 damping x0.5,0,29,1.116157,0.348657,0.271832
+uniform stiffness x1.0 damping x0.5,0,30,1.389265,0.320786,0.384612
+uniform stiffness x1.0 damping x0.5,0,31,3.189905,0.253851,0.690144
+uniform stiffness x1.0 damping x1.0,0,0,1.101929,0.397879,0.318905
+uniform stiffness x1.0 damping x1.0,0,1,1.320415,0.316141,0.419079
+uniform stiffness x1.0 damping x1.0,0,2,2.157107,0.284172,0.682538
+uniform stiffness x1.0 damping x1.0,0,3,1.576835,0.266930,0.449110
+uniform stiffness x1.0 damping x1.0,0,4,1.523865,0.301705,0.534696
+uniform stiffness x1.0 damping x1.0,0,5,2.501790,0.250695,0.687533
+uniform stiffness x1.0 damping x1.0,0,6,1.645487,0.290770,0.554340
+uniform stiffness x1.0 damping x1.0,0,7,1.185953,0.428760,0.357333
+uniform stiffness x1.0 damping x1.0,0,8,1.036925,0.543845,0.286214
+uniform stiffness x1.0 damping x1.0,0,9,1.517366,0.297471,0.488695
+uniform stiffness x1.0 damping x1.0,0,10,1.771354,0.267098,0.566317
+uniform stiffness x1.0 damping x1.0,0,11,1.182166,0.454566,0.375009
+uniform stiffness x1.0 damping x1.0,0,12,1.295542,0.320679,0.412166
+uniform stiffness x1.0 damping x1.0,0,13,1.642021,0.293697,0.580276
+uniform stiffness x1.0 damping x1.0,0,14,1.833107,0.294636,0.537159
+uniform stiffness x1.0 damping x1.0,0,15,1.149481,0.484890,0.327986
+uniform stiffness x1.0 damping x1.0,0,16,1.156812,0.446605,0.352249
+uniform stiffness x1.0 damping x1.0,0,17,1.474665,0.293954,0.479584
+uniform stiffness x1.0 damping x1.0,0,18,1.573657,0.294786,0.516976
+uniform stiffness x1.0 damping x1.0,0,19,1.445591,0.315395,0.416039
+uniform stiffness x1.0 damping x1.0,0,20,1.309800,0.328037,0.354835
+uniform stiffness x1.0 damping x1.0,0,21,1.444097,0.318041,0.494802
+uniform stiffness x1.0 damping x1.0,0,22,1.859854,0.288295,0.601089
+uniform stiffness x1.0 damping x1.0,0,23,1.617753,0.298465,0.559706
+uniform stiffness x1.0 damping x1.0,0,24,2.485148,0.243008,0.677747
+uniform stiffness x1.0 damping x1.0,0,25,1.500911,0.268313,0.428290
+uniform stiffness x1.0 damping x1.0,0,26,1.149234,0.506878,0.338950
+uniform stiffness x1.0 damping x1.0,0,27,2.093574,0.284761,0.654054
+uniform stiffness x1.0 damping x1.0,0,28,0.920666,0.578936,0.259768
+uniform stiffness x1.0 damping x1.0,0,29,1.025151,0.473063,0.261469
+uniform stiffness x1.0 damping x1.0,0,30,1.280132,0.338397,0.380931
+uniform stiffness x1.0 damping x1.0,0,31,2.781924,0.275909,0.695395

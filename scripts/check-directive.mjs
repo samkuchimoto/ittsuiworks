@@ -71,7 +71,16 @@ const labDir = join(root, "src/lib/lab");
 for (const name of existsSync(labDir) ? readdirSync(labDir).filter((f) => f.endsWith(".json")) : []) {
   const raw = readFileSync(join(labDir, name), "utf8");
   if (LAB_PRIVATE.test(raw)) fail(`src/lib/lab/${name}: private mechanism word in a public export`);
-  for (const { path, sha256 } of Object.values(JSON.parse(raw).csv ?? {})) {
+  const data = JSON.parse(raw);
+  // 5. Every published result states where it was tested, its limitations, the prior art it credits and its lock.
+  if (data.id) {
+    if (typeof data.where !== "string" || !data.where) fail(`src/lib/lab/${name}: result export without "where"`);
+    for (const key of ["limitations", "prior_art"]) {
+      if (!Array.isArray(data[key]) || data[key].length === 0) fail(`src/lib/lab/${name}: result export without "${key}"`);
+    }
+    if (!/^[0-9a-f]{64}$/.test(data.lock_sha256 ?? "")) fail(`src/lib/lab/${name}: result export without a SHA-256 lock`);
+  }
+  for (const { path, sha256 } of Object.values(data.csv ?? {})) {
     const bytes = readFileSync(join(root, "public", path));
     if (LAB_PRIVATE.test(bytes.toString("utf8"))) fail(`${path}: private mechanism word in a public export`);
     const got = createHash("sha256").update(bytes).digest("hex");

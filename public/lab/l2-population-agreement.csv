@@ -1,0 +1,769 @@
+material,impact,impact_speed,signal,population_objective,agreement_stiffness,agreement_damping
+0,0,0.6528,"exact gradient, smooth peak",smooth peak,0.321766,-0.047496
+0,1,0.7127,"exact gradient, smooth peak",smooth peak,0.615879,0.382067
+0,2,0.5370,"exact gradient, smooth peak",smooth peak,0.756119,0.413003
+0,3,0.6751,"exact gradient, smooth peak",smooth peak,-0.017082,-0.049889
+0,4,0.7051,"exact gradient, smooth peak",smooth peak,0.423284,0.202632
+0,5,0.5968,"exact gradient, smooth peak",smooth peak,0.113930,-0.313648
+0,6,0.5398,"exact gradient, smooth peak",smooth peak,0.651602,0.454818
+0,7,0.7675,"exact gradient, smooth peak",smooth peak,0.548812,-0.057976
+0,8,0.5545,"exact gradient, smooth peak",smooth peak,0.793392,0.541527
+0,9,0.6916,"exact gradient, smooth peak",smooth peak,-0.090870,0.015233
+0,10,0.4296,"exact gradient, smooth peak",smooth peak,0.732616,0.401361
+0,11,0.5508,"exact gradient, smooth peak",smooth peak,0.634644,0.222051
+1,0,0.5719,"exact gradient, smooth peak",smooth peak,0.523012,0.218449
+1,1,0.5214,"exact gradient, smooth peak",smooth peak,0.633406,0.285752
+1,2,0.5912,"exact gradient, smooth peak",smooth peak,0.395903,0.231822
+1,3,0.6781,"exact gradient, smooth peak",smooth peak,0.072495,0.139742
+1,4,0.5476,"exact gradient, smooth peak",smooth peak,0.663342,0.424296
+1,5,0.6436,"exact gradient, smooth peak",smooth peak,0.391133,0.185926
+1,6,0.4490,"exact gradient, smooth peak",smooth peak,0.690754,0.400784
+1,7,0.5704,"exact gradient, smooth peak",smooth peak,0.205466,0.215775
+1,8,0.7376,"exact gradient, smooth peak",smooth peak,-0.044525,0.157578
+1,9,0.5972,"exact gradient, smooth peak",smooth peak,0.597883,0.138724
+1,10,0.7635,"exact gradient, smooth peak",smooth peak,0.557222,0.085411
+1,11,0.4564,"exact gradient, smooth peak",smooth peak,0.714442,0.426174
+2,0,0.6421,"exact gradient, smooth peak",smooth peak,0.765998,0.674988
+2,1,0.6614,"exact gradient, smooth peak",smooth peak,0.286194,0.458817
+2,2,0.7322,"exact gradient, smooth peak",smooth peak,0.219164,0.102056
+2,3,0.6851,"exact gradient, smooth peak",smooth peak,0.599006,0.582477
+2,4,0.6020,"exact gradient, smooth peak",smooth peak,0.320949,0.056210
+2,5,0.6019,"exact gradient, smooth peak",smooth peak,0.692420,0.610310
+2,6,0.4899,"exact gradient, smooth peak",smooth peak,0.661899,0.715178
+2,7,0.7546,"exact gradient, smooth peak",smooth peak,0.550825,0.247453
+2,8,0.5988,"exact gradient, smooth peak",smooth peak,0.278799,0.074941
+2,9,0.7315,"exact gradient, smooth peak",smooth peak,0.010582,0.173897
+2,10,0.6120,"exact gradient, smooth peak",smooth peak,0.325266,0.648353
+2,11,0.6316,"exact gradient, smooth peak",smooth peak,0.377891,0.106442
+3,0,0.4478,"exact gradient, smooth peak",smooth peak,0.497693,0.367704
+3,1,0.6097,"exact gradient, smooth peak",smooth peak,0.628976,0.474415
+3,2,0.5608,"exact gradient, smooth peak",smooth peak,0.393306,0.402942
+3,3,0.5082,"exact gradient, smooth peak",smooth peak,0.508079,0.324836
+3,4,0.4217,"exact gradient, smooth peak",smooth peak,0.607234,0.504774
+3,5,0.4254,"exact gradient, smooth peak",smooth peak,0.634626,0.472961
+3,6,0.5075,"exact gradient, smooth peak",smooth peak,0.621476,0.433810
+3,7,0.4814,"exact gradient, smooth peak",smooth peak,0.687777,0.495368
+3,8,0.7327,"exact gradient, smooth peak",smooth peak,0.725537,0.498424
+3,9,0.5075,"exact gradient, smooth peak",smooth peak,0.656371,0.563141
+3,10,0.6787,"exact gradient, smooth peak",smooth peak,0.431832,0.166277
+3,11,0.7290,"exact gradient, smooth peak",smooth peak,0.294773,0.207213
+4,0,0.7291,"exact gradient, smooth peak",smooth peak,0.524078,0.182494
+4,1,0.5920,"exact gradient, smooth peak",smooth peak,0.389546,-0.114527
+4,2,0.5224,"exact gradient, smooth peak",smooth peak,0.494690,0.438171
+4,3,0.5820,"exact gradient, smooth peak",smooth peak,0.715613,0.535865
+4,4,0.4009,"exact gradient, smooth peak",smooth peak,0.791479,0.603817
+4,5,0.4796,"exact gradient, smooth peak",smooth peak,0.543975,0.376158
+4,6,0.6082,"exact gradient, smooth peak",smooth peak,0.382745,0.008410
+4,7,0.4200,"exact gradient, smooth peak",smooth peak,0.779887,0.570482
+4,8,0.5367,"exact gradient, smooth peak",smooth peak,0.771825,0.526348
+4,9,0.4062,"exact gradient, smooth peak",smooth peak,0.509094,0.082762
+4,10,0.4598,"exact gradient, smooth peak",smooth peak,0.577327,0.445940
+4,11,0.5343,"exact gradient, smooth peak",smooth peak,0.744099,0.322139
+5,0,0.4876,"exact gradient, smooth peak",smooth peak,0.739620,0.596733
+5,1,0.6899,"exact gradient, smooth peak",smooth peak,0.218679,0.013316
+5,2,0.4888,"exact gradient, smooth peak",smooth peak,0.643452,0.429367
+5,3,0.7080,"exact gradient, smooth peak",smooth peak,0.345231,0.616029
+5,4,0.5471,"exact gradient, smooth peak",smooth peak,0.579769,0.433488
+5,5,0.7776,"exact gradient, smooth peak",smooth peak,0.044551,0.085878
+5,6,0.4213,"exact gradient, smooth peak",smooth peak,0.580495,0.181538
+5,7,0.7674,"exact gradient, smooth peak",smooth peak,-0.160616,-0.217223
+5,8,0.6022,"exact gradient, smooth peak",smooth peak,0.754049,0.534111
+5,9,0.5606,"exact gradient, smooth peak",smooth peak,0.574259,0.468947
+5,10,0.7343,"exact gradient, smooth peak",smooth peak,0.481699,0.192353
+5,11,0.4337,"exact gradient, smooth peak",smooth peak,0.460792,0.479244
+6,0,0.5794,"exact gradient, smooth peak",smooth peak,0.254975,0.254757
+6,1,0.5172,"exact gradient, smooth peak",smooth peak,0.447515,-0.171907
+6,2,0.7073,"exact gradient, smooth peak",smooth peak,0.282352,0.168170
+6,3,0.7674,"exact gradient, smooth peak",smooth peak,-0.030658,-0.046323
+6,4,0.4592,"exact gradient, smooth peak",smooth peak,0.457188,0.415928
+6,5,0.4441,"exact gradient, smooth peak",smooth peak,0.497102,0.352202
+6,6,0.4054,"exact gradient, smooth peak",smooth peak,0.469176,-0.076429
+6,7,0.4179,"exact gradient, smooth peak",smooth peak,0.534979,0.114766
+6,8,0.4558,"exact gradient, smooth peak",smooth peak,0.426753,0.423290
+6,9,0.6168,"exact gradient, smooth peak",smooth peak,0.793750,-0.129358
+6,10,0.7917,"exact gradient, smooth peak",smooth peak,0.097995,-0.084841
+6,11,0.7840,"exact gradient, smooth peak",smooth peak,-0.417547,-0.086898
+7,0,0.6892,"exact gradient, smooth peak",smooth peak,-0.053931,0.008280
+7,1,0.6138,"exact gradient, smooth peak",smooth peak,0.618832,0.190997
+7,2,0.4838,"exact gradient, smooth peak",smooth peak,0.043449,-0.230810
+7,3,0.7075,"exact gradient, smooth peak",smooth peak,0.366011,-0.212238
+7,4,0.6222,"exact gradient, smooth peak",smooth peak,0.614545,0.376523
+7,5,0.4028,"exact gradient, smooth peak",smooth peak,0.514528,-0.013966
+7,6,0.6693,"exact gradient, smooth peak",smooth peak,0.142250,0.106164
+7,7,0.5556,"exact gradient, smooth peak",smooth peak,0.419080,0.324644
+7,8,0.4889,"exact gradient, smooth peak",smooth peak,0.440380,-0.085473
+7,9,0.4545,"exact gradient, smooth peak",smooth peak,0.461585,0.025013
+7,10,0.4265,"exact gradient, smooth peak",smooth peak,0.462899,0.083261
+7,11,0.4931,"exact gradient, smooth peak",smooth peak,0.630800,0.546729
+0,0,0.6528,"exact gradient, smooth peak",true peak,-0.079205,-0.227142
+0,1,0.7127,"exact gradient, smooth peak",true peak,0.527782,0.238649
+0,2,0.5370,"exact gradient, smooth peak",true peak,0.639392,0.363244
+0,3,0.6751,"exact gradient, smooth peak",true peak,-0.094819,-0.038063
+0,4,0.7051,"exact gradient, smooth peak",true peak,0.392249,0.179459
+0,5,0.5968,"exact gradient, smooth peak",true peak,-0.002872,-0.295313
+0,6,0.5398,"exact gradient, smooth peak",true peak,0.409290,0.406138
+0,7,0.7675,"exact gradient, smooth peak",true peak,0.484487,-0.030981
+0,8,0.5545,"exact gradient, smooth peak",true peak,0.613062,0.392693
+0,9,0.6916,"exact gradient, smooth peak",true peak,-0.037596,-0.010660
+0,10,0.4296,"exact gradient, smooth peak",true peak,0.585248,0.299147
+0,11,0.5508,"exact gradient, smooth peak",true peak,0.515747,0.095169
+1,0,0.5719,"exact gradient, smooth peak",true peak,0.463647,0.335053
+1,1,0.5214,"exact gradient, smooth peak",true peak,0.495445,0.242788
+1,2,0.5912,"exact gradient, smooth peak",true peak,0.223812,-0.043839
+1,3,0.6781,"exact gradient, smooth peak",true peak,0.195964,0.177657
+1,4,0.5476,"exact gradient, smooth peak",true peak,0.543268,0.315274
+1,5,0.6436,"exact gradient, smooth peak",true peak,0.407680,0.209065
+1,6,0.4490,"exact gradient, smooth peak",true peak,0.582251,0.381525
+1,7,0.5704,"exact gradient, smooth peak",true peak,0.267488,0.103562
+1,8,0.7376,"exact gradient, smooth peak",true peak,0.081049,0.236700
+1,9,0.5972,"exact gradient, smooth peak",true peak,0.526448,0.113480
+1,10,0.7635,"exact gradient, smooth peak",true peak,0.337986,0.078715
+1,11,0.4564,"exact gradient, smooth peak",true peak,0.627913,0.355899
+2,0,0.6421,"exact gradient, smooth peak",true peak,0.552091,0.583449
+2,1,0.6614,"exact gradient, smooth peak",true peak,0.094590,0.398088
+2,2,0.7322,"exact gradient, smooth peak",true peak,0.237029,0.062686
+2,3,0.6851,"exact gradient, smooth peak",true peak,0.341586,0.435164
+2,4,0.6020,"exact gradient, smooth peak",true peak,0.309764,-0.065055
+2,5,0.6019,"exact gradient, smooth peak",true peak,0.391704,0.465743
+2,6,0.4899,"exact gradient, smooth peak",true peak,0.369873,0.685311
+2,7,0.7546,"exact gradient, smooth peak",true peak,0.528128,0.287710
+2,8,0.5988,"exact gradient, smooth peak",true peak,0.286666,-0.013171
+2,9,0.7315,"exact gradient, smooth peak",true peak,0.028930,0.256740
+2,10,0.6120,"exact gradient, smooth peak",true peak,0.518029,0.578014
+2,11,0.6316,"exact gradient, smooth peak",true peak,0.377497,0.001165
+3,0,0.4478,"exact gradient, smooth peak",true peak,0.252188,0.222054
+3,1,0.6097,"exact gradient, smooth peak",true peak,0.469983,0.259332
+3,2,0.5608,"exact gradient, smooth peak",true peak,0.360505,0.288704
+3,3,0.5082,"exact gradient, smooth peak",true peak,0.212855,0.208091
+3,4,0.4217,"exact gradient, smooth peak",true peak,0.483450,0.286647
+3,5,0.4254,"exact gradient, smooth peak",true peak,0.503702,0.280524
+3,6,0.5075,"exact gradient, smooth peak",true peak,0.490412,0.261114
+3,7,0.4814,"exact gradient, smooth peak",true peak,0.455984,0.230346
+3,8,0.7327,"exact gradient, smooth peak",true peak,0.418831,0.182980
+3,9,0.5075,"exact gradient, smooth peak",true peak,0.540220,0.360821
+3,10,0.6787,"exact gradient, smooth peak",true peak,0.055759,0.151656
+3,11,0.7290,"exact gradient, smooth peak",true peak,0.255319,0.118389
+4,0,0.7291,"exact gradient, smooth peak",true peak,0.369625,0.055914
+4,1,0.5920,"exact gradient, smooth peak",true peak,0.270205,-0.601728
+4,2,0.5224,"exact gradient, smooth peak",true peak,0.414525,0.183484
+4,3,0.5820,"exact gradient, smooth peak",true peak,0.612583,0.251120
+4,4,0.4009,"exact gradient, smooth peak",true peak,0.682063,0.275464
+4,5,0.4796,"exact gradient, smooth peak",true peak,0.435248,0.173187
+4,6,0.6082,"exact gradient, smooth peak",true peak,0.358584,0.054895
+4,7,0.4200,"exact gradient, smooth peak",true peak,0.665397,0.247998
+4,8,0.5367,"exact gradient, smooth peak",true peak,0.654476,0.282869
+4,9,0.4062,"exact gradient, smooth peak",true peak,0.477528,-0.343050
+4,10,0.4598,"exact gradient, smooth peak",true peak,0.541692,0.048113
+4,11,0.5343,"exact gradient, smooth peak",true peak,0.679445,0.054583
+5,0,0.4876,"exact gradient, smooth peak",true peak,0.444132,0.275081
+5,1,0.6899,"exact gradient, smooth peak",true peak,0.121335,-0.081369
+5,2,0.4888,"exact gradient, smooth peak",true peak,0.397913,0.221635
+5,3,0.7080,"exact gradient, smooth peak",true peak,0.313015,0.263627
+5,4,0.5471,"exact gradient, smooth peak",true peak,0.302503,0.101890
+5,5,0.7776,"exact gradient, smooth peak",true peak,0.088649,0.042966
+5,6,0.4213,"exact gradient, smooth peak",true peak,0.420609,0.264062
+5,7,0.7674,"exact gradient, smooth peak",true peak,-0.172404,0.080316
+5,8,0.6022,"exact gradient, smooth peak",true peak,0.468583,0.226549
+5,9,0.5606,"exact gradient, smooth peak",true peak,0.289790,0.191500
+5,10,0.7343,"exact gradient, smooth peak",true peak,0.222167,0.115683
+5,11,0.4337,"exact gradient, smooth peak",true peak,0.253087,0.127977
+6,0,0.5794,"exact gradient, smooth peak",true peak,0.430050,0.354010
+6,1,0.5172,"exact gradient, smooth peak",true peak,0.399050,0.349498
+6,2,0.7073,"exact gradient, smooth peak",true peak,0.462351,0.115664
+6,3,0.7674,"exact gradient, smooth peak",true peak,-0.033850,-0.038135
+6,4,0.4592,"exact gradient, smooth peak",true peak,0.558753,0.560752
+6,5,0.4441,"exact gradient, smooth peak",true peak,0.565160,0.607582
+6,6,0.4054,"exact gradient, smooth peak",true peak,0.412455,0.356563
+6,7,0.4179,"exact gradient, smooth peak",true peak,0.583967,0.571704
+6,8,0.4558,"exact gradient, smooth peak",true peak,0.483462,0.483569
+6,9,0.6168,"exact gradient, smooth peak",true peak,0.507457,0.344870
+6,10,0.7917,"exact gradient, smooth peak",true peak,-0.100997,-0.169234
+6,11,0.7840,"exact gradient, smooth peak",true peak,-0.168173,-0.334488
+7,0,0.6892,"exact gradient, smooth peak",true peak,-0.071735,0.246495
+7,1,0.6138,"exact gradient, smooth peak",true peak,0.563024,0.365159
+7,2,0.4838,"exact gradient, smooth peak",true peak,0.183863,-0.273182
+7,3,0.7075,"exact gradient, smooth peak",true peak,0.428707,-0.158397
+7,4,0.6222,"exact gradient, smooth peak",true peak,0.583638,0.414667
+7,5,0.4028,"exact gradient, smooth peak",true peak,0.361416,-0.073324
+7,6,0.6693,"exact gradient, smooth peak",true peak,0.323781,0.361147
+7,7,0.5556,"exact gradient, smooth peak",true peak,0.528110,0.446279
+7,8,0.4889,"exact gradient, smooth peak",true peak,0.361206,-0.105786
+7,9,0.4545,"exact gradient, smooth peak",true peak,0.359399,0.069251
+7,10,0.4265,"exact gradient, smooth peak",true peak,0.289358,0.064821
+7,11,0.4931,"exact gradient, smooth peak",true peak,0.413167,0.474584
+0,0,0.6528,"exact gradient, true peak",smooth peak,0.225486,-0.046547
+0,1,0.7127,"exact gradient, true peak",smooth peak,0.373693,0.231842
+0,2,0.5370,"exact gradient, true peak",smooth peak,0.736282,0.264449
+0,3,0.6751,"exact gradient, true peak",smooth peak,0.376266,-0.393170
+0,4,0.7051,"exact gradient, true peak",smooth peak,0.411075,0.105761
+0,5,0.5968,"exact gradient, true peak",smooth peak,0.003284,-0.297353
+0,6,0.5398,"exact gradient, true peak",smooth peak,0.642639,0.375671
+0,7,0.7675,"exact gradient, true peak",smooth peak,0.495775,-0.106546
+0,8,0.5545,"exact gradient, true peak",smooth peak,0.751336,0.492543
+0,9,0.6916,"exact gradient, true peak",smooth peak,0.065030,0.117330
+0,10,0.4296,"exact gradient, true peak",smooth peak,0.742589,0.293176
+0,11,0.5508,"exact gradient, true peak",smooth peak,0.628146,0.222840
+1,0,0.5719,"exact gradient, true peak",smooth peak,0.589361,0.306132
+1,1,0.5214,"exact gradient, true peak",smooth peak,0.510206,0.200220
+1,2,0.5912,"exact gradient, true peak",smooth peak,0.149408,0.105826
+1,3,0.6781,"exact gradient, true peak",smooth peak,0.176388,0.113668
+1,4,0.5476,"exact gradient, true peak",smooth peak,0.655065,0.412297
+1,5,0.6436,"exact gradient, true peak",smooth peak,-0.045545,0.076838
+1,6,0.4490,"exact gradient, true peak",smooth peak,0.672260,0.343076
+1,7,0.5704,"exact gradient, true peak",smooth peak,-0.065725,0.109991
+1,8,0.7376,"exact gradient, true peak",smooth peak,0.072219,0.125879
+1,9,0.5972,"exact gradient, true peak",smooth peak,0.555442,-0.126581
+1,10,0.7635,"exact gradient, true peak",smooth peak,0.428138,0.084439
+1,11,0.4564,"exact gradient, true peak",smooth peak,0.678196,0.448323
+2,0,0.6421,"exact gradient, true peak",smooth peak,0.742762,0.599999
+2,1,0.6614,"exact gradient, true peak",smooth peak,-0.000353,0.281311
+2,2,0.7322,"exact gradient, true peak",smooth peak,0.147334,0.035480
+2,3,0.6851,"exact gradient, true peak",smooth peak,0.557326,0.416863
+2,4,0.6020,"exact gradient, true peak",smooth peak,0.204368,0.014919
+2,5,0.6019,"exact gradient, true peak",smooth peak,0.704661,0.455331
+2,6,0.4899,"exact gradient, true peak",smooth peak,0.633918,0.693688
+2,7,0.7546,"exact gradient, true peak",smooth peak,0.503184,0.360404
+2,8,0.5988,"exact gradient, true peak",smooth peak,0.165417,-0.016627
+2,9,0.7315,"exact gradient, true peak",smooth peak,0.007630,0.125575
+2,10,0.6120,"exact gradient, true peak",smooth peak,0.292652,0.166675
+2,11,0.6316,"exact gradient, true peak",smooth peak,0.165166,-0.015604
+3,0,0.4478,"exact gradient, true peak",smooth peak,0.525921,0.280518
+3,1,0.6097,"exact gradient, true peak",smooth peak,0.649417,0.489116
+3,2,0.5608,"exact gradient, true peak",smooth peak,0.534008,0.415686
+3,3,0.5082,"exact gradient, true peak",smooth peak,0.557286,0.253420
+3,4,0.4217,"exact gradient, true peak",smooth peak,0.609849,0.451152
+3,5,0.4254,"exact gradient, true peak",smooth peak,0.602088,0.348035
+3,6,0.5075,"exact gradient, true peak",smooth peak,0.574385,0.371955
+3,7,0.4814,"exact gradient, true peak",smooth peak,0.687441,0.335130
+3,8,0.7327,"exact gradient, true peak",smooth peak,0.400803,-0.131213
+3,9,0.5075,"exact gradient, true peak",smooth peak,0.647695,0.441632
+3,10,0.6787,"exact gradient, true peak",smooth peak,0.336770,0.105427
+3,11,0.7290,"exact gradient, true peak",smooth peak,-0.146546,0.140809
+4,0,0.7291,"exact gradient, true peak",smooth peak,0.504661,0.134082
+4,1,0.5920,"exact gradient, true peak",smooth peak,0.420813,-0.184307
+4,2,0.5224,"exact gradient, true peak",smooth peak,0.429724,0.402062
+4,3,0.5820,"exact gradient, true peak",smooth peak,0.666581,0.351804
+4,4,0.4009,"exact gradient, true peak",smooth peak,0.759367,0.501151
+4,5,0.4796,"exact gradient, true peak",smooth peak,0.543174,0.311357
+4,6,0.6082,"exact gradient, true peak",smooth peak,0.239512,-0.005683
+4,7,0.4200,"exact gradient, true peak",smooth peak,0.745034,0.462441
+4,8,0.5367,"exact gradient, true peak",smooth peak,0.785212,0.348779
+4,9,0.4062,"exact gradient, true peak",smooth peak,0.490419,0.148827
+4,10,0.4598,"exact gradient, true peak",smooth peak,0.651254,0.422074
+4,11,0.5343,"exact gradient, true peak",smooth peak,0.562521,-0.011410
+5,0,0.4876,"exact gradient, true peak",smooth peak,0.723964,0.503066
+5,1,0.6899,"exact gradient, true peak",smooth peak,0.011769,-0.111059
+5,2,0.4888,"exact gradient, true peak",smooth peak,0.745941,0.313640
+5,3,0.7080,"exact gradient, true peak",smooth peak,0.589224,0.420712
+5,4,0.5471,"exact gradient, true peak",smooth peak,0.523277,0.465380
+5,5,0.7776,"exact gradient, true peak",smooth peak,0.301827,0.028326
+5,6,0.4213,"exact gradient, true peak",smooth peak,0.541347,0.195554
+5,7,0.7674,"exact gradient, true peak",smooth peak,-0.210012,-0.259892
+5,8,0.6022,"exact gradient, true peak",smooth peak,0.504938,0.048066
+5,9,0.5606,"exact gradient, true peak",smooth peak,0.448036,0.027846
+5,10,0.7343,"exact gradient, true peak",smooth peak,-0.050556,0.074040
+5,11,0.4337,"exact gradient, true peak",smooth peak,0.276584,0.220718
+6,0,0.5794,"exact gradient, true peak",smooth peak,0.246640,0.238737
+6,1,0.5172,"exact gradient, true peak",smooth peak,0.349930,-0.207010
+6,2,0.7073,"exact gradient, true peak",smooth peak,0.127164,0.003390
+6,3,0.7674,"exact gradient, true peak",smooth peak,-0.080235,-0.000303
+6,4,0.4592,"exact gradient, true peak",smooth peak,0.454183,0.370227
+6,5,0.4441,"exact gradient, true peak",smooth peak,0.455415,0.263142
+6,6,0.4054,"exact gradient, true peak",smooth peak,0.388403,-0.161318
+6,7,0.4179,"exact gradient, true peak",smooth peak,0.513459,-0.006871
+6,8,0.4558,"exact gradient, true peak",smooth peak,0.426973,0.374104
+6,9,0.6168,"exact gradient, true peak",smooth peak,0.744443,-0.137888
+6,10,0.7917,"exact gradient, true peak",smooth peak,0.146026,0.154311
+6,11,0.7840,"exact gradient, true peak",smooth peak,0.064626,0.103534
+7,0,0.6892,"exact gradient, true peak",smooth peak,-0.223027,-0.004634
+7,1,0.6138,"exact gradient, true peak",smooth peak,0.315535,0.141845
+7,2,0.4838,"exact gradient, true peak",smooth peak,-0.112345,0.072147
+7,3,0.7075,"exact gradient, true peak",smooth peak,0.260605,-0.243395
+7,4,0.6222,"exact gradient, true peak",smooth peak,0.517379,0.254054
+7,5,0.4028,"exact gradient, true peak",smooth peak,0.512819,0.003333
+7,6,0.6693,"exact gradient, true peak",smooth peak,-0.015957,0.068268
+7,7,0.5556,"exact gradient, true peak",smooth peak,0.130412,0.209640
+7,8,0.4889,"exact gradient, true peak",smooth peak,0.412212,0.059425
+7,9,0.4545,"exact gradient, true peak",smooth peak,0.421518,0.208535
+7,10,0.4265,"exact gradient, true peak",smooth peak,0.465753,0.105623
+7,11,0.4931,"exact gradient, true peak",smooth peak,0.651306,0.466069
+0,0,0.6528,"exact gradient, true peak",true peak,0.016884,-0.183196
+0,1,0.7127,"exact gradient, true peak",true peak,0.062549,0.170172
+0,2,0.5370,"exact gradient, true peak",true peak,0.614669,0.281379
+0,3,0.6751,"exact gradient, true peak",true peak,0.422748,-0.154786
+0,4,0.7051,"exact gradient, true peak",true peak,0.441667,0.176218
+0,5,0.5968,"exact gradient, true peak",true peak,-0.089781,-0.226260
+0,6,0.5398,"exact gradient, true peak",true peak,0.410501,0.418896
+0,7,0.7675,"exact gradient, true peak",true peak,0.457988,-0.039460
+0,8,0.5545,"exact gradient, true peak",true peak,0.574116,0.311606
+0,9,0.6916,"exact gradient, true peak",true peak,0.185546,0.125144
+0,10,0.4296,"exact gradient, true peak",true peak,0.594253,0.302161
+0,11,0.5508,"exact gradient, true peak",true peak,0.500050,0.091675
+1,0,0.5719,"exact gradient, true peak",true peak,0.473439,0.357809
+1,1,0.5214,"exact gradient, true peak",true peak,0.377222,0.164702
+1,2,0.5912,"exact gradient, true peak",true peak,0.017937,-0.160712
+1,3,0.6781,"exact gradient, true peak",true peak,-0.066700,-0.206177
+1,4,0.5476,"exact gradient, true peak",true peak,0.519743,0.294984
+1,5,0.6436,"exact gradient, true peak",true peak,0.064209,0.130569
+1,6,0.4490,"exact gradient, true peak",true peak,0.578903,0.330072
+1,7,0.5704,"exact gradient, true peak",true peak,-0.083467,-0.081378
+1,8,0.7376,"exact gradient, true peak",true peak,0.264417,0.291593
+1,9,0.5972,"exact gradient, true peak",true peak,0.477629,-0.047536
+1,10,0.7635,"exact gradient, true peak",true peak,0.203554,-0.041330
+1,11,0.4564,"exact gradient, true peak",true peak,0.601944,0.411016
+2,0,0.6421,"exact gradient, true peak",true peak,0.542951,0.524020
+2,1,0.6614,"exact gradient, true peak",true peak,-0.161847,0.275433
+2,2,0.7322,"exact gradient, true peak",true peak,0.209806,0.002091
+2,3,0.6851,"exact gradient, true peak",true peak,0.330976,0.349531
+2,4,0.6020,"exact gradient, true peak",true peak,0.199210,-0.071361
+2,5,0.6019,"exact gradient, true peak",true peak,0.457565,0.404145
+2,6,0.4899,"exact gradient, true peak",true peak,0.337752,0.639610
+2,7,0.7546,"exact gradient, true peak",true peak,0.549256,0.322090
+2,8,0.5988,"exact gradient, true peak",true peak,0.173796,-0.070841
+2,9,0.7315,"exact gradient, true peak",true peak,0.035111,0.223498
+2,10,0.6120,"exact gradient, true peak",true peak,0.028493,0.038346
+2,11,0.6316,"exact gradient, true peak",true peak,0.165057,-0.096864
+3,0,0.4478,"exact gradient, true peak",true peak,0.288419,0.144165
+3,1,0.6097,"exact gradient, true peak",true peak,0.504553,0.300948
+3,2,0.5608,"exact gradient, true peak",true peak,0.468577,0.226765
+3,3,0.5082,"exact gradient, true peak",true peak,0.289920,0.201363
+3,4,0.4217,"exact gradient, true peak",true peak,0.495522,0.286026
+3,5,0.4254,"exact gradient, true peak",true peak,0.477912,0.215748
+3,6,0.5075,"exact gradient, true peak",true peak,0.460809,0.237887
+3,7,0.4814,"exact gradient, true peak",true peak,0.471479,0.124159
+3,8,0.7327,"exact gradient, true peak",true peak,0.311288,-0.165046
+3,9,0.5075,"exact gradient, true peak",true peak,0.543674,0.347977
+3,10,0.6787,"exact gradient, true peak",true peak,0.609407,0.309107
+3,11,0.7290,"exact gradient, true peak",true peak,-0.075714,0.028842
+4,0,0.7291,"exact gradient, true peak",true peak,0.386792,0.032988
+4,1,0.5920,"exact gradient, true peak",true peak,0.347229,-0.631744
+4,2,0.5224,"exact gradient, true peak",true peak,0.367809,0.167799
+4,3,0.5820,"exact gradient, true peak",true peak,0.579456,0.153899
+4,4,0.4009,"exact gradient, true peak",true peak,0.668237,0.217658
+4,5,0.4796,"exact gradient, true peak",true peak,0.452868,0.160200
+4,6,0.6082,"exact gradient, true peak",true peak,0.214852,0.038498
+4,7,0.4200,"exact gradient, true peak",true peak,0.652933,0.181945
+4,8,0.5367,"exact gradient, true peak",true peak,0.701192,0.211538
+4,9,0.4062,"exact gradient, true peak",true peak,0.460183,-0.189268
+4,10,0.4598,"exact gradient, true peak",true peak,0.611999,0.157481
+4,11,0.5343,"exact gradient, true peak",true peak,0.456963,-0.144735
+5,0,0.4876,"exact gradient, true peak",true peak,0.490441,0.292323
+5,1,0.6899,"exact gradient, true peak",true peak,0.049034,-0.100475
+5,2,0.4888,"exact gradient, true peak",true peak,0.300483,0.177663
+5,3,0.7080,"exact gradient, true peak",true peak,0.415858,0.163889
+5,4,0.5471,"exact gradient, true peak",true peak,0.312627,0.136895
+5,5,0.7776,"exact gradient, true peak",true peak,0.350229,-0.138932
+5,6,0.4213,"exact gradient, true peak",true peak,0.380782,0.276976
+5,7,0.7674,"exact gradient, true peak",true peak,-0.196197,0.041568
+5,8,0.6022,"exact gradient, true peak",true peak,0.548233,0.009487
+5,9,0.5606,"exact gradient, true peak",true peak,0.359338,0.021798
+5,10,0.7343,"exact gradient, true peak",true peak,0.144327,0.062205
+5,11,0.4337,"exact gradient, true peak",true peak,0.102539,-0.055193
+6,0,0.5794,"exact gradient, true peak",true peak,0.399085,0.273998
+6,1,0.5172,"exact gradient, true peak",true peak,0.343655,0.255285
+6,2,0.7073,"exact gradient, true peak",true peak,0.344041,0.012086
+6,3,0.7674,"exact gradient, true peak",true peak,-0.157278,-0.013539
+6,4,0.4592,"exact gradient, true peak",true peak,0.538780,0.478373
+6,5,0.4441,"exact gradient, true peak",true peak,0.522856,0.519215
+6,6,0.4054,"exact gradient, true peak",true peak,0.361744,0.219093
+6,7,0.4179,"exact gradient, true peak",true peak,0.541094,0.408659
+6,8,0.4558,"exact gradient, true peak",true peak,0.465504,0.452530
+6,9,0.6168,"exact gradient, true peak",true peak,0.438464,0.262803
+6,10,0.7917,"exact gradient, true peak",true peak,0.004456,-0.061958
+6,11,0.7840,"exact gradient, true peak",true peak,-0.028746,0.300398
+7,0,0.6892,"exact gradient, true peak",true peak,-0.082914,0.215239
+7,1,0.6138,"exact gradient, true peak",true peak,0.422044,0.401088
+7,2,0.4838,"exact gradient, true peak",true peak,0.023537,-0.029978
+7,3,0.7075,"exact gradient, true peak",true peak,0.380380,-0.196312
+7,4,0.6222,"exact gradient, true peak",true peak,0.648248,0.346665
+7,5,0.4028,"exact gradient, true peak",true peak,0.349631,-0.022406
+7,6,0.6693,"exact gradient, true peak",true peak,0.224899,0.341445
+7,7,0.5556,"exact gradient, true peak",true peak,0.335010,0.344125
+7,8,0.4889,"exact gradient, true peak",true peak,0.369386,0.010363
+7,9,0.4545,"exact gradient, true peak",true peak,0.356299,0.182032
+7,10,0.4265,"exact gradient, true peak",true peak,0.291772,0.090727
+7,11,0.4931,"exact gradient, true peak",true peak,0.439602,0.345594
+0,0,0.6528,"learned from its own impacts, smooth peak",smooth peak,0.052809,0.224497
+0,1,0.7127,"learned from its own impacts, smooth peak",smooth peak,0.239691,0.309818
+0,2,0.5370,"learned from its own impacts, smooth peak",smooth peak,0.706882,0.440048
+0,3,0.6751,"learned from its own impacts, smooth peak",smooth peak,0.466758,0.161984
+0,4,0.7051,"learned from its own impacts, smooth peak",smooth peak,0.466850,0.488058
+0,5,0.5968,"learned from its own impacts, smooth peak",smooth peak,0.426345,-0.359978
+0,6,0.5398,"learned from its own impacts, smooth peak",smooth peak,0.607126,0.472835
+0,7,0.7675,"learned from its own impacts, smooth peak",smooth peak,0.113534,-0.494241
+0,8,0.5545,"learned from its own impacts, smooth peak",smooth peak,0.711924,0.513446
+0,9,0.6916,"learned from its own impacts, smooth peak",smooth peak,0.200116,-0.376710
+0,10,0.4296,"learned from its own impacts, smooth peak",smooth peak,0.694151,0.380926
+0,11,0.5508,"learned from its own impacts, smooth peak",smooth peak,0.674022,0.330030
+1,0,0.5719,"learned from its own impacts, smooth peak",smooth peak,0.571498,0.344033
+1,1,0.5214,"learned from its own impacts, smooth peak",smooth peak,0.608092,0.430792
+1,2,0.5912,"learned from its own impacts, smooth peak",smooth peak,0.508422,0.439971
+1,3,0.6781,"learned from its own impacts, smooth peak",smooth peak,0.374694,0.549396
+1,4,0.5476,"learned from its own impacts, smooth peak",smooth peak,0.496197,0.278213
+1,5,0.6436,"learned from its own impacts, smooth peak",smooth peak,0.587339,0.318667
+1,6,0.4490,"learned from its own impacts, smooth peak",smooth peak,0.708693,0.459887
+1,7,0.5704,"learned from its own impacts, smooth peak",smooth peak,0.497795,0.330978
+1,8,0.7376,"learned from its own impacts, smooth peak",smooth peak,0.559960,0.393605
+1,9,0.5972,"learned from its own impacts, smooth peak",smooth peak,0.606220,0.246545
+1,10,0.7635,"learned from its own impacts, smooth peak",smooth peak,0.634115,0.559645
+1,11,0.4564,"learned from its own impacts, smooth peak",smooth peak,0.688159,0.338041
+2,0,0.6421,"learned from its own impacts, smooth peak",smooth peak,0.752916,0.804447
+2,1,0.6614,"learned from its own impacts, smooth peak",smooth peak,0.021509,0.080249
+2,2,0.7322,"learned from its own impacts, smooth peak",smooth peak,0.337179,0.089859
+2,3,0.6851,"learned from its own impacts, smooth peak",smooth peak,0.736785,0.643906
+2,4,0.6020,"learned from its own impacts, smooth peak",smooth peak,0.336179,0.018684
+2,5,0.6019,"learned from its own impacts, smooth peak",smooth peak,0.725763,0.788467
+2,6,0.4899,"learned from its own impacts, smooth peak",smooth peak,0.714852,0.670247
+2,7,0.7546,"learned from its own impacts, smooth peak",smooth peak,0.413033,0.329040
+2,8,0.5988,"learned from its own impacts, smooth peak",smooth peak,0.387151,0.174478
+2,9,0.7315,"learned from its own impacts, smooth peak",smooth peak,0.174637,0.122149
+2,10,0.6120,"learned from its own impacts, smooth peak",smooth peak,0.367538,0.007670
+2,11,0.6316,"learned from its own impacts, smooth peak",smooth peak,0.433335,0.291739
+3,0,0.4478,"learned from its own impacts, smooth peak",smooth peak,0.477936,0.399791
+3,1,0.6097,"learned from its own impacts, smooth peak",smooth peak,0.557132,0.570457
+3,2,0.5608,"learned from its own impacts, smooth peak",smooth peak,0.490074,0.427999
+3,3,0.5082,"learned from its own impacts, smooth peak",smooth peak,0.492533,0.280204
+3,4,0.4217,"learned from its own impacts, smooth peak",smooth peak,0.596532,0.453055
+3,5,0.4254,"learned from its own impacts, smooth peak",smooth peak,0.619235,0.424938
+3,6,0.5075,"learned from its own impacts, smooth peak",smooth peak,0.600367,0.347979
+3,7,0.4814,"learned from its own impacts, smooth peak",smooth peak,0.653428,0.469620
+3,8,0.7327,"learned from its own impacts, smooth peak",smooth peak,0.690417,0.331067
+3,9,0.5075,"learned from its own impacts, smooth peak",smooth peak,0.662606,0.604056
+3,10,0.6787,"learned from its own impacts, smooth peak",smooth peak,0.323262,0.095839
+3,11,0.7290,"learned from its own impacts, smooth peak",smooth peak,0.567961,0.373200
+4,0,0.7291,"learned from its own impacts, smooth peak",smooth peak,0.493809,0.320145
+4,1,0.5920,"learned from its own impacts, smooth peak",smooth peak,0.437190,0.246192
+4,2,0.5224,"learned from its own impacts, smooth peak",smooth peak,0.741003,0.577072
+4,3,0.5820,"learned from its own impacts, smooth peak",smooth peak,0.714341,0.597100
+4,4,0.4009,"learned from its own impacts, smooth peak",smooth peak,0.778556,0.594559
+4,5,0.4796,"learned from its own impacts, smooth peak",smooth peak,0.480182,0.398968
+4,6,0.6082,"learned from its own impacts, smooth peak",smooth peak,0.326101,-0.095166
+4,7,0.4200,"learned from its own impacts, smooth peak",smooth peak,0.760073,0.563332
+4,8,0.5367,"learned from its own impacts, smooth peak",smooth peak,0.779659,0.610748
+4,9,0.4062,"learned from its own impacts, smooth peak",smooth peak,0.456176,-0.014196
+4,10,0.4598,"learned from its own impacts, smooth peak",smooth peak,0.616905,0.506650
+4,11,0.5343,"learned from its own impacts, smooth peak",smooth peak,0.666748,0.535769
+5,0,0.4876,"learned from its own impacts, smooth peak",smooth peak,0.728906,0.674540
+5,1,0.6899,"learned from its own impacts, smooth peak",smooth peak,0.309652,0.188505
+5,2,0.4888,"learned from its own impacts, smooth peak",smooth peak,0.619030,0.409929
+5,3,0.7080,"learned from its own impacts, smooth peak",smooth peak,0.568131,0.584146
+5,4,0.5471,"learned from its own impacts, smooth peak",smooth peak,0.668861,0.582267
+5,5,0.7776,"learned from its own impacts, smooth peak",smooth peak,0.425612,0.566771
+5,6,0.4213,"learned from its own impacts, smooth peak",smooth peak,0.563038,0.121745
+5,7,0.7674,"learned from its own impacts, smooth peak",smooth peak,0.394894,0.268171
+5,8,0.6022,"learned from its own impacts, smooth peak",smooth peak,0.711938,0.607429
+5,9,0.5606,"learned from its own impacts, smooth peak",smooth peak,0.356062,0.164559
+5,10,0.7343,"learned from its own impacts, smooth peak",smooth peak,0.431297,0.459771
+5,11,0.4337,"learned from its own impacts, smooth peak",smooth peak,0.456309,0.590335
+6,0,0.5794,"learned from its own impacts, smooth peak",smooth peak,0.076658,-0.019771
+6,1,0.5172,"learned from its own impacts, smooth peak",smooth peak,0.481948,-0.047506
+6,2,0.7073,"learned from its own impacts, smooth peak",smooth peak,-0.296349,-0.187865
+6,3,0.7674,"learned from its own impacts, smooth peak",smooth peak,0.039871,-0.106523
+6,4,0.4592,"learned from its own impacts, smooth peak",smooth peak,0.445245,0.443495
+6,5,0.4441,"learned from its own impacts, smooth peak",smooth peak,0.487633,0.382150
+6,6,0.4054,"learned from its own impacts, smooth peak",smooth peak,0.487215,0.003910
+6,7,0.4179,"learned from its own impacts, smooth peak",smooth peak,0.517032,0.279613
+6,8,0.4558,"learned from its own impacts, smooth peak",smooth peak,0.427234,0.466817
+6,9,0.6168,"learned from its own impacts, smooth peak",smooth peak,0.800352,0.175340
+6,10,0.7917,"learned from its own impacts, smooth peak",smooth peak,0.101696,0.175062
+6,11,0.7840,"learned from its own impacts, smooth peak",smooth peak,-0.157367,-0.099968
+7,0,0.6892,"learned from its own impacts, smooth peak",smooth peak,0.496846,0.187042
+7,1,0.6138,"learned from its own impacts, smooth peak",smooth peak,0.684572,0.534466
+7,2,0.4838,"learned from its own impacts, smooth peak",smooth peak,0.093003,-0.181494
+7,3,0.7075,"learned from its own impacts, smooth peak",smooth peak,0.331245,-0.023456
+7,4,0.6222,"learned from its own impacts, smooth peak",smooth peak,0.473290,0.459319
+7,5,0.4028,"learned from its own impacts, smooth peak",smooth peak,0.510911,0.047930
+7,6,0.6693,"learned from its own impacts, smooth peak",smooth peak,0.378292,0.187825
+7,7,0.5556,"learned from its own impacts, smooth peak",smooth peak,0.665678,0.546773
+7,8,0.4889,"learned from its own impacts, smooth peak",smooth peak,0.430667,-0.261878
+7,9,0.4545,"learned from its own impacts, smooth peak",smooth peak,0.462195,0.038296
+7,10,0.4265,"learned from its own impacts, smooth peak",smooth peak,0.457569,0.143216
+7,11,0.4931,"learned from its own impacts, smooth peak",smooth peak,0.602466,0.502863
+0,0,0.6528,"learned from its own impacts, smooth peak",true peak,0.228170,0.389060
+0,1,0.7127,"learned from its own impacts, smooth peak",true peak,0.382944,0.491433
+0,2,0.5370,"learned from its own impacts, smooth peak",true peak,0.619492,0.361018
+0,3,0.6751,"learned from its own impacts, smooth peak",true peak,0.430835,0.263917
+0,4,0.7051,"learned from its own impacts, smooth peak",true peak,0.383109,0.390500
+0,5,0.5968,"learned from its own impacts, smooth peak",true peak,0.358248,-0.326036
+0,6,0.5398,"learned from its own impacts, smooth peak",true peak,0.436929,0.446299
+0,7,0.7675,"learned from its own impacts, smooth peak",true peak,0.062650,-0.378069
+0,8,0.5545,"learned from its own impacts, smooth peak",true peak,0.560830,0.310907
+0,9,0.6916,"learned from its own impacts, smooth peak",true peak,0.097822,-0.174526
+0,10,0.4296,"learned from its own impacts, smooth peak",true peak,0.546375,0.302358
+0,11,0.5508,"learned from its own impacts, smooth peak",true peak,0.514969,0.149916
+1,0,0.5719,"learned from its own impacts, smooth peak",true peak,0.474034,0.102650
+1,1,0.5214,"learned from its own impacts, smooth peak",true peak,0.478497,0.341440
+1,2,0.5912,"learned from its own impacts, smooth peak",true peak,0.537135,0.310071
+1,3,0.6781,"learned from its own impacts, smooth peak",true peak,0.537571,0.518669
+1,4,0.5476,"learned from its own impacts, smooth peak",true peak,0.418944,0.051810
+1,5,0.6436,"learned from its own impacts, smooth peak",true peak,0.547575,0.207786
+1,6,0.4490,"learned from its own impacts, smooth peak",true peak,0.627403,0.457517
+1,7,0.5704,"learned from its own impacts, smooth peak",true peak,0.552866,0.313599
+1,8,0.7376,"learned from its own impacts, smooth peak",true peak,0.426840,0.303797
+1,9,0.5972,"learned from its own impacts, smooth peak",true peak,0.559854,0.117668
+1,10,0.7635,"learned from its own impacts, smooth peak",true peak,0.603222,0.549426
+1,11,0.4564,"learned from its own impacts, smooth peak",true peak,0.646644,0.249869
+2,0,0.6421,"learned from its own impacts, smooth peak",true peak,0.538073,0.726498
+2,1,0.6614,"learned from its own impacts, smooth peak",true peak,-0.207597,0.169900
+2,2,0.7322,"learned from its own impacts, smooth peak",true peak,0.351772,-0.021078
+2,3,0.6851,"learned from its own impacts, smooth peak",true peak,0.534182,0.517568
+2,4,0.6020,"learned from its own impacts, smooth peak",true peak,0.314267,-0.087963
+2,5,0.6019,"learned from its own impacts, smooth peak",true peak,0.530998,0.750026
+2,6,0.4899,"learned from its own impacts, smooth peak",true peak,0.475641,0.671143
+2,7,0.7546,"learned from its own impacts, smooth peak",true peak,0.350885,0.218323
+2,8,0.5988,"learned from its own impacts, smooth peak",true peak,0.327102,0.089177
+2,9,0.7315,"learned from its own impacts, smooth peak",true peak,0.114140,0.173371
+2,10,0.6120,"learned from its own impacts, smooth peak",true peak,0.275317,-0.069722
+2,11,0.6316,"learned from its own impacts, smooth peak",true peak,0.378295,0.180036
+3,0,0.4478,"learned from its own impacts, smooth peak",true peak,0.221187,0.165722
+3,1,0.6097,"learned from its own impacts, smooth peak",true peak,0.442835,0.301738
+3,2,0.5608,"learned from its own impacts, smooth peak",true peak,0.411488,0.280905
+3,3,0.5082,"learned from its own impacts, smooth peak",true peak,0.264511,0.150572
+3,4,0.4217,"learned from its own impacts, smooth peak",true peak,0.472348,0.258968
+3,5,0.4254,"learned from its own impacts, smooth peak",true peak,0.490614,0.258406
+3,6,0.5075,"learned from its own impacts, smooth peak",true peak,0.477331,0.211764
+3,7,0.4814,"learned from its own impacts, smooth peak",true peak,0.416455,0.180016
+3,8,0.7327,"learned from its own impacts, smooth peak",true peak,0.407625,0.033562
+3,9,0.5075,"learned from its own impacts, smooth peak",true peak,0.538551,0.367900
+3,10,0.6787,"learned from its own impacts, smooth peak",true peak,-0.000925,-0.174163
+3,11,0.7290,"learned from its own impacts, smooth peak",true peak,0.471605,0.326411
+4,0,0.7291,"learned from its own impacts, smooth peak",true peak,0.398817,0.148473
+4,1,0.5920,"learned from its own impacts, smooth peak",true peak,0.323632,0.031298
+4,2,0.5224,"learned from its own impacts, smooth peak",true peak,0.640176,0.243883
+4,3,0.5820,"learned from its own impacts, smooth peak",true peak,0.609032,0.257574
+4,4,0.4009,"learned from its own impacts, smooth peak",true peak,0.671758,0.254805
+4,5,0.4796,"learned from its own impacts, smooth peak",true peak,0.379302,0.187119
+4,6,0.6082,"learned from its own impacts, smooth peak",true peak,0.252488,-0.037064
+4,7,0.4200,"learned from its own impacts, smooth peak",true peak,0.649887,0.242450
+4,8,0.5367,"learned from its own impacts, smooth peak",true peak,0.669679,0.323694
+4,9,0.4062,"learned from its own impacts, smooth peak",true peak,0.412631,-0.470949
+4,10,0.4598,"learned from its own impacts, smooth peak",true peak,0.559617,0.277418
+4,11,0.5343,"learned from its own impacts, smooth peak",true peak,0.636415,0.304682
+5,0,0.4876,"learned from its own impacts, smooth peak",true peak,0.410692,0.297363
+5,1,0.6899,"learned from its own impacts, smooth peak",true peak,0.263687,0.177380
+5,2,0.4888,"learned from its own impacts, smooth peak",true peak,0.401773,0.225897
+5,3,0.7080,"learned from its own impacts, smooth peak",true peak,0.244353,0.239456
+5,4,0.5471,"learned from its own impacts, smooth peak",true peak,0.406365,0.243479
+5,5,0.7776,"learned from its own impacts, smooth peak",true peak,0.228823,0.133631
+5,6,0.4213,"learned from its own impacts, smooth peak",true peak,0.392601,0.118008
+5,7,0.7674,"learned from its own impacts, smooth peak",true peak,-0.018471,0.134405
+5,8,0.6022,"learned from its own impacts, smooth peak",true peak,0.437014,0.235845
+5,9,0.5606,"learned from its own impacts, smooth peak",true peak,0.118999,0.008559
+5,10,0.7343,"learned from its own impacts, smooth peak",true peak,0.340572,0.267882
+5,11,0.4337,"learned from its own impacts, smooth peak",true peak,0.245663,0.399240
+6,0,0.5794,"learned from its own impacts, smooth peak",true peak,0.173031,0.114824
+6,1,0.5172,"learned from its own impacts, smooth peak",true peak,0.424597,0.381278
+6,2,0.7073,"learned from its own impacts, smooth peak",true peak,-0.391045,-0.251157
+6,3,0.7674,"learned from its own impacts, smooth peak",true peak,0.027523,0.133011
+6,4,0.4592,"learned from its own impacts, smooth peak",true peak,0.559399,0.568266
+6,5,0.4441,"learned from its own impacts, smooth peak",true peak,0.576578,0.589831
+6,6,0.4054,"learned from its own impacts, smooth peak",true peak,0.429773,0.393806
+6,7,0.4179,"learned from its own impacts, smooth peak",true peak,0.586664,0.568672
+6,8,0.4558,"learned from its own impacts, smooth peak",true peak,0.536655,0.538612
+6,9,0.6168,"learned from its own impacts, smooth peak",true peak,0.573545,0.485224
+6,10,0.7917,"learned from its own impacts, smooth peak",true peak,0.335797,0.190818
+6,11,0.7840,"learned from its own impacts, smooth peak",true peak,-0.303638,-0.074809
+7,0,0.6892,"learned from its own impacts, smooth peak",true peak,0.584781,-0.026284
+7,1,0.6138,"learned from its own impacts, smooth peak",true peak,0.684291,0.579198
+7,2,0.4838,"learned from its own impacts, smooth peak",true peak,-0.009620,-0.174710
+7,3,0.7075,"learned from its own impacts, smooth peak",true peak,0.396833,-0.050781
+7,4,0.6222,"learned from its own impacts, smooth peak",true peak,0.585106,0.412795
+7,5,0.4028,"learned from its own impacts, smooth peak",true peak,0.366303,-0.013429
+7,6,0.6693,"learned from its own impacts, smooth peak",true peak,0.281044,-0.006986
+7,7,0.5556,"learned from its own impacts, smooth peak",true peak,0.598311,0.578759
+7,8,0.4889,"learned from its own impacts, smooth peak",true peak,0.358034,-0.231715
+7,9,0.4545,"learned from its own impacts, smooth peak",true peak,0.363527,0.087876
+7,10,0.4265,"learned from its own impacts, smooth peak",true peak,0.295248,0.096821
+7,11,0.4931,"learned from its own impacts, smooth peak",true peak,0.404521,0.490219
+0,0,0.6528,"learned from its own impacts, true peak",smooth peak,-0.091837,0.116512
+0,1,0.7127,"learned from its own impacts, true peak",smooth peak,0.365513,0.206225
+0,2,0.5370,"learned from its own impacts, true peak",smooth peak,0.712052,0.240648
+0,3,0.6751,"learned from its own impacts, true peak",smooth peak,0.498513,0.126322
+0,4,0.7051,"learned from its own impacts, true peak",smooth peak,0.649541,0.164298
+0,5,0.5968,"learned from its own impacts, true peak",smooth peak,0.532837,0.355566
+0,6,0.5398,"learned from its own impacts, true peak",smooth peak,0.613901,0.374537
+0,7,0.7675,"learned from its own impacts, true peak",smooth peak,0.661802,0.410670
+0,8,0.5545,"learned from its own impacts, true peak",smooth peak,0.645137,0.407068
+0,9,0.6916,"learned from its own impacts, true peak",smooth peak,0.589190,0.077318
+0,10,0.4296,"learned from its own impacts, true peak",smooth peak,0.648861,0.181514
+0,11,0.5508,"learned from its own impacts, true peak",smooth peak,0.662241,0.238579
+1,0,0.5719,"learned from its own impacts, true peak",smooth peak,0.588519,0.317586
+1,1,0.5214,"learned from its own impacts, true peak",smooth peak,0.520384,0.156270
+1,2,0.5912,"learned from its own impacts, true peak",smooth peak,0.230376,0.232874
+1,3,0.6781,"learned from its own impacts, true peak",smooth peak,0.336512,0.305344
+1,4,0.5476,"learned from its own impacts, true peak",smooth peak,0.552554,0.289391
+1,5,0.6436,"learned from its own impacts, true peak",smooth peak,0.510864,0.067713
+1,6,0.4490,"learned from its own impacts, true peak",smooth peak,0.647356,0.555034
+1,7,0.5704,"learned from its own impacts, true peak",smooth peak,0.432547,0.178106
+1,8,0.7376,"learned from its own impacts, true peak",smooth peak,0.454483,-0.034656
+1,9,0.5972,"learned from its own impacts, true peak",smooth peak,0.569169,-0.048444
+1,10,0.7635,"learned from its own impacts, true peak",smooth peak,0.587207,0.455749
+1,11,0.4564,"learned from its own impacts, true peak",smooth peak,0.665643,0.377888
+2,0,0.6421,"learned from its own impacts, true peak",smooth peak,0.742707,0.688901
+2,1,0.6614,"learned from its own impacts, true peak",smooth peak,-0.057439,-0.055469
+2,2,0.7322,"learned from its own impacts, true peak",smooth peak,0.101348,-0.144673
+2,3,0.6851,"learned from its own impacts, true peak",smooth peak,0.712743,0.530672
+2,4,0.6020,"learned from its own impacts, true peak",smooth peak,0.140693,-0.087610
+2,5,0.6019,"learned from its own impacts, true peak",smooth peak,0.752048,0.616681
+2,6,0.4899,"learned from its own impacts, true peak",smooth peak,0.681822,0.550956
+2,7,0.7546,"learned from its own impacts, true peak",smooth peak,0.398730,0.299397
+2,8,0.5988,"learned from its own impacts, true peak",smooth peak,0.280348,0.201652
+2,9,0.7315,"learned from its own impacts, true peak",smooth peak,0.213795,0.030542
+2,10,0.6120,"learned from its own impacts, true peak",smooth peak,0.721771,0.589715
+2,11,0.6316,"learned from its own impacts, true peak",smooth peak,0.272729,0.268838
+3,0,0.4478,"learned from its own impacts, true peak",smooth peak,0.491541,0.310106
+3,1,0.6097,"learned from its own impacts, true peak",smooth peak,0.581463,0.460281
+3,2,0.5608,"learned from its own impacts, true peak",smooth peak,0.417874,0.277662
+3,3,0.5082,"learned from its own impacts, true peak",smooth peak,0.486410,0.142041
+3,4,0.4217,"learned from its own impacts, true peak",smooth peak,0.594750,0.430871
+3,5,0.4254,"learned from its own impacts, true peak",smooth peak,0.575203,0.236426
+3,6,0.5075,"learned from its own impacts, true peak",smooth peak,0.478485,0.318007
+3,7,0.4814,"learned from its own impacts, true peak",smooth peak,0.660359,0.301928
+3,8,0.7327,"learned from its own impacts, true peak",smooth peak,0.650720,0.101867
+3,9,0.5075,"learned from its own impacts, true peak",smooth peak,0.609645,0.558519
+3,10,0.6787,"learned from its own impacts, true peak",smooth peak,0.289629,0.108227
+3,11,0.7290,"learned from its own impacts, true peak",smooth peak,0.112675,0.249628
+4,0,0.7291,"learned from its own impacts, true peak",smooth peak,0.505430,0.267935
+4,1,0.5920,"learned from its own impacts, true peak",smooth peak,0.515381,0.260696
+4,2,0.5224,"learned from its own impacts, true peak",smooth peak,0.710242,0.464057
+4,3,0.5820,"learned from its own impacts, true peak",smooth peak,0.667507,0.468567
+4,4,0.4009,"learned from its own impacts, true peak",smooth peak,0.718943,0.446938
+4,5,0.4796,"learned from its own impacts, true peak",smooth peak,0.481370,0.347530
+4,6,0.6082,"learned from its own impacts, true peak",smooth peak,0.298886,0.083689
+4,7,0.4200,"learned from its own impacts, true peak",smooth peak,0.768161,0.466805
+4,8,0.5367,"learned from its own impacts, true peak",smooth peak,0.729320,0.345195
+4,9,0.4062,"learned from its own impacts, true peak",smooth peak,0.377554,-0.036335
+4,10,0.4598,"learned from its own impacts, true peak",smooth peak,0.650760,0.469449
+4,11,0.5343,"learned from its own impacts, true peak",smooth peak,0.828460,0.287593
+5,0,0.4876,"learned from its own impacts, true peak",smooth peak,0.734233,0.469106
+5,1,0.6899,"learned from its own impacts, true peak",smooth peak,0.102061,0.011076
+5,2,0.4888,"learned from its own impacts, true peak",smooth peak,0.706297,0.258782
+5,3,0.7080,"learned from its own impacts, true peak",smooth peak,0.616959,0.428614
+5,4,0.5471,"learned from its own impacts, true peak",smooth peak,0.662825,0.582088
+5,5,0.7776,"learned from its own impacts, true peak",smooth peak,0.315648,0.173171
+5,6,0.4213,"learned from its own impacts, true peak",smooth peak,0.501697,0.066132
+5,7,0.7674,"learned from its own impacts, true peak",smooth peak,0.295916,0.257262
+5,8,0.6022,"learned from its own impacts, true peak",smooth peak,0.515008,0.171549
+5,9,0.5606,"learned from its own impacts, true peak",smooth peak,0.495058,-0.174453
+5,10,0.7343,"learned from its own impacts, true peak",smooth peak,0.215178,0.047663
+5,11,0.4337,"learned from its own impacts, true peak",smooth peak,0.309913,0.474438
+6,0,0.5794,"learned from its own impacts, true peak",smooth peak,0.228677,0.246898
+6,1,0.5172,"learned from its own impacts, true peak",smooth peak,0.419498,-0.081753
+6,2,0.7073,"learned from its own impacts, true peak",smooth peak,-0.173525,-0.182740
+6,3,0.7674,"learned from its own impacts, true peak",smooth peak,-0.015585,0.144129
+6,4,0.4592,"learned from its own impacts, true peak",smooth peak,0.424905,0.372359
+6,5,0.4441,"learned from its own impacts, true peak",smooth peak,0.441221,0.309159
+6,6,0.4054,"learned from its own impacts, true peak",smooth peak,0.425952,-0.057968
+6,7,0.4179,"learned from its own impacts, true peak",smooth peak,0.472006,0.081454
+6,8,0.4558,"learned from its own impacts, true peak",smooth peak,0.437175,0.354516
+6,9,0.6168,"learned from its own impacts, true peak",smooth peak,0.568987,-0.017010
+6,10,0.7917,"learned from its own impacts, true peak",smooth peak,0.184919,0.023980
+6,11,0.7840,"learned from its own impacts, true peak",smooth peak,0.353226,0.139815
+7,0,0.6892,"learned from its own impacts, true peak",smooth peak,0.360479,0.051745
+7,1,0.6138,"learned from its own impacts, true peak",smooth peak,0.649587,0.340518
+7,2,0.4838,"learned from its own impacts, true peak",smooth peak,0.011392,0.012688
+7,3,0.7075,"learned from its own impacts, true peak",smooth peak,0.165174,-0.111808
+7,4,0.6222,"learned from its own impacts, true peak",smooth peak,0.600799,0.307686
+7,5,0.4028,"learned from its own impacts, true peak",smooth peak,0.513392,0.038315
+7,6,0.6693,"learned from its own impacts, true peak",smooth peak,0.610638,0.426892
+7,7,0.5556,"learned from its own impacts, true peak",smooth peak,0.640168,0.428028
+7,8,0.4889,"learned from its own impacts, true peak",smooth peak,0.392967,-0.235091
+7,9,0.4545,"learned from its own impacts, true peak",smooth peak,0.434724,0.193591
+7,10,0.4265,"learned from its own impacts, true peak",smooth peak,0.469285,0.105403
+7,11,0.4931,"learned from its own impacts, true peak",smooth peak,0.628837,0.432385
+0,0,0.6528,"learned from its own impacts, true peak",true peak,0.182770,0.294359
+0,1,0.7127,"learned from its own impacts, true peak",true peak,-0.082909,0.168264
+0,2,0.5370,"learned from its own impacts, true peak",true peak,0.600020,0.224106
+0,3,0.6751,"learned from its own impacts, true peak",true peak,0.517047,0.272817
+0,4,0.7051,"learned from its own impacts, true peak",true peak,0.556515,0.214586
+0,5,0.5968,"learned from its own impacts, true peak",true peak,0.520596,0.358887
+0,6,0.5398,"learned from its own impacts, true peak",true peak,0.418686,0.394270
+0,7,0.7675,"learned from its own impacts, true peak",true peak,0.563469,0.347803
+0,8,0.5545,"learned from its own impacts, true peak",true peak,0.509983,0.219613
+0,9,0.6916,"learned from its own impacts, true peak",true peak,0.559012,0.225423
+0,10,0.4296,"learned from its own impacts, true peak",true peak,0.491724,0.197331
+0,11,0.5508,"learned from its own impacts, true peak",true peak,0.515526,0.098579
+1,0,0.5719,"learned from its own impacts, true peak",true peak,0.494133,0.101392
+1,1,0.5214,"learned from its own impacts, true peak",true peak,0.356793,0.190458
+1,2,0.5912,"learned from its own impacts, true peak",true peak,0.367957,0.146535
+1,3,0.6781,"learned from its own impacts, true peak",true peak,0.483812,0.192596
+1,4,0.5476,"learned from its own impacts, true peak",true peak,0.494445,0.081957
+1,5,0.6436,"learned from its own impacts, true peak",true peak,0.411185,0.173464
+1,6,0.4490,"learned from its own impacts, true peak",true peak,0.590366,0.521065
+1,7,0.5704,"learned from its own impacts, true peak",true peak,0.537023,0.087766
+1,8,0.7376,"learned from its own impacts, true peak",true peak,0.369624,-0.058296
+1,9,0.5972,"learned from its own impacts, true peak",true peak,0.504377,-0.014988
+1,10,0.7635,"learned from its own impacts, true peak",true peak,0.553446,0.490566
+1,11,0.4564,"learned from its own impacts, true peak",true peak,0.642028,0.306355
+2,0,0.6421,"learned from its own impacts, true peak",true peak,0.507118,0.601242
+2,1,0.6614,"learned from its own impacts, true peak",true peak,-0.274787,0.036587
+2,2,0.7322,"learned from its own impacts, true peak",true peak,0.137768,-0.187819
+2,3,0.6851,"learned from its own impacts, true peak",true peak,0.560303,0.476694
+2,4,0.6020,"learned from its own impacts, true peak",true peak,0.094777,-0.148842
+2,5,0.6019,"learned from its own impacts, true peak",true peak,0.552985,0.606709
+2,6,0.4899,"learned from its own impacts, true peak",true peak,0.427141,0.515385
+2,7,0.7546,"learned from its own impacts, true peak",true peak,0.464139,0.250953
+2,8,0.5988,"learned from its own impacts, true peak",true peak,0.222423,0.176699
+2,9,0.7315,"learned from its own impacts, true peak",true peak,0.133892,-0.013103
+2,10,0.6120,"learned from its own impacts, true peak",true peak,0.508466,0.529658
+2,11,0.6316,"learned from its own impacts, true peak",true peak,0.210811,0.227053
+3,0,0.4478,"learned from its own impacts, true peak",true peak,0.219973,0.101300
+3,1,0.6097,"learned from its own impacts, true peak",true peak,0.466172,0.268240
+3,2,0.5608,"learned from its own impacts, true peak",true peak,0.377605,0.151077
+3,3,0.5082,"learned from its own impacts, true peak",true peak,0.223651,0.051229
+3,4,0.4217,"learned from its own impacts, true peak",true peak,0.479389,0.264990
+3,5,0.4254,"learned from its own impacts, true peak",true peak,0.455903,0.168703
+3,6,0.5075,"learned from its own impacts, true peak",true peak,0.390376,0.198889
+3,7,0.4814,"learned from its own impacts, true peak",true peak,0.436413,0.095946
+3,8,0.7327,"learned from its own impacts, true peak",true peak,0.506065,0.024533
+3,9,0.5075,"learned from its own impacts, true peak",true peak,0.506806,0.380263
+3,10,0.6787,"learned from its own impacts, true peak",true peak,-0.036118,-0.054409
+3,11,0.7290,"learned from its own impacts, true peak",true peak,0.192297,0.264616
+4,0,0.7291,"learned from its own impacts, true peak",true peak,0.421703,0.112051
+4,1,0.5920,"learned from its own impacts, true peak",true peak,0.438020,0.023645
+4,2,0.5224,"learned from its own impacts, true peak",true peak,0.623236,0.181470
+4,3,0.5820,"learned from its own impacts, true peak",true peak,0.578164,0.178692
+4,4,0.4009,"learned from its own impacts, true peak",true peak,0.628542,0.166702
+4,5,0.4796,"learned from its own impacts, true peak",true peak,0.382559,0.175031
+4,6,0.6082,"learned from its own impacts, true peak",true peak,0.208304,0.047414
+4,7,0.4200,"learned from its own impacts, true peak",true peak,0.667528,0.191087
+4,8,0.5367,"learned from its own impacts, true peak",true peak,0.633254,0.171291
+4,9,0.4062,"learned from its own impacts, true peak",true peak,0.348262,-0.485450
+4,10,0.4598,"learned from its own impacts, true peak",true peak,0.553819,0.288972
+4,11,0.5343,"learned from its own impacts, true peak",true peak,0.742091,0.216691
+5,0,0.4876,"learned from its own impacts, true peak",true peak,0.406140,0.218775
+5,1,0.6899,"learned from its own impacts, true peak",true peak,0.149587,0.070588
+5,2,0.4888,"learned from its own impacts, true peak",true peak,0.325958,0.142589
+5,3,0.7080,"learned from its own impacts, true peak",true peak,0.450568,0.221660
+5,4,0.5471,"learned from its own impacts, true peak",true peak,0.399584,0.246307
+5,5,0.7776,"learned from its own impacts, true peak",true peak,0.447153,0.059212
+5,6,0.4213,"learned from its own impacts, true peak",true peak,0.407786,0.083120
+5,7,0.7674,"learned from its own impacts, true peak",true peak,-0.081580,0.115596
+5,8,0.6022,"learned from its own impacts, true peak",true peak,0.487948,0.036677
+5,9,0.5606,"learned from its own impacts, true peak",true peak,0.437427,-0.003786
+5,10,0.7343,"learned from its own impacts, true peak",true peak,0.336468,0.138155
+5,11,0.4337,"learned from its own impacts, true peak",true peak,0.106558,0.282070
+6,0,0.5794,"learned from its own impacts, true peak",true peak,0.372699,0.273122
+6,1,0.5172,"learned from its own impacts, true peak",true peak,0.373249,0.168095
+6,2,0.7073,"learned from its own impacts, true peak",true peak,-0.199023,-0.183498
+6,3,0.7674,"learned from its own impacts, true peak",true peak,-0.128550,-0.074731
+6,4,0.4592,"learned from its own impacts, true peak",true peak,0.536063,0.449018
+6,5,0.4441,"learned from its own impacts, true peak",true peak,0.530974,0.472744
+6,6,0.4054,"learned from its own impacts, true peak",true peak,0.363701,0.168262
+6,7,0.4179,"learned from its own impacts, true peak",true peak,0.518301,0.360685
+6,8,0.4558,"learned from its own impacts, true peak",true peak,0.517656,0.463274
+6,9,0.6168,"learned from its own impacts, true peak",true peak,0.411918,0.052461
+6,10,0.7917,"learned from its own impacts, true peak",true peak,0.025046,-0.139474
+6,11,0.7840,"learned from its own impacts, true peak",true peak,0.499219,0.260165
+7,0,0.6892,"learned from its own impacts, true peak",true peak,0.460235,-0.191221
+7,1,0.6138,"learned from its own impacts, true peak",true peak,0.578193,0.331222
+7,2,0.4838,"learned from its own impacts, true peak",true peak,-0.073274,-0.031557
+7,3,0.7075,"learned from its own impacts, true peak",true peak,0.253035,-0.120399
+7,4,0.6222,"learned from its own impacts, true peak",true peak,0.614211,0.308855
+7,5,0.4028,"learned from its own impacts, true peak",true peak,0.360383,-0.021071
+7,6,0.6693,"learned from its own impacts, true peak",true peak,0.541131,0.430272
+7,7,0.5556,"learned from its own impacts, true peak",true peak,0.646413,0.475061
+7,8,0.4889,"learned from its own impacts, true peak",true peak,0.359728,-0.219343
+7,9,0.4545,"learned from its own impacts, true peak",true peak,0.365965,0.191798
+7,10,0.4265,"learned from its own impacts, true peak",true peak,0.302811,0.067847
+7,11,0.4931,"learned from its own impacts, true peak",true peak,0.451635,0.371540

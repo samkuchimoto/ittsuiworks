@@ -1,6 +1,7 @@
 {
  "id": "L1",
  "date": "2026-12-08",
+ "where": "simulation",
  "lock_sha256": "71156c0571bdbd551900fa2e4a34d180147bd97d1dad391491e03815740a4957",
  "lock_commit": "508a19b",
  "passed": 5,
@@ -52,6 +53,18 @@
  "materials_per_method": 8,
  "heldout_impacts": 32,
  "runs_per_material": 400,
+ "limitations": [
+  "Simulation only; nothing built or tested in hardware.",
+  "Two dimensions, model units, linear dampers.",
+  "Trained on one range of impacts; no claim outside it.",
+  "On the hardest impacts (about half the pad crushed) gradient agreement was poor.",
+  "The lower peak force than the exact-gradient reference (0.94x) did not replicate in L2 (0.98x)."
+ ],
+ "prior_art": [
+  "Li & Mao, In situ local learning of dynamic network materials, arXiv 2609.05977, 2026",
+  "Boesch, Gediz, Wanjura & Tureci, Unifying Physical Backpropagation, arXiv 2608.11585, 2026",
+  "Lopez-Pastor & Marquardt, Phys. Rev. X 13, 031020, 2023"
+ ],
  "csv": {
   "heldout": {
    "path": "/lab/l1-heldout.csv",

@@ -49,6 +49,7 @@ const en = {
   evidenceTitle: "Evidence",
   evidence: [
     { text: "Frozen test L1: 5 of 6 pass marks met, one failed.", href: "/results#l1", link: "Results" },
+    { text: "Frozen test L2, fresh seeds: the learned pad matched the exact-gradient design (0.98×); its lead in L1 did not replicate.", href: "/results#l2", link: "Results" },
     { text: "Same equations as our private simulator: 12 reference impacts reproduced to within one part in a billion.", href: "", link: "" },
   ],
   limitsTitle: "Limits",
@@ -109,6 +110,7 @@ const ja: typeof en = {
   evidenceTitle: "証拠",
   evidence: [
     { text: "固定した試験L1：6項目の基準のうち5項目を達成、1項目は不合格。", href: "/results#l1", link: "結果" },
+    { text: "固定した試験L2（新しいシード値）：学んだパッドは正確な勾配での設計と同等（0.98倍）。L1での差は再現しませんでした。", href: "/results#l2", link: "結果" },
     { text: "非公開のシミュレーターと同じ式です。12の基準衝撃を10億分の1以内で再現します。", href: "", link: "" },
   ],
   limitsTitle: "限界",

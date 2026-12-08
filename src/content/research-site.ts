@@ -6,6 +6,7 @@
  */
 import r1 from "@/lib/hdph/r1.json";
 import l1 from "@/lib/lab/l1.json";
+import l2 from "@/lib/lab/l2.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -76,6 +77,51 @@ export const L1 = {
   ],
 };
 
+/** L2 (8 Dec 2026): why L1's learned pad beat the exact-gradient reference. Frozen decision rules, outcomes only. */
+const G2 = l2.rules;
+const x2 = (v: number) => `${v.toFixed(2)}×`;
+export const L2 = {
+  lockSha: l2.lock_sha256,
+  learned: l2.learned,
+  exact: l2.exact,
+  bestUniform: l2.best_uniform,
+  atBudget: l2.uniform_at_budget,
+  cut: Math.round((1 - l2.learned / l2.best_uniform) * 100),
+  cutBudget: Math.round((1 - l2.learned / l2.uniform_at_budget) * 100),
+  ratio: G2.R0.ratio,
+  truePeakExact: Math.round((G2.H1.ratio - 1) * 100),
+  truePeakLearned: Math.round((l2.median_mean_peak["learned from its own impacts, true peak"] / l2.learned - 1) * 100),
+  noise: Math.round((G2.H2.ratio - 1) * 100),
+  impacts: l2.heldout_impacts,
+  materials: l2.materials_per_condition,
+  csv: l2.csv,
+  held: Object.values(G2).filter((r) => r.holds).length,
+  total: Object.keys(G2).length,
+  rules: [
+    { key: "R0", pass: G2.R0.holds, value: x2(G2.R0.ratio),
+      en: "Replication: learned pad at most 0.97 × the exact-gradient reference",
+      ja: "再現：学んだパッドが、正確な勾配を使う参照の0.97倍以下" },
+    { key: "R1", pass: G2.R1.holds, value: x2(G2.R1.ratio),
+      en: "The same, both trained on the true peak instead of its smooth version",
+      ja: "同じ比較を、両方とも滑らかなピークではなく本当のピークで学習して" },
+    { key: "H1", pass: G2.H1.holds, value: x2(G2.H1.ratio),
+      en: "Explanation 1, the objective: the reference trained on the true peak reaches 0.97 × or less",
+      ja: "説明1・目的関数：本当のピークで学習した参照が0.97倍以下になる" },
+    { key: "H2", pass: G2.H2.holds, value: x2(G2.H2.ratio),
+      en: "Explanation 2, noise: the exact gradient with random error of the same size reaches 0.97 × or less",
+      ja: "説明2・ノイズ：同じ大きさのランダムな誤差を加えた正確な勾配が0.97倍以下になる" },
+    { key: "H3", pass: G2.H3.holds, value: `${G2.H3.learned_k.toFixed(2)} / ${G2.H3.exact_k.toFixed(2)}`,
+      en: "Explanation 3, less variance: closer to the average over many impacts, by 0.03 or more",
+      ja: "説明3・分散：多くの衝撃の平均に、0.03以上近い" },
+    { key: "H4", pass: G2.H4.holds, value: `${G2.H4.learned_rise.toFixed(4)} / ${G2.H4.exact_rise.toFixed(4)}`,
+      en: "Explanation 4, a flatter optimum: peak force rises 0.01 less when the pad is perturbed by 5%",
+      ja: "説明4・平らな最適解：5%の乱れを加えたとき、ピーク力の上昇が0.01以上小さい" },
+    { key: "V", pass: G2.V.holds, value: `${G2.V.inverted_impacts}`,
+      en: "Cells crushed through, in any unseen impact: none",
+      ja: "未経験のどの衝撃でも、セルが潰れて裏返らない" },
+  ],
+};
+
 /** One criterion's result in plain units: J, runs, m/s or the change against v0.1. */
 export function shown(c: Crit, runs: number, lang: Locale): string {
   if (c.op === "==" && c.mark === 0) return `${c.value} J`;
@@ -138,6 +184,7 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "8 Dec 2026", what: "L2, did L1 beat the exact gradient?", result: `no: ${L2.ratio.toFixed(2)}× on fresh seeds (mark 0.97×); none of 4 explanations held`, where: "simulation", href: "/results#l2" },
     { date: "8 Dec 2026", what: "L1, a material that learns from impacts", result: `${L1.passed} / ${L1.total} frozen pass marks met, 1 failed`, where: "simulation", href: "/results#l1" },
     { date: "8 Dec 2026", what: `${R1.kernel}, robot control`, result: `${R1.passed} / ${R1.total} frozen pass marks met`, where: "simulation", href: "/results#r1" },
     { date: "7 Dec 2026", what: "HDPH-SE3 v0.2, robot control", result: `${DAY0.passed} / ${DAY0.total} met, 2 failed`, where: "simulation", href: "/notes/00-day0-audit" },
@@ -196,12 +243,25 @@ const en = {
   },
   results: {
     metaTitle: "Verified results | Ittsui Works",
-    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. No hardware test. No fundamental invention claimed yet.`,
+    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. L2: that lead did not replicate on fresh seeds (${L2.ratio.toFixed(2)}×). No hardware test. No fundamental invention claimed yet.`,
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
     notTitle: "Not achieved",
     not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
+    l2Label: "L2 · 8 Dec 2026",
+    l2Title: "Did the learned pad really beat the exact gradient? Not on fresh seeds.",
+    l2Intro: `In L1 the pad that learned from its own impacts reached ${L1.oracleRatio.toFixed(2)}× the peak force of a pad designed with the exact gradient. L2 asked why: fresh seeds, matched objectives, the same impacts and step sizes for every pad, four explanations, each with a rule frozen before the run.`,
+    l2Notes: [
+      `Not replicated: ${L2.ratio.toFixed(2)}× (frozen mark 0.97×). L1's lead was most likely chance: one training sequence, ${L2.materials} materials.`,
+      `What holds: with no model of the pad, learning from its own impacts matched the exact gradient and cut peak force on ${L2.impacts} harder unseen impacts by ${L2.cut}% against the best uniform pad and ${L2.cutBudget}% against the uniform pad with the same budget.`,
+      `Training on the true peak, the measure itself, was worse than training on its smooth version: +${L2.truePeakExact}% with the exact gradient, +${L2.truePeakLearned}% learned. Known from the smoothing literature.`,
+      `None of the four explanations held. Random error of the same size cost the exact gradient ${L2.noise}%; the learned pad's own error cost nothing measurable. Why is not yet tested.`,
+    ],
+    l2Credit: "Closest published work: Suh, Simchowitz, Zhang & Tedrake (ICML 2022, arXiv 2202.00817); Suh et al. (arXiv 2109.05143); Metz et al. (2021). No novelty claimed. Simulation only; no hardware.",
+    l2Data: { heldout: "Unseen impacts, every material (CSV)", agreement: "Agreement with the many-impact average (CSV)", perturbation: "Perturbation test, every material (CSV)" },
+    rule: "Frozen rule",
+    holds: "Held",
     l1Label: "L1 · 8 Dec 2026",
     l1Title: `A simulated material that learns from its own impacts: ${L1.passed} of ${L1.total} frozen pass marks met.`,
     l1Intro: "A protective lattice of springs and dampers, in simulation. After each impact, every bond changes its own stiffness and damping from what it recorded itself, plus one force signal from the floor and one shared scale. The goal: a lower peak force on impacts it has never seen.",
@@ -209,7 +269,7 @@ const en = {
       `Peak force on ${L1.impacts} unseen impacts, median of ${L1.materials} materials: ${L1.peak.toFixed(2)}, against ${L1.bestUniform.toFixed(2)} for the best uniform material (−${L1.cut}%) and ${L1.atBudget.toFixed(2)} for the uniform material with the same budget (−${L1.cutBudget}%).`,
       `Failed: on moderate impacts, agreement with the exact gradient was ${M1.T2.l1_cos_k.toFixed(2)} for stiffness; the frozen mark was 0.85.`,
       `On the hardest impacts (about half the pad crushed) agreement fell to ${L1.deep.l1_k.toFixed(2)} and ${L1.deep.l1_c.toFixed(2)}, below Li & Mao's method (${L1.deep.lm_k.toFixed(2)}, ${L1.deep.lm_c.toFixed(2)}). Information only, no mark.`,
-      `Unexplained: the material learned a lower peak force than the exact-gradient reference (${L1.oracleRatio.toFixed(2)}×), with the same impacts. Our next test asks why.`,
+      `Not replicated: here the material learned a lower peak force than the exact-gradient reference (${L1.oracleRatio.toFixed(2)}×). On fresh seeds in L2 it was ${L2.ratio.toFixed(2)}× (frozen mark 0.97×): equal, not better.`,
     ],
     l1Credit: "Closest published work: Li & Mao (arXiv 2609.05977, 2026), exact for linear networks, compared here outside that setting; Bösch et al. (arXiv 2608.11585, 2026); López-Pastor & Marquardt (Phys. Rev. X 13, 031020, 2023). We claim no novelty over them. Simulation only; no hardware.",
     l1Data: { heldout: "Unseen impacts, every material (CSV)", agreement: "Gradient agreement, every material (CSV)" },
@@ -304,6 +364,7 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月8日", what: "L2：L1は正確な勾配を上回ったのか", result: `いいえ。新しいシード値で${L2.ratio.toFixed(2)}倍（基準0.97倍）。四つの説明はどれも不成立`, where: "シミュレーション", href: "/results#l2" },
     { date: "2026年12月8日", what: "L1：衝撃から学ぶ材料", result: `事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成、1項目は不合格`, where: "シミュレーション", href: "/results#l1" },
     { date: "2026年12月8日", what: `${R1.kernel}（ロボット制御）`, result: `事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成`, where: "シミュレーション", href: "/results#r1" },
     { date: "2026年12月7日", what: "HDPH-SE3 v0.2（ロボット制御）", result: `${DAY0.total}項目中${DAY0.passed}項目、2項目は不合格`, where: "シミュレーション", href: "/notes/00-day0-audit" },
@@ -354,12 +415,25 @@ const ja: typeof en = {
   },
   results: {
     metaTitle: "検証済みの結果｜一対ワークス",
-    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。実機での試験はなく、根本的な発明の達成も主張していません。`,
+    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。L2：その差は新しいシード値では再現しませんでした（${L2.ratio.toFixed(2)}倍）。実機での試験はなく、根本的な発明の達成も主張していません。`,
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
     notTitle: "未達成",
     not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
+    l2Label: "L2・2026年12月8日",
+    l2Title: "学んだパッドは、本当に正確な勾配を上回ったのか。新しいシード値では、上回りませんでした。",
+    l2Intro: `L1では、自らの衝撃から学んだパッドのピーク力が、正確な勾配で設計したパッドの${L1.oracleRatio.toFixed(2)}倍でした。L2ではその理由を調べました。新しいシード値、同じ目的関数、すべてのパッドで同じ衝撃と同じ更新幅を使い、四つの説明それぞれに、実行前に固定した基準を設けました。`,
+    l2Notes: [
+      `再現せず：${L2.ratio.toFixed(2)}倍（固定した基準は0.97倍）。L1での差は、おそらく偶然です（学習の系列は一つ、材料は${L2.materials}個）。`,
+      `確かなこと：パッドのモデルなしに自らの衝撃から学ぶ方法は、正確な勾配と同等でした。より強い未経験の${L2.impacts}回の衝撃で、ピーク力は最良の均一なパッドより${L2.cut}%、同じ予算の均一なパッドより${L2.cutBudget}%低くなりました。`,
+      `評価の指標そのものである本当のピークで学習すると、滑らかなピークで学習するより悪くなりました（正確な勾配で+${L2.truePeakExact}%、自ら学ぶ方法で+${L2.truePeakLearned}%）。平滑化の研究で知られていることです。`,
+      `四つの説明はどれも成り立ちませんでした。同じ大きさのランダムな誤差は正確な勾配の結果を${L2.noise}%悪くしましたが、学んだパッド自身の誤差では測れるほどの損失はありませんでした。その理由はまだ試験していません。`,
+    ],
+    l2Credit: "最も近い既存研究：Suh, Simchowitz, Zhang & Tedrake（ICML 2022、arXiv 2202.00817）、Suh ほか（arXiv 2109.05143）、Metz ほか（2021年）。新規性は主張しません。シミュレーションのみで、実機の試験はありません。",
+    l2Data: { heldout: "未経験の衝撃、全材料（CSV）", agreement: "多くの衝撃の平均との一致度（CSV）", perturbation: "乱れを加えた試験、全材料（CSV）" },
+    rule: "固定した基準",
+    holds: "成立",
     l1Label: "L1・2026年12月8日",
     l1Title: `自らの衝撃から学ぶ材料（シミュレーション）：事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成。`,
     l1Intro: "ばねとダンパーでできた保護用の格子を、シミュレーションで試験しました。衝撃を受けるたびに、各結合は自ら記録したものと、床からの一つの力の信号、共通の一つの尺度だけを使って、自分の剛性と減衰を変えます。目標は、経験していない衝撃でのピーク力を下げることです。",
@@ -367,7 +441,7 @@ const ja: typeof en = {
       `経験していない${L1.impacts}回の衝撃でのピーク力（${L1.materials}個の材料の中央値）：${L1.peak.toFixed(2)}。最良の均一な材料は${L1.bestUniform.toFixed(2)}（−${L1.cut}%）、同じ予算の均一な材料は${L1.atBudget.toFixed(2)}（−${L1.cutBudget}%）。`,
       `不合格：中程度の衝撃で、剛性の勾配の一致度は${M1.T2.l1_cos_k.toFixed(2)}でした。固定した基準は0.85です。`,
       `最も強い衝撃（パッドの約半分がつぶれる）では一致度が${L1.deep.l1_k.toFixed(2)}と${L1.deep.l1_c.toFixed(2)}に下がり、Li & Mao の方法（${L1.deep.lm_k.toFixed(2)}、${L1.deep.lm_c.toFixed(2)}）を下回りました。参考値で、基準はありません。`,
-      `未解明：同じ衝撃で、正確な勾配を使う参照よりも低いピーク力を学習しました（${L1.oracleRatio.toFixed(2)}倍）。次の試験でその理由を調べます。`,
+      `再現せず：ここでは、正確な勾配を使う参照よりも低いピーク力を学習しました（${L1.oracleRatio.toFixed(2)}倍）。L2で新しいシード値を使うと${L2.ratio.toFixed(2)}倍（固定した基準は0.97倍）。同等であり、上回ってはいません。`,
     ],
     l1Credit: "最も近い既存研究：Li & Mao（arXiv 2609.05977、2026年。線形のネットワークで正確。ここではその範囲外で比較）、Bösch ほか（arXiv 2608.11585、2026年）、López-Pastor & Marquardt（Phys. Rev. X 13, 031020、2023年）。これらに対する新規性は主張しません。シミュレーションのみで、実機の試験はありません。",
     l1Data: { heldout: "未経験の衝撃、全材料（CSV）", agreement: "勾配の一致度、全材料（CSV）" },

@@ -1,0 +1,41 @@
+material_type,material,mean_peak_force,mean_rise_when_perturbed
+"learned from its own impacts, smooth peak",0,1.057367,-0.000124
+"learned from its own impacts, smooth peak",1,1.008793,-0.005727
+"learned from its own impacts, smooth peak",2,1.054641,0.002917
+"learned from its own impacts, smooth peak",3,1.058110,-0.000610
+"learned from its own impacts, smooth peak",4,0.967887,0.008108
+"learned from its own impacts, smooth peak",5,1.096808,-0.016296
+"learned from its own impacts, smooth peak",6,0.998857,0.004084
+"learned from its own impacts, smooth peak",7,1.030876,-0.006982
+"exact gradient, smooth peak",0,1.080757,-0.002919
+"exact gradient, smooth peak",1,1.017996,0.002095
+"exact gradient, smooth peak",2,1.077483,0.002780
+"exact gradient, smooth peak",3,1.058079,0.008024
+"exact gradient, smooth peak",4,1.001802,-0.007647
+"exact gradient, smooth peak",5,1.036729,-0.014129
+"exact gradient, smooth peak",6,1.040133,0.002192
+"exact gradient, smooth peak",7,1.133750,-0.007159
+"exact gradient, true peak",0,1.036991,0.019959
+"exact gradient, true peak",1,1.106147,-0.007851
+"exact gradient, true peak",2,1.113661,0.007350
+"exact gradient, true peak",3,1.118612,0.005760
+"exact gradient, true peak",4,1.066643,-0.007860
+"exact gradient, true peak",5,1.057007,0.002019
+"exact gradient, true peak",6,1.051687,0.002945
+"exact gradient, true peak",7,1.066533,0.008689
+"exact gradient with matched random error, smooth peak",0,1.048488,-0.003211
+"exact gradient with matched random error, smooth peak",1,1.078318,-0.005209
+"exact gradient with matched random error, smooth peak",2,1.121681,0.001288
+"exact gradient with matched random error, smooth peak",3,1.151699,-0.009150
+"exact gradient with matched random error, smooth peak",4,1.031608,0.003958
+"exact gradient with matched random error, smooth peak",5,1.051121,0.004070
+"exact gradient with matched random error, smooth peak",6,1.197345,0.006062
+"exact gradient with matched random error, smooth peak",7,1.074870,0.008429
+"learned from its own impacts, true peak",0,1.111267,-0.000147
+"learned from its own impacts, true peak",1,1.165116,0.008862
+"learned from its own impacts, true peak",2,1.063289,-0.011071
+"learned from its own impacts, true peak",3,1.031506,-0.004587
+"learned from its own impacts, true peak",4,1.179470,0.002588
+"learned from its own impacts, true peak",5,1.108842,-0.012615
+"learned from its own impacts, true peak",6,1.106731,-0.003163
+"learned from its own impacts, true peak",7,1.025348,-0.004082

@@ -4,7 +4,7 @@ import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { KERNEL, NOTE00, NOTE00_JA, SIM, SIM_JA } from "@/content/hdph-site";
-import { L1, R1, RESEARCH, shown } from "@/content/research-site";
+import { L1, L2, R1, RESEARCH, shown } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor } from "@/lib/site";
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/results">)
 }
 
 /**
- * Every pre-registered result (8 Dec 2026), newest first, failures kept: L1 and R1 in full with its hashes and per-run data,
+ * Every pre-registered result (8 Dec 2026), newest first, failures kept: L2, L1 and R1 in full with their hashes and per-run data,
  * then Day 0 and the task model by link. What has not been achieved comes first. Outcomes only, no method detail.
  */
 export default async function Results({ params }: PageProps<"/[lang]/results">) {
@@ -46,57 +46,33 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           </ul>
         </div>
 
-        <section id="l1" aria-labelledby="l1-title" className="scroll-mt-20">
-          <H2>{R.l1Label}</H2>
-          <h2 id="l1-title" className="font-display mt-3 max-w-[860px] text-[28px] leading-tight sm:text-[34px]">
-            {R.l1Title}
-          </h2>
-          <p className="mt-3 max-w-[46rem] text-[15.5px] leading-relaxed text-[#121417]/70">{R.l1Intro}</p>
-          <div className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-[#121417]/10">
-            <table className="w-full text-left text-[14.5px]">
-              <thead className="text-[12.5px] text-[#121417]/55">
-                <tr>
-                  <th className="px-5 pb-1 pt-3 font-normal">{R.criterion}</th>
-                  <th className="px-3 pb-1 pt-3 font-normal">{R.result}</th>
-                  <th className="whitespace-nowrap px-5 pb-1 pt-3 text-right font-normal">{R.met}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#121417]/10">
-                {L1.marks.map((c) => (
-                  <tr key={c.key}>
-                    <td className="px-5 py-3 leading-snug">{ja ? c.ja : c.en}</td>
-                    <td className="px-3 py-3 font-mono text-[13.5px] sm:whitespace-nowrap">{c.value}</td>
-                    <td className={`px-5 py-3 text-right font-semibold ${c.pass ? "text-[#1e6b3a]" : "text-[#9b2c17]"}`}>{c.pass ? "✓" : "✗"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="mt-6 max-w-[56rem] list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#121417]/80">
-            {R.l1Notes.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-          <p className="mt-4 max-w-[56rem] text-[13.5px] leading-relaxed text-[#121417]/60">{R.l1Credit}</p>
-          <ul className="mt-6 divide-y divide-[#121417]/10 rounded-2xl bg-white ring-1 ring-[#121417]/10">
-            <li className="px-5 py-4 text-[15px]">
-              <p className="text-[#121417]/65">{R.lock}</p>
-              <p className="mt-1">
-                <Hash value={L1.lockSha} />
-              </p>
-            </li>
-            {(["heldout", "agreement"] as const).map((k) => (
-              <li key={k} className="px-5 py-4 text-[15px]">
-                <a href={L1.csv[k].path} className="font-semibold underline underline-offset-2">
-                  {R.l1Data[k]}
-                </a>
-                <p className="mt-1">
-                  <Hash value={L1.csv[k].sha256} />
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <LabResult
+          id="l2"
+          label={R.l2Label}
+          title={R.l2Title}
+          intro={R.l2Intro}
+          head={[R.rule, R.result, R.holds]}
+          rows={L2.rules.map((c) => ({ key: c.key, text: ja ? c.ja : c.en, value: c.value, pass: c.pass }))}
+          notes={R.l2Notes}
+          credit={R.l2Credit}
+          lockLabel={R.lock}
+          lockSha={L2.lockSha}
+          data={(["heldout", "agreement", "perturbation"] as const).map((k) => ({ href: L2.csv[k].path, label: R.l2Data[k], sha: L2.csv[k].sha256 }))}
+        />
+
+        <LabResult
+          id="l1"
+          label={R.l1Label}
+          title={R.l1Title}
+          intro={R.l1Intro}
+          head={[R.criterion, R.result, R.met]}
+          rows={L1.marks.map((c) => ({ key: c.key, text: ja ? c.ja : c.en, value: c.value, pass: c.pass }))}
+          notes={R.l1Notes}
+          credit={R.l1Credit}
+          lockLabel={R.lock}
+          lockSha={L1.lockSha}
+          data={(["heldout", "agreement"] as const).map((k) => ({ href: L1.csv[k].path, label: R.l1Data[k], sha: L1.csv[k].sha256 }))}
+        />
 
         <section id="r1" aria-labelledby="r1-title" className="scroll-mt-20">
           <H2>{R.r1Label}</H2>
@@ -190,5 +166,64 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
         </ul>
       </Paper>
     </Shell>
+  );
+}
+
+type Row = { key: string; text: string; value: string; pass: boolean };
+
+/** One lab investigation: frozen rules and their outcomes, notes, credit, lock and per-run data with hashes. */
+function LabResult(p: { id: string; label: string; title: string; intro: string; head: string[]; rows: Row[]; notes: string[]; credit: string; lockLabel: string; lockSha: string; data: { href: string; label: string; sha: string }[] }) {
+  return (
+    <section id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-20">
+      <H2>{p.label}</H2>
+      <h2 id={`${p.id}-title`} className="font-display mt-3 max-w-[860px] text-[28px] leading-tight sm:text-[34px]">
+        {p.title}
+      </h2>
+      <p className="mt-3 max-w-[46rem] text-[15.5px] leading-relaxed text-[#121417]/70">{p.intro}</p>
+      <div className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-[#121417]/10">
+        <table className="w-full text-left text-[14.5px]">
+          <thead className="text-[12.5px] text-[#121417]/55">
+            <tr>
+              <th className="px-5 pb-1 pt-3 font-normal">{p.head[0]}</th>
+              <th className="px-3 pb-1 pt-3 font-normal">{p.head[1]}</th>
+              <th className="whitespace-nowrap px-5 pb-1 pt-3 text-right font-normal">{p.head[2]}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#121417]/10">
+            {p.rows.map((c) => (
+              <tr key={c.key}>
+                <td className="px-5 py-3 leading-snug">{c.text}</td>
+                <td className="px-3 py-3 font-mono text-[13.5px] sm:whitespace-nowrap">{c.value}</td>
+                <td className={`px-5 py-3 text-right font-semibold ${c.pass ? "text-[#1e6b3a]" : "text-[#9b2c17]"}`}>{c.pass ? "✓" : "✗"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="mt-6 max-w-[56rem] list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#121417]/80">
+        {p.notes.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <p className="mt-4 max-w-[56rem] text-[13.5px] leading-relaxed text-[#121417]/60">{p.credit}</p>
+      <ul className="mt-6 divide-y divide-[#121417]/10 rounded-2xl bg-white ring-1 ring-[#121417]/10">
+        <li className="px-5 py-4 text-[15px]">
+          <p className="text-[#121417]/65">{p.lockLabel}</p>
+          <p className="mt-1">
+            <Hash value={p.lockSha} />
+          </p>
+        </li>
+        {p.data.map((d) => (
+          <li key={d.href} className="px-5 py-4 text-[15px]">
+            <a href={d.href} className="font-semibold underline underline-offset-2">
+              {d.label}
+            </a>
+            <p className="mt-1">
+              <Hash value={d.sha} />
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
