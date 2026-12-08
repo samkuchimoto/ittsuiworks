@@ -14,6 +14,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 
 ## Verified so far (simulation and public data only)
 - [Results](${SITE_URL}/results): every pre-registered result, failures included, with lock and report hashes and per-run CSVs.
+- Impact lab (/lab): strike a simulated protective pad in the browser and compare the L1 learned material with uniform pads on any impact; open physics, 32-impact self-check.
 - L1, 8 Dec 2026, physical intelligence: a simulated protective material that changes its own stiffness and damping from the impacts it receives met ${L1.passed} of ${L1.total} frozen pass marks. Peak force on unseen impacts ${L1.cut}% below the best uniform material. Failed: gradient agreement on moderate impacts (frozen mark 0.85). Closest published work: Li & Mao, arXiv 2609.05977 (2026); no novelty claimed. Simulation only.
 - R1, 8 Dec 2026, robotics: ${R1.kernel}, an energy-bounding control kernel, met ${R1.passed} of ${R1.total} frozen pass marks in recorded MuJoCo FR3 simulation (continuous energy check 0 J in all ${R1.runs.t0} push-and-contact-loss runs, ${R1.atLimit} of them at a joint torque limit). Step time was not a mark; the 0.30 ms mark failed at Day 0 and has not been retested.
 - Day 0, 7 Dec 2026: HDPH-SE3 v0.2 met ${DAY0.passed} of ${DAY0.total}; 2 failed ([Technical Note 00](${SITE_URL}/notes/00-day0-audit)).

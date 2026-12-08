@@ -97,6 +97,7 @@ const en = {
   nav: [
     { label: "Mission", href: "/" },
     { label: "Research", href: "/research" },
+    { label: "Lab", href: "/lab" },
     { label: "Results", href: "/results" },
     { label: "Data room", href: "/diligence" },
   ],
@@ -148,7 +149,7 @@ const en = {
       name: "Physical intelligence",
       status: "simulation",
       now: `L1, a simulated protective material that changes itself from the impacts it receives: ${L1.passed} of ${L1.total} frozen marks met; peak force −${L1.cut}% against the best uniform material.`,
-      links: [{ label: "Results", href: "/results#l1" }] as { label: string; href: string }[],
+      links: [{ label: "Impact lab", href: "/lab" }, { label: "Results", href: "/results#l1" }] as { label: string; href: string }[],
     },
     {
       name: "Robotics",
@@ -182,6 +183,7 @@ const en = {
     fieldsTitle: "Where each field stands",
     demosTitle: "Demonstrations",
     demos: [
+      { label: "Impact lab", text: "Strike a pad that learned from its own impacts; compare it yourself. Simulation, in your browser.", href: "/lab" },
       { label: "Playground", text: "Recorded robot runs, replayed. Simulation.", href: "/playground" },
       { label: "Task model", text: "Runs in your browser. Failed on real projects; shown anyway.", href: "/model" },
     ],
@@ -263,6 +265,7 @@ const ja: typeof en = {
   nav: [
     { label: "ミッション", href: "/" },
     { label: "研究", href: "/research" },
+    { label: "ラボ", href: "/lab" },
     { label: "結果", href: "/results" },
     { label: "技術ノート", href: "/notes/00-day0-audit" },
   ],
@@ -312,7 +315,7 @@ const ja: typeof en = {
       name: "フィジカル・インテリジェンス",
       status: "simulation",
       now: `L1：受けた衝撃から自らを変える、保護材料のシミュレーション。事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成。最良の均一な材料よりピーク力が${L1.cut}%低下。`,
-      links: [{ label: "結果", href: "/results#l1" }],
+      links: [{ label: "インパクト・ラボ", href: "/lab" }, { label: "結果", href: "/results#l1" }],
     },
     {
       name: "ロボティクス",
@@ -342,6 +345,7 @@ const ja: typeof en = {
     fieldsTitle: "各領域の現在地",
     demosTitle: "デモンストレーション",
     demos: [
+      { label: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打ち、自分で比べられます。ブラウザで動くシミュレーションです。", href: "/lab" },
       { label: "作業モデル", text: "ブラウザ内で動きます。実際のプロジェクトでは不合格でしたが、公開しています。", href: "/model" },
       { label: "プレイグラウンド（英語）", text: "ロボットの記録済みの試行を再生します。シミュレーションです。", href: "/playground" },
     ],
@@ -409,4 +413,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/results", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human"];

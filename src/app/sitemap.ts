@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The research and invention company (8 Dec 2026): research, verified results, services.
     ...both("/research", 0.95),
     ...both("/results", 0.95),
+    ...both("/lab", 0.95),
     ...both("/services", 0.7),
     // HDPH-SE3 (7 Dec 2026), English only; the kernel page since 8 Dec 2026.
     { url: `${SITE_URL}/kernel`, priority: 0.85 },
