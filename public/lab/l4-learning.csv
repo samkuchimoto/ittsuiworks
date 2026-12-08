@@ -1,0 +1,129 @@
+network,condition,network_index,mean_squared_error,invalid_examples
+grid,own learning signal (coupled learning),0,0.043134,0
+grid,own learning signal (coupled learning),1,0.018258,0
+grid,own learning signal (coupled learning),2,0.009092,0
+grid,own learning signal (coupled learning),3,0.007992,0
+grid,own learning signal (coupled learning),4,0.013326,0
+grid,own learning signal (coupled learning),5,0.002259,0
+grid,own learning signal (coupled learning),6,0.001126,0
+grid,own learning signal (coupled learning),7,0.016595,0
+grid,own learning signal (coupled learning),8,0.000694,0
+grid,own learning signal (coupled learning),9,0.000157,0
+grid,own learning signal (coupled learning),10,0.003176,0
+grid,own learning signal (coupled learning),11,0.009882,0
+grid,own learning signal (coupled learning),12,0.027017,0
+grid,own learning signal (coupled learning),13,0.009533,0
+grid,own learning signal (coupled learning),14,0.007917,0
+grid,own learning signal (coupled learning),15,0.006384,0
+grid,exact gradient,0,0.043759,0
+grid,exact gradient,1,0.018000,0
+grid,exact gradient,2,0.008971,0
+grid,exact gradient,3,0.007457,0
+grid,exact gradient,4,0.012703,0
+grid,exact gradient,5,0.002588,0
+grid,exact gradient,6,0.000186,0
+grid,exact gradient,7,0.016058,0
+grid,exact gradient,8,0.000852,0
+grid,exact gradient,9,0.000216,0
+grid,exact gradient,10,0.003883,0
+grid,exact gradient,11,0.009731,0
+grid,exact gradient,12,0.023830,0
+grid,exact gradient,13,0.009459,0
+grid,exact gradient,14,0.008493,0
+grid,exact gradient,15,0.006268,0
+grid,exact gradient with random error at the same angle,0,0.047708,0
+grid,exact gradient with random error at the same angle,1,0.019016,0
+grid,exact gradient with random error at the same angle,2,0.018089,0
+grid,exact gradient with random error at the same angle,3,0.007859,0
+grid,exact gradient with random error at the same angle,4,0.012789,0
+grid,exact gradient with random error at the same angle,5,0.003134,0
+grid,exact gradient with random error at the same angle,6,0.002075,0
+grid,exact gradient with random error at the same angle,7,0.020939,0
+grid,exact gradient with random error at the same angle,8,0.000673,0
+grid,exact gradient with random error at the same angle,9,0.000761,0
+grid,exact gradient with random error at the same angle,10,0.003562,0
+grid,exact gradient with random error at the same angle,11,0.010115,0
+grid,exact gradient with random error at the same angle,12,0.027602,0
+grid,exact gradient with random error at the same angle,13,0.010774,0
+grid,exact gradient with random error at the same angle,14,0.009783,0
+grid,exact gradient with random error at the same angle,15,0.006378,0
+grid,network before learning,0,0.085078,0
+grid,network before learning,1,0.048229,0
+grid,network before learning,2,0.044237,0
+grid,network before learning,3,0.044058,0
+grid,network before learning,4,0.064094,0
+grid,network before learning,5,0.041851,0
+grid,network before learning,6,0.020480,0
+grid,network before learning,7,0.054830,0
+grid,network before learning,8,0.082015,0
+grid,network before learning,9,0.025832,0
+grid,network before learning,10,0.029621,0
+grid,network before learning,11,0.039686,0
+grid,network before learning,12,0.068637,0
+grid,network before learning,13,0.046809,0
+grid,network before learning,14,0.039341,0
+grid,network before learning,15,0.067641,0
+disordered,own learning signal (coupled learning),0,0.066793,0
+disordered,own learning signal (coupled learning),1,0.082025,0
+disordered,own learning signal (coupled learning),2,0.139646,0
+disordered,own learning signal (coupled learning),3,0.206812,0
+disordered,own learning signal (coupled learning),4,0.090768,0
+disordered,own learning signal (coupled learning),5,0.094172,0
+disordered,own learning signal (coupled learning),6,0.149406,0
+disordered,own learning signal (coupled learning),7,0.191687,0
+disordered,own learning signal (coupled learning),8,0.152587,0
+disordered,own learning signal (coupled learning),9,0.077385,0
+disordered,own learning signal (coupled learning),10,0.118228,0
+disordered,own learning signal (coupled learning),11,0.107276,0
+disordered,own learning signal (coupled learning),12,0.144066,0
+disordered,own learning signal (coupled learning),13,0.067624,0
+disordered,own learning signal (coupled learning),14,0.087176,0
+disordered,own learning signal (coupled learning),15,0.064244,0
+disordered,exact gradient,0,0.049918,0
+disordered,exact gradient,1,0.059309,0
+disordered,exact gradient,2,0.096619,0
+disordered,exact gradient,3,0.110063,0
+disordered,exact gradient,4,0.085153,0
+disordered,exact gradient,5,0.063807,0
+disordered,exact gradient,6,0.085567,0
+disordered,exact gradient,7,0.101682,0
+disordered,exact gradient,8,0.097036,0
+disordered,exact gradient,9,0.059508,0
+disordered,exact gradient,10,0.073984,0
+disordered,exact gradient,11,0.069261,0
+disordered,exact gradient,12,0.104807,0
+disordered,exact gradient,13,0.047984,0
+disordered,exact gradient,14,0.041308,0
+disordered,exact gradient,15,0.039924,0
+disordered,exact gradient with random error at the same angle,0,0.057511,0
+disordered,exact gradient with random error at the same angle,1,0.056751,0
+disordered,exact gradient with random error at the same angle,2,0.085300,0
+disordered,exact gradient with random error at the same angle,3,0.137202,0
+disordered,exact gradient with random error at the same angle,4,0.086953,0
+disordered,exact gradient with random error at the same angle,5,0.055698,0
+disordered,exact gradient with random error at the same angle,6,0.086118,0
+disordered,exact gradient with random error at the same angle,7,0.127660,0
+disordered,exact gradient with random error at the same angle,8,0.102208,0
+disordered,exact gradient with random error at the same angle,9,0.053137,0
+disordered,exact gradient with random error at the same angle,10,0.085669,0
+disordered,exact gradient with random error at the same angle,11,0.074319,0
+disordered,exact gradient with random error at the same angle,12,0.122444,0
+disordered,exact gradient with random error at the same angle,13,0.063073,0
+disordered,exact gradient with random error at the same angle,14,0.043896,0
+disordered,exact gradient with random error at the same angle,15,0.040677,0
+disordered,network before learning,0,0.075357,0
+disordered,network before learning,1,0.101089,0
+disordered,network before learning,2,0.153781,0
+disordered,network before learning,3,0.237700,0
+disordered,network before learning,4,0.166219,0
+disordered,network before learning,5,0.118996,0
+disordered,network before learning,6,0.179212,0
+disordered,network before learning,7,0.198438,0
+disordered,network before learning,8,0.173276,0
+disordered,network before learning,9,0.089532,0
+disordered,network before learning,10,0.146982,0
+disordered,network before learning,11,0.135445,0
+disordered,network before learning,12,0.145955,0
+disordered,network before learning,13,0.103886,0
+disordered,network before learning,14,0.104996,0
+disordered,network before learning,15,0.080265,0

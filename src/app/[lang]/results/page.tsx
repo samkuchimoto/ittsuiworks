@@ -5,7 +5,7 @@ import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { KERNEL, NOTE00, NOTE00_JA, SIM, SIM_JA } from "@/content/hdph-site";
-import { L1, L2, L3, R1, RESEARCH, shown } from "@/content/research-site";
+import { L1, L2, L3, L4, R1, RESEARCH, shown } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor } from "@/lib/site";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/results">)
 }
 
 /**
- * Every pre-registered result (8 Dec 2026), newest first, failures kept: L3, L2, L1 and R1 in full with their hashes and per-run data,
+ * Every pre-registered result (8 Dec 2026), newest first, failures kept: L4, L3, L2, L1 and R1 in full with their hashes and per-run data,
  * then Day 0 and the task model by link. What has not been achieved comes first. Outcomes only, no method detail.
  */
 export default async function Results({ params }: PageProps<"/[lang]/results">) {
@@ -46,6 +46,46 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
             ))}
           </ul>
         </div>
+
+        <LabResult
+          id="l4"
+          label={R.l4Label}
+          title={R.l4Title}
+          intro={R.l4Intro}
+          head={[R.rule, R.result, R.holds]}
+          rows={L4.rules.map((c) => ({ key: c.key, text: ja ? c.ja : c.en, value: c.value, pass: c.pass }))}
+          notes={R.l4Notes}
+          credit={R.l4Credit}
+          lockLabel={R.lock}
+          lockSha={L4.lockSha}
+          data={(["learning", "error_structure"] as const).map((k) => ({ href: L4.csv[k].path, label: R.l4Data[k], sha: L4.csv[k].sha256 }))}
+          before={
+            <div className="mt-6 overflow-x-auto rounded-2xl bg-white ring-1 ring-[#121417]/10">
+              <table className="w-full min-w-[520px] text-left text-[14.5px]">
+                <thead className="text-[12.5px] text-[#121417]/55">
+                  <tr>
+                    <th className="px-5 pb-1 pt-3 font-normal">{R.l4MatrixHead}</th>
+                    {L4.nets.map((n) => (
+                      <th key={n} className="whitespace-nowrap px-3 pb-1 pt-3 text-right font-normal">{R.l4Nets[n]}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#121417]/10">
+                  {L4.matrix.map((m) => (
+                    <tr key={m.key}>
+                      <td className="px-5 py-3 leading-snug">{ja ? m.ja : m.en}</td>
+                      {m.cells.map((c, i) => (
+                        <td key={i} className="whitespace-nowrap px-3 py-3 text-right font-mono text-[13.5px]">
+                          {c.value} <span className={`ml-1 font-sans font-semibold ${c.holds ? "text-[#1e6b3a]" : "text-[#9b2c17]"}`}>{c.holds ? "✓" : "✗"}</span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          }
+        />
 
         <LabResult
           id="l3"

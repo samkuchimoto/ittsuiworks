@@ -8,6 +8,7 @@ import r1 from "@/lib/hdph/r1.json";
 import l1 from "@/lib/lab/l1.json";
 import l2 from "@/lib/lab/l2.json";
 import l3 from "@/lib/lab/l3.json";
+import l4 from "@/lib/lab/l4.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -168,6 +169,37 @@ export const L3 = {
   s3: S3.S3.ratio,
 };
 
+/** L4 (9 Dec 2026): does L3's finding hold in another physical system, with a published learning rule? Outcomes only. */
+const A4 = l4.arms;
+const NETS = ["grid", "disordered"] as const;
+const MARKS4 = ["S1", "S2", "S3"] as const;
+export const L4 = {
+  lockSha: l4.lock_sha256,
+  nets: NETS,
+  arm: A4,
+  csv: l4.csv,
+  held: NETS.reduce((n, a) => n + MARKS4.filter((k) => A4[a].rules[k].holds).length, 0),
+  total: NETS.length * MARKS4.length,
+  matrix: [
+    { key: "S1", en: "The error leans toward the many-example average: excess at least 0.03", ja: "誤差が多くの例の平均の方向に偏る：超過分0.03以上",
+      cells: NETS.map((a) => ({ value: A4[a].rules.S1.excess.toFixed(3).replace("-", "−"), holds: A4[a].rules.S1.holds })) },
+    { key: "S2", en: "Learns better than random error at the same angle: at most 0.97 ×", ja: "同じ角度のランダムな誤差より良く学ぶ：0.97倍以下",
+      cells: NETS.map((a) => ({ value: `${A4[a].rules.S2.ratio.toFixed(2)}×`, holds: A4[a].rules.S2.holds })) },
+    { key: "S3", en: "Not worse than the exact gradient: at most 1.03 ×", ja: "正確な勾配より悪くない：1.03倍以下",
+      cells: NETS.map((a) => ({ value: `${A4[a].rules.S3.ratio.toFixed(2)}×`, holds: A4[a].rules.S3.holds })) },
+  ],
+  rules: [
+    { key: "C", pass: NETS.every((a) => A4[a].rules.C.holds), value: NETS.map((a) => A4[a].rules.C.excess.toFixed(3).replace("-", "−")).join(" / "),
+      en: "On a control whose error is random by construction, the measure reads zero: within ±0.03, both networks",
+      ja: "誤差がもともとランダムな対照では、測定値がゼロになる：両方の回路網で±0.03以内" },
+    { key: "V", pass: l4.validity.holds, value: `${l4.validity.invalid_tasks}`,
+      en: "Failed or non-finite results, any network, any condition: none",
+      ja: "どの回路網・どの条件でも、失敗した結果や有限でない結果：なし" },
+  ],
+  pct: (x: number) => Math.round(Math.abs(x) * 100),
+  ex: (x: number) => x.toFixed(3).replace("-", "−"),
+};
+
 /** One criterion's result in plain units: J, runs, m/s or the change against v0.1. */
 export function shown(c: Crit, runs: number, lang: Locale): string {
   if (c.op === "==" && c.mark === 0) return `${c.value} J`;
@@ -229,6 +261,7 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "9 Dec 2026", what: "L4, does L3's finding hold in electrical networks?", result: `no: ${L4.held} / ${L4.total} frozen marks met; the error's lean did not transfer`, where: "simulation", href: "/results#l4" },
     { date: "8 Dec 2026", what: "L3, a pad that keeps learning in a new job", result: `${L3.met} / ${L3.total} frozen marks met; heavier hits failed`, where: "simulation", href: "/results#l3" },
     { date: "8 Dec 2026", what: "L2, did L1 beat the exact gradient?", result: `no: ${L2.ratio.toFixed(2)}× on fresh seeds (mark 0.97×); none of 4 explanations held`, where: "simulation", href: "/results#l2" },
     { date: "8 Dec 2026", what: "L1, a material that learns from impacts", result: `${L1.passed} / ${L1.total} frozen pass marks met, 1 failed`, where: "simulation", href: "/results#l1" },
@@ -289,12 +322,26 @@ const en = {
   },
   results: {
     metaTitle: "Verified results | Ittsui Works",
-    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. L2: that lead did not replicate on fresh seeds (${L2.ratio.toFixed(2)}×). L3: moved to new jobs, the pad kept learning with no model (${L3.met} of ${L3.total} marks). No hardware test. No fundamental invention claimed yet.`,
+    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. L2: that lead did not replicate on fresh seeds (${L2.ratio.toFixed(2)}×). L3: moved to new jobs, the pad kept learning with no model (${L3.met} of ${L3.total} marks). L4: its error's lean did not transfer to electrical networks (${L4.held} of ${L4.total} marks). No hardware test. No fundamental invention claimed yet.`,
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
     notTitle: "Not achieved",
     not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
+    l4Label: "L4 · 9 Dec 2026",
+    l4Title: "Does L3's finding hold in another physical system? Not by the frozen marks.",
+    l4Intro: "L3 found that the error in the pad's own learning signal leans toward the average over many impacts. L4 asked the same question, with the same marks, in a different system: networks of nonlinear resistors that learn a task from examples by a published rule (coupled learning, Stern et al. 2021). Two layouts, 16 networks per condition, fresh seeds.",
+    l4MatrixHead: "Frozen mark, for each network",
+    l4Nets: { grid: "Grid, 25 nodes", disordered: "Disordered, 30 nodes" } as Record<string, string>,
+    l4Notes: [
+      `Not transferred. The lean toward the many-example average was weak in the grid (excess ${L4.ex(L4.arm.grid.rules.S1.excess)}, positive in ${L4.pct(L4.arm.grid.rules.S1.share_positive)}% of 192 examples; mark 0.03) and absent in the disordered network (${L4.ex(L4.arm.disordered.rules.S1.excess)}).`,
+      `Grid: the network's own signal still learned ${L4.pct(1 - L4.arm.grid.rules.S2.ratio)}% better than random error at the same angle and matched the exact gradient (${L4.arm.grid.rules.S3.ratio.toFixed(2)}×). Learning cut the error by ${L4.pct(1 - L4.arm.grid.median_error.own / L4.arm.grid.median_error.before)}%.`,
+      `Disordered: its own signal learned ${L4.pct(L4.arm.disordered.rules.S2.ratio - 1)}% worse than random error at the same angle and ${L4.pct(L4.arm.disordered.rules.S3.ratio - 1)}% worse than the exact gradient.`,
+      `Observed, not a frozen claim: with the outputs moved only 1% of the way to their targets, the lean was ${L4.ex(L4.arm.grid.outputs_moved_1pct_excess)} (grid) and ${L4.ex(L4.arm.disordered.outputs_moved_1pct_excess)} (disordered). Moving them all the way shifted it toward the average in both; a second error, present even at small steps, pointed away from it in the disordered network.`,
+      "L3's result stands for the impact lattice; it is not a general property of physical learning signals. Next: separate the two errors in the disordered network.",
+    ],
+    l4Credit: "Closest published work: Stern, Hexner, Rocks & Liu (PRX 2021), the learning rule tested here; Dillavou et al. (PR Applied 2022; PNAS 2024), the rule in hardware; Laborieux et al. (2021); Litman (arXiv 2511.22024), a reported advantage of finite contrasts. No novelty claimed. Simulation only; no hardware.",
+    l4Data: { learning: "Learning test, every network (CSV)", error_structure: "Error structure, every example (CSV)" },
     l3Label: "L3 · 8 Dec 2026",
     l3Title: `Moved to a new job, the pad keeps learning from its impacts: ${L3.met} of ${L3.total} frozen marks met.`,
     l3Intro: "The eight L1 pads, moved to three jobs they never trained for. Each kept learning from 50 impacts there, with no model of itself or of the new impacts. Compared on 32 unseen impacts per job with the pad left as it was, with adaptation by the exact gradient (which needs a model) and with the best uniform pad for that job. Then: is the error in its own learning signal random?",
@@ -425,6 +472,7 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月9日", what: "L4：L3の発見は電気回路網でも成り立つか", result: `いいえ：事前に固定した${L4.total}項目の基準のうち${L4.held}項目を達成。誤差の偏りは移らず`, where: "シミュレーション", href: "/results#l4" },
     { date: "2026年12月8日", what: "L3：新しい仕事でも学び続けるパッド", result: `事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。より重い衝撃は不合格`, where: "シミュレーション", href: "/results#l3" },
     { date: "2026年12月8日", what: "L2：L1は正確な勾配を上回ったのか", result: `いいえ。新しいシード値で${L2.ratio.toFixed(2)}倍（基準0.97倍）。四つの説明はどれも不成立`, where: "シミュレーション", href: "/results#l2" },
     { date: "2026年12月8日", what: "L1：衝撃から学ぶ材料", result: `事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成、1項目は不合格`, where: "シミュレーション", href: "/results#l1" },
@@ -477,12 +525,26 @@ const ja: typeof en = {
   },
   results: {
     metaTitle: "検証済みの結果｜一対ワークス",
-    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。L2：その差は新しいシード値では再現しませんでした（${L2.ratio.toFixed(2)}倍）。L3：新しい仕事に移しても、モデルなしに学び続けました（${L3.total}項目中${L3.met}項目）。実機での試験はなく、根本的な発明の達成も主張していません。`,
+    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。L2：その差は新しいシード値では再現しませんでした（${L2.ratio.toFixed(2)}倍）。L3：新しい仕事に移しても、モデルなしに学び続けました（${L3.total}項目中${L3.met}項目）。L4：その誤差の偏りは電気回路網には移りませんでした（${L4.total}項目中${L4.held}項目）。実機での試験はなく、根本的な発明の達成も主張していません。`,
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
     notTitle: "未達成",
     not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
+    l4Label: "L4・2026年12月9日",
+    l4Title: "L3の発見は、別の物理系でも成り立つか。固定した基準では、成り立ちませんでした。",
+    l4Intro: "L3では、パッド自身の学習信号の誤差が、多くの衝撃の平均の方向に偏っていました。L4では同じ問いを同じ基準で、別の系で調べました。非線形の抵抗からなる回路網が、公表された規則（結合学習、Stern ほか 2021年）で例から課題を学びます。二つの配置、条件ごとに16個の回路網、新しいシード値。",
+    l4MatrixHead: "固定した基準（回路網ごと）",
+    l4Nets: { grid: "格子、25ノード", disordered: "不規則、30ノード" } as Record<string, string>,
+    l4Notes: [
+      `移りませんでした。多くの例の平均への偏りは、格子では弱く（超過分${L4.ex(L4.arm.grid.rules.S1.excess)}、192例中${L4.pct(L4.arm.grid.rules.S1.share_positive)}%が正。基準は0.03）、不規則な回路網ではありませんでした（${L4.ex(L4.arm.disordered.rules.S1.excess)}）。`,
+      `格子：自らの信号は、同じ角度のランダムな誤差より${L4.pct(1 - L4.arm.grid.rules.S2.ratio)}%良く学び、正確な勾配と同等でした（${L4.arm.grid.rules.S3.ratio.toFixed(2)}倍）。学習で誤差は${L4.pct(1 - L4.arm.grid.median_error.own / L4.arm.grid.median_error.before)}%減りました。`,
+      `不規則：自らの信号は、同じ角度のランダムな誤差より${L4.pct(L4.arm.disordered.rules.S2.ratio - 1)}%、正確な勾配より${L4.pct(L4.arm.disordered.rules.S3.ratio - 1)}%悪く学びました。`,
+      `観察であり、固定した主張ではありません。出力を目標まで1%だけ動かした場合、偏りは格子で${L4.ex(L4.arm.grid.outputs_moved_1pct_excess)}、不規則で${L4.ex(L4.arm.disordered.outputs_moved_1pct_excess)}でした。目標まで動かすと、どちらでも平均の方向へずれました。小さく動かしても残る別の誤差は、不規則な回路網では平均と逆の方向を向いていました。`,
+      "L3の結果は衝撃を受ける格子について成り立ちますが、物理的な学習信号に一般的な性質ではありません。次は、不規則な回路網で二つの誤差を切り分けます。",
+    ],
+    l4Credit: "最も近い既存研究：Stern, Hexner, Rocks & Liu（PRX 2021。ここで試した学習規則）、Dillavou ほか（PR Applied 2022、PNAS 2024。その規則の実機）、Laborieux ほか（2021年）、Litman（arXiv 2511.22024。有限の差分の利点の報告）。新規性は主張しません。シミュレーションのみで、実機の試験はありません。",
+    l4Data: { learning: "学習試験、全回路網（CSV）", error_structure: "誤差の構造、全例（CSV）" },
     l3Label: "L3・2026年12月8日",
     l3Title: `新しい仕事に移しても、パッドは衝撃から学び続けました。事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。`,
     l3Intro: "L1の8個のパッドを、学習していない三つの仕事に移しました。それぞれ、そこで受けた50回の衝撃から、自分のモデルも新しい衝撃のモデルもなしに学び続けます。各仕事の未経験の32回の衝撃で、そのままのパッド、正確な勾配による適応（モデルが必要）、その仕事で最良の均一なパッドと比べました。さらに、自らの学習信号の誤差はランダムなのかを調べました。",

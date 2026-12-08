@@ -1,0 +1,104 @@
+{
+ "id": "L4",
+ "date": "2026-12-09",
+ "where": "simulation",
+ "lock_sha256": "4fb1bfa3b40469b88c61070ff064a17a25933ef178bb7a5c11f14afcded2966b",
+ "lock_commit": "8743708",
+ "question": "Does L3's finding (a learning signal whose error leans toward the many-example average, and learns better than random error at the same angle) hold in a different physical system with a published learning rule?",
+ "arms": {
+  "grid": {
+   "label": "grid network (25 nodes, 56 edges)",
+   "reading": "benefit without measured structure",
+   "rules": {
+    "S1": {
+     "holds": false,
+     "excess": 0.024322,
+     "share_positive": 0.75,
+     "signal_vs_exact": 0.8567885
+    },
+    "S2": {
+     "holds": true,
+     "ratio": 0.8585693607600732
+    },
+    "S3": {
+     "holds": true,
+     "ratio": 0.9782471920995356
+    },
+    "C": {
+     "holds": true,
+     "excess": 0.002961
+    }
+   },
+   "median_error": {
+    "before": 0.04552308119854807,
+    "own": 0.008541814405309107,
+    "exact": 0.008731754585440187,
+    "matched": 0.009948892652944453
+   },
+   "outputs_moved_1pct_excess": -0.0009400000000000001
+  },
+  "disordered": {
+   "label": "disordered network (30 nodes, 82 edges)",
+   "reading": "not found",
+   "rules": {
+    "S1": {
+     "holds": false,
+     "excess": -0.0014125000000000001,
+     "share_positive": 0.4791666666666667,
+     "signal_vs_exact": 0.5924445
+    },
+    "S2": {
+     "holds": false,
+     "ratio": 1.2620635774187372
+    },
+    "S3": {
+     "holds": false,
+     "ratio": 1.4063241688516546
+    },
+    "C": {
+     "holds": true,
+     "excess": -0.0048405
+    }
+   },
+   "median_error": {
+    "before": 0.14069976758173086,
+    "own": 0.1007242869726826,
+    "exact": 0.07162238209624872,
+    "matched": 0.07980920198861227
+   },
+   "outputs_moved_1pct_excess": -0.0886895
+  }
+ },
+ "validity": {
+  "holds": true,
+  "invalid_tasks": 0
+ },
+ "networks_per_condition": 16,
+ "training_examples": 300,
+ "heldout_inputs": 64,
+ "structure_examples": 192,
+ "limitations": [
+  "Simulation only; nothing built or tested in hardware.",
+  "Two small networks (25 and 30 nodes), one element law, one task family; 16 networks per condition.",
+  "Structure is measured at random networks, learning along the learning path; the two need not agree.",
+  "Learning with a constant step ends on a noise floor: the comparison with the exact gradient carries that confound, the comparison with random error at the same angle does not."
+ ],
+ "prior_art": [
+  "Stern, Hexner, Rocks & Liu, Supervised learning in physical networks, PRX 11, 021045 (2021), arXiv 2011.03861: the learning rule tested here",
+  "Dillavou, Stern, Liu & Durian, PR Applied 18, 014040 (2022); Dillavou et al., PNAS (2024): coupled learning in hardware",
+  "Scellier & Bengio, Equilibrium propagation, Front. Comput. Neurosci. (2017)",
+  "Laborieux et al., Front. Neurosci. 15, 633674 (2021): the bias of finite contrasts",
+  "Litman, arXiv 2511.22024 (2025-2026): reports a signal-to-noise advantage for finite contrasts",
+  "Suh, Simchowitz, Zhang & Tedrake, ICML 2022, arXiv 2202.00817"
+ ],
+ "csv": {
+  "learning": {
+   "path": "/lab/l4-learning.csv",
+   "sha256": "fa8ea943a6e751f6cd6294d6a2d627a98003c03342bba5ee599ae6a614657996"
+  },
+  "error_structure": {
+   "path": "/lab/l4-error-structure.csv",
+   "sha256": "7bda39159abf68454b52a2b860a601806bdb8b283827a44fe3dc6e918f1fea7e"
+  }
+ }
+}
