@@ -1,9 +1,8 @@
 /**
- * Ittsui Works as a research and invention company (Samuel, 8 Dec 2026, founder-approved, see CLAUDE.md):
- * "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological
- * invention. Pursue Level 5 across physical intelligence, robotics, computation and engineering, without predetermined
- * technological boundaries. Neither recruitment, labour shortages nor the existing robotic kernel defines our future."
- * Every page keeps ambition and verified results apart. Results are outcomes only (this repository is public).
+ * Ittsui Works as a research and invention company: the founder's permanent directive of 8 Dec 2026, in full in
+ * CLAUDE.md (mission, his five levels, Level 5 as ambition, not a claim). His words are used as written; "Investigate"
+ * reads "We investigate" on the page. Every page keeps ambition and verified results apart. Results are outcomes only
+ * (this repository is public).
  */
 import r1 from "@/lib/hdph/r1.json";
 import { DAY0 } from "./hdph-site";
@@ -53,7 +52,7 @@ const en = {
   meta: {
     title: "Ittsui Works | Research and invention for humanity's physical capabilities",
     description:
-      "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention. Ambition and verified results, shown apart.",
+      "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. Ambition and verified results, shown apart.",
   },
   positioning: "Research and invention: physical intelligence, robotics, computation, engineering.",
   nav: [
@@ -82,20 +81,22 @@ const en = {
   ],
   home: {
     kicker: "Ittsui Works · Research and invention",
-    mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
-    pursue: "We pursue Level 5 across physical intelligence, robotics, computation and engineering, without predetermined technological boundaries.",
-    level5: "Level 5: the top of Altshuller's five levels of invention, a new discovery rather than an improvement.",
+    mission: "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention.",
+    pursue: "Level 5 means investigating what does not yet exist, rather than exclusively improving what already exists. It is our ambition, not a claim of achieved technological superiority.",
+    level5: "Level 5: fundamental invention of new computational principles, architectures, algorithms and scientific or engineering methodologies.",
     primary: "Verified results",
     secondary: "Research",
     ambitionLabel: "Ambition",
     ambitionTag: "not achieved",
     ambitionTitle: "Level 5.",
     ambitionText: "No result of ours is Level 5 yet.",
+    levelsLink: "The five levels",
     verifiedLabel: "Verified so far",
     verifiedTag: "simulation and public data",
     all: "All results",
     noHardware: "No hardware test has been performed.",
     fieldsLabel: "Research",
+    fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
     { date: "8 Dec 2026", what: `${R1.kernel}, robot control`, result: `${R1.passed} / ${R1.total} frozen pass marks met`, where: "simulation", href: "/results#r1" },
@@ -132,6 +133,24 @@ const en = {
     metaDescription: "Physical intelligence, robotics, computation and engineering: what we pursue, and where each field stands today.",
     label: "Research",
     title: "Where each field stands.",
+    intro:
+      "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries. We have moved beyond recruitment. Neither labour shortages nor the existing robotic kernel defines our future.",
+    levelsTitle: "Five levels",
+    levels: [
+      "Conventional digital services and marketplaces.",
+      "Software engineering and automation.",
+      "Advanced applied intelligence.",
+      "Proprietary foundational technology and computational engines.",
+      "Fundamental invention of new computational principles, architectures, algorithms and scientific or engineering methodologies.",
+    ],
+    level: "Level",
+    ours: "Our ambition · not achieved",
+    fieldsTitle: "Where each field stands",
+    demosTitle: "Demonstrations",
+    demos: [
+      { label: "Playground", text: "Recorded robot runs, replayed. Simulation.", href: "/playground" },
+      { label: "Task model", text: "Runs in your browser. Failed on real projects; shown anyway.", href: "/model" },
+    ],
     rulesTitle: "How results are kept",
     rules: [
       "Pass marks are frozen and hashed before a run. Each test runs once.",
@@ -177,7 +196,7 @@ const en = {
     metaDescription: "Technician recruiting in the US, licensed subcontractor sourcing and contractors in Japan. Still open, run apart from the research.",
     label: "Services",
     title: "Services.",
-    intro: "Still open, run apart from the research.",
+    intro: "We have moved beyond recruitment. These services stay open, apart from the research.",
     list: [
       { label: "Request technicians", text: "US hires.", href: "/request" },
       { label: "Technician jobs", text: "Open roles.", href: "/jobs" },
@@ -193,7 +212,7 @@ const en = {
 const ja: typeof en = {
   meta: {
     title: "一対ワークス｜人類の物理的な能力を高める、研究と発明",
-    description: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。目標と、検証済みの結果を分けて示します。",
+    description: "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。目標と、検証済みの結果を分けて示します。",
   },
   positioning: "研究と発明：フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリング",
   nav: [
@@ -220,20 +239,22 @@ const ja: typeof en = {
   ],
   home: {
     kicker: "一対ワークス・研究と発明",
-    mission: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。",
-    pursue: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの領域で、技術の境界をあらかじめ定めず、レベル⁠5を目指します。",
-    level5: "レベル5：アルトシュラーによる発明の5段階の最上位。改良ではなく、新しい発見にもとづく発明です。",
+    mission: "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル⁠5を目指します。",
+    pursue: "レベル5とは、既にあるものの改良だけにとどまらず、まだ存在しないものを探究することです。これは私たちの目標であり、技術的な優位を達成したという主張ではありません。",
+    level5: "レベル5：新しい計算原理、アーキテクチャ、アルゴリズム、科学・工学の方法論の根本的な発明。",
     primary: "検証済みの結果",
     secondary: "研究",
     ambitionLabel: "目標",
     ambitionTag: "未達成",
     ambitionTitle: "レベル5。",
     ambitionText: "レベル5に達した結果は、まだありません。",
+    levelsLink: "5つのレベル",
     verifiedLabel: "これまでに検証したこと",
     verifiedTag: "シミュレーションと公開データのみ",
     all: "すべての結果",
     noHardware: "実機での試験は行っていません。",
     fieldsLabel: "研究",
+    fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
     { date: "2026年12月8日", what: `${R1.kernel}（ロボット制御）`, result: `事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成`, where: "シミュレーション", href: "/results#r1" },
@@ -266,6 +287,24 @@ const ja: typeof en = {
     metaDescription: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリング。目指すことと、各領域の現在地。",
     label: "研究",
     title: "各領域の現在地。",
+    intro:
+      "一対ワークスは、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル⁠5を目指します。フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を決めるものではありません。",
+    levelsTitle: "5つのレベル",
+    levels: [
+      "従来型のデジタルサービスとマーケットプレイス。",
+      "ソフトウェア開発と自動化。",
+      "高度な応用知能。",
+      "独自の基盤技術と計算エンジン。",
+      "新しい計算原理、アーキテクチャ、アルゴリズム、科学・工学の方法論の根本的な発明。",
+    ],
+    level: "レベル",
+    ours: "私たちの目標・未達成",
+    fieldsTitle: "各領域の現在地",
+    demosTitle: "デモンストレーション",
+    demos: [
+      { label: "作業モデル", text: "ブラウザ内で動きます。実際のプロジェクトでは不合格でしたが、公開しています。", href: "/model" },
+      { label: "プレイグラウンド（英語）", text: "ロボットの記録済みの試行を再生します。シミュレーションです。", href: "/playground" },
+    ],
     rulesTitle: "結果の扱い",
     rules: ["合格基準は実行前に固定し、ハッシュ値を記録します。各試験は一度だけ実行します。", "不合格の結果も公開したままにします。", "シミュレーションはシミュレーション、目標は目標と明記します。"],
   },
@@ -307,7 +346,7 @@ const ja: typeof en = {
     metaDescription: "米国での技術者の人材紹介、海外企業向けの日本の協力会社のご紹介。研究とは別に、引き続きご利用いただけます。",
     label: "サービス",
     title: "サービス。",
-    intro: "研究とは別に、引き続きご利用いただけます。",
+    intro: "私たちは人材紹介の段階を越えました。これらのサービスは、研究とは別に引き続きご利用いただけます。",
     list: [
       { label: "米国での技術者採用", text: "米国での採用に限ります。", href: "/request" },
       { label: "求人一覧", text: "公開中の求人。", href: "/jobs" },

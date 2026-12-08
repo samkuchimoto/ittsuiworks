@@ -1,6 +1,8 @@
 # Ittsui Works
 
-ittsuiworks.com: technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work, in the United States and Japan. English at `/`, Japanese at `/ja`.
+Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. The founder's directive (8 December 2026) is in `CLAUDE.md`: read it before any strategic recommendation or significant change.
+
+This README documents the services code, kept live but not the company's direction: technical recruiting and subcontractor sourcing for commercial HVAC, electrical, data center and marine work, in the United States and Japan (`/services`; the Japanese partner platform at `/ja/services`). English at `/`, Japanese at `/ja`.
 
 ## The offers (since 16 November 2026)
 

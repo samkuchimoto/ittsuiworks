@@ -10,9 +10,9 @@ import { jpFooterLinks } from "@/lib/jp/page";
 import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
 
 /**
- * The home page in both languages (Samuel, 8 Dec 2026): his mission word for word, Level 5 as the ambition, and beside
- * it only what has been verified, with dates and where it was tested. Then the four fields and where each stands.
- * His Tokyo photos stay.
+ * The home page in both languages (the founder's directive, 8 Dec 2026, CLAUDE.md): his mission word for word, Level 5
+ * as the ambition, and beside it only what has been verified, with dates and where it was tested. Then the four fields
+ * and where each stands. His Tokyo photos stay.
  */
 export const FIELD_STATUS: Record<string, string> = {
   open: "bg-[#f1f1ee] text-[#55585e]",
@@ -54,7 +54,7 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
             <div className="relative mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 lg:flex lg:w-full lg:flex-1 lg:items-center lg:pb-40 lg:pt-12">
               <div className="max-w-[720px]">
                 <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/60">{H.kicker}</p>
-                <h1 id="hero-title" className={`font-display mt-4 leading-[1.12] tracking-[-0.01em] [word-break:auto-phrase] ${lang === "ja" ? "text-[26px] leading-[1.35] sm:text-[32px] lg:text-[36px]" : "text-[30px] sm:text-[40px] lg:text-[46px]"}`}>
+                <h1 id="hero-title" className={`font-display mt-4 leading-[1.12] tracking-[-0.01em] [word-break:auto-phrase] ${lang === "ja" ? "text-[26px] leading-[1.35] sm:text-[32px] lg:text-[36px]" : "text-[28px] sm:text-[38px] lg:text-[42px]"}`}>
                   {H.mission}
                 </h1>
                 <p className="mt-6 max-w-[580px] text-[17px] leading-[1.7] text-[#121417]/80 [word-break:auto-phrase] lg:text-[18px]">{H.pursue}</p>
@@ -87,6 +87,9 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
             </p>
             <p className="font-display mt-5 text-[52px] leading-none">{H.ambitionTitle}</p>
             <p className="mt-4 text-[15.5px] leading-relaxed text-white/75">{H.ambitionText}</p>
+            <a href={at("/research#levels")} className="mt-auto pt-6 text-[14.5px] font-semibold text-white underline underline-offset-2">
+              {H.levelsLink} →
+            </a>
           </div>
           <div className="rounded-2xl bg-white p-6 ring-1 ring-[#121417]/10 sm:p-8">
             <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
@@ -118,7 +121,8 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
 
         <section aria-labelledby="fields" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-8 lg:py-20">
           <h2 id="fields" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">{H.fieldsLabel}</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <p className="font-display mt-3 max-w-[860px] text-[22px] leading-snug [word-break:auto-phrase] sm:text-[26px]">{H.fieldsLine}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {R.fields.map((f) => (
               <li key={f.name}>
                 <a href={at("/research")} className="flex h-full flex-col rounded-2xl bg-white p-4 ring-1 ring-[#121417]/10 transition hover:-translate-y-0.5 sm:p-6">
