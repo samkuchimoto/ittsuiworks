@@ -14,15 +14,18 @@ const en = {
   meta: {
     title: "Ittsui Works | Energy-bounded control for contact-rich physical work",
     description:
-      "HDPH-SE3: a control kernel that keeps a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
+      "HDPH-SE3: a control kernel built to keep a robot's energy within what it has stored, through contact, contact loss and unknown loads. Day-0 results in simulation, failures included. Hardware validation planned.",
   },
   positioning: "HDPH-SE3: energy-bounded control for robots doing contact-rich physical work.",
+  // 8 Dec 2026 (his portfolio-audit PDF, "apply changes for ittsuiworks if relevant"): a second door for the people
+  // side, so an employer short of technicians finds it from any page, phones included. The kernel tabs stay first.
   nav: [
     { label: "Kernel", href: "/" },
     { label: "Playground", href: "/playground" },
     { label: "Notes", href: "/notes/00-day0-audit" },
     { label: "EU 2027", href: "/eu-2027" },
     { label: "Diligence", href: "/diligence" },
+    { label: "Technicians", href: "/request" },
   ],
   headerLinks: [
     { label: "Earlier work", href: "/model" },
@@ -56,6 +59,10 @@ const en = {
   sourcingHref: "/request",
   footerTagline: "HDPH-SE3, an energy-bounded control kernel for contact-rich physical work. Results published with their failures; simulation today, hardware next.",
   footerSourcing: [
+    { label: "Request technicians", href: "/request" },
+    { label: "Technician jobs", href: "/jobs" },
+    { label: "The human response", href: "/physical-ai" },
+    { label: "Contractors in Japan", href: "/japan" },
     { label: "Earlier work: task model", href: "/model" },
     { label: "Task model tests", href: "/tests" },
     { label: "Recording protocol", href: "/protocol" },

@@ -99,7 +99,7 @@ export function KernelHome({ t }: { t: Dict }) {
             ))}
           </dl>
           <p className="mt-3 text-[13.5px] text-[#121417]/60">
-            {SIM}{" "}
+            {SIM} {KERNEL.scope}{" "}
             <a href={at("/notes/00-day0-audit")} className="font-semibold text-[#121417] underline underline-offset-2">
               {KERNEL.secondary}
             </a>
@@ -133,7 +133,12 @@ export function KernelHome({ t }: { t: Dict }) {
             ))}
           </ul>
           <p className="mt-10 text-[15.5px] font-semibold text-orange-deep">{t.hero.mission}</p>
-          <p className="mt-3 text-[15px] text-[#121417]/60">
+          <p className="mt-3 text-[16px] font-semibold text-[#121417]">
+            <a href={at(KERNEL.people.href)} className="underline underline-offset-2 hover:text-black">
+              {KERNEL.people.label} →
+            </a>
+          </p>
+          <p className="mt-2 text-[15px] text-[#121417]/60">
             <a href={at("/model")} className="underline underline-offset-2 hover:text-[#121417]">
               {KERNEL.earlier} →
             </a>

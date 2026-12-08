@@ -64,6 +64,8 @@ export const KERNEL = {
   },
   title: ["Energy-bounded control", "for contact-rich physical work."],
   lead: "HDPH-SE3 sits between a robot's AI and its motors. Its job: whatever the AI asks, the robot never releases energy it has not stored.",
+  // 8 Dec 2026: what it is not, beside the simulation limit (no certified hardware; one layer, energy).
+  scope: "Not a certified safety controller: it bounds energy and does not judge what the AI decides.",
   primary: "Open the playground",
   secondary: "Technical Note 00",
   consoleLabel: "Recorded official run, T0 episode 1",
@@ -87,6 +89,8 @@ export const KERNEL = {
     { title: "EU 2027", text: "Machine learning in safety functions: a third party from 20 Jan 2027.", href: "/eu-2027" },
     { title: "Diligence", text: "Data room under NDA.", href: "/diligence" },
   ],
+  // 8 Dec 2026: the people door under his mission line (the menu's sixth tab is off-screen on phones).
+  people: { label: "Short of licensed technicians? Request them", href: "/request" },
   earlier: "Earlier work: the task model of trade work, failures included",
 };
 
@@ -160,6 +164,8 @@ export const NOTE00 = {
     "Robot model: MuJoCo Menagerie FR3 (Google DeepMind, Apache-2.0), pinned. Our sensor, tool and nuisance models.",
     "The single-mode baseline is our reimplementation in the style of GUFIC (Seo et al., arXiv:2504.17080), not the authors' code.",
     "One laptop, shared with other jobs during the runs (noted in the lock before running).",
+    "Not a certified safety controller: no ISO 13849-1 or IEC 61508 hardware, no conformity assessment. It bounds energy; it does not judge what the AI decides.",
+    "Bounding a robot's energy is established research (for example Raiola et al., IEEE RA-L 2018; Benzi, Ferraguti and Secchi, IFAC 2023). What we add here is the public record: frozen marks, per-run data, failures shown.",
   ],
 };
 
@@ -173,6 +179,7 @@ export const EU2027 = {
     "From that day, Regulation (EU) 2023/1230 applies (Art. 54, as corrected).",
     "Machinery and safety components with self-evolving machine-learning behaviour that ensures safety functions are listed in Annex I, Part A (points 5 and 6).",
     "For them, self-assessment is not allowed: a notified body takes part (Art. 25(2)).",
+    "Software placed on the market on its own to perform a safety function is itself a safety component (Art. 3(3)), with its own conformity assessment, machine learning or not.",
     "Harmonised context: ISO 10218-1 and -2, third and second editions, published 5 Feb 2025.",
   ],
   ours: "HDPH-SE3 is not machine learning. It is a fixed, auditable kernel between a learned policy and the motors.",
@@ -269,6 +276,8 @@ export const NOTE00_JA = {
     "ロボットモデル：MuJoCo MenagerieのFR3（Google DeepMind、Apache-2.0）を固定した版で使用。センサー・工具・外乱のモデルは当社によるものです。",
     "単一モードの比較手法は、GUFIC（Seo ほか、arXiv:2504.17080）の方式に沿った当社の再実装で、著者のコードではありません。",
     "測定は1台のノートPCで行い、実行中は他の処理と共用でした（実行前にロックに記載）。",
+    "認証を受けた安全制御装置ではありません（ISO 13849-1・IEC 61508に適合したハードウェアや適合性評価はありません）。エネルギーを制限するもので、AIの判断の良し悪しは判断しません。",
+    "ロボットのエネルギーを制限する制御は、既に研究されている分野です（例：Raiola ほか、IEEE RA-L 2018年、Benzi・Ferraguti・Secchi、IFAC 2023年）。本ノートで加えるのは、公開の記録（事前に固定した基準、試行ごとのデータ、不合格の掲載）です。",
   ],
   run: "実行（東京時間）",
   labels: {
