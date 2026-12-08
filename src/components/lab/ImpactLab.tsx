@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import data from "@/lib/lab/l1-materials.json";
 import { randomImpacts, simulate, type Impact, type Material, type Model, type Run } from "@/lib/lab/impact-engine";
 import { IMPACT_LAB } from "@/content/impact-lab";
+import { drawPad } from "./pad-draw";
 import type { Locale } from "@/lib/site";
 
 type Range = { xc: number[]; v0: number[]; M: number[] };
@@ -13,51 +14,7 @@ type Key = (typeof ORDER)[number];
 const EVERY = 3;
 const SHOW_T = 20;
 const DT = MODEL.cfg.dt;
-const VIEW = { x0: -0.6, x1: 9.1, y0: -0.75, y1: 7.6 };
 const pct = (a: number, b: number) => `${a < b ? "−" : "+"}${Math.abs(Math.round((a / b - 1) * 100))}%`;
-
-function mix(t: number) {
-  const a = [222, 212, 190], b = [18, 20, 23];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
-}
-
-function draw(cv: HTMLCanvasElement, run: Run | null, frame: number, mat: Material, xc: number) {
-  const ctx = cv.getContext("2d");
-  if (!ctx) return;
-  const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
-  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  const s = Math.min(W / (VIEW.x1 - VIEW.x0), H / (VIEW.y1 - VIEW.y0));
-  const ox = (W - s * (VIEW.x1 - VIEW.x0)) / 2;
-  const X = (x: number) => ox + (x - VIEW.x0) * s;
-  const Y = (y: number) => H - (y - VIEW.y0) * s;
-  const pos = run?.frames?.[Math.min(frame, run.frames.length - 1)];
-  const at = (i: number) => (pos ? [pos[2 * i], pos[2 * i + 1]] : MODEL.nodes[i]);
-  // floor and load cells
-  ctx.fillStyle = "#e7e5df";
-  ctx.fillRect(X(-0.5), Y(-0.18), s * 9.4, s * 0.5);
-  ctx.fillStyle = "#b9b4a6";
-  MODEL.nodes.forEach(([x0, y0]) => { if (y0 < 1e-9) ctx.fillRect(X(x0 - 0.14), Y(-0.02), s * 0.28, s * 0.16); });
-  // bonds
-  ctx.lineCap = "round";
-  MODEL.bonds.forEach(([a, b], q) => {
-    const tk = Math.min(1, Math.max(0, Math.log(mat.k[q] / 0.25) / Math.log(16)));
-    const tc = Math.min(1, Math.max(0, Math.log(mat.c[q] / 0.01) / Math.log(500)));
-    const [ax, ay] = at(a), [bx, by] = at(b);
-    ctx.strokeStyle = mix(0.15 + 0.85 * tk);
-    ctx.lineWidth = Math.max(1, (0.6 + 3.4 * tc) * (s / 60));
-    ctx.beginPath(); ctx.moveTo(X(ax), Y(ay)); ctx.lineTo(X(bx), Y(by)); ctx.stroke();
-  });
-  ctx.fillStyle = "#121417";
-  MODEL.nodes.forEach((_, i) => { const [x, y] = at(i); ctx.beginPath(); ctx.arc(X(x), Y(y), Math.max(1.5, s * 0.045), 0, 7); ctx.fill(); });
-  // impactor
-  const yc = run?.impactorY ? run.impactorY[Math.min(frame, run.impactorY.length - 1)] : 3.4641 + MODEL.cfg.R + 1e-3;
-  ctx.fillStyle = "rgba(201,92,42,0.18)";
-  ctx.strokeStyle = "#c95c2a";
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(X(xc), Y(yc), MODEL.cfg.R * s, 0, 7); ctx.fill(); ctx.stroke();
-}
 
 export function ImpactLab({ lang }: { lang: Locale }) {
   const T = IMPACT_LAB[lang];
@@ -96,7 +53,7 @@ export function ImpactLab({ lang }: { lang: Locale }) {
   useEffect(() => {
     if (!cv.current) return;
     const c = cv.current;
-    const paint = () => draw(c, runs?.sel ?? null, frame, MODEL.materials[key], imp.xc);
+    const paint = () => drawPad(c, MODEL, runs?.sel ?? null, frame, MODEL.materials[key], imp.xc);
     paint();
     window.addEventListener("resize", paint);
     return () => window.removeEventListener("resize", paint);
@@ -190,7 +147,7 @@ export function ImpactLab({ lang }: { lang: Locale }) {
               {T.random}
             </button>
             <button type="button" onClick={animate} className="rounded-full px-4 py-3 text-[15px] underline underline-offset-2">
-              {T.replay}
+              {T.again}
             </button>
           </div>
           {sel && uni && (

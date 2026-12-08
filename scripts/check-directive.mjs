@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const failures = [];
@@ -66,7 +67,15 @@ for (const name of ["day0.json", "r1.json"]) {
 }
 
 // 4. Lab investigations (src/lib/lab/*.json): exported files match their hashes; no private mechanism words.
-const LAB_PRIVATE = /replay|echo|nudg|virtual[- ]mass|time[- ]revers/i;
+// The private words are kept here only as truncated SHA-256 hashes of lower-case words and word pairs.
+const PRIVATE = new Set(["ac203c9843b5bd8c","9fb01f36a0018f5d","ae94da4c1a6fabab","daf20fb354039a32","092c79e8f80e559e","6bba5d7bf67384b7","b1b0d3b8ad0b29d5","86bce22086347538","88884f55ac1e09ac","d4747f25703ba527","0fd917a6c4f2cc68","878753e1802cc00b","f1b4df655d4e30c3","3e62c070a98785de","9ad2e8933deb7605","a1b0909d3853094b","86024d576888b662","4859b3a287350cda"]);
+const h16 = (w) => createHash("sha256").update(w).digest("hex").slice(0, 16);
+const LAB_PRIVATE = {
+  test(text) {
+    const w = text.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    return w.some((x, i) => PRIVATE.has(h16(x)) || (i + 1 < w.length && PRIVATE.has(h16(`${x} ${w[i + 1]}`))));
+  },
+};
 const labDir = join(root, "src/lib/lab");
 for (const name of existsSync(labDir) ? readdirSync(labDir).filter((f) => f.endsWith(".json")) : []) {
   const raw = readFileSync(join(labDir, name), "utf8");
@@ -88,8 +97,31 @@ for (const name of existsSync(labDir) ? readdirSync(labDir).filter((f) => f.ends
   }
 }
 
+// 4b. The lab's public texts and instruments carry no private word either.
+for (const rel of ["src/content/impact-lab.ts", "src/app/[lang]/lab/page.tsx", ...readdirSync(join(root, "src/components/lab")).map((f) => `src/components/lab/${f}`)]) {
+  if (LAB_PRIVATE.test(readFileSync(join(root, rel), "utf8"))) fail(`${rel}: private mechanism word on the lab page`);
+}
+
+// 6. The Impact lab's open engine reproduces the private simulator on every exported parity case (relative 1e-6).
+const base = join(labDir, "l1-materials.json");
+if (existsSync(base)) {
+  const { simulate } = await import(pathToFileURL(join(root, "src/lib/lab/impact-engine.ts")).href);
+  const model = JSON.parse(readFileSync(base, "utf8"));
+  const cases = model.parity.map((c) => ({ file: "l1-materials.json", mat: model.materials[c.material], c }));
+  const dep = join(labDir, "l3-deploy.json");
+  if (existsSync(dep)) {
+    const d = JSON.parse(readFileSync(dep, "utf8"));
+    for (const c of d.parity ?? []) cases.push({ file: "l3-deploy.json", mat: d.uses[c.job].states[String(d.steps.at(-1))], c });
+    if (!(d.parity ?? []).length) fail("src/lib/lab/l3-deploy.json: no parity cases");
+  }
+  for (const { file, mat, c } of cases) {
+    const got = simulate(model, mat, { xc: c.xc, v0: c.v0, M: c.M }, 0).peak;
+    if (!(Math.abs(got - c.peak) <= 1e-6 * Math.abs(c.peak))) fail(`src/lib/lab/${file}: the browser engine gives ${got} where the simulator gave ${c.peak}`);
+  }
+}
+
 if (failures.length) {
   console.error(`check:directive failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`check:directive passed (${files.length} public files, menu, published hashes).`);
+console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity).`);

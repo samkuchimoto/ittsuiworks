@@ -50,8 +50,10 @@ detail, no pre-registered prediction text.
 ## Enforcement
 
 `npm run check:directive` (scripts/check-directive.mjs) runs before every push. It fails on Hebrew text, religious
-terms or level labels in public files, on a services link in the main menu, and when an exported result no longer
-matches its published hash. Loosening a rule needs the founder's explicit authorization; adding one does not.
+terms or level labels in public files, on a services link in the main menu, when an exported result no longer
+matches its published hash, when a lab result export lacks `where`, `limitations`, `prior_art` or its SHA-256 lock,
+when a private mechanism word appears in a lab export, and when the Impact lab's open engine no longer reproduces the
+private simulator's parity cases. Loosening a rule needs the founder's explicit authorization; adding one does not.
 
 ## Where things are
 
@@ -59,4 +61,6 @@ matches its published hash. Loosening a rule needs the founder's explicit author
 - `src/components/ResearchHome.tsx`: the home page in both languages.
 - `src/app/[lang]/research`, `results`, `kernel`, `services`: research, results, the kernel, the services.
 - `src/lib/hdph/*.json` and `public/hdph/*`: exported results; served byte-exact (`.gitattributes`), never edit by hand.
+- `src/lib/lab/*.json` and `public/lab/*`: lab exports (L1-L3, the Impact lab's pads); written only by the private
+  export scripts, never by hand. `/lab` runs the open engine (`src/lib/lab/impact-engine.ts`) on them.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

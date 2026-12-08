@@ -7,6 +7,7 @@
 import r1 from "@/lib/hdph/r1.json";
 import l1 from "@/lib/lab/l1.json";
 import l2 from "@/lib/lab/l2.json";
+import l3 from "@/lib/lab/l3.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -122,6 +123,51 @@ export const L2 = {
   ],
 };
 
+/** L3 (8 Dec 2026): a deployed pad keeps learning in new jobs; the structure of its own learning signal. Outcomes only. */
+const JOBS = ["edge", "spot", "heavier"] as const;
+const MARKS3 = ["D1_adapts", "D2_no_harm", "D3_near_model_based", "D4_beats_best_uniform", "D5_memory"] as const;
+const J3 = l3.jobs;
+const S3 = l3.learning;
+export const L3 = {
+  lockSha: l3.lock_sha256,
+  jobs: JOBS,
+  job: J3,
+  met: JOBS.reduce((n, j) => n + MARKS3.filter((k) => J3[j].rules[k].holds).length, 0),
+  total: JOBS.length * MARKS3.length,
+  cut: Object.fromEntries(JOBS.map((j) => [j, Math.round((1 - J3[j].adapted / J3[j].frozen) * 100)])) as Record<(typeof JOBS)[number], number>,
+  csv: l3.csv,
+  matrix: [
+    { key: "D1_adapts", en: "Adapts: at most 0.95 × its peak force before the new job", ja: "適応：新しい仕事の前のピーク力の0.95倍以下" },
+    { key: "D2_no_harm", en: "No harm: at most 1.01 × before", ja: "悪化しない：前の1.01倍以下" },
+    { key: "D3_near_model_based", en: "Near the exact gradient, which needs a model: at most 1.10 ×", ja: "正確な勾配（モデルが必要）に近い：1.10倍以下" },
+    { key: "D4_beats_best_uniform", en: "Beats the best uniform pad for that job: at most 0.95 ×", ja: "その仕事で最良の均一なパッドに勝つ：0.95倍以下" },
+    { key: "D5_memory", en: "Keeps its first job: on the original impacts, at most 1.10 × before", ja: "元の仕事を保つ：元の範囲の衝撃で、前の1.10倍以下" },
+  ].map((m) => ({ ...m, cells: JOBS.map((j) => J3[j].rules[m.key as (typeof MARKS3)[number]]) })),
+  rules: [
+    { key: "S1", pass: l3.structure.holds, value: `${l3.structure.excess_stiffness.toFixed(3)} / ${l3.structure.excess_damping.toFixed(3)}`,
+      en: "Its own learning signal errs toward the average over many impacts: excess at least 0.03, stiffness and damping",
+      ja: "自らの学習信号の誤差が、多くの衝撃の平均の方向に偏る：超過分が剛性・減衰とも0.03以上" },
+    { key: "S2", pass: S3.S2.holds, value: `${S3.S2.ratio.toFixed(2)}×`,
+      en: "Learns better than random error at the same angle: at most 0.97 ×",
+      ja: "同じ角度のランダムな誤差より良く学ぶ：0.97倍以下" },
+    { key: "S3", pass: S3.S3.holds, value: `${S3.S3.ratio.toFixed(2)}×`,
+      en: "Not worse than the exact gradient: at most 1.03 ×",
+      ja: "正確な勾配より悪くない：1.03倍以下" },
+    { key: "V", pass: l3.validity.holds, value: `${l3.validity.inverted_impacts}`,
+      en: "Cells crushed through, in any unseen impact of any pad: none",
+      ja: "どのパッドの、未経験のどの衝撃でも、セルが潰れて裏返らない" },
+  ],
+  structure: l3.structure,
+  /** signed change in percent, one decimal: (a / b - 1) * 100, as "−20.6" or "+6.3" */
+  d: (a: number, b: number) => {
+    const v = Math.round((a / b - 1) * 1000) / 10;
+    return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+  },
+  memoryMax: Math.max(...JOBS.map((j) => J3[j].original_range_adapted / J3[j].original_range_frozen - 1)) * 100,
+  s2: S3.S2.ratio,
+  s3: S3.S3.ratio,
+};
+
 /** One criterion's result in plain units: J, runs, m/s or the change against v0.1. */
 export function shown(c: Crit, runs: number, lang: Locale): string {
   if (c.op === "==" && c.mark === 0) return `${c.value} J`;
@@ -184,6 +230,7 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "8 Dec 2026", what: "L3, a pad that keeps learning in a new job", result: `${L3.met} / ${L3.total} frozen marks met; heavier hits failed`, where: "simulation", href: "/results#l3" },
     { date: "8 Dec 2026", what: "L2, did L1 beat the exact gradient?", result: `no: ${L2.ratio.toFixed(2)}× on fresh seeds (mark 0.97×); none of 4 explanations held`, where: "simulation", href: "/results#l2" },
     { date: "8 Dec 2026", what: "L1, a material that learns from impacts", result: `${L1.passed} / ${L1.total} frozen pass marks met, 1 failed`, where: "simulation", href: "/results#l1" },
     { date: "8 Dec 2026", what: `${R1.kernel}, robot control`, result: `${R1.passed} / ${R1.total} frozen pass marks met`, where: "simulation", href: "/results#r1" },
@@ -195,7 +242,7 @@ const en = {
     {
       name: "Physical intelligence",
       status: "simulation",
-      now: `L1, a simulated protective material that changes itself from the impacts it receives: ${L1.passed} of ${L1.total} frozen marks met; peak force −${L1.cut}% against the best uniform material.`,
+      now: `A simulated protective pad that changes itself from the impacts it receives (L1). Moved to a new job, it kept learning with no model: peak force ${L3.d(L3.job.edge.adapted, L3.job.edge.frozen)}% at the edge after 50 impacts (L3, ${L3.met} of ${L3.total} frozen marks).`,
       links: [{ label: "Impact lab", href: "/lab" }, { label: "Results", href: "/results#l1" }] as { label: string; href: string }[],
     },
     {
@@ -230,7 +277,7 @@ const en = {
     fieldsTitle: "Where each field stands",
     demosTitle: "Demonstrations",
     demos: [
-      { label: "Impact lab", text: "Strike a pad that learned from its own impacts; compare it yourself. Simulation, in your browser.", href: "/lab" },
+      { label: "Impact lab", text: "Strike a pad that learned from its own impacts, then move it to a new job and see it adapt. Simulation, in your browser.", href: "/lab" },
       { label: "Playground", text: "Recorded robot runs, replayed. Simulation.", href: "/playground" },
       { label: "Task model", text: "Runs in your browser. Failed on real projects; shown anyway.", href: "/model" },
     ],
@@ -243,12 +290,28 @@ const en = {
   },
   results: {
     metaTitle: "Verified results | Ittsui Works",
-    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. L2: that lead did not replicate on fresh seeds (${L2.ratio.toFixed(2)}×). No hardware test. No fundamental invention claimed yet.`,
+    metaDescription: `Every pre-registered result, failures included. L1, 8 Dec 2026: a simulated material that learns from its own impacts met ${L1.passed} of ${L1.total} frozen marks. R1: ${R1.kernel} met ${R1.passed} of ${R1.total} frozen pass marks in simulation. L2: that lead did not replicate on fresh seeds (${L2.ratio.toFixed(2)}×). L3: moved to new jobs, the pad kept learning with no model (${L3.met} of ${L3.total} marks). No hardware test. No fundamental invention claimed yet.`,
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
     notTitle: "Not achieved",
     not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
+    l3Label: "L3 · 8 Dec 2026",
+    l3Title: `Moved to a new job, the pad keeps learning from its impacts: ${L3.met} of ${L3.total} frozen marks met.`,
+    l3Intro: "The eight L1 pads, moved to three jobs they never trained for. Each kept learning from 50 impacts there, with no model of itself or of the new impacts. Compared on 32 unseen impacts per job with the pad left as it was, with adaptation by the exact gradient (which needs a model) and with the best uniform pad for that job. Then: is the error in its own learning signal random?",
+    l3MatrixHead: "Frozen mark, for each job",
+    l3Jobs: { edge: "Edge hits", spot: "One spot", heavier: "Heavier hits" } as Record<string, string>,
+    l3Notes: [
+      `Edge hits: peak force ${L3.d(L3.job.edge.adapted, L3.job.edge.frozen)}% after 50 impacts. The pad started ${L3.d(L3.job.edge.frozen, L3.job.edge.best_uniform)}% against the best uniform pad and ended ${L3.d(L3.job.edge.adapted, L3.job.edge.best_uniform)}%. Exact-gradient adaptation: ${L3.d(L3.job.edge.exact_adapted, L3.job.edge.frozen)}%.`,
+      `One spot: ${L3.d(L3.job.spot.adapted, L3.job.spot.frozen)}%; exact-gradient adaptation ${L3.d(L3.job.spot.exact_adapted, L3.job.spot.frozen)}%.`,
+      `Failed: heavier hits, ${L3.d(L3.job.heavier.adapted, L3.job.heavier.frozen)}% (mark −5%). The pad bottoms out; exact-gradient adaptation did no better (${L3.d(L3.job.heavier.exact_adapted, L3.job.heavier.frozen)}%).`,
+      `Per pad: ${L3.job.edge.pads_worse} of 8 got worse at the edge, ${L3.job.spot.pads_worse} at one spot, ${L3.job.heavier.pads_worse} on heavier hits.`,
+      `It kept its first job: on the original impacts, at most +${L3.memoryMax.toFixed(1)}% after any new job. No cell crushed.`,
+      `The error in its own learning signal is not random: it leans toward the average over many impacts (excess ${L3.structure.excess_stiffness.toFixed(3)} stiffness, ${L3.structure.excess_damping.toFixed(3)} damping). Random error at the same angle learned ${Math.round((1 / L3.s2 - 1) * 100)}% worse; its own signal matched the exact gradient (${L3.s3.toFixed(2)}×).`,
+      "Not a new principle: an error that leans toward the expected gradient is known to help. Measured here: a material's own signal has it.",
+    ],
+    l3Credit: "Closest published work: Chen et al. (arXiv 2510.06442, 2025), model-free adaptation of a metamaterial to unknown loads; Li & Mao (arXiv 2404.15471, 2024), retraining after the task changes; Lee, Mulder & Hopkins (Science Robotics, 2022); adaptive impact absorption (Holnicki-Szulc and colleagues); Suh et al. (ICML 2022). No novelty claimed. Simulation only; no hardware.",
+    l3Data: { new_job: "Unseen impacts of each new job, every pad and stage (CSV)", original_range: "Original impacts, after each new job (CSV)", error_structure: "Error structure, every impact (CSV)", learning: "Learning test, every material (CSV)" },
     l2Label: "L2 · 8 Dec 2026",
     l2Title: "Did the learned pad really beat the exact gradient? Not on fresh seeds.",
     l2Intro: `In L1 the pad that learned from its own impacts reached ${L1.oracleRatio.toFixed(2)}× the peak force of a pad designed with the exact gradient. L2 asked why: fresh seeds, matched objectives, the same impacts and step sizes for every pad, four explanations, each with a rule frozen before the run.`,
@@ -364,6 +427,7 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月8日", what: "L3：新しい仕事でも学び続けるパッド", result: `事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。より重い衝撃は不合格`, where: "シミュレーション", href: "/results#l3" },
     { date: "2026年12月8日", what: "L2：L1は正確な勾配を上回ったのか", result: `いいえ。新しいシード値で${L2.ratio.toFixed(2)}倍（基準0.97倍）。四つの説明はどれも不成立`, where: "シミュレーション", href: "/results#l2" },
     { date: "2026年12月8日", what: "L1：衝撃から学ぶ材料", result: `事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成、1項目は不合格`, where: "シミュレーション", href: "/results#l1" },
     { date: "2026年12月8日", what: `${R1.kernel}（ロボット制御）`, result: `事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成`, where: "シミュレーション", href: "/results#r1" },
@@ -375,7 +439,7 @@ const ja: typeof en = {
     {
       name: "フィジカル・インテリジェンス",
       status: "simulation",
-      now: `L1：受けた衝撃から自らを変える、保護材料のシミュレーション。事前に固定した${L1.total}項目の基準のうち${L1.passed}項目を達成。最良の均一な材料よりピーク力が${L1.cut}%低下。`,
+      now: `受けた衝撃から自らを変える保護パッドのシミュレーション（L1）。新しい仕事に移しても、モデルなしに学び続けました。端への衝撃50回のあと、ピーク力は${L3.d(L3.job.edge.adapted, L3.job.edge.frozen)}%（L3、事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成）。`,
       links: [{ label: "インパクト・ラボ", href: "/lab" }, { label: "結果", href: "/results#l1" }],
     },
     {
@@ -406,7 +470,7 @@ const ja: typeof en = {
     fieldsTitle: "各領域の現在地",
     demosTitle: "デモンストレーション",
     demos: [
-      { label: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打ち、自分で比べられます。ブラウザで動くシミュレーションです。", href: "/lab" },
+      { label: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打ち、新しい仕事に移して適応を確かめられます。ブラウザで動くシミュレーションです。", href: "/lab" },
       { label: "作業モデル", text: "ブラウザ内で動きます。実際のプロジェクトでは不合格でしたが、公開しています。", href: "/model" },
       { label: "プレイグラウンド（英語）", text: "ロボットの記録済みの試行を再生します。シミュレーションです。", href: "/playground" },
     ],
@@ -415,12 +479,28 @@ const ja: typeof en = {
   },
   results: {
     metaTitle: "検証済みの結果｜一対ワークス",
-    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。L2：その差は新しいシード値では再現しませんでした（${L2.ratio.toFixed(2)}倍）。実機での試験はなく、根本的な発明の達成も主張していません。`,
+    metaDescription: `事前登録したすべての結果を、不合格も含めて掲載します。L1（2026年12月8日）：自らの衝撃から学ぶ材料のシミュレーションが、${L1.total}項目中${L1.passed}項目を達成。R1：${R1.kernel}は事前に固定した${R1.total}項目の基準のうち${R1.passed}項目を達成（シミュレーション）。L2：その差は新しいシード値では再現しませんでした（${L2.ratio.toFixed(2)}倍）。L3：新しい仕事に移しても、モデルなしに学び続けました（${L3.total}項目中${L3.met}項目）。実機での試験はなく、根本的な発明の達成も主張していません。`,
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
     notTitle: "未達成",
     not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
+    l3Label: "L3・2026年12月8日",
+    l3Title: `新しい仕事に移しても、パッドは衝撃から学び続けました。事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。`,
+    l3Intro: "L1の8個のパッドを、学習していない三つの仕事に移しました。それぞれ、そこで受けた50回の衝撃から、自分のモデルも新しい衝撃のモデルもなしに学び続けます。各仕事の未経験の32回の衝撃で、そのままのパッド、正確な勾配による適応（モデルが必要）、その仕事で最良の均一なパッドと比べました。さらに、自らの学習信号の誤差はランダムなのかを調べました。",
+    l3MatrixHead: "固定した基準（仕事ごと）",
+    l3Jobs: { edge: "端への衝撃", spot: "一点への衝撃", heavier: "より重い衝撃" },
+    l3Notes: [
+      `端への衝撃：50回のあと、ピーク力は${L3.d(L3.job.edge.adapted, L3.job.edge.frozen)}%。最良の均一なパッドと比べて、始めは${L3.d(L3.job.edge.frozen, L3.job.edge.best_uniform)}%、終わりは${L3.d(L3.job.edge.adapted, L3.job.edge.best_uniform)}%。正確な勾配による適応は${L3.d(L3.job.edge.exact_adapted, L3.job.edge.frozen)}%。`,
+      `一点への衝撃：${L3.d(L3.job.spot.adapted, L3.job.spot.frozen)}%。正確な勾配による適応は${L3.d(L3.job.spot.exact_adapted, L3.job.spot.frozen)}%。`,
+      `不合格：より重い衝撃では${L3.d(L3.job.heavier.adapted, L3.job.heavier.frozen)}%（基準は−5%）。パッドが底まで潰れ、正確な勾配による適応も同程度でした（${L3.d(L3.job.heavier.exact_adapted, L3.job.heavier.frozen)}%）。`,
+      `パッドごとに見ると、悪化したのは端への衝撃で8個中${L3.job.edge.pads_worse}個、一点への衝撃で${L3.job.spot.pads_worse}個、より重い衝撃で${L3.job.heavier.pads_worse}個です。`,
+      `元の仕事も保ちました。どの新しい仕事のあとでも、元の範囲の衝撃で最大+${L3.memoryMax.toFixed(1)}%。潰れたセルはありません。`,
+      `自らの学習信号の誤差はランダムではありません。多くの衝撃の平均の方向に偏っています（超過分：剛性${L3.structure.excess_stiffness.toFixed(3)}、減衰${L3.structure.excess_damping.toFixed(3)}）。同じ角度のランダムな誤差では学習が${Math.round((1 / L3.s2 - 1) * 100)}%悪くなり、自らの信号は正確な勾配と同等でした（${L3.s3.toFixed(2)}倍）。`,
+      "新しい原理ではありません。期待される勾配の方向に偏った誤差が役立つことは知られています。ここで測ったのは、材料自身の信号がその性質を持つことです。",
+    ],
+    l3Credit: "最も近い既存研究：Chen ほか（arXiv 2510.06442、2025年。未知の荷重へのモデルなしの適応）、Li & Mao（arXiv 2404.15471、2024年。課題が変わったあとの再学習）、Lee, Mulder & Hopkins（Science Robotics、2022年）、適応型衝撃吸収（Holnicki-Szulc ほか）、Suh ほか（ICML 2022）。新規性は主張しません。シミュレーションのみで、実機の試験はありません。",
+    l3Data: { new_job: "新しい仕事ごとの未経験の衝撃、全パッド・全段階（CSV）", original_range: "新しい仕事のあとの元の範囲の衝撃（CSV）", error_structure: "誤差の構造、全衝撃（CSV）", learning: "学習の試験、全材料（CSV）" },
     l2Label: "L2・2026年12月8日",
     l2Title: "学んだパッドは、本当に正確な勾配を上回ったのか。新しいシード値では、上回りませんでした。",
     l2Intro: `L1では、自らの衝撃から学んだパッドのピーク力が、正確な勾配で設計したパッドの${L1.oracleRatio.toFixed(2)}倍でした。L2ではその理由を調べました。新しいシード値、同じ目的関数、すべてのパッドで同じ衝撃と同じ更新幅を使い、四つの説明それぞれに、実行前に固定した基準を設けました。`,

@@ -1,0 +1,225 @@
+{
+ "id": "L3",
+ "date": "2026-12-08",
+ "where": "simulation",
+ "lock_sha256": "aea2dc633cc070ad8574542c575e1531d3bb971c77bce72c505b00d5952d04b4",
+ "lock_commit": "7c0f573",
+ "jobs": {
+  "edge": {
+   "range": {
+    "xc": [
+     1.0,
+     2.0
+    ],
+    "v0": [
+     0.4,
+     0.8
+    ],
+    "M": [
+     6.0,
+     12.0
+    ]
+   },
+   "rules": {
+    "D1_adapts": {
+     "holds": true,
+     "ratio": 0.7943167051685026
+    },
+    "D2_no_harm": {
+     "holds": true,
+     "ratio": 0.7943167051685026
+    },
+    "D3_near_model_based": {
+     "holds": true,
+     "ratio": 1.0469788208706783
+    },
+    "D4_beats_best_uniform": {
+     "holds": true,
+     "ratio": 0.844258250025281
+    },
+    "D5_memory": {
+     "holds": true,
+     "ratio": 1.024628490819253
+    }
+   },
+   "frozen": 1.2806437338227057,
+   "adapted": 1.0172367111447405,
+   "exact_adapted": 0.9715924437695846,
+   "best_uniform": 1.2048880909535438,
+   "best_uniform_name": "uniform stiffness x0.5 damping x1.0",
+   "original_range_frozen": 0.8871004539465779,
+   "original_range_adapted": 0.9089483993323562,
+   "pads_worse": 0
+  },
+  "spot": {
+   "range": {
+    "xc": [
+     5.75,
+     6.25
+    ],
+    "v0": [
+     0.4,
+     0.8
+    ],
+    "M": [
+     6.0,
+     12.0
+    ]
+   },
+   "rules": {
+    "D1_adapts": {
+     "holds": true,
+     "ratio": 0.9407353873761639
+    },
+    "D2_no_harm": {
+     "holds": true,
+     "ratio": 0.9407353873761639
+    },
+    "D3_near_model_based": {
+     "holds": true,
+     "ratio": 0.9460370881842486
+    },
+    "D4_beats_best_uniform": {
+     "holds": true,
+     "ratio": 0.8531263067770223
+    },
+    "D5_memory": {
+     "holds": true,
+     "ratio": 1.049396283462381
+    }
+   },
+   "frozen": 0.9078340658434483,
+   "adapted": 0.8540316316045142,
+   "exact_adapted": 0.90274645917284,
+   "best_uniform": 1.001061184985506,
+   "best_uniform_name": "uniform stiffness x0.5 damping x1.0",
+   "original_range_frozen": 0.8871004539465779,
+   "original_range_adapted": 0.9309199194293298,
+   "pads_worse": 1
+  },
+  "heavier": {
+   "range": {
+    "xc": [
+     2.0,
+     6.5
+    ],
+    "v0": [
+     0.6,
+     0.9
+    ],
+    "M": [
+     10.0,
+     14.0
+    ]
+   },
+   "rules": {
+    "D1_adapts": {
+     "holds": false,
+     "ratio": 0.9754258997232756
+    },
+    "D2_no_harm": {
+     "holds": true,
+     "ratio": 0.9754258997232756
+    },
+    "D3_near_model_based": {
+     "holds": true,
+     "ratio": 0.991514011726571
+    },
+    "D4_beats_best_uniform": {
+     "holds": true,
+     "ratio": 0.906782983661613
+    },
+    "D5_memory": {
+     "holds": true,
+     "ratio": 1.018708140048872
+    }
+   },
+   "frozen": 1.788202964744833,
+   "adapted": 1.7442594857740576,
+   "exact_adapted": 1.7591879339523349,
+   "best_uniform": 1.9235688331189156,
+   "best_uniform_name": "uniform stiffness x0.75 damping x1.0",
+   "original_range_frozen": 0.8871004539465779,
+   "original_range_adapted": 0.9036964534764285,
+   "pads_worse": 3
+  }
+ },
+ "structure": {
+  "holds": true,
+  "excess_stiffness": 0.0366705,
+  "excess_damping": 0.097085,
+  "share_positive": {
+   "stiffness": 0.6875,
+   "damping": 0.7395833333333334
+  },
+  "own_vs_exact": {
+   "stiffness": 0.86454,
+   "damping": 0.7507604999999999
+  },
+  "mark": 0.03
+ },
+ "learning": {
+  "S2": {
+   "holds": true,
+   "ratio": 0.9525468266714601,
+   "mark": 0.97
+  },
+  "S3": {
+   "holds": true,
+   "ratio": 0.9989518480205919,
+   "mark": 1.03
+  },
+  "median_mean_peak": {
+   "learned from its own impacts": 1.0394591009878749,
+   "exact gradient": 1.0405497552735374,
+   "exact gradient with random error at the same angle": 1.0912419965957132,
+   "uniform stiffness x0.5 damping x0.25": 1.6945797332348767,
+   "uniform stiffness x0.5 damping x0.5": 1.4327990207076622,
+   "uniform stiffness x0.5 damping x1.0": 1.2515377795330278,
+   "uniform stiffness x0.75 damping x0.25": 1.8936891128783628,
+   "uniform stiffness x0.75 damping x0.5": 1.4773423408453485,
+   "uniform stiffness x0.75 damping x1.0": 1.3069354518937368,
+   "uniform stiffness x1.0 damping x0.25": 1.984856021610774,
+   "uniform stiffness x1.0 damping x0.5": 1.6122799009895004,
+   "uniform stiffness x1.0 damping x1.0": 1.4559233078938787
+  }
+ },
+ "validity": {
+  "holds": true,
+  "inverted_impacts": 0
+ },
+ "pads": 8,
+ "field_impacts": 50,
+ "heldout_impacts": 32,
+ "limitations": [
+  "Simulation only; nothing built or tested in hardware.",
+  "Two dimensions, model units, linear dampers.",
+  "Three new jobs, eight pads, one sequence of field impacts each.",
+  "The best uniform pad for each job is chosen in hindsight on the same unseen impacts."
+ ],
+ "prior_art": [
+  "Chen, Catrambone, Sowinski, Mukobi, Andreacchio, Chew, Morland & Sakovsky, Physical learning in reprogrammable metamaterials for adaptation to unknown environments, arXiv 2510.06442, 2025",
+  "Li & Mao, Training all-mechanical neural networks for task learning through in situ backpropagation, arXiv 2404.15471, 2024",
+  "Lee, Mulder & Hopkins, Mechanical neural networks: architected materials that learn behaviors, Science Robotics 7, eabq7278, 2022",
+  "Holnicki-Szulc and colleagues, Adaptive Impact Absorption (e.g. Sekula, Graczykowski & Holnicki-Szulc, Shock and Vibration, 2013)",
+  "Suh, Simchowitz, Zhang & Tedrake, ICML 2022, arXiv 2202.00817"
+ ],
+ "csv": {
+  "new_job": {
+   "path": "/lab/l3-new-job.csv",
+   "sha256": "e41f0d8b04756f182f7837cd340ebfe1b2adb5a109fca248137567cbedc1c5e2"
+  },
+  "original_range": {
+   "path": "/lab/l3-original-range.csv",
+   "sha256": "d1c588f017515a71a5a0b77fe8ffd1126b476fd2c8cfc7146ec889c01170d8f2"
+  },
+  "error_structure": {
+   "path": "/lab/l3-error-structure.csv",
+   "sha256": "36d22da6eee315ef68b9e7f4467154a1cd178b7a9c18ce259b29644d0fd7adde"
+  },
+  "learning": {
+   "path": "/lab/l3-learning.csv",
+   "sha256": "c82ee7cbf48222af47f3b152fe7eaf18d7a53de8d531b308a9143bbd838100ba"
+  }
+ }
+}

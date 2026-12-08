@@ -1,5 +1,5 @@
 import { DAY0 } from "@/content/hdph-site";
-import { L1, L2, R1 } from "@/content/research-site";
+import { L1, L2, L3, R1 } from "@/content/research-site";
 import { SITE_URL } from "@/lib/site";
 
 /** A plain summary for AI assistants and answer engines (llmstxt.org), so they can point people to the right page. */
@@ -14,7 +14,8 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 
 ## Verified so far (simulation and public data only)
 - [Results](${SITE_URL}/results): every pre-registered result, failures included, with lock and report hashes and per-run CSVs.
-- Impact lab (/lab): strike a simulated protective pad in the browser and compare the L1 learned material with uniform pads on any impact; open physics, 32-impact self-check.
+- Impact lab (/lab): strike a simulated protective pad in the browser and compare the L1 learned material with uniform pads on any impact; then move it to a new job (edge hits, one spot, heavier hits) and strike its recorded states after 0 to 50 impacts; open physics, 32-impact self-checks.
+- L3, 8 Dec 2026: the eight L1 pads, moved to three new jobs (edge hits, one spot, heavier hits), kept learning from 50 impacts each with no model: ${L3.met} of ${L3.total} frozen marks met. Edge hits: peak force ${L3.d(L3.job.edge.adapted, L3.job.edge.frozen)}% (exact-gradient adaptation, which needs a model: ${L3.d(L3.job.edge.exact_adapted, L3.job.edge.frozen)}%). Failed: heavier hits, ${L3.d(L3.job.heavier.adapted, L3.job.heavier.frozen)}% against a -5% mark. The error in the pad's own learning signal leans toward the many-impact average and learned ${Math.round((1 / L3.s2 - 1) * 100)}% better than random error at the same angle. Closest published work: Chen et al., arXiv 2510.06442 (2025); no novelty claimed. Simulation only.
 - L2, 8 Dec 2026: L1's lower peak force than the exact-gradient reference did not replicate on fresh seeds (${L2.ratio.toFixed(2)}x, frozen mark 0.97x); none of four frozen explanations held. Learning from its own impacts matched the exact gradient and cut peak force ${L2.cut}% against the best uniform pad on harder unseen impacts. Simulation only.
 - L1, 8 Dec 2026, physical intelligence: a simulated protective material that changes its own stiffness and damping from the impacts it receives met ${L1.passed} of ${L1.total} frozen pass marks. Peak force on unseen impacts ${L1.cut}% below the best uniform material. Failed: gradient agreement on moderate impacts (frozen mark 0.85). Closest published work: Li & Mao, arXiv 2609.05977 (2026); no novelty claimed. Simulation only.
 - R1, 8 Dec 2026, robotics: ${R1.kernel}, an energy-bounding control kernel, met ${R1.passed} of ${R1.total} frozen pass marks in recorded MuJoCo FR3 simulation (continuous energy check 0 J in all ${R1.runs.t0} push-and-contact-loss runs, ${R1.atLimit} of them at a joint torque limit). Step time was not a mark; the 0.30 ms mark failed at Day 0 and has not been retested.

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
+import { DeployLab } from "@/components/lab/DeployLab";
 import { ImpactLab } from "@/components/lab/ImpactLab";
 import { getDictionary } from "@/content";
 import { IMPACT_LAB } from "@/content/impact-lab";
-import { L1 } from "@/content/research-site";
+import { L1, L3 } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor } from "@/lib/site";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/lab">): Pr
 
 /**
  * Impact lab (8 Dec 2026): a working instrument. Open physics runs in the browser; the learned materials are
- * outcomes of the private L1 method. Method (at a level that protects the mechanism), evidence, limits and uses.
+ * outcomes of the private L1 method; the second instrument shows the same pad adapting in new jobs (L3). Method (at a level that protects the mechanism), evidence, limits and uses.
  */
 export default async function Lab({ params }: PageProps<"/[lang]/lab">) {
   const { lang } = await params;
@@ -41,6 +42,7 @@ export default async function Lab({ params }: PageProps<"/[lang]/lab">) {
     <Shell lang={lang} t={t} current="/lab">
       <Paper lang={lang} path="/lab" label={T.label} title={T.title} intro={T.intro}>
         <ImpactLab lang={lang} />
+        <DeployLab lang={lang} />
 
         <H2>{T.methodTitle}</H2>
         {list(T.method)}
@@ -60,6 +62,10 @@ export default async function Lab({ params }: PageProps<"/[lang]/lab">) {
           <li className="pt-1">
             <span className="text-[13.5px] text-[#121417]/60">L1 lock (SHA-256) </span>
             <Hash value={L1.lockSha} />
+          </li>
+          <li>
+            <span className="text-[13.5px] text-[#121417]/60">L3 lock (SHA-256) </span>
+            <Hash value={L3.lockSha} />
           </li>
         </ul>
 

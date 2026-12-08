@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { KERNEL, NOTE00, NOTE00_JA, SIM, SIM_JA } from "@/content/hdph-site";
-import { L1, L2, R1, RESEARCH, shown } from "@/content/research-site";
+import { L1, L2, L3, R1, RESEARCH, shown } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/results">)
 }
 
 /**
- * Every pre-registered result (8 Dec 2026), newest first, failures kept: L2, L1 and R1 in full with their hashes and per-run data,
+ * Every pre-registered result (8 Dec 2026), newest first, failures kept: L3, L2, L1 and R1 in full with their hashes and per-run data,
  * then Day 0 and the task model by link. What has not been achieved comes first. Outcomes only, no method detail.
  */
 export default async function Results({ params }: PageProps<"/[lang]/results">) {
@@ -45,6 +46,46 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
             ))}
           </ul>
         </div>
+
+        <LabResult
+          id="l3"
+          label={R.l3Label}
+          title={R.l3Title}
+          intro={R.l3Intro}
+          head={[R.rule, R.result, R.holds]}
+          rows={L3.rules.map((c) => ({ key: c.key, text: ja ? c.ja : c.en, value: c.value, pass: c.pass }))}
+          notes={R.l3Notes}
+          credit={R.l3Credit}
+          lockLabel={R.lock}
+          lockSha={L3.lockSha}
+          data={(["new_job", "original_range", "error_structure", "learning"] as const).map((k) => ({ href: L3.csv[k].path, label: R.l3Data[k], sha: L3.csv[k].sha256 }))}
+          before={
+            <div className="mt-6 overflow-x-auto rounded-2xl bg-white ring-1 ring-[#121417]/10">
+              <table className="w-full min-w-[560px] text-left text-[14.5px]">
+                <thead className="text-[12.5px] text-[#121417]/55">
+                  <tr>
+                    <th className="px-5 pb-1 pt-3 font-normal">{R.l3MatrixHead}</th>
+                    {L3.jobs.map((j) => (
+                      <th key={j} className="whitespace-nowrap px-3 pb-1 pt-3 text-right font-normal">{R.l3Jobs[j]}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#121417]/10">
+                  {L3.matrix.map((m) => (
+                    <tr key={m.key}>
+                      <td className="px-5 py-3 leading-snug">{ja ? m.ja : m.en}</td>
+                      {m.cells.map((c, i) => (
+                        <td key={i} className="whitespace-nowrap px-3 py-3 text-right font-mono text-[13.5px]">
+                          {c.ratio.toFixed(2)}× <span className={`ml-1 font-sans font-semibold ${c.holds ? "text-[#1e6b3a]" : "text-[#9b2c17]"}`}>{c.holds ? "✓" : "✗"}</span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          }
+        />
 
         <LabResult
           id="l2"
@@ -172,7 +213,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
 type Row = { key: string; text: string; value: string; pass: boolean };
 
 /** One lab investigation: frozen rules and their outcomes, notes, credit, lock and per-run data with hashes. */
-function LabResult(p: { id: string; label: string; title: string; intro: string; head: string[]; rows: Row[]; notes: string[]; credit: string; lockLabel: string; lockSha: string; data: { href: string; label: string; sha: string }[] }) {
+function LabResult(p: { id: string; label: string; title: string; intro: string; before?: ReactNode; head: string[]; rows: Row[]; notes: string[]; credit: string; lockLabel: string; lockSha: string; data: { href: string; label: string; sha: string }[] }) {
   return (
     <section id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-20">
       <H2>{p.label}</H2>
@@ -180,6 +221,7 @@ function LabResult(p: { id: string; label: string; title: string; intro: string;
         {p.title}
       </h2>
       <p className="mt-3 max-w-[46rem] text-[15.5px] leading-relaxed text-[#121417]/70">{p.intro}</p>
+      {p.before}
       <div className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-[#121417]/10">
         <table className="w-full text-left text-[14.5px]">
           <thead className="text-[12.5px] text-[#121417]/55">
