@@ -1,19 +1,20 @@
 import { createHash } from "node:crypto";
-import { ENGINE, canonical, evaluate, parseInputs, selfCheck } from "@/lib/contact/engine";
+import { ENGINE, canonical, evaluate, parseInputs, parseSpots, selfCheck } from "@/lib/contact/engine";
 import { CORS, json, readJson } from "@/lib/model-api";
 import { admitTest } from "@/lib/test-access";
 
 export const maxDuration = 60;
 
 /**
- * POST { scenario } or { scenarios: [...] }, optional pass_on: "nominal" | "band" (default "band") and
- * include_trace: true. Each answer carries the evaluation, pass (for CI: exit non-zero when false) and the SHA-256 of
+ * POST { scenario } or { scenarios: [...] }, optional pass_on: "nominal" | "band" (default "band"),
+ * include_trace: true, and spot_tests: [{ speed_mm_s, measured_peak_N, measured_pressure_N_cm2? }] (your own
+ * measurements on the application; they calibrate every scenario of the call, and pass then uses the calibrated band). Each answer carries the evaluation, pass (for CI: exit non-zero when false) and the SHA-256 of
  * the canonical evaluation, which the page's export computes the same way.
  */
 export async function POST(request: Request) {
   const admitted = await admitTest(request);
   if (!admitted.ok) return admitted.response;
-  let body: { scenario?: unknown; scenarios?: unknown; pass_on?: unknown; include_trace?: unknown };
+  let body: { scenario?: unknown; scenarios?: unknown; pass_on?: unknown; include_trace?: unknown; spot_tests?: unknown };
   try {
     body = (await readJson(request, 200_000)) as typeof body;
   } catch {
@@ -25,12 +26,14 @@ export async function POST(request: Request) {
   if (list.length > cap) return json({ ok: false, error: "invalid", problems: [`at most ${cap} scenarios a call${admitted.keyed ? "" : " without a key"}`] }, 400);
   const passOn = body.pass_on === "nominal" ? "nominal" : "band";
   const parsed = list.map(parseInputs);
-  const problems = parsed.flatMap((p, n) => (p.ok ? [] : p.errors.map((e) => `scenarios[${n}].${e}`)));
+  const spots = parseSpots(body.spot_tests);
+  const problems = [...parsed.flatMap((p, n) => (p.ok ? [] : p.errors.map((e) => `scenarios[${n}].${e}`))), ...(spots.ok ? [] : spots.errors)];
   if (problems.length) return json({ ok: false, error: "invalid", problems }, 400);
   const check = selfCheck();
   const results = parsed.map((p) => {
-    const { evaluation, trace } = evaluate((p as { ok: true; inputs: Parameters<typeof evaluate>[0] }).inputs);
-    const pass = passOn === "nominal" ? evaluation.verdict !== "exceeds" : evaluation.verdict === "within";
+    const { evaluation, trace } = evaluate((p as { ok: true; inputs: Parameters<typeof evaluate>[0] }).inputs, spots.ok ? spots.spots : []);
+    const cal = evaluation.calibration;
+    const pass = cal ? cal.calibrated.within : passOn === "nominal" ? evaluation.verdict !== "exceeds" : evaluation.verdict === "within";
     return {
       label: evaluation.inputs.label,
       pass,

@@ -396,9 +396,12 @@ const within = (r: Run, i: Inputs, area = i.contact_area_cm2) =>
   r.peak_force_N <= i.force_limit_N && (i.pressure_limit_N_cm2 <= 0 || r.peak_force_N / area <= i.pressure_limit_N_cm2);
 
 /** Highest speed (mm/s) that stays within the limits: a 0-5000 mm/s grid finds the first failing speed, bisection refines it. */
-export function maxSpeed(i: Inputs, scale?: Parameters<typeof si>[1]): { mm_s: number; above_range: boolean } {
-  const area = i.contact_area_cm2 * (scale?.A ?? 1);
-  const ok = (v: number) => within(simulate(i, { speed_mm_s: v, scale }).run, i, area);
+export function maxSpeed(i: Inputs, scale?: Parameters<typeof si>[1], force = 1, areaCm2?: number): { mm_s: number; above_range: boolean } {
+  const area = areaCm2 ?? i.contact_area_cm2 * (scale?.A ?? 1);
+  const ok = (v: number) => {
+    const peak = force * simulate(i, { speed_mm_s: v, scale }).run.peak_force_N;
+    return peak <= i.force_limit_N && (i.pressure_limit_N_cm2 <= 0 || peak / area <= i.pressure_limit_N_cm2);
+  };
   const N = 25;
   let lo = 0;
   let hi = -1;
@@ -447,10 +450,107 @@ export interface Evaluation {
   max_speed: { nominal_mm_s: number; nominal_above_range: boolean; adverse_mm_s: number; adverse_above_range: boolean; closed_form_mm_s: number };
   numerics: { dt_us: number; refined_dt_us: number; dt_at_floor: boolean; peak_rel_diff: number | null; final_rel_diff: number | null; self_check_max_rel_error: number };
   band: { tolerance_pct: number; samples: number; seed: number; exceed_share: number; p50_peak_N: number; p95_peak_N: number; max_peak_N: number; adverse_corner_peak_N: number; adverse_corner_ok: boolean };
+  /** Present only when spot tests were given (so evidence without them hashes as before). */
+  calibration?: Calibration;
+}
+
+/**
+ * Spot tests: peak forces (and, if measured, pressures) the user measured on the real application at known speeds,
+ * every other input as in the scenario. They calibrate the model to that application.
+ */
+export interface SpotTest {
+  label: string;
+  speed_mm_s: number;
+  measured_peak_N: number;
+  measured_pressure_N_cm2: number;
+}
+
+export const MAX_SPOTS = 50;
+
+export function parseSpots(raw: unknown): { ok: true; spots: SpotTest[] } | { ok: false; errors: string[] } {
+  if (raw === undefined || raw === null) return { ok: true, spots: [] };
+  if (!Array.isArray(raw)) return { ok: false, errors: ["spot_tests: an array"] };
+  if (raw.length > MAX_SPOTS) return { ok: false, errors: [`spot_tests: at most ${MAX_SPOTS}`] };
+  const errors: string[] = [];
+  const spots = raw.map((s, n) => {
+    const o = (s && typeof s === "object" ? s : {}) as Record<string, unknown>;
+    const num = (k: string, min: number, max: number, dflt?: number) => {
+      const v = o[k] === undefined && dflt !== undefined ? dflt : typeof o[k] === "string" ? Number(o[k]) : o[k];
+      if (typeof v !== "number" || !Number.isFinite(v) || v < min || v > max) {
+        errors.push(`spot_tests[${n}].${k}: number from ${min} to ${max}`);
+        return 0;
+      }
+      return v;
+    };
+    return {
+      label: typeof o.label === "string" ? o.label.slice(0, 60) : `Spot ${n + 1}`,
+      speed_mm_s: num("speed_mm_s", 1, 5000),
+      measured_peak_N: num("measured_peak_N", 0.1, 20000),
+      measured_pressure_N_cm2: num("measured_pressure_N_cm2", 0, 20000, 0),
+    };
+  });
+  return errors.length ? { ok: false, errors } : { ok: true, spots };
+}
+
+export interface Calibration {
+  n: number;
+  spot_tests: SpotTest[];
+  /** Measured over modelled peak force, geometric mean over the spot tests. */
+  force_factor: number;
+  /** Leave-one-out: each spot test predicted from the others; null with fewer than 2. */
+  loo_max_abs_error: number | null;
+  loo_rms_error: number | null;
+  rows: { label: string; speed_mm_s: number; model_N: number; measured_N: number; ratio: number; loo_error: number | null; area_cm2: number | null }[];
+  /** Median of measured force / measured pressure: the contact area your part really makes; null without pressures. */
+  effective_area_cm2: number | null;
+  calibrated: { peak_force_N: number; band_low_N: number; band_high_N: number; peak_pressure_N_cm2: number; band_high_pressure_N_cm2: number; within: boolean; max_speed_mm_s: number; max_speed_above_range: boolean };
+}
+
+/** Calibrates the scenario's model on the spot tests and applies it to the scenario. */
+export function calibrate(i: Inputs, spots: SpotTest[], nominalPeak: number): Calibration {
+  const model = spots.map((s) => simulate(i, { speed_mm_s: s.speed_mm_s }).run.peak_force_N);
+  const logs = spots.map((s, n) => Math.log(s.measured_peak_N / model[n]));
+  const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
+  const factor = Math.exp(mean(logs));
+  const loo = spots.length >= 2 ? logs.map((l, n) => Math.exp(l - mean(logs.filter((_, k) => k !== n))) - 1) : null;
+  const areas = spots.filter((s) => s.measured_pressure_N_cm2 > 0).map((s) => s.measured_peak_N / s.measured_pressure_N_cm2).sort((a, b) => a - b);
+  const area = areas.length ? (areas.length % 2 ? areas[(areas.length - 1) / 2] : (areas[areas.length / 2 - 1] + areas[areas.length / 2]) / 2) : null;
+  const e = loo ? Math.max(...loo.map(Math.abs)) : 0;
+  const A = area ?? i.contact_area_cm2;
+  const peak = factor * nominalPeak;
+  const high = peak * (1 + e);
+  const ms = maxSpeed(i, undefined, factor * (1 + e), A);
+  return {
+    n: spots.length,
+    spot_tests: spots,
+    force_factor: factor,
+    loo_max_abs_error: loo ? e : null,
+    loo_rms_error: loo ? Math.sqrt(mean(loo.map((x) => x * x))) : null,
+    rows: spots.map((s, n) => ({
+      label: s.label,
+      speed_mm_s: s.speed_mm_s,
+      model_N: model[n],
+      measured_N: s.measured_peak_N,
+      ratio: s.measured_peak_N / model[n],
+      loo_error: loo ? loo[n] : null,
+      area_cm2: s.measured_pressure_N_cm2 > 0 ? s.measured_peak_N / s.measured_pressure_N_cm2 : null,
+    })),
+    effective_area_cm2: area,
+    calibrated: {
+      peak_force_N: peak,
+      band_low_N: peak * (1 - e),
+      band_high_N: high,
+      peak_pressure_N_cm2: peak / A,
+      band_high_pressure_N_cm2: high / A,
+      within: high <= i.force_limit_N && (i.pressure_limit_N_cm2 <= 0 || high / A <= i.pressure_limit_N_cm2),
+      max_speed_mm_s: ms.mm_s,
+      max_speed_above_range: ms.above_range,
+    },
+  };
 }
 
 /** The full evaluation of one scenario: nominal run, checks, band, maximum speeds, closed-form reference. */
-export function evaluate(i: Inputs): { evaluation: Evaluation; trace: Trace } {
+export function evaluate(i: Inputs, spots: SpotTest[] = []): { evaluation: Evaluation; trace: Trace } {
   const { run, trace } = simulate(i, { trace: true });
   const tol = i.tolerance_pct / 100;
   const forceOk = run.peak_force_N <= i.force_limit_N;
@@ -493,6 +593,7 @@ export function evaluate(i: Inputs): { evaluation: Evaluation; trace: Trace } {
         peak_rel_diff: fine.dt_at_floor ? null : rel(run.peak_force_N, fine.peak_force_N),
         final_rel_diff: fine.dt_at_floor ? null : Math.abs(run.final_force_N - fine.final_force_N) / Math.max(1, fine.peak_force_N), self_check_max_rel_error: SELF_CHECK().max_rel_error },
       band: { tolerance_pct: i.tolerance_pct, samples: n, seed: BAND_SEED, exceed_share: exceed / n, p50_peak_N: q(0.5), p95_peak_N: q(0.95), max_peak_N: peaks[peaks.length - 1], adverse_corner_peak_N: cornerRun.peak_force_N, adverse_corner_ok: cornerOk },
+      ...(spots.length ? { calibration: calibrate(i, spots, run.peak_force_N) } : {}),
     },
     trace: trace!,
   };
@@ -543,4 +644,5 @@ export const LIMITATIONS = [
   "The robot is reduced to an effective mass with a saturated position and velocity controller. Real drives, brakes, joint flexibility and safety functions behave differently: enter values you have measured or that the manufacturer states.",
   "The example values are illustrative only and come from no standard or measurement.",
   "The uncertainty band varies masses, stiffnesses, detection, latency, braking and area within your tolerance; it does not cover model error.",
+  "Calibration fits one factor on the modelled force to your spot tests and reports the leave-one-out error. It does not correct the shape of the model and holds only near the speeds and set-up you measured.",
 ];

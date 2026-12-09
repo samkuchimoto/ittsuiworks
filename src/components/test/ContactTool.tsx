@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ENGINE, EXAMPLES, FIELDS, LIMITATIONS, canonical, evaluate, parseInputs, type Evaluation, type Inputs, type Trace } from "@/lib/contact/engine";
+import { ENGINE, EXAMPLES, FIELDS, LIMITATIONS, canonical, evaluate, parseInputs, parseSpots, type Evaluation, type Inputs, type SpotTest, type Trace } from "@/lib/contact/engine";
 import { TEST } from "@/content/test-site";
 
 type Result = { evaluation: Evaluation; trace: Trace; sha: string };
@@ -30,8 +30,8 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function run(inputs: Inputs): Promise<Result> {
-  const { evaluation, trace } = evaluate(inputs);
+async function run(inputs: Inputs, spots: SpotTest[] = []): Promise<Result> {
+  const { evaluation, trace } = evaluate(inputs, spots);
   return { evaluation, trace, sha: await sha256(canonical(evaluation)) };
 }
 
@@ -50,7 +50,7 @@ const evidenceOf = (r: Result) => ({
   evidence_sha256: r.sha,
   hash_of: "SHA-256 of the canonical JSON of `evaluation` (sorted keys, numbers to 10 significant digits)",
   evaluation: r.evaluation,
-  reproduce: { api: API, body: { scenario: r.evaluation.inputs } },
+  reproduce: { api: API, body: { scenario: r.evaluation.inputs, ...(r.evaluation.calibration ? { spot_tests: r.evaluation.calibration.spot_tests } : {}) } },
   created_at: new Date().toISOString(),
 });
 
@@ -63,6 +63,11 @@ export function ContactTool({ initial }: { initial: Result }) {
   const [saved, setSaved] = useState<Saved[]>([]);
   const [copied, setCopied] = useState(false);
   const [verify, setVerify] = useState<string | null>(null);
+  const [spotRows, setSpotRows] = useState<SpotRow[]>(() => [emptyRow(1), emptyRow(2), emptyRow(3)]);
+  const spots = useMemo(() => {
+    const filled = spotRows.filter((r) => r.speed.trim() && r.peak.trim());
+    return parseSpots(filled.map((r) => ({ label: r.label, speed_mm_s: Number(r.speed.replace(",", ".")), measured_peak_N: Number(r.peak.replace(",", ".")), measured_pressure_N_cm2: r.pressure.trim() ? Number(r.pressure.replace(",", ".")) : 0 })));
+  }, [spotRows]);
 
   const parsed = useMemo(() => parseInputs(fromDraft(draft)), [draft]);
   const errors = useMemo(() => {
@@ -86,13 +91,13 @@ export function ContactTool({ initial }: { initial: Result }) {
     if (!parsed.ok) return;
     setBusy(true);
     const timer = setTimeout(() => {
-      run(parsed.inputs).then((r) => {
+      run(parsed.inputs, spots.ok ? spots.spots : []).then((r) => {
         setResult(r);
         setBusy(false);
       });
     }, 200);
     return () => clearTimeout(timer);
-  }, [parsed]);
+  }, [parsed, spots]);
 
   const keep = (list: Saved[]) => {
     setSaved(list);
@@ -114,7 +119,7 @@ export function ContactTool({ initial }: { initial: Result }) {
   const st = STATUS[e.verdict];
   const set = (k: string, v: string) => setDraft((d) => ({ ...d, [k]: v }));
 
-  const curl = `curl -s ${API} -H 'content-type: application/json' -d '${JSON.stringify({ scenario: i })}'`;
+  const curl = `curl -s ${API} -H 'content-type: application/json' -d '${JSON.stringify({ scenario: i, ...(e.calibration ? { spot_tests: e.calibration.spot_tests } : {}) })}'`;
 
   return (
     <div>
@@ -255,6 +260,8 @@ export function ContactTool({ initial }: { initial: Result }) {
             </div>
           </section>
 
+          <CalibrationCard rows={spotRows} setRows={setSpotRows} result={result} errors={spots.ok ? [] : spots.errors} />
+
           <ForceChart current={result} saved={saved} />
 
           {/* Compare */}
@@ -386,11 +393,13 @@ function traceCsv(r: Result) {
 
 async function check(text: string): Promise<string> {
   try {
-    const doc = JSON.parse(text) as { evidence_sha256?: string; evaluation?: { inputs?: unknown; engine?: { version?: string } } };
+    const doc = JSON.parse(text) as { evidence_sha256?: string; evaluation?: { inputs?: unknown; engine?: { version?: string }; calibration?: { spot_tests?: unknown } } };
     if (!doc.evidence_sha256 || !doc.evaluation?.inputs) return T.evidence.unreadable;
     const p = parseInputs(doc.evaluation.inputs);
     if (!p.ok) return T.evidence.unreadable;
-    const r = await run(p.inputs);
+    const sp = parseSpots(doc.evaluation.calibration?.spot_tests);
+    if (!sp.ok) return T.evidence.unreadable;
+    const r = await run(p.inputs, sp.spots);
     return r.sha === doc.evidence_sha256 ? `✓ ${T.evidence.verified} ${r.sha.slice(0, 16)}…` : `✕ ${T.evidence.mismatch}${doc.evaluation.engine?.version && doc.evaluation.engine.version !== ENGINE.version ? ` (file: ${doc.evaluation.engine.version}, here: ${ENGINE.version})` : ""}`;
   } catch {
     return T.evidence.unreadable;
@@ -447,6 +456,89 @@ function CompareTable({ current, saved, onRemove }: { current: Result; saved: Sa
       </table>
       {!saved.length && <p className="mt-3 text-[13px] text-[#121417]/60">{T.compare.empty}</p>}
     </div>
+  );
+}
+
+type SpotRow = { label: string; speed: string; peak: string; pressure: string };
+const emptyRow = (n: number): SpotRow => ({ label: `Spot ${n}`, speed: "", peak: "", pressure: "" });
+
+/** Spot tests the user measured on the real application calibrate the model: factor, leave-one-out error, area. */
+function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; setRows: (r: SpotRow[]) => void; result: Result; errors: string[] }) {
+  const C = T.calibration;
+  const c = result.evaluation.calibration;
+  const i = result.evaluation.inputs;
+  const set = (n: number, k: keyof SpotRow, v: string) => setRows(rows.map((r, m) => (m === n ? { ...r, [k]: v } : r)));
+  const cell = "w-full min-w-0 rounded-lg border border-[#121417]/20 px-2 py-1.5 font-mono text-[13px]";
+  return (
+    <section aria-labelledby="calibrate" className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-[#121417]/10 sm:p-7">
+      <h2 id="calibrate" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
+        {C.title}
+      </h2>
+      <p className="mt-3 text-[14.5px] leading-relaxed text-[#121417]/80">{C.text}</p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left text-[12.5px]">
+          <thead className="text-[#121417]/55">
+            <tr>
+              <th className="pb-1 pr-2 font-normal">{C.cols.label}</th>
+              <th className="pb-1 pr-2 font-normal">{C.cols.speed}</th>
+              <th className="pb-1 pr-2 font-normal">{C.cols.peak}</th>
+              <th className="pb-1 pr-2 font-normal">{C.cols.pressure}</th>
+              <th className="pb-1 pr-2 text-right font-normal">{C.cols.model}</th>
+              <th className="pb-1 text-right font-normal">{C.cols.loo}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, n) => {
+              const row = c?.rows.find((x) => x.label === r.label && String(x.speed_mm_s) === r.speed.replace(",", "."));
+              return (
+                <tr key={n}>
+                  <td className="py-1 pr-2">
+                    <input aria-label={C.cols.label} value={r.label} onChange={(ev) => set(n, "label", ev.target.value)} maxLength={60} className={cell} />
+                  </td>
+                  <td className="py-1 pr-2">
+                    <input aria-label={C.cols.speed} inputMode="decimal" value={r.speed} onChange={(ev) => set(n, "speed", ev.target.value)} placeholder="mm/s" className={cell} />
+                  </td>
+                  <td className="py-1 pr-2">
+                    <input aria-label={C.cols.peak} inputMode="decimal" value={r.peak} onChange={(ev) => set(n, "peak", ev.target.value)} placeholder="N" className={cell} />
+                  </td>
+                  <td className="py-1 pr-2">
+                    <input aria-label={C.cols.pressure} inputMode="decimal" value={r.pressure} onChange={(ev) => set(n, "pressure", ev.target.value)} placeholder="N/cm²" className={cell} />
+                  </td>
+                  <td className="py-1 pr-2 text-right font-mono">{row ? `${fmt(row.model_N)} N` : "—"}</td>
+                  <td className="py-1 text-right font-mono">{row && row.loo_error !== null ? `${row.loo_error > 0 ? "+" : ""}${fmt(row.loo_error * 100, 1)} %` : "—"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setRows([...rows, emptyRow(rows.length + 1)])} disabled={rows.length >= 50} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
+          {C.add}
+        </button>
+        <button type="button" onClick={() => setRows([emptyRow(1), emptyRow(2), emptyRow(3)])} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
+          {C.clear}
+        </button>
+      </div>
+      {errors.length > 0 && <p className="mt-3 text-[12.5px] text-[#a12a2b]">{errors.join("; ")}</p>}
+      {c ? (
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+          <Stat label={C.factor} value={`× ${fmt(c.force_factor, 2)}`} sub={C.factorSub(c.n)} />
+          <Stat label={C.loo} value={c.loo_max_abs_error === null ? "—" : `± ${fmt(c.loo_max_abs_error * 100, 1)} %`} sub={c.loo_max_abs_error === null ? C.looNone : C.looSub(fmt((c.loo_rms_error ?? 0) * 100, 1))} />
+          <Stat label={C.area} value={c.effective_area_cm2 === null ? "—" : `${fmt(c.effective_area_cm2, 2)} cm²`} sub={c.effective_area_cm2 === null ? C.areaNone : C.areaSub(fmt(i.contact_area_cm2, 2))} />
+          <Stat label={C.peak} value={`${fmt(c.calibrated.peak_force_N)} N`} sub={`${fmt(c.calibrated.band_low_N)}–${fmt(c.calibrated.band_high_N)} N · limit ${fmt(i.force_limit_N)} N`} bad={c.calibrated.band_high_N > i.force_limit_N} />
+          <Stat
+            label={C.pressure}
+            value={`${fmt(c.calibrated.peak_pressure_N_cm2)} N/cm²`}
+            sub={i.pressure_limit_N_cm2 > 0 ? `up to ${fmt(c.calibrated.band_high_pressure_N_cm2)} · limit ${fmt(i.pressure_limit_N_cm2)}` : "limit not checked"}
+            bad={i.pressure_limit_N_cm2 > 0 && c.calibrated.band_high_pressure_N_cm2 > i.pressure_limit_N_cm2}
+          />
+          <Stat label={C.speed} value={speed(c.calibrated.max_speed_mm_s, c.calibrated.max_speed_above_range)} sub={C.speedSub} />
+        </dl>
+      ) : (
+        <p className="mt-4 text-[13px] text-[#121417]/60">{C.empty}</p>
+      )}
+    </section>
   );
 }
 
