@@ -26,6 +26,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 
 ## Research
 - [Research](${SITE_URL}/research): the four fields and where each stands, the demonstrations.
+- [Ittsui Test · Contact](${SITE_URL}/test): robot-to-body contact evaluation for collaborative robot applications, with the robot's detection, latency and braking in the loop; highest speed inside your limits, uncertainty band, SHA-256 evidence; API at ${SITE_URL}/api/v1/contact. Simulation; no certification or conformity claimed. Free in early access.
 - [HDPH-SE3 kernel](${SITE_URL}/kernel), [playground](${SITE_URL}/playground), [EU 2027](${SITE_URL}/eu-2027) (Regulation (EU) 2023/1230 from 20 January 2027; no conformity claimed).
 - [Data room](${SITE_URL}/diligence): what it holds, public hashes to check first.
 

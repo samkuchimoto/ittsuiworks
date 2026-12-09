@@ -436,6 +436,39 @@ CREATE TABLE IF NOT EXISTS jp_fee_records (
 );
 `;
 
+/**
+ * Ittsui Test (9 Dec 2026): early-access API keys (stored as SHA-256 only; the key is shown once) and product
+ * feedback. New tables only, applied after the others as their own step; a failure leaves the rest of the site working.
+ */
+const TEST_SCHEMA = `
+CREATE TABLE IF NOT EXISTS test_access (
+  id text PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  email text NOT NULL,
+  role text NOT NULL DEFAULT '',
+  company text NOT NULL DEFAULT '',
+  use_case text NOT NULL DEFAULT '',
+  key_hash text NOT NULL UNIQUE,
+  key_hint text NOT NULL,
+  consent_text text NOT NULL,
+  revoked boolean NOT NULL DEFAULT false,
+  calls bigint NOT NULL DEFAULT 0,
+  last_used_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS test_access_email ON test_access (lower(email));
+CREATE TABLE IF NOT EXISTS test_feedback (
+  id text PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  useful text NOT NULL,
+  task text NOT NULL DEFAULT '',
+  missing text NOT NULL DEFAULT '',
+  pay text NOT NULL DEFAULT '',
+  role text NOT NULL DEFAULT '',
+  email text NOT NULL DEFAULT '',
+  evidence_sha256 text NOT NULL DEFAULT ''
+);
+`;
+
 function ensureSchema(): Promise<void> {
   globalThis.ittsuiSchema ??= pool()
     .query(SCHEMA)
@@ -445,6 +478,14 @@ function ensureSchema(): Promise<void> {
         .then(
           () => undefined,
           (error) => console.error("[db] Japan tables not applied:", error instanceof Error ? error.message : "unknown"),
+        ),
+    )
+    .then(() =>
+      pool()
+        .query(TEST_SCHEMA)
+        .then(
+          () => undefined,
+          (error) => console.error("[db] Ittsui Test tables not applied:", error instanceof Error ? error.message : "unknown"),
         ),
     )
     .catch((error) => {

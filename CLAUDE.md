@@ -82,4 +82,9 @@ page shows construction or recruitment imagery. Loosening a rule needs the found
 - `src/lib/hdph/*.json` and `public/hdph/*`: exported results; served byte-exact (`.gitattributes`), never edit by hand.
 - `src/lib/lab/*.json` and `public/lab/*`: lab exports (L1-L3, the Impact lab's pads); written only by the private
   export scripts, never by hand. `/lab` runs the open engine (`src/lib/lab/impact-engine.ts`) on them.
+- `/test` (Ittsui Test · Contact): `src/lib/contact/engine.ts` (shared by the page, `/api/v1/contact` and check:directive),
+  `src/components/test/ContactTool.tsx`, `src/content/test-site.ts`; early-access keys and feedback in `lib/test-access.ts`
+  (tables test_access, test_feedback). No payment is taken; no email goes to users from it. check:directive refuses any
+  certification, conformity, compliance or guarantee word outside a negation, and any example figure the engine no
+  longer gives.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

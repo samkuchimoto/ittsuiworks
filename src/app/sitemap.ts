@@ -28,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // HDPH-SE3 (7 Dec 2026), English only; the kernel page since 8 Dec 2026.
     { url: `${SITE_URL}/kernel`, priority: 0.85 },
     { url: `${SITE_URL}/playground`, priority: 0.85 },
+    // Ittsui Test · Contact (9 Dec 2026), English only.
+    { url: `${SITE_URL}/test`, priority: 0.95 },
     ...both("/notes/00-day0-audit", 0.95),
     { url: `${SITE_URL}/eu-2027`, priority: 0.8 },
     { url: `${SITE_URL}/diligence`, priority: 0.8 },

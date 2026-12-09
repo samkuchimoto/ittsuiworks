@@ -222,6 +222,7 @@ const en = {
     { label: "Mission", href: "/" },
     { label: "Research", href: "/research" },
     { label: "Lab", href: "/lab" },
+    { label: "Test", href: "/test" },
     { label: "Results", href: "/results" },
   ],
   // The data room is the header's one button (no second menu tab); services sit in the footer only (8 Dec 2026).
@@ -309,6 +310,7 @@ const en = {
     fieldsTitle: "Where each field stands",
     demosTitle: "Demonstrations",
     demos: [
+      { label: "Ittsui Test · Contact", text: "Robot-to-body contact forces with the robot's own reaction in the loop, the highest speed inside your limits, and reproducible evidence. Simulation, in your browser and by API.", href: "/test" },
       { label: "Impact lab", text: "Strike a pad that learned from its own impacts, then move it to a new job and see it adapt. Simulation, in your browser.", href: "/lab" },
       { label: "Playground", text: "Recorded robot runs, replayed. Simulation.", href: "/playground" },
       { label: "Task model", text: "Runs in your browser. Failed on real projects; shown anyway.", href: "/model" },
@@ -516,6 +518,7 @@ const ja: typeof en = {
     fieldsTitle: "各領域の現在地",
     demosTitle: "デモンストレーション",
     demos: [
+      { label: "Ittsui Test · Contact（英語）", text: "ロボットと人体の接触力を、ロボット自身の検知・遅れ・制動を含めて計算します。限度内の最高速度と、再現できる証拠つき。シミュレーションです。", href: "/test" },
       { label: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打ち、新しい仕事に移して適応を確かめられます。ブラウザで動くシミュレーションです。", href: "/lab" },
       { label: "作業モデル", text: "ブラウザ内で動きます。実際のプロジェクトでは不合格でしたが、公開しています。", href: "/model" },
       { label: "プレイグラウンド（英語）", text: "ロボットの記録済みの試行を再生します。シミュレーションです。", href: "/playground" },

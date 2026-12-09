@@ -25,7 +25,7 @@ export function proxy(request: NextRequest) {
  * (30 Nov 2026) is the English page for companies outside Japan.
  */
 // The HDPH-SE3 pages (7 Dec 2026) are English only too, except Technical Note 00, which has a Japanese version.
-const ENGLISH_ONLY = new Set(["/deal", "/japan", "/physical-ai", "/admin", "/admin/japan", "/playground", "/eu-2027", "/diligence"]);
+const ENGLISH_ONLY = new Set(["/deal", "/japan", "/physical-ai", "/admin", "/admin/japan", "/playground", "/eu-2027", "/diligence", "/test"]);
 
 function prefersJapanese(request: NextRequest) {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;

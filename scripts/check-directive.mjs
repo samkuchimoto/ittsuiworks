@@ -144,8 +144,36 @@ if (existsSync(base)) {
   if (!existsSync(join(root, "src/app/[lang]/archive/page.tsx"))) fail("the archive of the founder's photographs (/archive) is missing");
 }
 
+// 8. Ittsui Test (Samuel, 9 Dec 2026): no certification, conformity, compliance, guarantee or approval claim, and no
+// claim to replace measurement or safety testing, anywhere in the product; each such word must sit in a negation.
+// The engine must still match the closed form, and the figures quoted on the page must be what the engine gives.
+const TEST_FILES = ["src/content/test-site.ts", "src/lib/contact/engine.ts", "src/app/[lang]/test/page.tsx", "src/app/api/v1/contact/route.ts", "src/app/api/v1/contact/evaluate/route.ts", "src/app/api/test-access/route.ts", "src/app/api/test-feedback/route.ts"];
+if (existsSync(join(root, "src/components/test"))) for (const f of readdirSync(join(root, "src/components/test"))) TEST_FILES.push(`src/components/test/${f}`);
+const CLAIM = /\b(certif\w*|compliant|compliance|guarantee\w*|conformity|approved|accredited|safe to (use|deploy|operate)|replaces? (the )?(measurement|testing))\b/i;
+const NEGATION = /\b(no|not|never|nor|without)\b/i;
+for (const rel of TEST_FILES) {
+  if (!existsSync(join(root, rel))) {
+    fail(`${rel}: missing (Ittsui Test)`);
+    continue;
+  }
+  readFileSync(join(root, rel), "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      if (CLAIM.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a certification, conformity, compliance or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
+    });
+}
+{
+  const eng = await import(pathToFileURL(join(root, "src/lib/contact/engine.ts")).href);
+  const sc = eng.selfCheck();
+  if (!sc.ok) fail(`src/lib/contact/engine.ts: self-check against the closed form failed (${sc.max_rel_error})`);
+  const { TEST } = await import(pathToFileURL(join(root, "src/content/test-site.ts")).href);
+  const e = eng.evaluate(eng.EXAMPLES[1]).evaluation;
+  const quoted = [`${(e.nominal.peak_force_N / e.closed_form.peak_force_N).toFixed(1)} times`, `${Math.round(e.max_speed.nominal_mm_s)} mm/s`, `${Math.round(e.max_speed.closed_form_mm_s)} mm/s`, `${Math.round(e.inputs.latency_ms)} ms latency`, `clamped at ${Math.round(e.nominal.final_force_N)} N`];
+  for (const q of quoted) if (!TEST.problem.example.includes(q)) fail(`src/content/test-site.ts: the example quotes figures the engine no longer gives (expected "${q}")`);
+}
+
 if (failures.length) {
   console.error(`check:directive failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity, imagery credits).`);
+console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity, imagery credits, Ittsui Test claims and figures).`);

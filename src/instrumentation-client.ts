@@ -16,5 +16,8 @@ initBotId({
     { path: "/api/jp/register", method: "POST" },
     { path: "/api/jp/inquiry", method: "POST" },
     { path: "/api/jp/signin", method: "POST" },
+    // Ittsui Test (9 Dec 2026): early-access keys and feedback.
+    { path: "/api/test-access", method: "POST" },
+    { path: "/api/test-feedback", method: "POST" },
   ],
 });
