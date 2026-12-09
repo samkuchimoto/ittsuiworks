@@ -170,6 +170,20 @@ for (const rel of TEST_FILES) {
   const e = eng.evaluate(eng.EXAMPLES[1]).evaluation;
   const quoted = [`${(e.nominal.peak_force_N / e.closed_form.peak_force_N).toFixed(1)} times`, `${Math.round(e.max_speed.nominal_mm_s)} mm/s`, `${Math.round(e.max_speed.closed_form_mm_s)} mm/s`, `${Math.round(e.inputs.latency_ms)} ms latency`, `clamped at ${Math.round(e.nominal.final_force_N)} N`];
   for (const q of quoted) if (!TEST.problem.example.includes(q)) fail(`src/content/test-site.ts: the example quotes figures the engine no longer gives (expected "${q}")`);
+  // Test V1's figures quoted by the engine (limitations, cover warning) must be the exported ones.
+  const v1 = JSON.parse(readFileSync(join(root, "src/lib/lab/v1.json"), "utf8"));
+  const lim = eng.LIMITATIONS.join(" ");
+  const v1q = [
+    [lim, `${v1.data.trials.toLocaleString("en-US")} measured collisions`],
+    [lim, `within ${Math.round(v1.held_out.no_cover.engine_factor * 100)} %`],
+    [lim, `off by ${Math.round(v1.held_out.cover.engine_factor * 100)} %`],
+    [lim, `did best (${(v1.held_out.all.linear * 100).toFixed(1)} %)`],
+    [eng.COVER_WARNING, `a median ${v1.a_priori_measured_over_model.cover.median.toFixed(2)} times`],
+    [eng.COVER_WARNING, `up to ${v1.a_priori_measured_over_model.cover.max.toFixed(1)} times`],
+  ];
+  for (const [text, q] of v1q) if (!text.includes(q)) fail(`src/lib/contact/engine.ts: a test V1 figure differs from src/lib/lab/v1.json (expected "${q}")`);
+  const best = Math.min(v1.held_out.all.engine_factor, v1.held_out.all.energy_push);
+  if (v1.held_out.all.linear > best) fail("src/lib/contact/engine.ts: the limitations say the line did best in V1; the export says otherwise");
 }
 
 if (failures.length) {

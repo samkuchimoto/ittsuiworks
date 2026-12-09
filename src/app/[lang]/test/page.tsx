@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { Paper } from "@/components/hdph/Paper";
 import { ContactTool } from "@/components/test/ContactTool";
+import { Validation } from "@/components/test/Validation";
 import { getDictionary } from "@/content";
 import { TEST } from "@/content/test-site";
 import { EXAMPLES, canonical, evaluate } from "@/lib/contact/engine";
@@ -36,6 +37,7 @@ export default async function TestPage({ params }: PageProps<"/[lang]/test">) {
     <Shell lang="en" t={t} current="/test">
       <Paper label={TEST.label} title={TEST.title} intro={TEST.intro}>
         <ContactTool initial={{ evaluation, trace, sha }} />
+        <Validation />
       </Paper>
     </Shell>
   );

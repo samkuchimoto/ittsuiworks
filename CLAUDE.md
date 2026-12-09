@@ -86,5 +86,7 @@ page shows construction or recruitment imagery. Loosening a rule needs the found
   `src/components/test/ContactTool.tsx`, `src/content/test-site.ts`; early-access keys and feedback in `lib/test-access.ts`
   (tables test_access, test_feedback). No payment is taken; no email goes to users from it. check:directive refuses any
   certification, conformity, compliance or guarantee word outside a negation, and any example figure the engine no
-  longer gives.
+  longer gives. Test V1 (measured collisions, Svarny et al. 2022): `src/lib/lab/v1.json` and `public/lab/v1-*.csv`,
+  written by the private export script, shown by `components/test/Validation.tsx`; the V1 figures the engine quotes
+  must match the export.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

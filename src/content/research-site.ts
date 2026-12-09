@@ -9,6 +9,7 @@ import l1 from "@/lib/lab/l1.json";
 import l2 from "@/lib/lab/l2.json";
 import l3 from "@/lib/lab/l3.json";
 import l4 from "@/lib/lab/l4.json";
+import v1 from "@/lib/lab/v1.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -262,6 +263,7 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "10 Dec 2026", what: "V1, Ittsui Test against measured robot collisions", result: `${Object.values(v1.marks).filter((m) => m.holds).length} / ${Object.keys(v1.marks).length} frozen marks met; without a cover the model held (${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %), soft-cover credit did not`, where: "public measurements", href: "/test#v1" },
     { date: "9 Dec 2026", what: "L4, does L3's finding hold in electrical networks?", result: `no: ${L4.held} / ${L4.total} frozen marks met; the error's lean did not transfer`, where: "simulation", href: "/results#l4" },
     { date: "8 Dec 2026", what: "L3, a pad that keeps learning in a new job", result: `${L3.met} / ${L3.total} frozen marks met; heavier hits failed`, where: "simulation", href: "/results#l3" },
     { date: "8 Dec 2026", what: "L2, did L1 beat the exact gradient?", result: `no: ${L2.ratio.toFixed(2)}× on fresh seeds (mark 0.97×); none of 4 explanations held`, where: "simulation", href: "/results#l2" },
@@ -474,6 +476,7 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月10日", what: "V1：Ittsui Test と実測されたロボット衝突力の比較", result: `事前に固定した${Object.keys(v1.marks).length}項目の基準のうち${Object.values(v1.marks).filter((m) => m.holds).length}項目を達成。カバーなしではモデルが成立（誤差中央値 ${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %）、柔らかいカバーの効果の見積もりは不成立`, where: "公開実測データ", href: "/test#v1" },
     { date: "2026年12月9日", what: "L4：L3の発見は電気回路網でも成り立つか", result: `いいえ：事前に固定した${L4.total}項目の基準のうち${L4.held}項目を達成。誤差の偏りは移らず`, where: "シミュレーション", href: "/results#l4" },
     { date: "2026年12月8日", what: "L3：新しい仕事でも学び続けるパッド", result: `事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。より重い衝撃は不合格`, where: "シミュレーション", href: "/results#l3" },
     { date: "2026年12月8日", what: "L2：L1は正確な勾配を上回ったのか", result: `いいえ。新しいシード値で${L2.ratio.toFixed(2)}倍（基準0.97倍）。四つの説明はどれも不成立`, where: "シミュレーション", href: "/results#l2" },

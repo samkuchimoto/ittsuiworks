@@ -1,0 +1,141 @@
+{
+ "id": "V1",
+ "date": "2026-12-10",
+ "where": "public measurements: peak forces of 2,020 robot collisions with a CBSF-75 force-measuring device (UR10e, KUKA LBR iiwa 7 R800)",
+ "lock_sha256": "d57fba4216b60b864efa8ce01511b1a9c9da6b6e50907f0542e428d61507599c",
+ "lock_commit": "63c2577",
+ "engine": {
+  "name": "ittsui-contact",
+  "version": "1.1.0"
+ },
+ "data": {
+  "source": "Svarny, Rozlivek, Rustler, Sramek, Deli, Zillich, Hoffmann (2022), Robotics and Computer-Integrated Manufacturing 78, 102363; arXiv 2203.09872",
+  "dataset": "osf.io/gwdbm",
+  "licence": "LGPL-3.0",
+  "groups": 108,
+  "cells": 625,
+  "trials": 2020,
+  "excluded": {
+   "skin_code_3": 63,
+   "censored_cells": 25,
+   "groups_under_3_speeds": 3
+  }
+ },
+ "question": "How close does the engine come to measured peak forces, and does a calibration on spot tests predict the force at a speed it was not given?",
+ "marks": {
+  "PM1": {
+   "rule": "calibrated engine, median held-out error <= 15 %",
+   "holds": false,
+   "value": 0.3782
+  },
+  "PM2": {
+   "rule": "calibrated engine no worse than a straight line through the same spot tests",
+   "holds": false,
+   "engine": 0.3782,
+   "linear": 0.0356
+  },
+  "PM3": {
+   "rule": "two-parameter energy model (effective mass, constant drive force) no worse than the straight line",
+   "holds": false,
+   "energy_push": 0.0472,
+   "linear": 0.0356
+  }
+ },
+ "held_out": {
+  "all": {
+   "folds": 625,
+   "engine_factor": 0.3782,
+   "linear": 0.0356,
+   "energy_push": 0.0472,
+   "constant": 0.3024
+  },
+  "no_cover": {
+   "folds": 137,
+   "engine_factor": 0.0408,
+   "linear": 0.0173,
+   "energy_push": 0.0165,
+   "constant": 0.2473
+  },
+  "cover": {
+   "folds": 488,
+   "engine_factor": 0.4715,
+   "linear": 0.0476,
+   "energy_push": 0.0704,
+   "constant": 0.326
+  },
+  "clamping": {
+   "folds": 486,
+   "engine_factor": 0.4133,
+   "linear": 0.0362,
+   "energy_push": 0.0503,
+   "constant": 0.2884
+  },
+  "transient": {
+   "folds": 139,
+   "engine_factor": 0.3065,
+   "linear": 0.0324,
+   "energy_push": 0.0339,
+   "constant": 0.4183
+  },
+  "top_speed": {
+   "folds": 108,
+   "engine_factor": 0.6913,
+   "linear": 0.0428,
+   "energy_push": 0.0746,
+   "constant": 0.4281
+  }
+ },
+ "a_priori_measured_over_model": {
+  "all": {
+   "cells": 625,
+   "median": 1.2365,
+   "min": 0.4747,
+   "max": 6.8025
+  },
+  "clamping": {
+   "cells": 486,
+   "median": 1.2415,
+   "min": 0.5401,
+   "max": 6.8025
+  },
+  "transient": {
+   "cells": 139,
+   "median": 1.0572,
+   "min": 0.4747,
+   "max": 2.4227
+  },
+  "cover": {
+   "cells": 488,
+   "median": 1.4136,
+   "min": 0.4747,
+   "max": 6.8025
+  },
+  "no_cover": {
+   "cells": 137,
+   "median": 0.8779,
+   "min": 0.6366,
+   "max": 1.6038
+  }
+ },
+ "reading": "All three marks failed. Without a cover the calibrated engine predicted held-out speeds within 4.1 % (median); with a soft cover credited as in the paper's Eq. 7 it was off by 47 %, and a straight line through the spot tests did best overall (3.6 %).",
+ "limitations": [
+  "One measuring device with a flat pad: contact geometry and pressure were not measured, so they are not validated here.",
+  "The robots' controllers are not documented: the engine ran with the drive off, so detection, latency and braking are not validated here; only peak force against speed is.",
+  "Cell means over 1 to 6 trials; cells with a trial outside the device range (20-500 N) are excluded, as are UR skin code 3 (undocumented) and the KUKA Cybertech (moving mass not documented).",
+  "Collisions with a test device, not with people."
+ ],
+ "prior_art": [
+  "Svarny et al. (2022) compare the same measurements with ISO/TS 15066 and with their Eq. 7; the a-priori part replicates that comparison through the engine.",
+  "ISO/TS 15066:2016, Annex A: the two-body energy model the engine reduces to with the drive off."
+ ],
+ "csv": {
+  "folds": {
+   "path": "lab/v1-folds.csv",
+   "sha256": "b6dc3bfa11e1d182b42dcbf980a5cdb828d353b85436ba55640b5b7993c954dc"
+  },
+  "apriori": {
+   "path": "lab/v1-apriori.csv",
+   "sha256": "74be8f3ff5257aa313148b9912f1f255844624087d92232050907a490ace0a86"
+  }
+ }
+}

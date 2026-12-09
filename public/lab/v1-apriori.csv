@@ -1,0 +1,626 @@
+file,robot,group,mode,cover,speed_mm_s,n,measured_N,model_N,ratio
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",200,6,300.83333,212.13203,1.4181419
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",250,6,316.83333,265.16504,1.1948533
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",300,6,358.66667,318.19805,1.1271806
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",350,6,393.83333,371.23106,1.0608847
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",400,6,438,424.26407,1.0323759
+"UR10__Airskin.csv","UR10e","2|38F9|0","clamping","false",450,3,482.33333,477.29708,1.0105516
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",200,6,231.83333,212.13203,1.0928728
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",250,6,265.16667,265.16504,1.0000061
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",300,6,294.33333,318.19805,0.92500043
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",350,6,327.5,371.23106,0.88219989
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",400,6,367.5,424.26407,0.86620581
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",450,3,404.33333,477.29708,0.84713138
+"UR10__Airskin.csv","UR10e","1|38F9|0","clamping","false",500,3,435.33333,530.33009,0.82087241
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",200,6,206.5,212.13203,0.97345034
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",250,6,223.5,265.16504,0.84287128
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",300,6,259.83333,318.19805,0.81657739
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",350,6,300.66667,371.23106,0.80991786
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",400,6,348.5,424.26407,0.82142238
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",450,3,403.33333,477.29708,0.84503625
+"UR10__Airskin.csv","UR10e","0|38F9|0","clamping","false",500,3,443.66667,530.33009,0.83658589
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",200,6,220.66667,41.602513,5.3041668
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",250,6,237,112.7473,2.1020458
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",300,6,256,208.92963,1.225293
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",350,6,275.83333,283.18964,0.9740234
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",400,6,302.83333,349.82174,0.86567899
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",450,3,342.33333,412.55158,0.82979523
+"UR10__Airskin.csv","UR10e","0|38F9|1","clamping","true",500,3,374.33333,472.87707,0.79160814
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",200,6,246.66667,41.602513,5.929129
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",250,6,253,112.7473,2.2439561
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",300,6,271.66667,208.92963,1.3002783
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",350,6,290.66667,283.18964,1.0264029
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",400,6,318.33333,349.82174,0.90998728
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",450,3,363,412.55158,0.87988998
+"UR10__Airskin.csv","UR10e","0|38F9|2","clamping","true",500,3,398.66667,472.87707,0.84306619
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",200,6,193.5,41.602513,4.6511614
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",250,6,221.33333,112.7473,1.963092
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",300,6,254.33333,208.92963,1.2173158
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",350,6,282,283.18964,0.99579915
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",400,6,312.33333,349.82174,0.89283568
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",450,3,346.33333,412.55158,0.83949099
+"UR10__Airskin.csv","UR10e","1|38F9|1","clamping","true",500,3,370,472.87707,0.78244438
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",200,6,210.16667,41.602513,5.0517782
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",250,6,243.5,112.7473,2.1596969
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",300,6,273.16667,208.92963,1.3074578
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",350,6,304.83333,283.18964,1.0764283
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",400,6,334.16667,349.82174,0.95524842
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",450,3,379,412.55158,0.91867301
+"UR10__Airskin.csv","UR10e","1|38F9|2","clamping","true",500,3,406.66667,472.87707,0.85998391
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",200,6,266.83333,41.602513,6.4138754
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",250,6,300.83333,112.7473,2.6682086
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",300,6,337.5,208.92963,1.6153765
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",350,6,370.83333,283.18964,1.3094877
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",400,6,407.16667,349.82174,1.1639261
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",450,3,445.66667,412.55158,1.080269
+"UR10__Airskin.csv","UR10e","2|38F9|1","clamping","true",500,3,493,472.87707,1.0425543
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",200,6,277,41.602513,6.6582517
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",250,6,292.66667,112.7473,2.5957753
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",300,6,301.83333,208.92963,1.4446651
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",350,6,320.83333,283.18964,1.1329275
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",400,6,364.33333,349.82174,1.0414828
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",450,3,420.33333,412.55158,1.0188625
+"UR10__Airskin.csv","UR10e","2|38F9|2","clamping","true",500,3,459.66667,472.87707,0.97206378
+"UR10__Airskin.csv","UR10e","0|0D08|1","clamping","true",200,3,144.33333,41.602513,3.4693417
+"UR10__Airskin.csv","UR10e","0|0D08|1","clamping","true",250,3,173,112.7473,1.5344047
+"UR10__Airskin.csv","UR10e","0|0D08|1","clamping","true",300,3,201.33333,208.92963,0.96364186
+"UR10__Airskin.csv","UR10e","0|0D08|1","clamping","true",350,3,236.66667,283.18964,0.83571797
+"UR10__Airskin.csv","UR10e","0|0D08|1","clamping","true",400,3,273.66667,349.82174,0.7823032
+"UR10__Airskin.csv","UR10e","0|0D08|2","clamping","true",200,3,190.66667,41.602513,4.5830565
+"UR10__Airskin.csv","UR10e","0|0D08|2","clamping","true",250,3,215.33333,112.7473,1.9098757
+"UR10__Airskin.csv","UR10e","0|0D08|2","clamping","true",300,3,242,208.92963,1.1582847
+"UR10__Airskin.csv","UR10e","0|0D08|2","clamping","true",350,3,264.33333,283.18964,0.93341457
+"UR10__Airskin.csv","UR10e","0|0D08|2","clamping","true",400,3,296.66667,349.82174,0.84805097
+"UR10__Airskin.csv","UR10e","1|0D08|1","clamping","true",200,3,129,41.602513,3.1007742
+"UR10__Airskin.csv","UR10e","1|0D08|1","clamping","true",250,3,156,112.7473,1.3836251
+"UR10__Airskin.csv","UR10e","1|0D08|1","clamping","true",300,3,188.66667,208.92963,0.90301538
+"UR10__Airskin.csv","UR10e","1|0D08|1","clamping","true",350,3,223,283.18964,0.7874582
+"UR10__Airskin.csv","UR10e","1|0D08|1","clamping","true",400,3,249.66667,349.82174,0.71369683
+"UR10__Airskin.csv","UR10e","1|0D08|2","clamping","true",200,3,154,41.602513,3.7016995
+"UR10__Airskin.csv","UR10e","1|0D08|2","clamping","true",250,3,184,112.7473,1.6319681
+"UR10__Airskin.csv","UR10e","1|0D08|2","clamping","true",300,3,221.66667,208.92963,1.0609633
+"UR10__Airskin.csv","UR10e","1|0D08|2","clamping","true",350,3,250.33333,283.18964,0.88397774
+"UR10__Airskin.csv","UR10e","1|0D08|2","clamping","true",400,3,283.33333,349.82174,0.80993632
+"UR10__Airskin.csv","UR10e","2|0D08|1","clamping","true",200,3,176.33333,41.602513,4.238526
+"UR10__Airskin.csv","UR10e","2|0D08|1","clamping","true",250,3,221,112.7473,1.9601355
+"UR10__Airskin.csv","UR10e","2|0D08|1","clamping","true",300,3,252.66667,208.92963,1.2093386
+"UR10__Airskin.csv","UR10e","2|0D08|1","clamping","true",350,3,292.66667,283.18964,1.0334653
+"UR10__Airskin.csv","UR10e","2|0D08|1","clamping","true",400,3,332.33333,349.82174,0.95000766
+"UR10__Airskin.csv","UR10e","2|0D08|2","clamping","true",200,3,217.33333,41.602513,5.2240434
+"UR10__Airskin.csv","UR10e","2|0D08|2","clamping","true",250,3,249.33333,112.7473,2.211435
+"UR10__Airskin.csv","UR10e","2|0D08|2","clamping","true",300,3,274.33333,208.92963,1.3130418
+"UR10__Airskin.csv","UR10e","2|0D08|2","clamping","true",350,3,310,283.18964,1.0946728
+"UR10__Airskin.csv","UR10e","2|0D08|2","clamping","true",400,3,343.33333,349.82174,0.98145225
+"UR10__Airskin.csv","UR10e","2|0D08|0","clamping","false",200,3,261.66667,212.13203,1.2335085
+"UR10__Airskin.csv","UR10e","2|0D08|0","clamping","false",250,3,292.66667,265.16504,1.1037151
+"UR10__Airskin.csv","UR10e","2|0D08|0","clamping","false",300,3,333.33333,318.19805,1.0475656
+"UR10__Airskin.csv","UR10e","2|0D08|0","clamping","false",350,3,375,371.23106,1.0101525
+"UR10__Airskin.csv","UR10e","2|0D08|0","clamping","false",400,3,411.66667,424.26407,0.97030764
+"UR10__Airskin.csv","UR10e","1|0D08|0","clamping","false",200,3,207,212.13203,0.97580736
+"UR10__Airskin.csv","UR10e","1|0D08|0","clamping","false",250,3,248,265.16504,0.93526657
+"UR10__Airskin.csv","UR10e","1|0D08|0","clamping","false",300,3,279.33333,318.19805,0.87785997
+"UR10__Airskin.csv","UR10e","1|0D08|0","clamping","false",350,3,308.66667,371.23106,0.83146778
+"UR10__Airskin.csv","UR10e","1|0D08|0","clamping","false",400,3,333.33333,424.26407,0.7856742
+"UR10__Airskin.csv","UR10e","0|0D08|0","clamping","false",200,3,180,212.13203,0.84852814
+"UR10__Airskin.csv","UR10e","0|0D08|0","clamping","false",250,3,224,265.16504,0.8447569
+"UR10__Airskin.csv","UR10e","0|0D08|0","clamping","false",300,3,267.33333,318.19805,0.84014761
+"UR10__Airskin.csv","UR10e","0|0D08|0","clamping","false",350,3,311.66667,371.23106,0.839549
+"UR10__Airskin.csv","UR10e","0|0D08|0","clamping","false",400,3,356.33333,424.26407,0.83988572
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",200,3,72.333333,108.39174,0.66733255
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",250,3,96.666667,135.48967,0.71346152
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",300,3,117.33333,162.5876,0.72166223
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",350,3,140,189.68554,0.73806365
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",400,3,162.66667,216.78347,0.75036471
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",450,3,186.66667,243.88141,0.76539934
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",500,3,209.33333,270.97934,0.77250662
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",600,3,253.33333,325.17521,0.77906718
+"UR10__Airskin.csv","UR10e","4|38F9|0","transient","false",700,3,296.66667,379.37108,0.78199601
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",200,3,70,108.39174,0.64580569
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",250,3,91,135.48967,0.67163792
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",300,3,113.66667,162.5876,0.69911029
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",350,3,136,189.68554,0.71697611
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",400,3,151.66667,216.78347,0.69962283
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",450,3,178.33333,243.88141,0.73122972
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",500,3,192.33333,270.97934,0.70977121
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",600,3,234.33333,325.17521,0.72063714
+"UR10__Airskin.csv","UR10e","3|38F9|0","transient","false",700,3,281.33333,379.37108,0.74157824
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",200,3,33,21.257367,1.552403
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",250,3,48.333333,26.571709,1.8189772
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",300,3,65,31.886051,2.0385089
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",350,3,79,37.200393,2.1236335
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",400,3,88.333333,42.514735,2.077711
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",450,3,99.333333,47.829077,2.0768399
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",500,3,122.33333,125.80074,0.97243733
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",600,3,157,219.39618,0.71560043
+"UR10__Airskin.csv","UR10e","3|38F9|1","transient","true",700,3,206,293.77867,0.70120816
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",200,3,33.666667,21.257367,1.5837646
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",250,3,50.333333,26.571709,1.8942452
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",300,3,63.333333,31.886051,1.9862395
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",350,3,78.666667,37.200393,2.114673
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",400,3,91,42.514735,2.1404344
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",450,3,97.666667,47.829077,2.0419936
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",500,3,122,125.80074,0.96978763
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",600,3,156,219.39618,0.71104246
+"UR10__Airskin.csv","UR10e","3|38F9|2","transient","true",700,3,206.33333,293.77867,0.70234281
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",200,3,41,21.257367,1.9287431
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",250,3,53.666667,26.571709,2.0196919
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",300,3,69.333333,31.886051,2.1744095
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",350,3,82.666667,37.200393,2.2221987
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",400,3,94.333333,42.514735,2.2188386
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",450,3,113,47.829077,2.3625796
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",500,3,134,125.80074,1.0651766
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",600,3,173,219.39618,0.78852786
+"UR10__Airskin.csv","UR10e","4|38F9|1","transient","true",700,3,224,293.77867,0.76247878
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",200,3,40,21.257367,1.8817006
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",250,3,51.666667,26.571709,1.9444239
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",300,3,67.333333,31.886051,2.1116862
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",350,3,80.333333,37.200393,2.1594754
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",400,3,94.333333,42.514735,2.2188386
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",450,3,112,47.829077,2.3416718
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",500,3,133,125.80074,1.0572275
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",600,3,172.33333,219.39618,0.78548921
+"UR10__Airskin.csv","UR10e","4|38F9|2","transient","true",700,3,223,293.77867,0.75907486
+"UR10__Pad.csv","UR10e","4|38F9|1|0","transient","true",200,3,40.666667,21.257367,1.9130622
+"UR10__Pad.csv","UR10e","4|38F9|1|0","transient","true",400,3,102.33333,42.514735,2.4070086
+"UR10__Pad.csv","UR10e","4|38F9|1|0","transient","true",600,3,178.66667,219.39618,0.81435632
+"UR10__Pad.csv","UR10e","4|38F9|2|0","transient","true",200,3,40,21.257367,1.8817006
+"UR10__Pad.csv","UR10e","4|38F9|2|0","transient","true",400,3,103,42.514735,2.4226895
+"UR10__Pad.csv","UR10e","4|38F9|2|0","transient","true",600,3,178.33333,219.39618,0.812837
+"UR10__Pad.csv","UR10e","4|38F9|0|0","transient","false",200,3,74.666667,108.39174,0.6888594
+"UR10__Pad.csv","UR10e","4|38F9|0|0","transient","false",400,3,164.33333,216.78347,0.75805287
+"UR10__Pad.csv","UR10e","4|38F9|0|0","transient","false",600,3,254.33333,325.17521,0.78214245
+"UR10__Pad.csv","UR10e","4|38F9|1|1","transient","true",200,3,29,21.257367,1.3642329
+"UR10__Pad.csv","UR10e","4|38F9|1|1","transient","true",400,3,76.333333,42.514735,1.7954559
+"UR10__Pad.csv","UR10e","4|38F9|1|1","transient","true",600,3,132,219.39618,0.60165131
+"UR10__Pad.csv","UR10e","4|38F9|2|1","transient","true",200,3,32,21.257367,1.5053604
+"UR10__Pad.csv","UR10e","4|38F9|2|1","transient","true",400,3,76.666667,42.514735,1.8032964
+"UR10__Pad.csv","UR10e","4|38F9|2|1","transient","true",600,3,134.66667,219.39618,0.61380589
+"UR10__Pad.csv","UR10e","3|38F9|1|1","transient","true",200,3,36,21.257367,1.6935305
+"UR10__Pad.csv","UR10e","3|38F9|1|1","transient","true",400,3,77.333333,42.514735,1.8189772
+"UR10__Pad.csv","UR10e","3|38F9|1|1","transient","true",600,3,135.66667,219.39618,0.61836385
+"UR10__Pad.csv","UR10e","3|38F9|2|1","transient","true",200,3,36.333333,21.257367,1.7092113
+"UR10__Pad.csv","UR10e","3|38F9|2|1","transient","true",400,3,77,42.514735,1.8111368
+"UR10__Pad.csv","UR10e","3|38F9|2|1","transient","true",600,3,136.33333,219.39618,0.62140249
+"UR10__Pad.csv","UR10e","3|38F9|0|0","transient","false",200,3,69,108.39174,0.63657989
+"UR10__Pad.csv","UR10e","3|38F9|0|0","transient","false",400,3,151.66667,216.78347,0.69962283
+"UR10__Pad.csv","UR10e","3|38F9|0|0","transient","false",600,3,225.33333,325.17521,0.69295976
+"UR10__Pad.csv","UR10e","3|38F9|1|0","transient","true",200,3,34,21.257367,1.5994455
+"UR10__Pad.csv","UR10e","3|38F9|1|0","transient","true",400,3,92,42.514735,2.1639556
+"UR10__Pad.csv","UR10e","3|38F9|1|0","transient","true",600,3,156,219.39618,0.71104246
+"UR10__Pad.csv","UR10e","3|38F9|2|0","transient","true",200,3,32.666667,21.257367,1.5367221
+"UR10__Pad.csv","UR10e","3|38F9|2|0","transient","true",400,3,90.333333,42.514735,2.1247535
+"UR10__Pad.csv","UR10e","3|38F9|2|0","transient","true",600,3,157.33333,219.39618,0.71711975
+"UR10__Pad.csv","UR10e","0|38F9|1|0","clamping","true",200,3,220.33333,41.602513,5.2961544
+"UR10__Pad.csv","UR10e","0|38F9|1|0","clamping","true",300,3,258.33333,208.92963,1.236461
+"UR10__Pad.csv","UR10e","0|38F9|1|0","clamping","true",400,3,301.66667,349.82174,0.86234396
+"UR10__Pad.csv","UR10e","0|38F9|2|0","clamping","true",200,3,247.33333,41.602513,5.9451537
+"UR10__Pad.csv","UR10e","0|38F9|2|0","clamping","true",300,3,273,208.92963,1.3066601
+"UR10__Pad.csv","UR10e","0|38F9|2|0","clamping","true",400,3,324,349.82174,0.926186
+"UR10__Pad.csv","UR10e","1|38F9|1|0","clamping","true",200,3,189,41.602513,4.5429948
+"UR10__Pad.csv","UR10e","1|38F9|1|0","clamping","true",300,3,257,208.92963,1.2300793
+"UR10__Pad.csv","UR10e","1|38F9|1|0","clamping","true",400,3,311.66667,349.82174,0.89092995
+"UR10__Pad.csv","UR10e","1|38F9|2|0","clamping","true",200,3,222.66667,41.602513,5.3522408
+"UR10__Pad.csv","UR10e","1|38F9|2|0","clamping","true",300,3,286,208.92963,1.368882
+"UR10__Pad.csv","UR10e","1|38F9|2|0","clamping","true",400,3,342,349.82174,0.97764078
+"UR10__Pad.csv","UR10e","2|38F9|1|0","clamping","true",200,3,270,41.602513,6.4899926
+"UR10__Pad.csv","UR10e","2|38F9|1|0","clamping","true",300,3,338.66667,208.92963,1.6209605
+"UR10__Pad.csv","UR10e","2|38F9|1|0","clamping","true",400,3,411.33333,349.82174,1.175837
+"UR10__Pad.csv","UR10e","2|38F9|2|0","clamping","true",200,3,283,41.602513,6.8024737
+"UR10__Pad.csv","UR10e","2|38F9|2|0","clamping","true",300,3,305.66667,208.92963,1.4630126
+"UR10__Pad.csv","UR10e","2|38F9|2|0","clamping","true",400,3,377.33333,349.82174,1.0786446
+"UR10__Pad.csv","UR10e","2|38F9|1|1","clamping","true",200,3,222.66667,41.602513,5.3522408
+"UR10__Pad.csv","UR10e","2|38F9|1|1","clamping","true",300,3,286.66667,208.92963,1.3720728
+"UR10__Pad.csv","UR10e","2|38F9|1|1","clamping","true",400,3,350.33333,349.82174,1.0014624
+"UR10__Pad.csv","UR10e","2|38F9|2|1","clamping","true",200,3,234.66667,41.602513,5.6406849
+"UR10__Pad.csv","UR10e","2|38F9|2|1","clamping","true",300,3,259.66667,208.92963,1.2428427
+"UR10__Pad.csv","UR10e","2|38F9|2|1","clamping","true",400,3,293.33333,349.82174,0.83852231
+"UR10__Pad.csv","UR10e","1|38F9|1|1","clamping","true",200,3,171.66667,41.602513,4.1263533
+"UR10__Pad.csv","UR10e","1|38F9|1|1","clamping","true",300,3,216.33333,208.92963,1.0354364
+"UR10__Pad.csv","UR10e","1|38F9|1|1","clamping","true",400,3,278.66667,349.82174,0.79659619
+"UR10__Pad.csv","UR10e","1|38F9|2|1","clamping","true",200,3,195.33333,41.602513,4.6952292
+"UR10__Pad.csv","UR10e","1|38F9|2|1","clamping","true",300,3,239.66667,208.92963,1.1471167
+"UR10__Pad.csv","UR10e","1|38F9|2|1","clamping","true",400,3,307,349.82174,0.87758982
+"UR10__Pad.csv","UR10e","0|38F9|1|1","clamping","true",200,3,200.66667,41.602513,4.8234266
+"UR10__Pad.csv","UR10e","0|38F9|1|1","clamping","true",300,3,234,208.92963,1.1199943
+"UR10__Pad.csv","UR10e","0|38F9|1|1","clamping","true",400,3,272.33333,349.82174,0.77849173
+"UR10__Pad.csv","UR10e","0|38F9|2|1","clamping","true",200,3,226,41.602513,5.4323642
+"UR10__Pad.csv","UR10e","0|38F9|2|1","clamping","true",300,3,254.33333,208.92963,1.2173158
+"UR10__Pad.csv","UR10e","0|38F9|2|1","clamping","true",400,3,293.66667,349.82174,0.83947517
+"UR10__Pad.csv","UR10e","0|38F9|0|0","clamping","false",200,3,212.33333,212.13203,1.0009489
+"UR10__Pad.csv","UR10e","0|38F9|0|0","clamping","false",300,3,264,318.19805,0.82967196
+"UR10__Pad.csv","UR10e","0|38F9|0|0","clamping","false",400,3,352.66667,424.26407,0.83124331
+"UR10__Pad.csv","UR10e","1|38F9|0|0","clamping","false",200,3,230,212.13203,1.0842304
+"UR10__Pad.csv","UR10e","1|38F9|0|0","clamping","false",300,3,304.33333,318.19805,0.95642739
+"UR10__Pad.csv","UR10e","1|38F9|0|0","clamping","false",400,3,363.66667,424.26407,0.85717055
+"UR10__Pad.csv","UR10e","2|38F9|0|0","clamping","false",200,3,285.66667,212.13203,1.3466456
+"UR10__Pad.csv","UR10e","2|38F9|0|0","clamping","false",300,3,358,318.19805,1.1250855
+"UR10__Pad.csv","UR10e","2|38F9|0|0","clamping","false",400,3,440.66667,424.26407,1.0386613
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",200,3,75.333333,33.968309,2.2177534
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",250,3,99.666667,42.460387,2.3472859
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",300,3,129.66667,99.492208,1.3032846
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",350,3,153,185.13603,0.82641936
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",400,3,182.33333,249.7959,0.72992925
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",450,3,209.66667,307.03172,0.68288276
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 0","clamping","true",500,3,242,360.41938,0.67144003
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",200,3,86.333333,33.968309,2.5415846
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",250,3,112,42.460387,2.6377527
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",300,3,135.33333,99.492208,1.3602405
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",350,3,160.66667,185.13603,0.86783035
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",400,3,189,249.7959,0.75661771
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",450,3,218.66667,307.03172,0.71219569
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 0","clamping","true",500,3,250,360.41938,0.69363639
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",200,3,85.333333,33.968309,2.5121454
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",250,3,104.33333,42.460387,2.4571922
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",300,3,137.33333,99.492208,1.3803426
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",350,3,179.66667,185.13603,0.97045759
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",400,3,216,249.7959,0.86470595
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",450,3,228,307.03172,0.74259429
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 0","clamping","true",500,3,291.66667,360.41938,0.80924246
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",200,3,99,33.968309,2.9144812
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",250,3,123.66667,42.460387,2.9125186
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",300,3,156.66667,99.492208,1.5746627
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",350,3,209.66667,185.13603,1.1325006
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",400,3,249,249.7959,0.9968138
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",450,3,264,307.03172,0.85984602
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 0","clamping","true",500,3,320.66667,360.41938,0.88970428
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",200,3,84,33.968309,2.4728932
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",250,3,104,42.460387,2.4493418
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",300,3,134,99.492208,1.3468391
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",350,3,162.66667,185.13603,0.87863322
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",400,3,194.33333,249.7959,0.77796847
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",450,3,208,307.03172,0.67745444
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 0","clamping","true",500,3,269.33333,360.41938,0.74727761
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",200,3,99.666667,33.968309,2.9341074
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",250,3,125.33333,42.460387,2.9517709
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",300,3,163.33333,99.492208,1.6416696
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",350,3,199,185.13603,1.0748853
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",400,3,239,249.7959,0.95678112
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",450,3,263,307.03172,0.85658902
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 0","clamping","true",500,3,278.33333,360.41938,0.77224852
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",200,3,39.666667,19.992456,1.9840817
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",250,3,49.333333,24.99057,1.9740779
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",300,3,63,29.988684,2.1007924
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",350,3,75.666667,34.986798,2.1627205
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",400,3,89,39.984912,2.2258396
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",450,3,99,44.983026,2.2008301
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",500,3,111.66667,85.735749,1.3024516
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",600,3,134.33333,189.53528,0.70875109
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",700,3,157.66667,264.01195,0.59719519
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|1|stop 0|stop 0","transient","true",800,2,156.5,329.66578,0.47472321
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",200,3,38.333333,19.992456,1.9173899
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",250,3,49.333333,24.99057,1.9740779
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",300,3,62,29.988684,2.0674465
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",350,3,74.333333,34.986798,2.1246109
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",400,3,86.333333,39.984912,2.1591477
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",450,3,97,44.983026,2.1563689
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",500,3,110.66667,85.735749,1.2907879
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",600,3,137,189.53528,0.72282059
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|2|-|stop 0","transient","true",700,3,159.66667,264.01195,0.60477061
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",200,3,38.666667,19.992456,1.9340628
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",250,3,48.666667,24.99057,1.9474012
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",300,3,57.333333,29.988684,1.9118322
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",350,3,68,34.986798,1.9435902
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",400,3,77.666667,39.984912,1.9423993
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",450,3,88,44.983026,1.9562935
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",500,3,95.666667,85.735749,1.1158317
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",600,3,117.33333,189.53528,0.61905802
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|1|stop 0|stop 0","transient","true",700,3,142,264.01195,0.53785444
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",200,3,38,19.992456,1.9007169
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",250,3,48,24.99057,1.9207245
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",300,3,57.333333,29.988684,1.9118322
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",350,3,67.333333,34.986798,1.9245354
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",400,3,76,39.984912,1.9007169
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",450,3,86.333333,44.983026,1.9192424
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",500,3,94.333333,85.735749,1.10028
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",600,3,115,189.53528,0.60674721
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|2|-|stop 0","transient","true",700,3,141.33333,264.01195,0.5353293
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",200,3,67.333333,101.94193,0.66050676
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",250,3,87.333333,127.42741,0.68535751
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",300,3,105.33333,152.91289,0.68884534
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",350,3,125.66667,178.39838,0.70441598
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",400,3,143.66667,203.88386,0.70464954
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",450,3,161.33333,229.36934,0.70337794
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",500,3,179.33333,254.85482,0.70366859
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",600,3,216.33333,305.82579,0.7073744
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","4|0|-|stop 0","transient","false",700,3,252.66667,356.79675,0.70815294
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",200,3,72.333333,101.94193,0.70955429
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",250,3,93.666667,127.42741,0.73505901
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",300,3,115.33333,152.91289,0.75424205
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",350,3,136.33333,178.39838,0.76420726
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",400,3,157.33333,203.88386,0.77168117
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",450,3,178.66667,229.36934,0.77894747
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",500,3,198,254.85482,0.7769129
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",600,3,241.66667,305.82579,0.79021024
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","3|0|-|stop 0","transient","false",700,3,277.33333,356.79675,0.7772866
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",200,3,139,173.20508,0.80251687
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",250,3,183,216.50635,0.84524079
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",300,3,220.66667,259.80762,0.8493464
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",350,3,261.66667,303.10889,0.86327612
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",400,3,298,346.41016,0.8602519
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",450,3,336,389.71143,0.8621764
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|-|stop 0","clamping","false",500,3,377.66667,433.0127,0.87218381
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",200,3,156.33333,173.20508,0.90259092
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",250,3,196.66667,216.50635,0.90836442
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",300,3,237.33333,259.80762,0.91349643
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",350,3,272.66667,303.10889,0.89956671
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",400,3,315.33333,346.41016,0.91028892
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",450,3,349.33333,389.71143,0.89638975
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|-|stop 0","clamping","false",500,3,399.33333,433.0127,0.92222083
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",200,3,178.66667,173.20508,1.0315325
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",250,3,202.66667,216.50635,0.93607724
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",300,3,245.66667,259.80762,0.94557144
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",350,3,276.33333,303.10889,0.91166357
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",400,3,314.33333,346.41016,0.90740217
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",450,3,365,389.71143,0.93659044
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|-|stop 0","clamping","false",500,3,391,433.0127,0.90297582
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1 op","clamping","false",200,3,184.66667,173.20508,1.0661735
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1 op","clamping","false",250,3,256.66667,216.50635,1.1854926
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1 op","clamping","false",300,3,307.66667,259.80762,1.1842096
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1 op","clamping","false",350,3,382.66667,303.10889,1.2624726
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1 op","clamping","false",400,3,428.33333,346.41016,1.2364918
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1","clamping","false",200,3,173.66667,173.20508,1.002665
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1","clamping","false",250,3,244.33333,216.50635,1.1285273
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1","clamping","false",300,3,328.33333,259.80762,1.2637556
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|0|stop 0|stop 1","clamping","false",350,3,415.33333,303.10889,1.3702446
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",200,3,220,173.20508,1.2701706
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",250,3,277,216.50635,1.2794082
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",300,3,361.33333,259.80762,1.3907726
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",350,3,387.33333,303.10889,1.2778686
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",400,3,421,346.41016,1.2153223
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1 op","clamping","false",450,3,464,389.71143,1.1906246
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1","clamping","false",200,3,253.33333,173.20508,1.4626207
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1","clamping","false",250,3,341.66667,216.50635,1.5780907
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1","clamping","false",300,3,390.33333,259.80762,1.5023937
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1","clamping","false",350,3,471.33333,303.10889,1.5549967
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|0|stop 0|stop 1","clamping","false",400,3,468.66667,346.41016,1.3529241
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1 op","clamping","false",200,3,245.66667,173.20508,1.4183572
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1 op","clamping","false",250,3,324,216.50635,1.4964919
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1 op","clamping","false",300,3,416.66667,259.80762,1.6037507
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1 op","clamping","false",400,3,422,346.41016,1.2182091
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1 op","clamping","false",450,3,453.66667,389.71143,1.1641092
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1","clamping","false",200,3,185.66667,173.20508,1.071947
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1","clamping","false",250,3,250.33333,216.50635,1.1562401
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1","clamping","false",300,3,315,259.80762,1.2124356
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1","clamping","false",350,3,369.33333,303.10889,1.218484
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|0|stop 0|stop 1","clamping","false",400,3,428.66667,346.41016,1.2374541
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",200,3,95,33.968309,2.7967244
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",250,3,130.33333,42.460387,3.0695277
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",300,3,176.66667,99.492208,1.7756835
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",350,3,262.33333,185.13603,1.4169761
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",400,3,300.33333,249.7959,1.2023149
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",450,3,421.33333,307.03172,1.3722795
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|-","clamping","true",500,3,448.66667,360.41938,1.2448461
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",200,3,87.333333,33.968309,2.5710238
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",250,3,138,42.460387,3.2500881
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",300,3,193.66667,99.492208,1.9465511
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",350,3,278.66667,185.13603,1.5051995
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",400,3,375.66667,249.7959,1.5038945
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|-","clamping","true",450,3,489.66667,307.03172,1.5948407
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",200,3,62.333333,33.968309,1.8350437
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",250,2,86,42.460387,2.0254173
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",300,3,117.66667,99.492208,1.1826722
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",350,3,134.66667,185.13603,0.72739308
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",400,3,138.66667,249.7959,0.55511987
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",450,3,175.66667,307.03172,0.57214501
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|-","clamping","true",500,3,211,360.41938,0.58542911
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",200,3,137.66667,33.968309,4.0527971
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",250,3,201.66667,42.460387,4.7495249
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",300,3,229.33333,99.492208,2.3050381
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",350,3,316,185.13603,1.7068531
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",400,3,335.66667,249.7959,1.3437637
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",450,3,440,307.03172,1.4330767
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1 op","clamping","true",500,3,495.66667,360.41938,1.3752498
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",200,3,91.666667,33.968309,2.6985937
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",250,3,129.66667,42.460387,3.0538268
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",300,3,178.33333,99.492208,1.7924352
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",350,3,245.66667,185.13603,1.3269522
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",400,3,285,249.7959,1.1409315
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",450,3,389.33333,307.03172,1.2680557
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1 op","clamping","true",500,3,453.33333,360.41938,1.257794
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",200,3,83.666667,33.968309,2.4630801
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",250,3,133.33333,42.460387,3.1401818
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",300,3,190.33333,99.492208,1.9130476
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",350,3,272,185.13603,1.46919
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",400,3,361.33333,249.7959,1.4465143
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1 op","clamping","true",450,3,487.66667,307.03172,1.5883267
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",200,3,60,33.968309,1.7663523
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",250,3,83.666667,42.460387,1.9704641
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",300,3,106,99.492208,1.0654101
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",350,3,132,185.13603,0.71298925
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",400,3,136.66667,249.7959,0.54711333
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",450,3,173,307.03172,0.5634597
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1 op","clamping","true",500,3,209,360.41938,0.57988002
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",200,3,115.33333,33.968309,3.3953216
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",250,3,162.66667,42.460387,3.8310218
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",300,3,230,99.492208,2.3117388
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",350,3,279.66667,185.13603,1.510601
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",400,3,394,249.7959,1.5772877
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|2|-|stop 1","clamping","true",450,3,490.66667,307.03172,1.5980976
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",200,3,89.333333,33.968309,2.6299022
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",250,3,128.66667,42.460387,3.0302754
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",300,3,179.33333,99.492208,1.8024862
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",350,3,261,185.13603,1.4097742
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",400,3,327.33333,249.7959,1.3104032
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 1","clamping","true",450,3,469,307.03172,1.5275295
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",200,3,78,33.968309,2.2962579
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",250,3,125.66667,42.460387,2.9596213
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",300,3,177.33333,99.492208,1.7823841
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",350,3,274.33333,185.13603,1.4817933
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",400,3,363,249.7959,1.4531864
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 1","clamping","true",450,3,488.33333,307.03172,1.590498
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",200,3,54,33.968309,1.589717
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",250,3,77,42.460387,1.813455
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",300,3,100,99.492208,1.0051038
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",350,3,125.33333,185.13603,0.67697969
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",400,3,143,249.7959,0.57246736
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",450,3,202.66667,307.03172,0.66008381
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 0|stop 1","clamping","true",500,3,194.66667,360.41938,0.54011154
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",200,3,93.666667,33.968309,2.7574721
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",250,3,112.33333,42.460387,2.6456032
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",300,3,146,99.492208,1.4674516
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",350,3,174.33333,185.13603,0.94164995
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",400,3,196.66667,249.7959,0.78730943
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",450,3,229.33333,307.03172,0.74693694
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1 op|stop 0","clamping","true",500,3,298,360.41938,0.82681458
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",200,3,85.666667,33.968309,2.5219585
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",250,3,109.66667,42.460387,2.5827995
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",300,3,144,99.492208,1.4473495
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",350,3,181,185.13603,0.97765951
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",400,3,200,249.7959,0.80065366
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",450,3,234.66667,307.03172,0.76430757
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","2|1|stop 1|stop 0","clamping","true",500,3,305.66667,360.41938,0.84808609
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|-","clamping","true",200,3,105,33.968309,3.0911164
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|-","clamping","true",250,3,158.66667,42.460387,3.7368163
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|-","clamping","true",300,3,217.33333,99.492208,2.1844257
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|-","clamping","true",350,3,288,185.13603,1.5556129
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|-","clamping","true",400,3,440.33333,249.7959,1.7627725
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|-","clamping","true",200,3,117.33333,33.968309,3.4542
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|-","clamping","true",250,3,198.66667,42.460387,4.6788709
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|-","clamping","true",300,3,319.66667,99.492208,3.2129819
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",200,3,60,33.968309,1.7663523
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",250,3,95,42.460387,2.2373795
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",300,3,122.66667,99.492208,1.2329274
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",350,3,163,185.13603,0.8804337
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",400,3,193.66667,249.7959,0.77529962
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",450,3,210.66667,307.03172,0.68613975
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|-","clamping","true",500,3,251.66667,360.41938,0.69826063
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",200,3,95,33.968309,2.7967244
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",250,3,131.33333,42.460387,3.0930791
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",300,3,161.66667,99.492208,1.6249179
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",350,3,182.66667,185.13603,0.9866619
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",400,3,218,249.7959,0.87271249
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",450,3,277.33333,307.03172,0.90327258
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 0","clamping","true",500,3,289,360.41938,0.80184367
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",200,3,93.333333,33.968309,2.7476591
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",250,3,131,42.460387,3.0852286
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",300,3,173.33333,99.492208,1.74218
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",350,3,187,185.13603,1.0100681
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",400,3,222,249.7959,0.88872556
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",450,3,293.66667,307.03172,0.95647013
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 0","clamping","true",500,3,297,360.41938,0.82404003
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 1 op","clamping","true",200,6,145.5,33.968309,4.2834042
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 1 op","clamping","true",250,6,223.5,42.460387,5.2637297
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 1 op","clamping","true",300,6,316,99.492208,3.1761281
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|2|-|stop 1 op","clamping","true",350,6,416.66667,185.13603,2.2505974
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1 op","clamping","true",200,3,108.33333,33.968309,3.1892471
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1 op","clamping","true",250,3,138,42.460387,3.2500881
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1 op","clamping","true",300,3,189,99.492208,1.8996463
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1 op","clamping","true",350,3,275.33333,185.13603,1.4871948
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1 op","clamping","true",400,3,404.33333,249.7959,1.6186548
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1 op","clamping","true",200,3,130.33333,33.968309,3.8369096
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1 op","clamping","true",250,3,189,42.460387,4.4512077
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1 op","clamping","true",300,3,314.66667,99.492208,3.1627268
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1 op","clamping","true",350,3,485.33333,185.13603,2.6214958
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",200,3,72,33.968309,2.1196227
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",250,3,94,42.460387,2.2138282
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",300,3,107,99.492208,1.0754611
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",350,3,146.66667,185.13603,0.79221028
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",400,3,176,249.7959,0.70457522
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",450,3,229.33333,307.03172,0.74693694
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1 op","clamping","true",500,3,226.66667,360.41938,0.62889699
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1","clamping","true",200,3,137.66667,33.968309,4.0527971
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1","clamping","true",250,3,197.66667,42.460387,4.6553195
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1","clamping","true",300,3,270.33333,99.492208,2.7171307
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1 op|stop 1","clamping","true",350,3,458.33333,185.13603,2.4756571
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1","clamping","true",200,3,129.33333,33.968309,3.8074704
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1","clamping","true",250,3,198.33333,42.460387,4.6710204
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1","clamping","true",300,3,293.33333,99.492208,2.9483046
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 1|stop 1","clamping","true",350,3,485.66667,185.13603,2.6232963
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",200,3,73,33.968309,2.1490619
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",250,3,85.666667,42.460387,2.0175668
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",300,3,107.66667,99.492208,1.0821618
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",350,3,146.33333,185.13603,0.7904098
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",400,3,175.66667,249.7959,0.7032408
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",450,3,229,307.03172,0.74585128
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","1|1|stop 0|stop 1","clamping","true",500,3,288.66667,360.41938,0.80091882
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",200,3,91,33.968309,2.6789676
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",250,3,128.33333,42.460387,3.022425
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",300,3,167.66667,99.492208,1.6852241
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",350,3,213,185.13603,1.1505054
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",400,3,262,249.7959,1.0488563
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",450,3,377,307.03172,1.2278862
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|-","clamping","true",500,3,444.66667,360.41938,1.2337479
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",200,3,82,33.968309,2.4140147
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",250,3,120.33333,42.460387,2.8340141
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",300,3,161.66667,99.492208,1.6249179
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",350,3,233.33333,185.13603,1.2603345
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",400,3,321,249.7959,1.2850491
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",450,3,425.33333,307.03172,1.3853075
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|-","clamping","true",500,3,447,360.41938,1.2402219
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",200,3,70.666667,33.968309,2.0803704
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",250,3,101.66667,42.460387,2.3943886
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",300,3,118.66667,99.492208,1.1927232
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",350,3,152.33333,185.13603,0.82281841
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",400,3,176.66667,249.7959,0.70724406
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",450,3,201,307.03172,0.65465549
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|-","clamping","true",500,3,235.33333,360.41938,0.65294306
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",200,3,84,33.968309,2.4728932
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",250,3,110,42.460387,2.59065
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",300,3,132.33333,99.492208,1.3300874
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",350,3,158,185.13603,0.85342653
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",400,3,186.66667,249.7959,0.74727675
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",450,3,216,307.03172,0.70351038
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 0","clamping","true",500,3,247.66667,360.41938,0.68716245
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",200,3,83,33.968309,2.443454
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",250,3,112.33333,42.460387,2.6456032
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",300,3,137,99.492208,1.3769923
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",350,3,162.33333,185.13603,0.87683274
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",400,3,197,249.7959,0.78864385
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",450,3,226.33333,307.03172,0.73716597
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 0","clamping","true",500,3,252.33333,360.41938,0.70011033
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",200,3,122.33333,33.968309,3.601396
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",250,3,178.66667,42.460387,4.2078436
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",300,3,225.66667,99.492208,2.2681843
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",350,3,234.66667,185.13603,1.2675365
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",400,3,288.33333,249.7959,1.1542757
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",450,3,341,307.03172,1.1106344
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1 op","clamping","true",500,3,465.66667,360.41938,1.2920134
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",200,3,80.666667,33.968309,2.3747625
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",250,3,124,42.460387,2.9203691
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",300,3,167.33333,99.492208,1.6818738
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",350,3,203,185.13603,1.096491
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",400,3,270,249.7959,1.0808824
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",450,3,401,307.03172,1.306054
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1 op","clamping","true",500,3,452.33333,360.41938,1.2550194
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",200,3,77.666667,33.968309,2.2864449
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",250,3,110.66667,42.460387,2.6063509
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",300,3,157.33333,99.492208,1.5813634
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",350,3,236.66667,185.13603,1.2783393
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",400,3,332.66667,249.7959,1.3317539
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",450,3,424,307.03172,1.3809648
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1 op","clamping","true",500,3,448,360.41938,1.2429964
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",200,3,67.666667,33.968309,1.9920528
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",250,3,101.33333,42.460387,2.3865382
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",300,3,120,99.492208,1.2061246
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",350,3,147.66667,185.13603,0.79761172
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",400,3,173.33333,249.7959,0.69389984
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",450,3,202,307.03172,0.65791248
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1 op","clamping","true",500,3,237,360.41938,0.6575673
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",200,3,96.666667,33.968309,2.8457897
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",250,3,129.33333,42.460387,3.0459763
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",300,3,187.33333,99.492208,1.8828945
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",350,3,255,185.13603,1.3773656
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",400,3,338,249.7959,1.3531047
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",450,3,433,307.03172,1.4102777
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|2|-|stop 1","clamping","true",500,3,467.66667,360.41938,1.2975625
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",200,3,84.666667,33.968309,2.4925193
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",250,3,125,42.460387,2.9439204
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",300,3,164.66667,99.492208,1.655071
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",350,3,231.33333,185.13603,1.2495317
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",400,3,303.66667,249.7959,1.2156591
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",450,3,421.66667,307.03172,1.3733652
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1 op|stop 1","clamping","true",500,3,468.33333,360.41938,1.2994122
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",200,3,79.333333,33.968309,2.3355102
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",250,3,114,42.460387,2.6848554
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",300,3,159,99.492208,1.5981151
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",350,3,234,185.13603,1.2639355
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",400,3,330.66667,249.7959,1.3237474
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",450,3,438,307.03172,1.4265627
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 1|stop 1","clamping","true",500,3,448,360.41938,1.2429964
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",200,3,64.666667,33.968309,1.9037352
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",250,3,81.666667,42.460387,1.9233613
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",300,3,107.66667,99.492208,1.0821618
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",350,3,141.33333,185.13603,0.76340263
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",400,3,174,249.7959,0.69656868
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",450,3,204.66667,307.03172,0.6665978
+"Kuka_IIWA_7_R800__airskin.csv","iiwa","0|1|stop 0|stop 1","clamping","true",500,3,239.66667,360.41938,0.66496609

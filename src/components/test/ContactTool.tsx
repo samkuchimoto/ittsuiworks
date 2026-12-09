@@ -17,7 +17,7 @@ const STATUS = { within: { color: "#0aac23", icon: "✓" }, within_nominal_band_
 const NUM_GROUPS: { key: keyof typeof T.groups; fields: (keyof typeof FIELDS)[] }[] = [
   { key: "robot", fields: ["robot_mass_kg", "speed_mm_s", "drive_force_N", "drive_stiffness_N_per_mm", "drive_damping_Ns_per_m"] },
   { key: "reaction", fields: ["detect_force_N", "latency_ms", "braking_decel_m_s2", "retract_speed_mm_s"] },
-  { key: "body", fields: ["body_mass_kg", "body_stiffness_N_per_mm", "cover_stiffness_N_per_mm", "contact_damping_Ns_per_m", "contact_area_cm2"] },
+  { key: "body", fields: ["body_mass_kg", "body_stiffness_N_per_mm", "cover_stiffness_N_per_mm", "cover_thickness_mm", "contact_damping_Ns_per_m", "contact_area_cm2"] },
   { key: "limits", fields: ["force_limit_N", "pressure_limit_N_cm2"] },
   { key: "band", fields: ["tolerance_pct"] },
 ];
@@ -234,6 +234,14 @@ export function ContactTool({ initial }: { initial: Result }) {
               <Stat label={T.results.compression} value={`${fmt(e.nominal.max_compression_mm, 1)} mm`} sub={`energy ${fmt(e.nominal.peak_contact_energy_J, 2)} J`} />
             </dl>
             {e.nominal.trapped && <p className="mt-4 text-[14px] text-[#121417]/80">⚠ {T.results.trapped}</p>}
+            {(e.warnings ?? []).map((w) => (
+              <p key={w} className="mt-4 text-[14px] text-[#121417]/80">
+                ⚠ {w}{" "}
+                <a href="#v1" className="underline underline-offset-2">
+                  See the test
+                </a>
+              </p>
+            ))}
 
             <h3 className="mt-8 font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/55">{T.results.maxSpeed}</h3>
             <dl className="mt-3 grid grid-cols-3 gap-4">
@@ -253,7 +261,7 @@ export function ContactTool({ initial }: { initial: Result }) {
               <div>
                 <h3 className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/55">{T.results.numerics}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/80">
-                  Engine against the closed form: {pctTxt(e.numerics.self_check_max_rel_error)} (6 cases).{" "}
+                  Engine against the closed form: {pctTxt(e.numerics.self_check_max_rel_error)} ({e.numerics.self_check_cases} cases).{" "}
                   {e.numerics.peak_rel_diff === null ? "Time step at its floor: read these numbers with care." : `A step four times smaller moves the peak by ${pctTxt(e.numerics.peak_rel_diff)}.`}
                 </p>
               </div>
@@ -462,7 +470,9 @@ function CompareTable({ current, saved, onRemove }: { current: Result; saved: Sa
 type SpotRow = { label: string; speed: string; peak: string; pressure: string };
 const emptyRow = (n: number): SpotRow => ({ label: `Spot ${n}`, speed: "", peak: "", pressure: "" });
 
-/** Spot tests the user measured on the real application calibrate the model: factor, leave-one-out error, area. */
+/** Spot tests the user measured on the real application calibrate the model: factor or line (by leave-one-out error), area. */
+const looTxt = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : ""}${fmt(x * 100, 1)} %`);
+
 function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; setRows: (r: SpotRow[]) => void; result: Result; errors: string[] }) {
   const C = T.calibration;
   const c = result.evaluation.calibration;
@@ -476,7 +486,7 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
       </h2>
       <p className="mt-3 text-[14.5px] leading-relaxed text-[#121417]/80">{C.text}</p>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[560px] text-left text-[12.5px]">
+        <table className="w-full min-w-[640px] text-left text-[12.5px]">
           <thead className="text-[#121417]/55">
             <tr>
               <th className="pb-1 pr-2 font-normal">{C.cols.label}</th>
@@ -484,6 +494,7 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
               <th className="pb-1 pr-2 font-normal">{C.cols.peak}</th>
               <th className="pb-1 pr-2 font-normal">{C.cols.pressure}</th>
               <th className="pb-1 pr-2 text-right font-normal">{C.cols.model}</th>
+              <th className="pb-1 pr-2 text-right font-normal">{C.cols.trend}</th>
               <th className="pb-1 text-right font-normal">{C.cols.loo}</th>
             </tr>
           </thead>
@@ -504,8 +515,9 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
                   <td className="py-1 pr-2">
                     <input aria-label={C.cols.pressure} inputMode="decimal" value={r.pressure} onChange={(ev) => set(n, "pressure", ev.target.value)} placeholder="N/cm²" className={cell} />
                   </td>
-                  <td className="py-1 pr-2 text-right font-mono">{row ? `${fmt(row.model_N)} N` : "—"}</td>
-                  <td className="py-1 text-right font-mono">{row && row.loo_error !== null ? `${row.loo_error > 0 ? "+" : ""}${fmt(row.loo_error * 100, 1)} %` : "—"}</td>
+                  <td className="whitespace-nowrap py-1 pr-2 text-right font-mono">{row ? `${fmt(row.model_N)} N` : "—"}</td>
+                  <td className="whitespace-nowrap py-1 pr-2 text-right font-mono">{row && row.trend_N !== null ? `${fmt(row.trend_N)} N` : "—"}</td>
+                  <td className="whitespace-nowrap py-1 text-right font-mono">{looTxt(c?.method === "trend" ? row?.trend_loo_error : row?.loo_error)}</td>
                 </tr>
               );
             })}
@@ -523,8 +535,21 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
       {errors.length > 0 && <p className="mt-3 text-[12.5px] text-[#a12a2b]">{errors.join("; ")}</p>}
       {c ? (
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
-          <Stat label={C.factor} value={`× ${fmt(c.force_factor, 2)}`} sub={C.factorSub(c.n)} />
-          <Stat label={C.loo} value={c.loo_max_abs_error === null ? "—" : `± ${fmt(c.loo_max_abs_error * 100, 1)} %`} sub={c.loo_max_abs_error === null ? C.looNone : C.looSub(fmt((c.loo_rms_error ?? 0) * 100, 1))} />
+          <Stat
+            label={C.factor}
+            value={c.method === "trend" ? C.lineName : C.methodFactor(fmt(c.force_factor, 2))}
+            sub={[
+              c.method === "trend" && c.trend ? C.methodTrend(fmt(c.trend.intercept_N, 1), fmt(c.trend.slope_N_per_mm_s, 3)) : null,
+              c.loo_max_abs_error === null ? C.factorSub(c.n) : C.methodWhy(fmt(c.loo_max_abs_error * 100, 1), c.trend?.loo_max_abs_error == null ? null : fmt(c.trend.loo_max_abs_error * 100, 1)),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+          {(() => {
+            const e = c.method === "trend" ? c.trend?.loo_max_abs_error ?? null : c.loo_max_abs_error;
+            const r = c.method === "trend" ? c.trend?.loo_rms_error ?? null : c.loo_rms_error;
+            return <Stat label={C.loo} value={e === null ? "—" : `± ${fmt(e * 100, 1)} %`} sub={e === null ? C.looNone : C.looSub(fmt((r ?? 0) * 100, 1))} />;
+          })()}
           <Stat label={C.area} value={c.effective_area_cm2 === null ? "—" : `${fmt(c.effective_area_cm2, 2)} cm²`} sub={c.effective_area_cm2 === null ? C.areaNone : C.areaSub(fmt(i.contact_area_cm2, 2))} />
           <Stat label={C.peak} value={`${fmt(c.calibrated.peak_force_N)} N`} sub={`${fmt(c.calibrated.band_low_N)}–${fmt(c.calibrated.band_high_N)} N · limit ${fmt(i.force_limit_N)} N`} bad={c.calibrated.band_high_N > i.force_limit_N} />
           <Stat
@@ -533,7 +558,7 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
             sub={i.pressure_limit_N_cm2 > 0 ? `up to ${fmt(c.calibrated.band_high_pressure_N_cm2)} · limit ${fmt(i.pressure_limit_N_cm2)}` : "limit not checked"}
             bad={i.pressure_limit_N_cm2 > 0 && c.calibrated.band_high_pressure_N_cm2 > i.pressure_limit_N_cm2}
           />
-          <Stat label={C.speed} value={speed(c.calibrated.max_speed_mm_s, c.calibrated.max_speed_above_range)} sub={C.speedSub} />
+          <Stat label={C.speed} value={speed(c.calibrated.max_speed_mm_s, c.calibrated.max_speed_above_range)} sub={c.calibrated.max_speed_outside_spot_range ? `${C.speedSub} · ${C.outside}` : C.speedSub} />
         </dl>
       ) : (
         <p className="mt-4 text-[13px] text-[#121417]/60">{C.empty}</p>
