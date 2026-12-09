@@ -467,6 +467,13 @@ CREATE TABLE IF NOT EXISTS test_feedback (
   email text NOT NULL DEFAULT '',
   evidence_sha256 text NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS dk_locks (
+  sha256 text PRIMARY KEY,
+  registered_at timestamptz NOT NULL DEFAULT now(),
+  title text NOT NULL DEFAULT '',
+  doc jsonb,
+  source text NOT NULL DEFAULT 'page'
+);
 `;
 
 function ensureSchema(): Promise<void> {

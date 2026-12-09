@@ -10,6 +10,9 @@ import l2 from "@/lib/lab/l2.json";
 import l3 from "@/lib/lab/l3.json";
 import l4 from "@/lib/lab/l4.json";
 import v1 from "@/lib/lab/v1.json";
+import dk1 from "@/lib/lab/dk1.json";
+import dk2 from "@/lib/lab/dk2.json";
+import dk3 from "@/lib/lab/dk3.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -224,6 +227,7 @@ const en = {
     { label: "Research", href: "/research" },
     { label: "Lab", href: "/lab" },
     { label: "Test", href: "/test" },
+    { label: "DK", href: "/dk" },
     { label: "Results", href: "/results" },
   ],
   // The data room is the header's one button (no second menu tab); services sit in the footer only (8 Dec 2026).
@@ -263,6 +267,7 @@ const en = {
     fieldsLine: "We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
   },
   verified: [
+    { date: "10 Dec 2026", what: "DK1 to DK3, does DK know when it is wrong?", result: `DK1 ${dk1.met} / ${dk1.of} frozen marks met (its honesty test flagged ${(dk1.marks.find((m) => !m.met)!.actual * 100).toFixed(2)} % of honest forecasters, mark 7 %); the fix, DK2: ${dk2.met} / ${dk2.of}; a flaw in the held-out check, fixed, DK3: ${dk3.met} / ${dk3.of}`, where: "simulation", href: "/dk#validation" },
     { date: "10 Dec 2026", what: "V1, Ittsui Test against measured robot collisions", result: `${Object.values(v1.marks).filter((m) => m.holds).length} / ${Object.keys(v1.marks).length} frozen marks met; without a cover the model held (${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %), soft-cover credit did not`, where: "public measurements", href: "/test#v1" },
     { date: "9 Dec 2026", what: "L4, does L3's finding hold in electrical networks?", result: `no: ${L4.held} / ${L4.total} frozen marks met; the error's lean did not transfer`, where: "simulation", href: "/results#l4" },
     { date: "8 Dec 2026", what: "L3, a pad that keeps learning in a new job", result: `${L3.met} / ${L3.total} frozen marks met; heavier hits failed`, where: "simulation", href: "/results#l3" },
@@ -312,6 +317,7 @@ const en = {
     fieldsTitle: "Where each field stands",
     demosTitle: "Demonstrations",
     demos: [
+      { label: "DK", text: "Discover something new, know when it is wrong: put any model's predictions next to what happened; see how wrong it is, whether its confidence is honest, and which patterns in its errors hold up. In your browser and by API.", href: "/dk" },
       { label: "Ittsui Test · Contact", text: "Robot-to-body contact forces with the robot's own reaction in the loop, the highest speed inside your limits, and reproducible evidence. Simulation, in your browser and by API.", href: "/test" },
       { label: "Impact lab", text: "Strike a pad that learned from its own impacts, then move it to a new job and see it adapt. Simulation, in your browser.", href: "/lab" },
       { label: "Playground", text: "Recorded robot runs, replayed. Simulation.", href: "/playground" },
@@ -476,6 +482,7 @@ const ja: typeof en = {
     fieldsLine: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。",
   },
   verified: [
+    { date: "2026年12月10日", what: "DK1〜DK3：DKは自らの誤りを見分けられるか", result: `DK1は事前に固定した${dk1.of}項目のうち${dk1.met}項目を達成（正直な予報者の${(dk1.marks.find((m) => !m.met)!.actual * 100).toFixed(2)} %を誤って指摘、基準は7 %）。DK2で正確な検定を試験し${dk2.of}項目中${dk2.met}項目を達成。DK3で別のデータでの確認の欠陥を修正し${dk3.of}項目中${dk3.met}項目を達成`, where: "シミュレーション", href: "/dk#validation" },
     { date: "2026年12月10日", what: "V1：Ittsui Test と実測されたロボット衝突力の比較", result: `事前に固定した${Object.keys(v1.marks).length}項目の基準のうち${Object.values(v1.marks).filter((m) => m.holds).length}項目を達成。カバーなしではモデルが成立（誤差中央値 ${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %）、柔らかいカバーの効果の見積もりは不成立`, where: "公開実測データ", href: "/test#v1" },
     { date: "2026年12月9日", what: "L4：L3の発見は電気回路網でも成り立つか", result: `いいえ：事前に固定した${L4.total}項目の基準のうち${L4.held}項目を達成。誤差の偏りは移らず`, where: "シミュレーション", href: "/results#l4" },
     { date: "2026年12月8日", what: "L3：新しい仕事でも学び続けるパッド", result: `事前に固定した${L3.total}項目の基準のうち${L3.met}項目を達成。より重い衝撃は不合格`, where: "シミュレーション", href: "/results#l3" },
@@ -521,6 +528,7 @@ const ja: typeof en = {
     fieldsTitle: "各領域の現在地",
     demosTitle: "デモンストレーション",
     demos: [
+      { label: "DK（英語）", text: "モデルの予測と実際の結果を並べ、どれだけ外れたか、自信は正直か、誤差のどのパターンが別のデータでも成り立つかを示します。ブラウザ内とAPIで動きます。", href: "/dk" },
       { label: "Ittsui Test · Contact（英語）", text: "ロボットと人体の接触力を、ロボット自身の検知・遅れ・制動を含めて計算します。限度内の最高速度と、再現できる証拠つき。シミュレーションです。", href: "/test" },
       { label: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打ち、新しい仕事に移して適応を確かめられます。ブラウザで動くシミュレーションです。", href: "/lab" },
       { label: "作業モデル", text: "ブラウザ内で動きます。実際のプロジェクトでは不合格でしたが、公開しています。", href: "/model" },

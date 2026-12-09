@@ -1,0 +1,105 @@
+{
+ "id": "DK3",
+ "date": "2026-12-10",
+ "where": "simulation with known answers: 400 generated datasets per arm (60 set-ups of 5 rows; 600 forecasts)",
+ "lock_sha256": "e54354287b652bba09165a378cabc1b547eb0abdf13d50196fbd9d335b7257c4",
+ "lock_commit": "d077cf9",
+ "engine": {
+  "name": "ittsui-dk",
+  "version": "1.2.0"
+ },
+ "n_per_arm": 400,
+ "question": "A flaw found while testing the page: the held-out check compared only the highest group, so a pattern where one group is low could be called 'did not hold up' even when both halves showed it. Does the fixed check confirm real patterns on either side, name the right group, and still not confirm noise?",
+ "marks": [
+  {
+   "id": "R0a",
+   "rule": "no pattern: a pattern confirmed in the held-out half",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0.025,
+   "met": true
+  },
+  {
+   "id": "R0b",
+   "rule": "no pattern: any finding",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.055,
+   "met": true
+  },
+  {
+   "id": "R1a",
+   "rule": "one group low (a2, -0.10, between set-ups): found",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 0.99,
+   "met": true
+  },
+  {
+   "id": "R1b",
+   "rule": "one group low: named as the strongest group",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 0.9875,
+   "met": true
+  },
+  {
+   "id": "R1c",
+   "rule": "one group low: confirmed in the held-out half",
+   "op": ">=",
+   "value": 0.7,
+   "actual": 0.8225,
+   "met": true
+  },
+  {
+   "id": "R2a",
+   "rule": "one group high (a2, +0.10): named as the strongest group",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 0.975,
+   "met": true
+  },
+  {
+   "id": "R2b",
+   "rule": "one group high: confirmed in the held-out half",
+   "op": ">=",
+   "value": 0.7,
+   "actual": 0.7875,
+   "met": true
+  },
+  {
+   "id": "RP",
+   "rule": "honest forecasts: a pattern confirmed in the held-out half",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0.0375,
+   "met": true
+  }
+ ],
+ "met": 8,
+ "of": 8,
+ "information": {
+  "R1_confirmed_by_1_1_0": 0.4325,
+  "R2_confirmed_by_1_1_0": 0.7825,
+  "R3_rows_found": 1,
+  "R3_rows_top": 0.9975,
+  "R3_rows_confirmed": 1,
+  "R3_rows_confirmed_by_1_1_0": 0.6225
+ },
+ "reading": "8 of 8 marks met. When one group is low, the fixed check confirmed the pattern in 82 % of datasets (1.1.0: 43 %) and named the right group in 99 %; on noise it confirmed a pattern in 2.5 % of datasets. With rows treated as independent, confirmations rose from 62 % to 100 %.",
+ "limitations": [
+  "Simulation: one planted pattern at a time, in one data structure (60 set-ups of 5 rows).",
+  "The held-out check uses half the data on each side, so it has less power than the full search; a pattern can be real and still not be confirmed."
+ ],
+ "prior_art": [
+  "Cox (1975), A note on data-splitting for the evaluation of significance levels, Biometrika 62, 441-444.",
+  "Westfall and Young (1993), resampling-based multiple testing."
+ ],
+ "csv": {
+  "runs": {
+   "path": "lab/dk3-runs.csv",
+   "sha256": "f48d6784a69c967e61128cb60ea2e8619c064a84cdc7522d5a0b145a946b772b"
+  }
+ },
+ "summary_sha256": "a57602dfe409d4432e1e6656b1cc1e22524f0703f38720e365afba155edbeab8"
+}

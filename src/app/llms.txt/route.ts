@@ -27,6 +27,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 ## Research
 - [Research](${SITE_URL}/research): the four fields and where each stands, the demonstrations.
 - [Ittsui Test · Contact](${SITE_URL}/test): robot-to-body contact evaluation for collaborative robot applications, with the robot's detection, latency and braking in the loop; highest speed inside your limits, uncertainty band, SHA-256 evidence; API at ${SITE_URL}/api/v1/contact. Simulation; no certification or conformity claimed. Free in early access.
+- [DK](${SITE_URL}/dk): Discovering something new, Knowing when it is wrong. Put any model's predictions next to what happened (CSV): how wrong it is, whether it beats a straight line or the base rate, whether its stated intervals or probabilities are honest, which patterns in its errors survive adjustment for every pattern tried and a held-out half; freeze a prediction by its SHA-256 before the test. Runs in the browser; API at ${SITE_URL}/api/v1/dk/analyze (schema ${SITE_URL}/api/v1/dk). Published methods combined, not a new statistical method. Free in early access.
 - [HDPH-SE3 kernel](${SITE_URL}/kernel), [playground](${SITE_URL}/playground), [EU 2027](${SITE_URL}/eu-2027) (Regulation (EU) 2023/1230 from 20 January 2027; no conformity claimed).
 - [Data room](${SITE_URL}/diligence): what it holds, public hashes to check first.
 

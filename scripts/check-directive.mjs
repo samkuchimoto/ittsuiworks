@@ -186,8 +186,57 @@ for (const rel of TEST_FILES) {
   if (v1.held_out.all.linear > best) fail("src/lib/contact/engine.ts: the limitations say the line did best in V1; the export says otherwise");
 }
 
+// 9. DK (10 Dec 2026): no certification, guarantee or novelty claim outside a negation; the engine passes its
+// self-check, reproduces test V1's published figures, and is the version its latest validation tested.
+{
+  const DK_FILES = ["src/content/dk-site.ts", "src/lib/dk/engine.ts", "src/lib/dk/examples.ts", "src/lib/dk-locks.ts", "src/app/[lang]/dk/page.tsx"];
+  for (const d of ["src/components/dk", "src/app/api/v1/dk"]) {
+    const walk = (dir) => {
+      for (const f of readdirSync(join(root, dir))) {
+        const rel = `${dir}/${f}`;
+        if (statSync(join(root, rel)).isDirectory()) walk(rel);
+        else DK_FILES.push(rel);
+      }
+    };
+    if (existsSync(join(root, d))) walk(d);
+  }
+  const NOVEL = /\b(novel\w*|first[- ]ever|world'?s first|first of its kind|invent\w*|breakthrough|unprecedented|revolutionary)\b/i;
+  for (const rel of DK_FILES) {
+    if (!existsSync(join(root, rel))) {
+      fail(`${rel}: missing (DK)`);
+      continue;
+    }
+    readFileSync(join(root, rel), "utf8")
+      .split("\n")
+      .forEach((line, i) => {
+        if (CLAIM.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a certification, conformity or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
+        if (NOVEL.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a novelty claim outside a negation (DK combines published methods): ${line.trim().slice(0, 90)}`);
+      });
+  }
+  const dk = await import(pathToFileURL(join(root, "src/lib/dk/engine.ts")).href);
+  const { V1_EXAMPLE } = await import(pathToFileURL(join(root, "src/lib/dk/examples.ts")).href);
+  const sc = dk.selfCheck();
+  if (!sc.ok) fail(`src/lib/dk/engine.ts: self-check failed (${sc.failed.join(", ")})`);
+  const v1 = JSON.parse(readFileSync(join(root, "src/lib/lab/v1.json"), "utf8"));
+  const parsed = dk.parseCSV(readFileSync(join(root, "public", V1_EXAMPLE.csv), "utf8"));
+  const cfg = parsed.ok ? dk.parseConfig(V1_EXAMPLE.config, parsed.table) : { ok: false };
+  if (!cfg.ok) fail("src/lib/dk/examples.ts: the V1 example no longer parses");
+  else {
+    const line = dk.analyze(parsed.table, cfg.config).baselines.find((b) => b.name === "straight line");
+    if (!line || Math.abs(line.model - v1.held_out.all.engine_factor) > 5e-5 || Math.abs(line.baseline - v1.held_out.all.linear) > 5e-5)
+      fail(`src/lib/dk/engine.ts: DK no longer reproduces test V1 (model ${line?.model}, line ${line?.baseline}; published ${v1.held_out.all.engine_factor}, ${v1.held_out.all.linear})`);
+  }
+  // The shipped engine must be the version the latest validation tested (dk1, dk2, dk3, ...: the highest number).
+  const runs = readdirSync(labDir).filter((f) => /^dk\d+\.json$/.test(f)).sort((a, b) => parseInt(a.slice(2)) - parseInt(b.slice(2)));
+  if (!runs.length) fail("src/lib/lab/dk*.json: no DK validation exported");
+  else {
+    const last = JSON.parse(readFileSync(join(labDir, runs.at(-1)), "utf8"));
+    if (last.engine?.version !== dk.DK.version) fail(`src/lib/dk/engine.ts: version ${dk.DK.version} is not the one ${last.id} tested (${last.engine?.version}); validate it under a new lock first`);
+  }
+}
+
 if (failures.length) {
   console.error(`check:directive failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity, imagery credits, Ittsui Test claims and figures).`);
+console.log(`check:directive passed (${files.length} public files, menu, published hashes, lab engine parity, imagery credits, Ittsui Test claims and figures, DK claims, self-check and V1 parity).`);

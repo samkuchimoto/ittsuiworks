@@ -1,0 +1,72 @@
+{
+ "id": "DK2",
+ "date": "2026-12-10",
+ "where": "simulation with known answers: 1,000 generated forecast sets per arm (600 or 100 forecasts)",
+ "lock_sha256": "6bee072d2ae6ae465eabdfa7b6a25c933a4614d4d65eb618538cdd543acabaeb",
+ "lock_commit": "7241c08",
+ "engine": {
+  "name": "ittsui-dk",
+  "version": "1.1.0"
+ },
+ "n_per_arm": 1000,
+ "question": "After DK1's failed mark: does the honesty test, now read against outcomes redrawn from the stated probabilities, keep false alarms on honest forecasters at most 7 %, also near 0 or 1 and with 100 forecasts, and still catch forecasters who are too sure?",
+ "marks": [
+  {
+   "id": "H1",
+   "rule": "honest forecasts (DK1's forecaster, 600): honesty test p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.048,
+   "met": true
+  },
+  {
+   "id": "H2",
+   "rule": "forecasts too sure (odds 1.8x, 600): read overconfident",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "H3",
+   "rule": "honest forecasts near 0 or 1 (600): honesty test p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.056,
+   "met": true
+  },
+  {
+   "id": "H4",
+   "rule": "honest forecasts near 0 or 1 (100): honesty test p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.045,
+   "met": true
+  }
+ ],
+ "met": 4,
+ "of": 4,
+ "information": {
+  "H1_normal": 0.055,
+  "H2_normal_flag": 1,
+  "H3_normal": 0.059,
+  "H4_normal": 0.044,
+  "H1_at_least_003": true
+ },
+ "reading": "4 of 4 marks met. The exact test flagged 4.5 to 5.6 % of honest forecasters and every forecaster that was too sure. DK 1.0.0's normal reading gave nearly the same rates on these data (4.4 to 5.9 %), so DK1's 7.25 % was most likely a high draw; the exact test is the one shipped.",
+ "limitations": [
+  "Simulation: forecasts and outcomes are generated, so honesty is known. Real forecasters can fail in ways not simulated here.",
+  "The overall test looks at all forecasts together; a forecaster honest on average can still be wrong in one region or range (the pattern search looks for that)."
+ ],
+ "prior_art": [
+  "Spiegelhalter (1986), Statistics in Medicine 5, 421-433.",
+  "Broecker and Smith (2007), Increasing the reliability of reliability diagrams, Weather and Forecasting 22, 651-661 (outcomes redrawn from the stated probabilities)."
+ ],
+ "csv": {
+  "runs": {
+   "path": "lab/dk2-runs.csv",
+   "sha256": "f033e52311736fad9f946e058e052b78969dd96b5aba7832d091c4c71445dad2"
+  }
+ },
+ "summary_sha256": "4c7aefd1bc51d42f772e0a10ad78e289088202ced9852390aaefae8f4c2cee20"
+}

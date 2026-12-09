@@ -89,4 +89,11 @@ page shows construction or recruitment imagery. Loosening a rule needs the found
   longer gives. Test V1 (measured collisions, Svarny et al. 2022): `src/lib/lab/v1.json` and `public/lab/v1-*.csv`,
   written by the private export script, shown by `components/test/Validation.tsx`; the V1 figures the engine quotes
   must match the export.
+- `/dk` (DK: Discovering something new, Knowing when it is wrong): any model's predictions against what happened, in
+  the browser and at `/api/v1/dk/analyze`. `src/lib/dk/engine.ts` (shared by the page, the API and check:directive; no
+  imports), `src/lib/dk/examples.ts`, `src/components/dk/*`, `src/content/dk-site.ts`; frozen predictions (locks) in
+  `lib/dk-locks.ts` (table dk_locks: hash, first-seen time, text only if published). Validations DK1, DK2, DK3...:
+  `src/lib/lab/dk*.json` and `public/lab/dk*-runs.csv`, written by the private export scripts. check:directive refuses
+  claim or novelty words outside a negation, a failed self-check, a V1 figure DK no longer reproduces, and an engine
+  version other than the one the latest DK validation tested: change the engine, then validate it under a new lock.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

@@ -34,10 +34,10 @@ export async function keysToday(email: string): Promise<number> {
  * Admission for the contact API: an early-access key (itk_...) from the database, else the shared rule of the other
  * public APIs (environment keys, or 30 calls an hour per IP).
  */
-export async function admitTest(request: Request): Promise<{ ok: true; keyed: boolean } | { ok: false; response: Response }> {
+export async function admitTest(request: Request, name = "contact-api"): Promise<{ ok: true; keyed: boolean } | { ok: false; response: Response }> {
   const header = request.headers.get("authorization") ?? "";
   const key = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
-  if (!key.startsWith("itk_")) return admit(request, "contact-api");
+  if (!key.startsWith("itk_")) return admit(request, name);
   let rows: { id: string }[] = [];
   try {
     rows = await query<{ id: string }>("UPDATE test_access SET calls = calls + 1, last_used_at = now() WHERE key_hash = $1 AND NOT revoked RETURNING id", [sha(key)]);
@@ -45,7 +45,7 @@ export async function admitTest(request: Request): Promise<{ ok: true; keyed: bo
     return { ok: false, response: json({ ok: false, error: "keys_unavailable" }, 503) };
   }
   if (!rows.length) return { ok: false, response: json({ ok: false, error: "invalid_key" }, 401) };
-  if (!rateLimit(`contact-api:itk:${rows[0].id}`, KEY_LIMIT, 60 * 60 * 1000)) return { ok: false, response: json({ ok: false, error: "rate_limited" }, 429) };
+  if (!rateLimit(`${name}:itk:${rows[0].id}`, KEY_LIMIT, 60 * 60 * 1000)) return { ok: false, response: json({ ok: false, error: "rate_limited" }, 429) };
   return { ok: true, keyed: true };
 }
 

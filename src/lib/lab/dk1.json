@@ -1,0 +1,142 @@
+{
+ "id": "DK1",
+ "date": "2026-12-10",
+ "where": "simulation with known answers: 400 generated datasets per arm (value data in 60 set-ups of 5 rows; 600 forecasts)",
+ "lock_sha256": "735d5cc931bdf7c652d92abc44706e78c34ef9bddba94fdf5b136f578a32488b",
+ "lock_commit": "4a6442f",
+ "engine": {
+  "name": "ittsui-dk",
+  "version": "1.0.0"
+ },
+ "n_per_arm": 400,
+ "permutations": 999,
+ "question": "Does DK know when it is wrong? How often it reports a pattern that is not there, how often it finds one that is, whether its band covers what it says, and whether it reads stated intervals and probabilities correctly.",
+ "marks": [
+  {
+   "id": "K1",
+   "rule": "null data: any finding at adjusted p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0525,
+   "met": true
+  },
+  {
+   "id": "K2",
+   "rule": "null data: a pattern replicated in the held-out half",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0.0175,
+   "met": true
+  },
+  {
+   "id": "D1",
+   "rule": "bias 0.10 between set-ups: found (a, bias, adjusted p < 0.05)",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 0.985,
+   "met": true
+  },
+  {
+   "id": "D2",
+   "rule": "spread x2 within set-ups: found (c, spread, adjusted p < 0.05)",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "D3",
+   "rule": "planted data: any finding on a column without a planted pattern",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0425,
+   "met": true
+  },
+  {
+   "id": "B1",
+   "rule": "90 % band: mean coverage of fresh rows",
+   "op": "in",
+   "value": [
+    0.88,
+    0.93
+   ],
+   "actual": 0.8994,
+   "met": true
+  },
+  {
+   "id": "S1a",
+   "rule": "stated 90 % intervals that cover 70 %: flagged overconfident",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "S1b",
+   "rule": "stated 90 % intervals that cover 90 %: flagged overconfident",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.05,
+   "met": true
+  },
+  {
+   "id": "P1",
+   "rule": "honest forecasts: any finding at adjusted p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.05,
+   "met": true
+  },
+  {
+   "id": "P2",
+   "rule": "honest forecasts: honesty test p < 0.05",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0725,
+   "met": false
+  },
+  {
+   "id": "P3",
+   "rule": "forecasts too sure (odds 1.8x): flagged overconfident",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  }
+ ],
+ "met": 10,
+ "of": 11,
+ "information": {
+  "D1_top": 0.9625,
+  "D1_replicated": 0.7925,
+  "D1s_found": 0.3625,
+  "D1s_top": 0.7,
+  "D2_top": 1,
+  "S1a_any": 1,
+  "S1b_any": 0.0775,
+  "S1a_mean_coverage": 0.6986,
+  "S1b_mean_coverage": 0.8994,
+  "PS_found": 0.4275,
+  "PS_wrong_column": 0.095
+ },
+ "reading": "10 of 11 marks met. On value data DK reported a pattern in 5.25 % of datasets that had none, found every planted pattern it was frozen to find, and its 90 % band covered 89.9 % of new rows. Failed: the honesty test for stated probabilities flagged 7.25 % of honest forecasters (mark 7 %); it reads a skewed sum against the normal curve. Next: an exact version, tested in DK2.",
+ "limitations": [
+  "Simulation: the data are generated, so the answer is known. It shows DK's error rates on data like these, not on every kind of data.",
+  "Value data had one structure (60 set-ups of 5 rows, log-normal errors); other structures, heavier tails or dependence between set-ups were not tested.",
+  "Patterns were planted one at a time; two patterns at once were not tested.",
+  "Power depends on size: a bias of 0.05 (log) was found in 36 % of datasets of 300 rows."
+ ],
+ "prior_art": [
+  "Westfall and Young (1993), resampling-based multiple testing; Winkler et al. (2014), NeuroImage 92, permutation inside blocks.",
+  "Vovk, Gammerman and Shafer (2005), conformal prediction; Lei et al. (2018), JASA 113.",
+  "Spiegelhalter (1986), Statistics in Medicine 5, 421-433; Brier (1950); Wilson (1927); Cox (1975), Biometrika 62.",
+  "Closest tools: Slice Finder (ICDE 2019), SliceLine (SIGMOD 2021), Spotlight (FAccT 2022), Domino (ICLR 2022). DK combines published methods; it is not a new statistical method."
+ ],
+ "csv": {
+  "runs": {
+   "path": "lab/dk1-runs.csv",
+   "sha256": "f3a7d7d0fa038ff95654eec172b127cb67c0b4b4150de570b9323202266bf1d2"
+  }
+ },
+ "summary_sha256": "d1dbf51de0d2fa292084c1972ab3da74dcfbed9bcf96b70218dd11148ed91e37"
+}

@@ -19,5 +19,7 @@ initBotId({
     // Ittsui Test (9 Dec 2026): early-access keys and feedback.
     { path: "/api/test-access", method: "POST" },
     { path: "/api/test-feedback", method: "POST" },
+    // DK (10 Dec 2026): freezing a prediction from the page.
+    { path: "/api/v1/dk/lock", method: "POST" },
   ],
 });
