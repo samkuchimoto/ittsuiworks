@@ -3,7 +3,8 @@ import { EMAIL, pathFor, type Locale } from "@/lib/site";
 import { linkFor } from "./Header";
 import { Wordmark } from "./Logo";
 
-export function Footer({ lang, t, nav, onHome = true, extra = [] }: { lang: Locale; t: Dict["footer"]; nav: Dict["nav"]; onHome?: boolean; extra?: readonly { label: string; href: string }[] }) {
+/** `service` replaces the company line on research pages (15 Dec 2026): the sourcing note stays on the service pages. */
+export function Footer({ lang, t, nav, onHome = true, extra = [], service }: { lang: Locale; t: Dict["footer"]; nav: Dict["nav"]; onHome?: boolean; extra?: readonly { label: string; href: string }[]; service?: string }) {
   return (
     <footer className="bg-navy-deep text-white">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
@@ -46,7 +47,7 @@ export function Footer({ lang, t, nav, onHome = true, extra = [] }: { lang: Loca
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-6 text-[13px] text-white/60 sm:px-8">
           <p className="font-semibold text-white/80">{t.operated}</p>
-          <p>{t.service}</p>
+          <p>{service ?? t.service}</p>
           <p>{t.ai}</p>
           <p>{t.rights}</p>
         </div>

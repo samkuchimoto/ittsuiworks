@@ -22,7 +22,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 - R1, 8 Dec 2026, robotics: ${R1.kernel}, an energy-bounding control kernel, met ${R1.passed} of ${R1.total} frozen pass marks in recorded MuJoCo FR3 simulation (continuous energy check 0 J in all ${R1.runs.t0} push-and-contact-loss runs, ${R1.atLimit} of them at a joint torque limit). Step time was not a mark; the 0.30 ms mark failed at Day 0 and has not been retested.
 - Day 0, 7 Dec 2026: HDPH-SE3 v0.2 met ${DAY0.passed} of ${DAY0.total}; 2 failed ([Technical Note 00](${SITE_URL}/notes/00-day0-audit)).
 - 6-7 Dec 2026, computation: a task model of trade work passed 6 of 17 pre-registered tests; on 151 real projects 0 of 5, a standard method won ([tests](${SITE_URL}/tests)).
-- Physical intelligence and engineering: no result yet.
+- Engineering: no result yet.
 
 ## For developers and AI agents
 - [Developers](${SITE_URL}/developers): one SDK for the record and the instruments (JavaScript/TypeScript ${SITE_URL}/sdk/ittsui.mjs, types ${SITE_URL}/sdk/ittsui.d.ts, Python ${SITE_URL}/sdk/ittsui.py). Free in early access; no key needed for the first call.

@@ -22,9 +22,9 @@ export function Shell({ lang, t: base, current, children }: { lang: Locale; t: D
   return (
     <>
       <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/tests"} />
-      <NavBar lang={lang} items={t.nav} onHome={false} current={current} />
+      <NavBar lang={lang} items={t.nav} onHome={false} current={current} groups={jp ? undefined : RESEARCH[lang].groups} />
       <main id="top">{children}</main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} service={RESEARCH_PATHS.includes(current ?? "") ? RESEARCH[lang].footerService : undefined} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
     </>
   );
 }

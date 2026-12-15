@@ -46,7 +46,7 @@ for (const f of files) {
 
 // 2. The main menu and the header are the research's: services never lead them (8 Dec 2026: services in the footer).
 const research = readFileSync(join(root, "src/content/research-site.ts"), "utf8");
-for (const block of research.match(/(?:nav|headerLinks): \[[\s\S]*?\]/g) ?? []) {
+for (const block of [...(research.match(/(?:nav|headerLinks): \[[\s\S]*?\]/g) ?? []), ...(research.match(/groups: \[[\s\S]*?\n  \] as NavGroup\[\]/g) ?? [])]) {
   if (block.includes(`"/services"`)) fail("research-site.ts: the services link is in the main menu or the header");
   for (const path of ["/request", "/jobs", "/join", "/post-project", "/consult", "/contractors", "/japan", "/deal", "/physical-ai", "/technicians"]) {
     if (block.includes(`"${path}"`)) fail(`research-site.ts: services link ${path} in the main menu`);

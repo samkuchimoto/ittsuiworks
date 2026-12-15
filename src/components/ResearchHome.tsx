@@ -2,9 +2,11 @@ import type { Dict } from "@/content";
 import { Footer } from "@/components/Footer";
 import { NavBar, TopBar } from "@/components/Header";
 import { ArrowIcon } from "@/components/Icons";
+import { Lineage, type LineageChain } from "@/components/Lineage";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Plate } from "@/components/Plate";
 import { FIELD_PLATES } from "@/content/imagery";
+import { ontology } from "@/content/ontology";
 import { RESEARCH } from "@/content/research-site";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
@@ -21,6 +23,37 @@ export const FIELD_STATUS: Record<string, string> = {
   simulation: "bg-[#fff4e0] text-[#8a5a00]",
   failed: "bg-[#fde8e4] text-[#9b2c17]",
 };
+
+/** Each chain of tests in the order they ran, by field (the index in RESEARCH.fields). Engineering has none yet. */
+const CHAINS: { field: number; key: "learn" | "robot" | "contact" | "dk" | "task"; ids: string[] }[] = [
+  { field: 0, key: "learn", ids: ["l1", "l2", "l3", "l4", "l5"] },
+  { field: 1, key: "robot", ids: ["day0", "r1", "t1", "hw"] },
+  { field: 1, key: "contact", ids: ["v1"] },
+  { field: 2, key: "dk", ids: ["dk1", "dk2", "dk3"] },
+  { field: 2, key: "task", ids: ["task"] },
+];
+
+function chains(lang: Locale): LineageChain[] {
+  const { objs, ui } = ontology(lang);
+  const H = RESEARCH[lang].home;
+  return CHAINS.map((c) => ({
+    field: c.field,
+    caption: H.lineage[c.key],
+    nodes: c.ids.map((id) => {
+      const o = objs.find((x) => x.id === id)!;
+      const [name, ...rest] = o.title.split(" · ");
+      const met = o.dots ? o.dots.filter(Boolean).length : null;
+      return {
+        id,
+        name: rest.length ? name : o.title,
+        question: rest.length ? rest.join(" · ") : o.title,
+        score: met !== null ? `${met}/${o.dots!.length}` : ui.status[o.status ?? "open"],
+        status: o.status ?? "open",
+        date: o.props.find(([k]) => k === (lang === "ja" ? "日付" : "Date"))?.[1] ?? null,
+      };
+    }),
+  }));
+}
 
 export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
   const R = RESEARCH[lang];
@@ -41,7 +74,7 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       <TopBar lang={lang} t={t.header} />
-      <NavBar lang={lang} items={t.nav} current="/" />
+      <NavBar lang={lang} items={t.nav} current="/" groups={R.groups} />
       <main id="top" className="bg-[#FAFAF8] text-[#121417]">
         <section aria-labelledby="hero-title" className="relative">
           <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 lg:pb-16 lg:pt-8">
@@ -94,20 +127,9 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
               {H.verifiedLabel}
               <span className="rounded-full bg-[#fff4e0] px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#8a5a00]">{H.verifiedTag}</span>
             </p>
-            <ul className="mt-4 divide-y divide-[#121417]/10">
-              {R.verified.map((v) => (
-                <li key={v.href}>
-                  <a href={at(v.href)} className="group grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr_auto] sm:items-baseline sm:gap-4">
-                    <span className="font-mono text-[12.5px] text-[#121417]/55">{v.date}</span>
-                    <span className="text-[15.5px]">
-                      <span className="font-semibold">{v.what}</span>
-                      <span className="text-[#121417]/70"> · {v.result}</span>
-                    </span>
-                    <span className="text-[13px] text-[#121417]/55 group-hover:text-[#121417]">{v.where} →</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5">
+              <Lineage lang={lang} fields={R.fields.map((f) => f.name)} chains={chains(lang)} all={H.lineageAll} none={H.lineageNone} open={H.openIn} />
+            </div>
             <p className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-[#121417]/60">
               {H.noHardware}
               <a href={at("/results")} className="font-semibold text-[#121417] underline underline-offset-2">
@@ -134,7 +156,7 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
           </ul>
         </section>
       </main>
-      <Footer lang={lang} t={t.footer} nav={t.nav} extra={[...R.footerLinks, ...(lang === "ja" && jpSiteOn() ? jpFooterLinks() : [])]} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} service={R.footerService} extra={[...R.footerLinks, ...(lang === "ja" && jpSiteOn() ? jpFooterLinks() : [])]} />
     </>
   );
 }

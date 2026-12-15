@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Kind, Obj, Ontology, Status } from "@/content/ontology";
 import { pathFor, type Locale } from "@/lib/site";
 
@@ -87,6 +87,12 @@ export function Explorer({ data, lang, initial = "l4" }: { data: Ontology; lang:
   const [copied, setCopied] = useState(false);
   const [check, setCheck] = useState<{ id: string; text: string; ok: boolean | null } | null>(null);
   const s = byId.get(sel)!;
+
+  // /explore?o=l4 opens that object (links from the home page's lineages).
+  useEffect(() => {
+    const o = new URLSearchParams(window.location.search).get("o");
+    if (o && byId.has(o)) setSel(o);
+  }, [byId]);
 
   // Layout
   const pos = useMemo(() => {

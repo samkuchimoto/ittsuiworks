@@ -1,4 +1,5 @@
 import type { Dict } from "@/content";
+import type { NavGroup } from "@/content/research-site";
 import { pathFor, type Locale } from "@/lib/site";
 import { Wordmark } from "./Logo";
 
@@ -41,7 +42,8 @@ export function TopBar({ lang, t, onHome = true }: { lang: Locale; t: Dict["head
 }
 
 /** The menu: plain text tabs on paper, sticky while scrolling, the current page underlined. Scrolls sideways on narrow phones. */
-export function NavBar({ lang, items, onHome = true, current }: { lang: Locale; items: Dict["nav"]; onHome?: boolean; current?: string }) {
+export function NavBar({ lang, items, onHome = true, current, groups }: { lang: Locale; items: Dict["nav"]; onHome?: boolean; current?: string; groups?: NavGroup[] }) {
+  if (groups) return <GroupNav lang={lang} groups={groups} current={current} />;
   return (
     <nav aria-label="Main" className="sticky top-0 z-40 border-y border-[#121417]/10 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/85">
       <ul className="no-scrollbar mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-2 sm:gap-2 sm:px-6">
@@ -57,6 +59,60 @@ export function NavBar({ lang, items, onHome = true, current }: { lang: Locale; 
           </li>
         ))}
       </ul>
+    </nav>
+  );
+}
+
+const bare = (href: string) => href.split("#")[0];
+
+/**
+ * The research menu in four groups (15 Dec 2026): a short top row; under it, the current group's pages; on wide screens a
+ * panel of each group's pages on hover or keyboard focus. Plain links, no script.
+ */
+function GroupNav({ lang, groups, current }: { lang: Locale; groups: NavGroup[]; current?: string }) {
+  const active = groups.find((g) => g.href === current || g.items.some((i) => bare(i.href) === current)) ?? null;
+  return (
+    <nav aria-label="Main" className="sticky top-0 z-40 border-y border-[#121417]/10 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/85">
+      <ul className="mx-auto flex max-w-[1280px] gap-1 px-2 sm:gap-2 sm:px-6">
+        {groups.map((g) => (
+          <li key={g.href} className="group relative shrink-0">
+            <a
+              href={pathFor(lang, g.href)}
+              aria-current={active === g ? "true" : undefined}
+              className="flex h-[50px] items-center whitespace-nowrap px-2.5 text-[14.5px] font-medium text-[#121417]/65 transition hover:text-[#121417] aria-[current=true]:text-[#121417] aria-[current=true]:shadow-[inset_0_-2px_0_#121417] sm:px-3 sm:text-[15px]"
+            >
+              {g.label}
+            </a>
+            <div className="invisible absolute left-0 top-full z-50 hidden w-[300px] pt-1 opacity-0 transition lg:block lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
+              <ul className="rounded-xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(18_20_23/0.35)] ring-1 ring-[#121417]/10">
+                {g.items.map((i) => (
+                  <li key={i.href}>
+                    <a href={pathFor(lang, i.href)} className="block rounded-lg px-3 py-2.5 hover:bg-[#121417]/[0.04]">
+                      <span className="block text-[14.5px] font-semibold text-[#121417]">{i.label}</span>
+                      <span className="block text-[13px] text-[#121417]/55">{i.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {active && active.items.length > 1 && (
+        <ul className="no-scrollbar mx-auto flex max-w-[1280px] gap-1 overflow-x-auto border-t border-[#121417]/[0.06] px-2 sm:px-6">
+          {active.items.map((i) => (
+            <li key={i.href} className="shrink-0">
+              <a
+                href={pathFor(lang, i.href)}
+                aria-current={bare(i.href) === current && !i.href.includes("#") ? "page" : undefined}
+                className="flex h-[38px] items-center whitespace-nowrap px-2.5 text-[13px] text-[#121417]/55 transition hover:text-[#121417] aria-[current=page]:font-semibold aria-[current=page]:text-[#c8461b] sm:px-3"
+              >
+                {i.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 }

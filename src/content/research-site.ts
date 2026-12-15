@@ -24,6 +24,9 @@ const t0 = r1.tests.t0 as unknown as Test & { validity: { value: number; mark: n
 const t0b = r1.tests.t0b as unknown as Test;
 const n = (s: Summary, c: string, k: string) => s[c][k] as number;
 
+/** The main menu in groups (15 Dec 2026). */
+export type NavGroup = { label: string; href: string; items: { label: string; href: string; note: string }[] };
+
 /** R1 (8 Dec 2026): HDPH-SE3 v0.3 under its own lock, the same T0 and T0b protocols as Day 0. */
 export const R1 = {
   lockSha: r1.lock_sha256,
@@ -232,12 +235,55 @@ const en = {
     { label: "Explore", href: "/explore" },
     { label: "Developers", href: "/developers" },
   ],
+  // The menu in four groups, each with its own pages (15 Dec 2026): a short top row, the current group's pages under it,
+  // and on wide screens a panel on hover. The flat nav above stays for the footer.
+  groups: [
+    {
+      label: "Research",
+      href: "/research",
+      items: [
+        { label: "Mission", href: "/", note: "What we aim at" },
+        { label: "Research", href: "/research", note: "Our main question, live" },
+        { label: "Technical Note 00", href: "/notes/00-day0-audit", note: "The Day 0 audit" },
+      ],
+    },
+    {
+      label: "Results",
+      href: "/results",
+      items: [
+        { label: "All results", href: "/results", note: "Every frozen test, failures kept" },
+        { label: "Explore", href: "/explore", note: "The record, connected" },
+      ],
+    },
+    {
+      label: "Lab",
+      href: "/lab",
+      items: [
+        { label: "Impact lab", href: "/lab", note: "Strike a pad that learned" },
+        { label: "Test", href: "/test", note: "How hard could a robot press?" },
+        { label: "DK", href: "/dk", note: "Where is a model wrong?" },
+        { label: "Kernel", href: "/kernel", note: "A robot's energy, bounded" },
+        { label: "Playground", href: "/playground", note: "Recorded robot runs" },
+      ],
+    },
+    {
+      label: "Developers",
+      href: "/developers",
+      items: [
+        { label: "SDK and API", href: "/developers", note: "First call, no key" },
+        { label: "Agents (MCP)", href: "/developers#mcp", note: "The record as tools" },
+        { label: "Docs", href: "/developers#docs", note: "Every endpoint" },
+      ],
+    },
+  ] as NavGroup[],
   // The data room is the header's one button (no second menu tab); services sit in the footer only (8 Dec 2026).
   headerLinks: [{ label: "Company", href: "/faq#company" }],
   cta: "Data room",
   ctaHref: "/diligence",
   secondary: { label: "Verified results", href: "/results" },
   footerTagline: "Research and invention for humanity's physical capabilities. Ambition and verified results, shown apart.",
+  // Research pages (15 Dec 2026): the sourcing service's note stays on the service pages, where the service is offered.
+  footerService: "Ittsui Works does research and invention in physical intelligence, robotics, computation and engineering.",
   footerLinks: [
     { label: "Data room", href: "/diligence" },
     { label: "HDPH-SE3 kernel", href: "/kernel" },
@@ -264,6 +310,16 @@ const en = {
     levelsLink: "What we investigate",
     verifiedLabel: "Verified so far",
     verifiedTag: "simulation and public data",
+    lineageAll: "All",
+    lineageNone: "No result yet.",
+    lineage: {
+      learn: "L2 re-ran L1 on fresh seeds; L3 moved the pads to new jobs; L4 asked L3's question in electrical networks. L5 starts from L4.",
+      robot: "R1 tested the next version after Day 0's two failed marks. Not run yet: T1, T2, another arm, any hardware.",
+      contact: "The contact engine against 2,020 measured collisions: a straight line did better, so its calibration changed.",
+      dk: "DK1's failed mark changed the engine; DK2 tested the fix. A flaw found in the held-out check changed it again; DK3 tested that.",
+      task: "On 151 real projects, a standard method won.",
+    },
+    openIn: "Open in Explore",
     all: "All results",
     noHardware: "No hardware test has been performed.",
     fieldsLabel: "Research",
@@ -301,8 +357,9 @@ const en = {
     {
       name: "Computation",
       status: "failed",
-      now: "A model of trade-work duration and risk: 6 of 17 pre-registered tests passed; on 151 real projects a standard method beat it.",
+      now: `DK, which shows where a model is wrong: DK3 met ${dk3.met} of ${dk3.of} frozen marks in simulation. Before it, a model of trade-work duration and risk: on 151 real projects a standard method beat it.`,
       links: [
+        { label: "DK", href: "/dk" },
         { label: "Task model", href: "/model" },
         { label: "Tests", href: "/tests" },
         { label: "Recording protocol", href: "/protocol" },
@@ -461,11 +518,45 @@ const ja: typeof en = {
     { label: "開発者", href: "/developers" },
     { label: "技術ノート", href: "/notes/00-day0-audit" },
   ],
+  groups: [
+    {
+      label: "研究",
+      href: "/research",
+      items: [
+        { label: "ミッション", href: "/", note: "目指すもの" },
+        { label: "研究", href: "/research", note: "いまの中心の問い" },
+        { label: "技術ノート00", href: "/notes/00-day0-audit", note: "Day 0 の監査" },
+      ],
+    },
+    {
+      label: "結果",
+      href: "/results",
+      items: [
+        { label: "すべての結果", href: "/results", note: "固定した試験すべて。不合格も" },
+        { label: "探索", href: "/explore", note: "記録を、つながりで" },
+      ],
+    },
+    {
+      label: "ラボ",
+      href: "/lab",
+      items: [{ label: "インパクト・ラボ", href: "/lab", note: "学んだパッドを打つ" }],
+    },
+    {
+      label: "開発者",
+      href: "/developers",
+      items: [
+        { label: "SDKとAPI", href: "/developers", note: "最初の呼び出しはキー不要" },
+        { label: "エージェント（MCP）", href: "/developers#mcp", note: "記録を道具として" },
+        { label: "ドキュメント", href: "/developers#docs", note: "すべてのエンドポイント" },
+      ],
+    },
+  ] as NavGroup[],
   headerLinks: [{ label: "会社概要", href: "/faq#company" }],
   cta: "データルーム",
   ctaHref: "/diligence",
   secondary: { label: "検証済みの結果", href: "/results" },
   footerTagline: "人類の物理的な能力を高める、研究と発明。目標と検証済みの結果を分けて示します。",
+  footerService: "一対ワークスは、フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの研究と発明を行っています。",
   footerLinks: [
     { label: "データルーム", href: "/diligence" },
     { label: "技術ノート00", href: "/notes/00-day0-audit" },
@@ -489,6 +580,16 @@ const ja: typeof en = {
     levelsLink: "研究の内容",
     verifiedLabel: "これまでに検証したこと",
     verifiedTag: "シミュレーションと公開データのみ",
+    lineageAll: "すべて",
+    lineageNone: "まだ結果はありません。",
+    lineage: {
+      learn: "L2は新しいシード値でL1をやり直し、L3はパッドを新しい仕事に移し、L4はL3の問いを電気回路網で問いました。L5はL4から始まります。",
+      robot: "R1は、Day 0の二つの不合格のあと、次のバージョンを試験しました。T1、T2、別のアーム、実機での試験は未実施です。",
+      contact: "実測された2,020回の衝突と接触エンジンの比較：直線のほうが良かったため、校正を変えました。",
+      dk: "DK1の不合格でエンジンを変え、DK2でその修正を試験しました。別のデータでの確認に欠陥が見つかり再び変え、DK3で試験しました。",
+      task: "実際の151件では、標準手法が上回りました。",
+    },
+    openIn: "探索で開く",
     all: "すべての結果",
     noHardware: "実機での試験は行っていません。",
     fieldsLabel: "研究",
@@ -522,7 +623,7 @@ const ja: typeof en = {
     {
       name: "計算",
       status: "failed",
-      now: "現場作業の工期とリスクのモデル：事前登録した17試験のうち6試験に合格。実際の151件のプロジェクトでは標準手法が上回りました。",
+      now: `モデルの誤りを示すDK：DK3はシミュレーションで、事前に固定した${dk3.of}項目の基準のうち${dk3.met}項目を達成。その前の、現場作業の工期とリスクのモデルは、実際の151件で標準手法に及びませんでした。`,
       links: [
         { label: "作業モデル", href: "/model" },
         { label: "検証", href: "/tests" },
@@ -661,4 +762,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/explore", "/developers", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/test", "/dk", "/results", "/explore", "/developers", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];

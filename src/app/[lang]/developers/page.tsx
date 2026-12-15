@@ -57,6 +57,21 @@ export default async function Developers({ params }: PageProps<"/[lang]/develope
           </div>
         </section>
 
+        <section id="own" className="scroll-mt-24">
+          <H2>{D.ownTitle}</H2>
+          <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            {D.own.map(([h, p, href]) => (
+              <li key={h}>
+                <a href={pathFor(lang, href)} className="group block h-full rounded-2xl bg-[#121417] p-5 text-white transition hover:-translate-y-0.5">
+                  <span className="font-display block text-[22px] leading-tight">{h}</span>
+                  <span className="mt-2 block text-[15px] leading-relaxed text-white/70">{p}</span>
+                  <span className="mt-4 block text-[14px] font-semibold text-[#ff8a6b]">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="modular" className="scroll-mt-24">
           <div className="mt-14 grid gap-4 md:grid-cols-3">
             {D.pillars.map(([h, p]) => (
