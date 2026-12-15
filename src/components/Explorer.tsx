@@ -23,7 +23,7 @@ const UI = {
     same: "Same hash: this is the file that was published.",
     differs: "Different hash.",
     failed: "Could not fetch the file.",
-    sameAll: (n: number) => `All ${n} files: same hash as published.`,
+    sameAll: (n: number) => (n === 1 ? "Same hash as published." : `All ${n} files: same hash as published.`),
     differsAll: (k: number, n: number) => `${k} of ${n} files differ.`,
   },
   ja: {
