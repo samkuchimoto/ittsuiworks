@@ -473,6 +473,16 @@ CREATE TABLE IF NOT EXISTS dk_locks (
   title text NOT NULL DEFAULT '',
   doc jsonb,
   source text NOT NULL DEFAULT 'page'
+);-- Impact lab, "Find where it fails" (15 Dec 2026): visitors' strikes, re-simulated on the server. Only the impact's
+-- three numbers and the two peak forces are kept: no address, no person.
+CREATE TABLE IF NOT EXISTS lab_strikes (
+  id bigserial PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  xc double precision NOT NULL,
+  v0 double precision NOT NULL,
+  m double precision NOT NULL,
+  learned double precision NOT NULL,
+  best_uniform double precision NOT NULL
 );
 `;
 

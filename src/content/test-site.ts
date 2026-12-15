@@ -8,7 +8,25 @@ export const TEST = {
     "For collaborative robot applications: peak force and pressure on a body region with the robot's detection, latency and braking in the loop, the highest speed inside your limits, an uncertainty band and reproducible evidence. Simulation, free during early access, with an API.",
   label: "Ittsui Test · Contact · early access",
   title: "Contact forces, before the robot moves.",
-  intro:
+  intro: "Before a robot works beside people, see how hard it could press on them, including the moment it takes to notice and stop.",
+  // The simple layer (the founder, 15 Dec 2026: the page needs simpler content too). Example B's values; two sliders.
+  simple: {
+    label: "In plain words",
+    heading: "A robot presses a hand against a table. How hard?",
+    speed: "Robot speed",
+    react: "Time the robot takes to react",
+    force: "Force on the hand",
+    limit: "Limit (example)",
+    usual: "Usual estimate",
+    over: "Over the limit",
+    inside: "Inside the limit",
+    fastest: "Fastest speed inside the limit",
+    usualSays: (v: string) => `The usual estimate says ${v} mm/s.`,
+    why: "The usual estimate assumes the robot stops the moment it touches. A real robot keeps pushing until it notices, waits, then brakes. This tool computes that.",
+    note: "Illustrative values (example B in the full tool), not from a standard or a measurement.",
+    full: "Full tool for engineers",
+  },
+  fullIntro:
     "Enter a collaborative robot application. See the force and pressure on the body region with your robot's own detection, latency and braking in the loop, the highest speed that stays inside your limits, and evidence anyone can reproduce.",
   problem: {
     title: "The problem",

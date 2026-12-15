@@ -4,6 +4,7 @@ import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { DeployLab } from "@/components/lab/DeployLab";
 import { ImpactLab } from "@/components/lab/ImpactLab";
+import { Stage } from "@/components/lab/Stage";
 import { getDictionary } from "@/content";
 import { IMPACT_LAB } from "@/content/impact-lab";
 import { L1, L3 } from "@/content/research-site";
@@ -25,6 +26,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/lab">): Pr
 /**
  * Impact lab (8 Dec 2026): a working instrument. Open physics runs in the browser; the learned materials are
  * outcomes of the private L1 method; the second instrument shows the same pad adapting in new jobs (L3). Method (at a level that protects the mechanism), evidence, limits and uses.
+ * 15 Dec 2026 (the founder: further in UX, visuals, immersion, live testing): the stage (aim on the pad, live force,
+ * slow motion, full screen) and the public record "Find where it fails" open the page.
  */
 export default async function Lab({ params }: PageProps<"/[lang]/lab">) {
   const { lang } = await params;
@@ -41,7 +44,12 @@ export default async function Lab({ params }: PageProps<"/[lang]/lab">) {
   return (
     <Shell lang={lang} t={t} current="/lab">
       <Paper lang={lang} path="/lab" label={T.label} title={T.title} intro={T.intro}>
-        <ImpactLab lang={lang} />
+        <div className="-mt-4">
+          <Stage lang={lang} />
+        </div>
+        <div className="mt-10">
+          <ImpactLab lang={lang} />
+        </div>
         <DeployLab lang={lang} />
 
         <H2>{T.methodTitle}</H2>

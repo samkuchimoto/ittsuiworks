@@ -252,7 +252,8 @@ const en = {
   home: {
     kicker: "Ittsui Works · Research and invention",
     mission: "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention.",
-    pursue: "We investigate what does not yet exist, rather than exclusively improving what already exists. It is our ambition, not a claim of achieved technological superiority.",
+    // The founder, 15 Dec 2026: surpassing ourselves, never a claim to be above others.
+    pursue: "We investigate what does not yet exist, rather than exclusively improving what already exists. Our ambition is to surpass our own last result, not to claim we are ahead of anyone.",
     primary: "Verified results",
     secondary: "Research",
     ambitionLabel: "Ambition",
@@ -309,13 +310,19 @@ const en = {
   ],
   research: {
     metaTitle: "Research | Ittsui Works",
-    metaDescription: "Physical intelligence, robotics, computation and engineering: what we pursue, and where each field stands today.",
+    metaDescription: "Our main question now: can a material learn from what hits it? Watch it live, then every test so far, pass marks frozen before each run, failures kept. Also robotics, computation and engineering.",
     label: "Research",
-    title: "Where each field stands.",
-    intro:
+    // Focus and demonstration (the founder, 15 Dec 2026): the question we work on now, running live, then the path.
+    title: "Can a material learn from what hits it?",
+    intro: "Our main question now. Below, it runs live in your browser.",
+    pathTitle: "How the answer moved",
+    next: { name: "L5", date: "next", question: "In L4's disordered network, two errors pulled in different directions. Where does each come from?", answer: "Not run yet. Prior work read; the pass marks are frozen before the run." },
+    otherTitle: "Other lines",
+    missionTitle: "Mission",
+    mission:
       "Our mission is to advance humanity's physical capabilities through fundamental scientific and technological invention. We investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries. We have moved beyond recruitment. Neither labour shortages nor the existing robotic kernel defines our future.",
     fieldsTitle: "Where each field stands",
-    demosTitle: "Demonstrations",
+    demosTitle: "Tools built from this work",
     demos: [
       { label: "DK", text: "Discover something new, know when it is wrong: put any model's predictions next to what happened; see how wrong it is, whether its confidence is honest, and which patterns in its errors hold up. In your browser and by API.", href: "/dk" },
       { label: "Ittsui Test · Contact", text: "Robot-to-body contact forces with the robot's own reaction in the loop, the highest speed inside your limits, and reproducible evidence. Simulation, in your browser and by API.", href: "/test" },
@@ -336,6 +343,8 @@ const en = {
     label: "Results",
     title: "Verified results.",
     intro: "Pass marks frozen and hashed before each run. Each test ran once. Failures stay.",
+    boardNote: "Each dot is one pass mark, frozen and hashed before the run. Filled: met. Ring: failed. Each test ran once; failures stay.",
+    asked: "What was tested",
     notTitle: "Not achieved",
     not: ["A fundamental invention.", "Any hardware test.", "Any result outside simulation and public project data."],
     l4Label: "L4 · 9 Dec 2026",
@@ -467,7 +476,7 @@ const ja: typeof en = {
   home: {
     kicker: "一対ワークス・研究と発明",
     mission: "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。",
-    pursue: "既にあるものの改良だけにとどまらず、まだ存在しないものを探究します。これは私たちの目標であり、技術的な優位を達成したという主張ではありません。",
+    pursue: "既にあるものの改良だけにとどまらず、まだ存在しないものを探究します。目指すのは自らの前回の結果を超えることであり、誰かより先を行くと主張することではありません。",
     primary: "検証済みの結果",
     secondary: "研究",
     ambitionLabel: "目標",
@@ -520,13 +529,18 @@ const ja: typeof en = {
   ],
   research: {
     metaTitle: "研究｜一対ワークス",
-    metaDescription: "フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリング。目指すことと、各領域の現在地。",
+    metaDescription: "いま取り組む問い：材料は、ぶつかるものから学べるか。ライブで動くシミュレーションと、これまでのすべての試験（合格基準は実行前に固定、不合格も掲載）。ロボティクス、計算、エンジニアリングも。",
     label: "研究",
-    title: "各領域の現在地。",
-    intro:
+    title: "材料は、ぶつかるものから学べるか。",
+    intro: "いま中心に取り組んでいる問いです。下で、ブラウザの中でライブに動いています。",
+    pathTitle: "答えの歩み",
+    next: { name: "L5", date: "次", question: "L4の不規則な回路網では、二つの誤差が別々の方向を向いていました。それぞれ何から生じるのか。", answer: "未実施です。先行研究は確認済み。合格基準は実行前に固定します。" },
+    otherTitle: "そのほかの研究",
+    missionTitle: "使命",
+    mission:
       "私たちの使命は、科学と技術の根本的な発明によって、人類の物理的な能力を高めることです。フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの新しいかたちを、技術の境界をあらかじめ定めずに探究します。私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を決めるものではありません。",
     fieldsTitle: "各領域の現在地",
-    demosTitle: "デモンストレーション",
+    demosTitle: "この研究から生まれた道具",
     demos: [
       { label: "DK（英語）", text: "モデルの予測と実際の結果を並べ、どれだけ外れたか、自信は正直か、誤差のどのパターンが別のデータでも成り立つかを示します。ブラウザ内とAPIで動きます。", href: "/dk" },
       { label: "Ittsui Test · Contact（英語）", text: "ロボットと人体の接触力を、ロボット自身の検知・遅れ・制動を含めて計算します。限度内の最高速度と、再現できる証拠つき。シミュレーションです。", href: "/test" },
@@ -543,6 +557,8 @@ const ja: typeof en = {
     label: "結果",
     title: "検証済みの結果。",
     intro: "合格基準は実行前に固定し、ハッシュ値を記録しました。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
+    boardNote: "点ひとつが、実行前に固定しハッシュ値を記録した合格基準ひとつです。塗りつぶしは達成、輪は不合格。各試験は一度だけ実行し、不合格もそのまま掲載しています。",
+    asked: "試験の内容",
     notTitle: "未達成",
     not: ["根本的な発明。", "実機での試験。", "シミュレーションと公開プロジェクトデータ以外での結果。"],
     l4Label: "L4・2026年12月9日",

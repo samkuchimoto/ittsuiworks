@@ -21,5 +21,7 @@ initBotId({
     { path: "/api/test-feedback", method: "POST" },
     // DK (10 Dec 2026): freezing a prediction from the page.
     { path: "/api/v1/dk/lock", method: "POST" },
+    // Impact lab (15 Dec 2026): visitors' strikes for the public record "Find where it fails".
+    { path: "/api/lab/strikes", method: "POST" },
   ],
 });

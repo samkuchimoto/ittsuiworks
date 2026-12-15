@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { Board } from "@/components/Board";
 import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
@@ -22,8 +23,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/results">)
 }
 
 /**
- * Every pre-registered result (8 Dec 2026), newest first, failures kept: L4, L3, L2, L1 and R1 in full with their hashes and per-run data,
- * then Day 0 and the task model by link. What has not been achieved comes first. Outcomes only, no method detail.
+ * Every pre-registered result, newest first, failures kept. Results first (the founder, 15 Dec 2026): the board of every
+ * frozen test opens the page; each section then shows its tables before its text. L4, L3, L2, L1 and R1 in full with
+ * their hashes and per-run data, Day 0 and the task model by link. Outcomes only, no method detail.
  */
 export default async function Results({ params }: PageProps<"/[lang]/results">) {
   const { lang } = await params;
@@ -37,8 +39,13 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
   ];
   return (
     <Shell lang={lang} t={t} current="/results">
-      <Paper lang={lang} path="/results" label={R.label} title={R.title} intro={R.intro}>
-        <div className="rounded-2xl bg-[#121417] p-6 text-white sm:p-8">
+      <Paper lang={lang} path="/results" label={R.label} title={R.title}>
+        <div className="-mt-4">
+          <Board lang={lang} />
+          <p className="mt-4 max-w-[56rem] text-[13.5px] leading-relaxed text-[#121417]/60">{R.boardNote}</p>
+        </div>
+
+        <div className="mt-10 rounded-2xl bg-[#121417] p-6 text-white sm:p-8">
           <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">{R.notTitle}</p>
           <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-[17px]">
             {R.not.map((x) => (
@@ -57,6 +64,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           notes={R.l4Notes}
           credit={R.l4Credit}
           lockLabel={R.lock}
+          asked={R.asked}
           lockSha={L4.lockSha}
           data={(["learning", "error_structure"] as const).map((k) => ({ href: L4.csv[k].path, label: R.l4Data[k], sha: L4.csv[k].sha256 }))}
           before={
@@ -97,6 +105,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           notes={R.l3Notes}
           credit={R.l3Credit}
           lockLabel={R.lock}
+          asked={R.asked}
           lockSha={L3.lockSha}
           data={(["new_job", "original_range", "error_structure", "learning"] as const).map((k) => ({ href: L3.csv[k].path, label: R.l3Data[k], sha: L3.csv[k].sha256 }))}
           before={
@@ -137,6 +146,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           notes={R.l2Notes}
           credit={R.l2Credit}
           lockLabel={R.lock}
+          asked={R.asked}
           lockSha={L2.lockSha}
           data={(["heldout", "agreement", "perturbation"] as const).map((k) => ({ href: L2.csv[k].path, label: R.l2Data[k], sha: L2.csv[k].sha256 }))}
         />
@@ -151,6 +161,7 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           notes={R.l1Notes}
           credit={R.l1Credit}
           lockLabel={R.lock}
+          asked={R.asked}
           lockSha={L1.lockSha}
           data={(["heldout", "agreement"] as const).map((k) => ({ href: L1.csv[k].path, label: R.l1Data[k], sha: L1.csv[k].sha256 }))}
         />
@@ -160,7 +171,6 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           <h2 id="r1-title" className="font-display mt-3 max-w-[860px] text-[28px] leading-tight sm:text-[34px]">
             {R.r1Title}
           </h2>
-          <p className="mt-3 max-w-[46rem] text-[15.5px] leading-relaxed text-[#121417]/70">{R.r1Intro}</p>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             {tests.map(({ key, test, runs }) => (
               <div key={key} className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#121417]/10">
@@ -193,6 +203,8 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
               <li key={x}>{x}</li>
             ))}
           </ul>
+          <p className="mt-6 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#121417]/50">{R.asked}</p>
+          <p className="mt-2 max-w-[46rem] text-[15px] leading-relaxed text-[#121417]/70">{R.r1Intro}</p>
           <p className="mt-4 max-w-[56rem] text-[13.5px] leading-relaxed text-[#121417]/60">
             {ja ? SIM_JA : SIM} {ja ? NOTE00_JA.limitList[4] : KERNEL.scope} {ja ? NOTE00_JA.limitList[5] : NOTE00.limitList[5]}
           </p>
@@ -253,14 +265,13 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
 type Row = { key: string; text: string; value: string; pass: boolean };
 
 /** One lab investigation: frozen rules and their outcomes, notes, credit, lock and per-run data with hashes. */
-function LabResult(p: { id: string; label: string; title: string; intro: string; before?: ReactNode; head: string[]; rows: Row[]; notes: string[]; credit: string; lockLabel: string; lockSha: string; data: { href: string; label: string; sha: string }[] }) {
+function LabResult(p: { id: string; label: string; title: string; intro: string; asked: string; before?: ReactNode; head: string[]; rows: Row[]; notes: string[]; credit: string; lockLabel: string; lockSha: string; data: { href: string; label: string; sha: string }[] }) {
   return (
     <section id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-20">
       <H2>{p.label}</H2>
       <h2 id={`${p.id}-title`} className="font-display mt-3 max-w-[860px] text-[28px] leading-tight sm:text-[34px]">
         {p.title}
       </h2>
-      <p className="mt-3 max-w-[46rem] text-[15.5px] leading-relaxed text-[#121417]/70">{p.intro}</p>
       {p.before}
       <div className="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-[#121417]/10">
         <table className="w-full text-left text-[14.5px]">
@@ -287,6 +298,8 @@ function LabResult(p: { id: string; label: string; title: string; intro: string;
           <li key={x}>{x}</li>
         ))}
       </ul>
+      <p className="mt-6 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#121417]/50">{p.asked}</p>
+      <p className="mt-2 max-w-[46rem] text-[15px] leading-relaxed text-[#121417]/70">{p.intro}</p>
       <p className="mt-4 max-w-[56rem] text-[13.5px] leading-relaxed text-[#121417]/60">{p.credit}</p>
       <ul className="mt-6 divide-y divide-[#121417]/10 rounded-2xl bg-white ring-1 ring-[#121417]/10">
         <li className="px-5 py-4 text-[15px]">

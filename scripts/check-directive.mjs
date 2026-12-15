@@ -235,6 +235,24 @@ for (const rel of TEST_FILES) {
   }
 }
 
+// 10. Surpassing ourselves, never a claim to be above others (the founder, 15 Dec 2026: "superiority" reads as
+// arrogant when it means beating everybody else; it is right only as surpassing ourselves). Public files never say it.
+{
+  const ABOVE = /\bsuperiorit(y|ies)\b|\bsuperior to\b|優位|優越/i;
+  for (const f of files) {
+    if (f === SELF) continue;
+    let text;
+    try {
+      text = readFileSync(f, "utf8");
+    } catch {
+      continue;
+    }
+    text.split("\n").forEach((line, i) => {
+      if (ABOVE.test(line)) fail(`${relative(root, f)}:${i + 1} "superiority" in a public file: say what we surpassed in our own record instead: ${line.trim().slice(0, 80)}`);
+    });
+  }
+}
+
 if (failures.length) {
   console.error(`check:directive failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
