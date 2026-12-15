@@ -229,6 +229,8 @@ const en = {
     { label: "Test", href: "/test" },
     { label: "DK", href: "/dk" },
     { label: "Results", href: "/results" },
+    { label: "Explore", href: "/explore" },
+    { label: "Developers", href: "/developers" },
   ],
   // The data room is the header's one button (no second menu tab); services sit in the footer only (8 Dec 2026).
   headerLinks: [{ label: "Company", href: "/faq#company" }],
@@ -455,6 +457,8 @@ const ja: typeof en = {
     { label: "研究", href: "/research" },
     { label: "ラボ", href: "/lab" },
     { label: "結果", href: "/results" },
+    { label: "探索", href: "/explore" },
+    { label: "開発者", href: "/developers" },
     { label: "技術ノート", href: "/notes/00-day0-audit" },
   ],
   headerLinks: [{ label: "会社概要", href: "/faq#company" }],
@@ -657,4 +661,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/results", "/explore", "/developers", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];
