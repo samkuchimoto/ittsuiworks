@@ -94,6 +94,12 @@ export default async function Developers({ params }: PageProps<"/[lang]/develope
           <pre className={`mt-3 ${pre}`}>{MCP_CODE.cli}</pre>
           <p className="mt-4 text-[15px] text-[#121417]/70">{D.mcpOther}</p>
           <pre className={`mt-2 ${pre}`}>{MCP_CODE.json}</pre>
+          <p className="mt-4 text-[15px] text-[#121417]/70">
+            {D.mcpListed}{" "}
+            <a href={MCP_CODE.registry} className="font-mono text-[14px] text-[#c8461b] underline-offset-4 hover:underline">
+              {MCP_CODE.name}
+            </a>
+          </p>
         </section>
 
         <section id="docs" className="scroll-mt-24">

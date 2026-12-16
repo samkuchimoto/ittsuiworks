@@ -79,6 +79,9 @@ export const MCP_CODE = {
     "ittsui": { "type": "http", "url": "https://ittsuiworks.com/api/mcp" }
   }
 }`,
+  /** The MCP Registry entry (server.json at the repository root, published by scripts/publish-mcp-registry.mjs). */
+  name: "com.ittsuiworks/record",
+  registry: "https://registry.modelcontextprotocol.io/v0.1/servers/com.ittsuiworks%2Frecord/versions/latest",
 };
 
 export const ENDPOINTS: { m: "GET" | "POST"; path: string; what: Record<Locale, string> }[] = [
@@ -126,6 +129,7 @@ export const DEV = {
     mcpTitle: "For AI agents",
     mcpText: "The same record and instruments as tools, over the Model Context Protocol. Claude Code:",
     mcpOther: "Any MCP client:",
+    mcpListed: "Listed in the official MCP Registry as",
     docsTitle: "Docs",
     files: "Files",
     openapi: "OpenAPI 3.1 spec",
@@ -169,6 +173,7 @@ export const DEV = {
     mcpTitle: "AIエージェントのために",
     mcpText: "同じ記録と道具を、Model Context Protocolの道具として。Claude Codeでは：",
     mcpOther: "ほかのMCPクライアント：",
+    mcpListed: "公式MCPレジストリに掲載：",
     docsTitle: "ドキュメント",
     files: "ファイル",
     openapi: "OpenAPI 3.1 仕様",

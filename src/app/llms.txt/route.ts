@@ -27,7 +27,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 ## For developers and AI agents
 - [Developers](${SITE_URL}/developers): one SDK for the record and the instruments (JavaScript/TypeScript ${SITE_URL}/sdk/ittsui.mjs, types ${SITE_URL}/sdk/ittsui.d.ts, Python ${SITE_URL}/sdk/ittsui.py). Free in early access; no key needed for the first call.
 - Record API: ${SITE_URL}/api/v1/record (questions, frozen tests with lock SHA-256 and marks met, instruments, datasets with file SHA-256, prior work, and their links; filters kind, status, q, lang) and ${SITE_URL}/api/v1/record/{id}. The same objects as [Explore](${SITE_URL}/explore).
-- MCP (Model Context Protocol, streamable HTTP, stateless): ${SITE_URL}/api/mcp. Tools: record_search, record_object, verify_dataset, instrument_schema, contact_evaluate, dk_analyze, impact_strike.
+- MCP (Model Context Protocol, streamable HTTP, stateless): ${SITE_URL}/api/mcp, listed in the official MCP Registry as com.ittsuiworks/record. Tools: record_search, record_object, verify_dataset, instrument_schema, contact_evaluate, dk_analyze, impact_strike.
 - OpenAPI 3.1: ${SITE_URL}/api/v1/openapi.json
 
 ## Research
