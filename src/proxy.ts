@@ -44,6 +44,7 @@ function prefersJapanese(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API routes, Next internals, metadata files and anything with a file extension.
-  matcher: ["/((?!api|_next|icon|apple-icon|.*\\..*).*)"],
+  // Skip API routes, Next internals, metadata files, anything with a file extension, and the starter-pack files (their
+  // SHA256SUMS has no extension; 16 Dec 2026).
+  matcher: ["/((?!api|_next|icon|apple-icon|starter/|.*\\..*).*)"],
 };
