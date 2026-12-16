@@ -37,7 +37,13 @@ export async function keysToday(email: string): Promise<number> {
 export async function admitTest(request: Request, name = "contact-api"): Promise<{ ok: true; keyed: boolean } | { ok: false; response: Response }> {
   const header = request.headers.get("authorization") ?? "";
   const key = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
-  if (!key.startsWith("itk_")) return admit(request, name);
+  if (!key.startsWith("itk_")) {
+    const admitted = admit(request, name);
+    // Without a key the way up is the free early-access key, not the older model-API order path admit() names.
+    if (!admitted.ok && admitted.response.status === 429 && !key)
+      return { ok: false, response: json({ ok: false, error: "rate_limited", hint: "30 calls an hour per IP without a key; a free key gives 1,000: https://ittsuiworks.com/test#access" }, 429) };
+    return admitted;
+  }
   let rows: { id: string }[] = [];
   try {
     rows = await query<{ id: string }>("UPDATE test_access SET calls = calls + 1, last_used_at = now() WHERE key_hash = $1 AND NOT revoked RETURNING id", [sha(key)]);

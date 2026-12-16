@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/results", 0.95),
     ...both("/explore", 0.9),
     ...both("/developers", 0.9),
+    ...both("/docs", 0.9),
+    ...["api", "mcp", "sdk", "updates", "data"].flatMap((s) => both(`/docs/${s}`, 0.7)),
     ...both("/lab", 0.95),
     ...both("/services", 0.7),
     // Image credits and the archive of the founder's earlier photographs (8 Dec 2026).

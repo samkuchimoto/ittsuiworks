@@ -1,6 +1,9 @@
 import type { Dict } from "@/content";
 import type { NavGroup } from "@/content/research-site";
+import { searchIndex } from "@/content/search-index";
+import { hrefFor } from "@/lib/links";
 import { pathFor, type Locale } from "@/lib/site";
+import { SearchPalette } from "./SearchPalette";
 import { Wordmark } from "./Logo";
 
 /** "#faq" lands on the home page section; "/jobs" is a page in the current language. */
@@ -67,10 +70,10 @@ const bare = (href: string) => href.split("#")[0];
 
 /**
  * The research menu in four groups (15 Dec 2026): a short top row; under it, the current group's pages; on wide screens a
- * panel of each group's pages on hover or keyboard focus. Plain links, no script.
+ * panel of each group's pages on hover or keyboard focus. Plain links; search everything with ⌘K (16 Dec 2026).
  */
 function GroupNav({ lang, groups, current }: { lang: Locale; groups: NavGroup[]; current?: string }) {
-  const active = groups.find((g) => g.href === current || g.items.some((i) => bare(i.href) === current)) ?? null;
+  const active = groups.find((g) => g.href === current || g.items.some((i) => bare(i.href) === current)) ?? (current?.startsWith("/docs") ? groups.find((g) => g.href === "/developers") : null) ?? null;
   return (
     <nav aria-label="Main" className="sticky top-0 z-40 border-y border-[#121417]/10 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/85">
       <ul className="mx-auto flex max-w-[1280px] gap-1 px-2 sm:gap-2 sm:px-6">
@@ -87,7 +90,7 @@ function GroupNav({ lang, groups, current }: { lang: Locale; groups: NavGroup[];
               <ul className="rounded-xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(18_20_23/0.35)] ring-1 ring-[#121417]/10">
                 {g.items.map((i) => (
                   <li key={i.href}>
-                    <a href={pathFor(lang, i.href)} className="block rounded-lg px-3 py-2.5 hover:bg-[#121417]/[0.04]">
+                    <a href={hrefFor(lang, i.href)} className="block rounded-lg px-3 py-2.5 hover:bg-[#121417]/[0.04]">
                       <span className="block text-[14.5px] font-semibold text-[#121417]">{i.label}</span>
                       <span className="block text-[13px] text-[#121417]/55">{i.note}</span>
                     </a>
@@ -97,13 +100,16 @@ function GroupNav({ lang, groups, current }: { lang: Locale; groups: NavGroup[];
             </div>
           </li>
         ))}
+        <li className="ml-auto flex items-center pl-1">
+          <SearchPalette items={searchIndex(lang)} lang={lang} />
+        </li>
       </ul>
       {active && active.items.length > 1 && (
         <ul className="no-scrollbar mx-auto flex max-w-[1280px] gap-1 overflow-x-auto border-t border-[#121417]/[0.06] px-2 sm:px-6">
           {active.items.map((i) => (
             <li key={i.href} className="shrink-0">
               <a
-                href={pathFor(lang, i.href)}
+                href={hrefFor(lang, i.href)}
                 aria-current={bare(i.href) === current && !i.href.includes("#") ? "page" : undefined}
                 className="flex h-[38px] items-center whitespace-nowrap px-2.5 text-[13px] text-[#121417]/55 transition hover:text-[#121417] aria-[current=page]:font-semibold aria-[current=page]:text-[#c8461b] sm:px-3"
               >

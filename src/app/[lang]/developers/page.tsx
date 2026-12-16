@@ -120,7 +120,10 @@ export default async function Developers({ params }: PageProps<"/[lang]/develope
               </tbody>
             </table>
           </div>
-          <p className="mt-4 flex flex-wrap gap-2 text-[14px]">
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
+            <a href={pathFor(lang, "/docs")} className="rounded-full bg-[#c8461b] px-4 py-2 font-semibold text-white">
+              {D.fullDocs} →
+            </a>
             <a href="/api/v1/openapi.json" className="rounded-full bg-[#121417] px-4 py-2 font-semibold text-white">
               {D.openapi}
             </a>
@@ -129,7 +132,7 @@ export default async function Developers({ params }: PageProps<"/[lang]/develope
             <h3 className="font-display text-[22px] leading-tight">{D.limitsTitle}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-[#121417]/70">{D.limits}</p>
             <p className="mt-3">
-              <a href={`${pathFor(lang, "/test")}#access`} className="font-semibold underline decoration-[#c8461b] decoration-2 underline-offset-4">
+              <a href="/test#access" className="font-semibold underline decoration-[#c8461b] decoration-2 underline-offset-4">
                 {D.key} →
               </a>
             </p>

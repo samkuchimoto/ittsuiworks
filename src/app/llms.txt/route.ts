@@ -29,6 +29,7 @@ Operated by Kuchimoto LLC, a Wyoming limited liability company. Contact: contact
 - Record API: ${SITE_URL}/api/v1/record (questions, frozen tests with lock SHA-256 and marks met, instruments, datasets with file SHA-256, prior work, and their links; filters kind, status, q, lang) and ${SITE_URL}/api/v1/record/{id}. The same objects as [Explore](${SITE_URL}/explore).
 - MCP (Model Context Protocol, streamable HTTP, stateless): ${SITE_URL}/api/mcp, listed in the official MCP Registry as com.ittsuiworks/record. Tools: record_search, record_object, verify_dataset, instrument_schema, contact_evaluate, dk_analyze, impact_strike.
 - OpenAPI 3.1: ${SITE_URL}/api/v1/openapi.json
+- [Docs](${SITE_URL}/docs): getting started in three steps; [API reference](${SITE_URL}/docs/api) (each endpoint's limit: reading is not limited, running an instrument is 30 calls an hour per IP without a key, 1,000 with a free key); [MCP tools](${SITE_URL}/docs/mcp); [SDK](${SITE_URL}/docs/sdk); [Updates](${SITE_URL}/docs/updates) (dated, failures included); [What we keep](${SITE_URL}/docs/data).
 
 ## Research
 - [Research](${SITE_URL}/research): the four fields and where each stands, the demonstrations.

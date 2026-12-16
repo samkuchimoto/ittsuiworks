@@ -253,6 +253,7 @@ const en = {
       items: [
         { label: "All results", href: "/results", note: "Every frozen test, failures kept" },
         { label: "Explore", href: "/explore", note: "The record, connected" },
+        { label: "Updates", href: "/docs/updates", note: "Dated, failures included" },
       ],
     },
     {
@@ -271,8 +272,9 @@ const en = {
       href: "/developers",
       items: [
         { label: "SDK and API", href: "/developers", note: "First call, no key" },
-        { label: "Agents (MCP)", href: "/developers#mcp", note: "The record as tools" },
-        { label: "Docs", href: "/developers#docs", note: "Every endpoint" },
+        { label: "Docs", href: "/docs", note: "Start in three steps" },
+        { label: "API reference", href: "/docs/api", note: "Every endpoint, its limit" },
+        { label: "Agents (MCP)", href: "/docs/mcp", note: "The record as tools" },
       ],
     },
   ] as NavGroup[],
@@ -534,20 +536,28 @@ const ja: typeof en = {
       items: [
         { label: "すべての結果", href: "/results", note: "固定した試験すべて。不合格も" },
         { label: "探索", href: "/explore", note: "記録を、つながりで" },
+        { label: "更新", href: "/docs/updates", note: "日付つき。不合格も" },
       ],
     },
     {
       label: "ラボ",
       href: "/lab",
-      items: [{ label: "インパクト・ラボ", href: "/lab", note: "学んだパッドを打つ" }],
+      items: [
+        { label: "インパクト・ラボ", href: "/lab", note: "学んだパッドを打つ" },
+        { label: "テスト（英語）", href: "/test", note: "ロボットはどれだけ強く押しうるか" },
+        { label: "DK（英語）", href: "/dk", note: "モデルはどこで外れるか" },
+        { label: "カーネル（英語）", href: "/kernel", note: "ロボットのエネルギーを制限する" },
+        { label: "プレイグラウンド（英語）", href: "/playground", note: "記録したロボットの実行" },
+      ],
     },
     {
       label: "開発者",
       href: "/developers",
       items: [
         { label: "SDKとAPI", href: "/developers", note: "最初の呼び出しはキー不要" },
-        { label: "エージェント（MCP）", href: "/developers#mcp", note: "記録を道具として" },
-        { label: "ドキュメント", href: "/developers#docs", note: "すべてのエンドポイント" },
+        { label: "ドキュメント", href: "/docs", note: "3つの手順で始める" },
+        { label: "APIリファレンス（英語）", href: "/docs/api", note: "すべてのエンドポイントと上限" },
+        { label: "エージェント（MCP）", href: "/docs/mcp", note: "記録を道具として" },
       ],
     },
   ] as NavGroup[],
@@ -762,4 +772,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/lab", "/test", "/dk", "/results", "/explore", "/developers", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/test", "/dk", "/results", "/explore", "/developers", "/docs", "/docs/api", "/docs/mcp", "/docs/sdk", "/docs/updates", "/docs/data", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];

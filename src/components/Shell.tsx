@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/site";
 import { Footer } from "./Footer";
 import { NavBar, TopBar } from "./Header";
 import { LangSwitch } from "./LangSwitch";
+import { NextSteps, hasNextSteps } from "./NextSteps";
 import { Label } from "./Typo";
 
 /**
@@ -24,6 +25,7 @@ export function Shell({ lang, t: base, current, children }: { lang: Locale; t: D
       <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/tests"} />
       <NavBar lang={lang} items={t.nav} onHome={false} current={current} groups={jp ? undefined : RESEARCH[lang].groups} />
       <main id="top">{children}</main>
+      {!jp && hasNextSteps(current) && <NextSteps lang={lang} current={current!} />}
       <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} service={RESEARCH_PATHS.includes(current ?? "") ? RESEARCH[lang].footerService : undefined} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
     </>
   );

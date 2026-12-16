@@ -102,4 +102,10 @@ disagree on a version, and when a private key is in the repository. Loosening a 
   `dist-sdk/`. `server.json` is the MCP Registry entry for `/api/mcp` (`com.ittsuiworks/record`, namespace proved by
   `public/.well-known/mcp-registry-auth`); `node scripts/publish-mcp-registry.mjs <key.pem>` publishes it. The private key
   stays outside this repository. A new version of the SDK or the endpoint is a new version in every manifest.
+- `/docs` (16 Dec 2026): `src/content/docs-site.ts` holds the texts (EN, JA) and the dated platform releases (add one
+  per release; test results come from the record by themselves). The API reference renders `src/lib/dev/openapi.ts`
+  (the same object `/api/v1/openapi.json` serves) and the MCP page renders `src/lib/dev/mcp-tools.ts`, so a new
+  endpoint or tool appears in both by itself. "What we keep" (`/docs/data`) must change with any new stored field.
+  ⌘K search (`components/SearchPalette`, `content/search-index.ts`) indexes menu pages, docs, record objects,
+  endpoints and tools. English-only pages are linked from Japanese menus with （英語） through `lib/links.ts`.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.
