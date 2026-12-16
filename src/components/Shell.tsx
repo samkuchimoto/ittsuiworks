@@ -6,27 +6,35 @@ import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
 import type { Locale } from "@/lib/site";
 import { Footer } from "./Footer";
-import { NavBar, TopBar } from "./Header";
+import { NavBar, ResearchBar, TopBar } from "./Header";
 import { LangSwitch } from "./LangSwitch";
 import { NextSteps, hasNextSteps } from "./NextSteps";
 import { Label } from "./Typo";
 
 /**
- * Every page other than home: the same white bar, navy menu and footer. Research pages carry the research menu in
- * both languages (8 Dec 2026); the other Japanese pages keep the partner platform's menu while the Japanese site is on
+ * Every page other than home. Research pages, in both languages, carry the research site's one graphite bar (16 Dec
+ * 2026); the other Japanese pages keep the partner platform's light bar and menu while the Japanese site is on
  * (JP_SITE, 28 Nov 2026), and its disclosure links stay in every Japanese footer.
  */
 export function Shell({ lang, t: base, current, children }: { lang: Locale; t: Dict; current?: string; children: ReactNode }) {
   const jpOn = lang === "ja" && jpSiteOn();
-  const jp = jpOn && !RESEARCH_PATHS.includes(current ?? "");
+  // Every docs page is a research page, including ones added later.
+  const research = RESEARCH_PATHS.includes(current ?? "") || (current ?? "").startsWith("/docs/");
+  const jp = jpOn && !research;
   const t = jp ? withJapanPlatform(base) : base;
   return (
     <>
-      <TopBar lang={lang} t={t.header} onHome={false} showDeal={current !== "/tests"} />
-      <NavBar lang={lang} items={t.nav} onHome={false} current={current} groups={jp ? undefined : RESEARCH[lang].groups} />
+      {jp ? (
+        <>
+          <TopBar lang={lang} t={t.header} onHome={false} />
+          <NavBar lang={lang} items={t.nav} onHome={false} current={current} />
+        </>
+      ) : (
+        <ResearchBar lang={lang} t={t.header} groups={RESEARCH[lang].groups} current={current} />
+      )}
       <main id="top">{children}</main>
       {!jp && hasNextSteps(current) && <NextSteps lang={lang} current={current!} />}
-      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} service={RESEARCH_PATHS.includes(current ?? "") ? RESEARCH[lang].footerService : undefined} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
+      <Footer lang={lang} t={t.footer} nav={t.nav} onHome={false} service={research ? RESEARCH[lang].footerService : undefined} extra={[...RESEARCH[lang].footerLinks, ...(jpOn ? jpFooterLinks() : [])]} />
     </>
   );
 }

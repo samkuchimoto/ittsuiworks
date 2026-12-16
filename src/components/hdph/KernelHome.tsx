@@ -1,6 +1,6 @@
 import type { Dict } from "@/content";
 import { Footer } from "@/components/Footer";
-import { NavBar, TopBar } from "@/components/Header";
+import { ResearchBar } from "@/components/Header";
 import { ArrowIcon } from "@/components/Icons";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Plate } from "@/components/Plate";
@@ -27,8 +27,7 @@ export function KernelHome({ t }: { t: Dict }) {
   const at = (path: string) => pathFor(lang, path);
   return (
     <>
-      <TopBar lang={lang} t={t.header} onHome={false} />
-      <NavBar lang={lang} items={t.nav} onHome={false} current="/research" />
+      <ResearchBar lang={lang} t={t.header} groups={RESEARCH[lang].groups} current="/kernel" />
       <main id="top" className="bg-[#FAFAF8]">
         <section aria-labelledby="hero-title" className="relative">
           <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 lg:pb-14 lg:pt-8">

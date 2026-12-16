@@ -3,6 +3,7 @@ import type { NavGroup } from "@/content/research-site";
 import { searchIndex } from "@/content/search-index";
 import { hrefFor } from "@/lib/links";
 import { pathFor, type Locale } from "@/lib/site";
+import { LangSwitch } from "./LangSwitch";
 import { SearchPalette } from "./SearchPalette";
 import { Wordmark } from "./Logo";
 
@@ -44,9 +45,8 @@ export function TopBar({ lang, t, onHome = true }: { lang: Locale; t: Dict["head
   );
 }
 
-/** The menu: plain text tabs on paper, sticky while scrolling, the current page underlined. Scrolls sideways on narrow phones. */
-export function NavBar({ lang, items, onHome = true, current, groups }: { lang: Locale; items: Dict["nav"]; onHome?: boolean; current?: string; groups?: NavGroup[] }) {
-  if (groups) return <GroupNav lang={lang} groups={groups} current={current} />;
+/** The menu of the service pages: plain text tabs on paper, sticky while scrolling, the current page underlined. */
+export function NavBar({ lang, items, onHome = true, current }: { lang: Locale; items: Dict["nav"]; onHome?: boolean; current?: string }) {
   return (
     <nav aria-label="Main" className="sticky top-0 z-40 border-y border-[#121417]/10 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/85">
       <ul className="no-scrollbar mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-2 sm:gap-2 sm:px-6">
@@ -67,58 +67,125 @@ export function NavBar({ lang, items, onHome = true, current, groups }: { lang: 
 }
 
 const bare = (href: string) => href.split("#")[0];
+const MENU = { en: { menu: "Menu", close: "Close" }, ja: { menu: "メニュー", close: "閉じる" } };
 
 /**
- * The research menu in four groups (15 Dec 2026): a short top row; under it, the current group's pages; on wide screens a
- * panel of each group's pages on hover or keyboard focus. Plain links; search everything with ⌘K (16 Dec 2026).
+ * The research site's one bar (16 Dec 2026): graphite, sticky, the logo, the four groups marked "↳", search, the
+ * language and the data room. Wide screens open each group's pages on hover or keyboard focus; phones get one full
+ * menu (a details element, so it works without JavaScript). Under the bar, the current group's pages, except on home.
  */
-function GroupNav({ lang, groups, current }: { lang: Locale; groups: NavGroup[]; current?: string }) {
-  const active = groups.find((g) => g.href === current || g.items.some((i) => bare(i.href) === current)) ?? (current?.startsWith("/docs") ? groups.find((g) => g.href === "/developers") : null) ?? null;
+export function ResearchBar({ lang, t, groups, current, path }: { lang: Locale; t: Dict["header"]; groups: NavGroup[]; current?: string; path?: string }) {
+  const active = current === "/" ? null : groups.find((g) => g.href === current || g.items.some((i) => bare(i.href) === current)) ?? (current?.startsWith("/docs") ? groups.find((g) => g.href === "/developers") : null) ?? null;
+  const sub = active && active.items.length > 1 && current !== "/" ? active : null;
+  const M = MENU[lang];
+  const lab = lang === "ja" ? "言語" : "Language";
   return (
-    <nav aria-label="Main" className="sticky top-0 z-40 border-y border-[#121417]/10 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/85">
-      <ul className="mx-auto flex max-w-[1280px] gap-1 px-2 sm:gap-2 sm:px-6">
-        {groups.map((g) => (
-          <li key={g.href} className="group relative shrink-0">
-            <a
-              href={pathFor(lang, g.href)}
-              aria-current={active === g ? "true" : undefined}
-              className="flex h-[50px] items-center whitespace-nowrap px-2.5 text-[14.5px] font-medium text-[#121417]/65 transition hover:text-[#121417] aria-[current=true]:text-[#121417] aria-[current=true]:shadow-[inset_0_-2px_0_#121417] sm:px-3 sm:text-[15px]"
-            >
-              {g.label}
+    <header className="sticky top-0 z-40 bg-[#121417] text-white">
+      <div className="mx-auto flex h-[64px] max-w-[1440px] items-center gap-3 px-4 sm:px-8">
+        <a href={pathFor(lang)} aria-label={t.home} className="inline-flex min-w-0 shrink-0">
+          <Wordmark tone="white" />
+        </a>
+        <nav aria-label="Main" className="ml-4 hidden h-full lg:block xl:ml-10">
+          <ul className="flex h-full items-stretch">
+            {groups.map((g) => (
+              <li key={g.href} className="group relative flex">
+                <a
+                  href={pathFor(lang, g.href)}
+                  aria-current={active === g ? "true" : undefined}
+                  className="flex items-center gap-1.5 whitespace-nowrap px-3 text-[14.5px] font-medium text-white/65 transition hover:text-white aria-[current=true]:text-white aria-[current=true]:shadow-[inset_0_-2px_0_#c8461b]"
+                >
+                  <span aria-hidden className="text-white/35">↳</span>
+                  {g.label}
+                </a>
+                <div className="invisible absolute left-0 top-full z-50 w-[320px] opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="border border-white/10 bg-[#1b1e22] p-2 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
+                    {g.items.map((i) => (
+                      <li key={i.href}>
+                        <a href={hrefFor(lang, i.href)} className="block px-3 py-2.5 hover:bg-white/[0.06]">
+                          <span className="block text-[14.5px] font-semibold text-white">{i.label}</span>
+                          <span className="block text-[13px] text-white/55">{i.note}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-5">
+          <SearchPalette items={searchIndex(lang)} lang={lang} tone="dark" />
+          {path && <LangSwitch lang={lang} path={path} label={lab} tone="bar" className="hidden md:inline-flex" />}
+          {t.links.map((link) => (
+            <a key={link.href} href={linkFor(lang, link.href, false)} className="hidden text-[13.5px] font-medium text-white/65 hover:text-white xl:inline">
+              {link.label}
             </a>
-            <div className="invisible absolute left-0 top-full z-50 hidden w-[300px] pt-1 opacity-0 transition lg:block lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100">
-              <ul className="rounded-xl bg-white p-2 shadow-[0_24px_60px_-20px_rgb(18_20_23/0.35)] ring-1 ring-[#121417]/10">
-                {g.items.map((i) => (
-                  <li key={i.href}>
-                    <a href={hrefFor(lang, i.href)} className="block rounded-lg px-3 py-2.5 hover:bg-[#121417]/[0.04]">
-                      <span className="block text-[14.5px] font-semibold text-[#121417]">{i.label}</span>
-                      <span className="block text-[13px] text-[#121417]/55">{i.note}</span>
+          ))}
+          <a href={pathFor(lang, t.ctaHref)} className="hidden whitespace-nowrap bg-white px-4 py-2 text-[13.5px] font-semibold text-[#121417] transition hover:bg-white/85 sm:inline-flex">
+            {t.cta}
+          </a>
+          <details className="group/menu lg:hidden">
+            <summary className="flex h-[34px] cursor-pointer list-none items-center gap-2 text-[13.5px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+              <span className="group-open/menu:hidden">{M.menu}</span>
+              <span className="hidden group-open/menu:inline">{M.close}</span>
+              <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <path className="group-open/menu:hidden" d="M3 6h14M3 10h14M3 14h14" />
+                <path className="hidden group-open/menu:block" d="M5 5l10 10M15 5L5 15" />
+              </svg>
+            </summary>
+            <div className="fixed inset-x-0 bottom-0 top-[64px] overflow-y-auto border-t border-white/10 bg-[#121417] px-4 pb-12 pt-2 sm:px-8">
+              <ul>
+                {groups.map((g) => (
+                  <li key={g.href} className="border-b border-white/10 py-5">
+                    <a href={pathFor(lang, g.href)} className="font-display flex items-center gap-2 text-[28px] leading-none">
+                      <span aria-hidden className="text-[#c8461b]">↳</span>
+                      {g.label}
                     </a>
+                    <ul className="mt-3 grid gap-x-4 sm:grid-cols-2">
+                      {g.items.map((i) => (
+                        <li key={i.href}>
+                          <a href={hrefFor(lang, i.href)} className="block py-2">
+                            <span className="block text-[15px] font-semibold">{i.label}</span>
+                            <span className="block text-[13px] text-white/55">{i.note}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                {path && <LangSwitch lang={lang} path={path} label={lab} tone="bar" />}
+                {t.links.map((link) => (
+                  <a key={link.href} href={linkFor(lang, link.href, false)} className="text-[14px] font-medium text-white/75 underline underline-offset-4">
+                    {link.label}
+                  </a>
+                ))}
+                <a href={pathFor(lang, t.ctaHref)} className="bg-white px-4 py-2.5 text-[14px] font-semibold text-[#121417]">
+                  {t.cta}
+                </a>
+              </div>
             </div>
-          </li>
-        ))}
-        <li className="ml-auto flex items-center pl-1">
-          <SearchPalette items={searchIndex(lang)} lang={lang} />
-        </li>
-      </ul>
-      {active && active.items.length > 1 && (
-        <ul className="no-scrollbar mx-auto flex max-w-[1280px] gap-1 overflow-x-auto border-t border-[#121417]/[0.06] px-2 sm:px-6">
-          {active.items.map((i) => (
-            <li key={i.href} className="shrink-0">
-              <a
-                href={hrefFor(lang, i.href)}
-                aria-current={bare(i.href) === current && !i.href.includes("#") ? "page" : undefined}
-                className="flex h-[38px] items-center whitespace-nowrap px-2.5 text-[13px] text-[#121417]/55 transition hover:text-[#121417] aria-[current=page]:font-semibold aria-[current=page]:text-[#c8461b] sm:px-3"
-              >
-                {i.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          </details>
+        </div>
+      </div>
+      {sub && (
+        <nav aria-label={sub.label} className="border-t border-white/10">
+          <ul className="no-scrollbar mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-2 sm:px-6">
+            {sub.items.map((i) => (
+              <li key={i.href} className="shrink-0">
+                <a
+                  href={hrefFor(lang, i.href)}
+                  aria-current={bare(i.href) === current && !i.href.includes("#") ? "page" : undefined}
+                  className="flex h-[38px] items-center whitespace-nowrap px-2.5 text-[13px] text-white/55 transition hover:text-white aria-[current=page]:font-semibold aria-[current=page]:text-white aria-[current=page]:shadow-[inset_0_-2px_0_#c8461b] sm:px-3"
+                >
+                  {i.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

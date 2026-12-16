@@ -781,4 +781,4 @@ const ja: typeof en = {
 export const RESEARCH: Record<Locale, typeof en> = { en, ja } as Record<Locale, typeof en>;
 
 /** Pages that carry the research menu in Japanese too; every other Japanese page keeps the partner platform's menu. */
-export const RESEARCH_PATHS = ["/", "/research", "/lab", "/test", "/dk", "/results", "/explore", "/developers", "/docs", "/docs/api", "/docs/mcp", "/docs/sdk", "/docs/updates", "/docs/data", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];
+export const RESEARCH_PATHS = ["/", "/research", "/lab", "/test", "/dk", "/results", "/explore", "/developers", "/docs", "/docs/api", "/docs/mcp", "/docs/sdk", "/docs/updates", "/docs/data", "/docs/starter", "/kernel", "/notes/00-day0-audit", "/playground", "/eu-2027", "/diligence", "/model", "/model/report", "/tests", "/protocol", "/human", "/credits", "/archive"];

@@ -1,16 +1,16 @@
 import type { Dict } from "@/content";
 import { Footer } from "@/components/Footer";
-import { NavBar, TopBar } from "@/components/Header";
-import { ArrowIcon } from "@/components/Icons";
+import { ResearchBar } from "@/components/Header";
+import { HeroFilm } from "@/components/HeroFilm";
 import { Lineage, type LineageChain } from "@/components/Lineage";
-import { LangSwitch } from "@/components/LangSwitch";
 import { Plate } from "@/components/Plate";
-import { SystemMap } from "@/components/SystemMap";
 import { FIELD_PLATES } from "@/content/imagery";
+import { HOME_UX, MAP } from "@/content/map-site";
 import { ontology } from "@/content/ontology";
 import { RESEARCH } from "@/content/research-site";
 import { jpSiteOn } from "@/lib/jp/flags";
 import { jpFooterLinks } from "@/lib/jp/page";
+import { hrefFor } from "@/lib/links";
 import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
 
 /**
@@ -18,6 +18,8 @@ import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
  * beside only what has been verified, with dates and where it was tested, then the four fields and where each stands.
  * No level labels or religious references on public pages. Imagery (8 Dec 2026): photographs by others, each credited
  * and marked not ours (components/Plate); the founder's Tokyo photos are on /archive.
+ * The layout (16 Dec 2026): a graphite opening with the mission in large type over our own simulation film, the
+ * instruments as large rows, then ambition and verified results apart, the fields as image tiles, two ways in.
  */
 export const FIELD_STATUS: Record<string, string> = {
   open: "bg-[#f1f1ee] text-[#55585e]",
@@ -59,6 +61,8 @@ function chains(lang: Locale): LineageChain[] {
 export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
   const R = RESEARCH[lang];
   const H = R.home;
+  const U = HOME_UX[lang];
+  const M = MAP[lang];
   const at = (path: string) => pathFor(lang, path);
   const organization = {
     "@context": "https://schema.org",
@@ -74,64 +78,91 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-      <TopBar lang={lang} t={t.header} />
-      <NavBar lang={lang} items={t.nav} current="/" groups={R.groups} />
+      <ResearchBar lang={lang} t={t.header} groups={R.groups} current="/" path="/" />
       <main id="top" className="bg-[#FAFAF8] text-[#121417]">
-        <section aria-labelledby="hero-title" className="relative">
-          <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 lg:pb-16 lg:pt-8">
-            <div className="flex justify-end">
-              <LangSwitch lang={lang} label={t.hero.language} />
-            </div>
-            <div className="mt-4 grid gap-10 lg:mt-2 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
-              <div className="max-w-[720px]">
-                <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/60">{H.kicker}</p>
-                <h1 id="hero-title" className={`font-display mt-4 leading-[1.12] tracking-[-0.01em] [word-break:auto-phrase] ${lang === "ja" ? "text-[26px] leading-[1.35] sm:text-[32px] lg:text-[36px]" : "text-[28px] sm:text-[38px] lg:text-[42px]"}`}>
-                  {H.mission}
-                </h1>
-                <p className="mt-6 max-w-[580px] text-[17px] leading-[1.7] text-[#121417]/80 [word-break:auto-phrase] lg:text-[18px]">{H.pursue}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a href={at("/results")} className="group flex items-center justify-between gap-6 rounded-lg bg-[#121417] px-6 py-[18px] text-[17px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-black">
-                    {H.primary}
-                    <span className="grid size-8 place-items-center rounded-full bg-white/15">
-                      <ArrowIcon />
+        {/* The opening: the mission, two ways on, our own film. */}
+        <section aria-labelledby="hero-title" className="flex min-h-[calc(100svh-64px)] flex-col bg-[#121417] text-white">
+          <div className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-14 sm:px-8 lg:pb-14 lg:pt-20">
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{H.kicker}</p>
+            <h1 id="hero-title" className={`font-display mt-5 max-w-[1180px] [word-break:auto-phrase] ${lang === "ja" ? "text-[30px] leading-[1.3] sm:text-[42px] lg:text-[54px]" : "text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] lg:text-[68px]"}`}>
+              {H.mission}
+            </h1>
+            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[17px] font-medium sm:text-[18px]">
+              <a href={at("/results")} className="group inline-flex items-center gap-2 text-white">
+                <span aria-hidden className="text-[#c8461b]">↳</span>
+                <span className="underline decoration-white/30 underline-offset-[6px] transition group-hover:decoration-white">{H.primary}</span>
+              </a>
+              <a href={at("/research")} className="group inline-flex items-center gap-2 text-white/80">
+                <span aria-hidden className="text-white/40">↳</span>
+                <span className="underline decoration-white/20 underline-offset-[6px] transition group-hover:text-white group-hover:decoration-white">{H.secondary}</span>
+              </a>
+            </p>
+          </div>
+          <figure className="mt-auto bg-black">
+            <HeroFilm src="/hdph/day0-side-by-side.mp4" poster="/media/sim-day0-poster.webp" label={U.film.caption} pause={U.film.label} play={U.film.play} />
+            <figcaption className="mx-auto flex max-w-[1440px] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 text-[12px] leading-snug text-white/50 sm:px-8">
+              <span className="max-w-[900px] [word-break:auto-phrase]">{U.film.caption}</span>
+              <a href={at("/notes/00-day0-audit")} className="whitespace-nowrap text-white/70 underline underline-offset-2 hover:text-white">
+                {U.film.more} →
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* The instruments, one large row each. */}
+        <section aria-labelledby="rows-title" className="bg-[#121417] text-white">
+          <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-24">
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{U.rowsLabel}</p>
+            <h2 id="rows-title" className="font-display mt-3 text-[32px] leading-tight [word-break:auto-phrase] sm:text-[44px]">
+              {U.rowsTitle}
+            </h2>
+            <ul className="mt-10 border-b border-white/15">
+              {U.rows.map((r) => (
+                <li key={r.href} className="border-t border-white/15">
+                  <a href={hrefFor(lang, r.href)} className="group grid gap-x-8 gap-y-2 py-7 sm:py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:items-center">
+                    <span className="font-display flex items-center gap-3 text-[34px] leading-none sm:text-[48px] lg:text-[56px]">
+                      <span aria-hidden className="text-[0.6em] text-white/35 transition group-hover:text-[#c8461b]">↳</span>
+                      {r.name}
+                    </span>
+                    <span>
+                      <span className="block text-[17px] leading-snug text-white/80 [word-break:auto-phrase] sm:text-[19px]">{r.line}</span>
+                      <span className="mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/40">{r.tag}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-white/70 transition group-hover:text-white">
+                      {U.open} <span aria-hidden className="transition group-hover:translate-x-1">→</span>
                     </span>
                   </a>
-                  <a href={at("/research")} className="group flex items-center justify-between gap-6 rounded-lg bg-white px-6 py-[18px] text-[17px] font-semibold ring-1 ring-[#121417]/20 transition hover:-translate-y-0.5">
-                    {H.secondary}
-                    <span className="grid size-8 place-items-center rounded-full bg-[#121417]/5">
-                      <ArrowIcon />
-                    </span>
-                  </a>
-                </div>
-              </div>
-              <Plate id="nanolattice" lang={lang} priority sizes="(min-width: 1024px) 34vw, 100vw" imgClassName="aspect-[1600/1381] w-full rounded-2xl bg-[#e9e9e5] object-cover" />
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* Ambition and verified results, one above the other and never mixed. */}
-        <section aria-label={`${H.ambitionLabel} / ${H.verifiedLabel}`} className="mx-auto grid max-w-[1280px] gap-4 px-4 sm:px-8">
-          <div className="grid gap-4 rounded-2xl bg-[#121417] p-6 text-white sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-10">
+        <section aria-label={`${H.ambitionLabel} / ${H.verifiedLabel}`} className="mx-auto max-w-[1440px] px-4 pt-16 sm:px-8 lg:pt-24">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
             <div>
-              <p className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-white/60">{H.ambitionLabel}</p>
-              <p className="font-display mt-4 text-[38px] leading-none [word-break:auto-phrase] sm:text-[48px]">{H.ambitionTitle}</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">{H.ambitionLabel}</p>
+              <p className="font-display mt-4 text-[44px] leading-[1.02] tracking-[-0.01em] [word-break:auto-phrase] sm:text-[64px] lg:text-[80px]">{H.ambitionTitle}</p>
+              <p className="mt-6 max-w-[620px] text-[17px] leading-[1.7] text-[#121417]/80 [word-break:auto-phrase] lg:text-[18px]">{H.pursue}</p>
+              <p className="mt-4 text-[15px] text-[#121417]/60">
+                {H.ambitionText}{" "}
+                <a href={at("/research")} className="font-semibold text-[#121417] underline underline-offset-2">
+                  {H.levelsLink} →
+                </a>
+              </p>
             </div>
-            <div>
-              <p className="text-[15.5px] leading-relaxed text-white/75">{H.ambitionText}</p>
-              <a href={at("/research")} className="mt-3 inline-block text-[14.5px] font-semibold text-white underline underline-offset-2">
-                {H.levelsLink} →
-              </a>
-            </div>
+            <Plate id="nanolattice" lang={lang} sizes="(min-width: 1024px) 40vw, 100vw" imgClassName="aspect-[1600/1381] w-full bg-[#e9e9e5] object-cover" />
           </div>
-          <div className="rounded-2xl bg-white p-6 ring-1 ring-[#121417]/10 sm:p-8">
-            <p className="flex flex-wrap items-center gap-3 font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
+          <div className="mt-16 border-t border-[#121417] pt-8 lg:mt-24">
+            <p className="flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">
               {H.verifiedLabel}
-              <span className="rounded-full bg-[#fff4e0] px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#8a5a00]">{H.verifiedTag}</span>
+              <span className="bg-[#fff4e0] px-2.5 py-1 font-sans text-[12px] font-semibold normal-case tracking-normal text-[#8a5a00]">{H.verifiedTag}</span>
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <Lineage lang={lang} fields={R.fields.map((f) => f.name)} chains={chains(lang)} all={H.lineageAll} none={H.lineageNone} open={H.openIn} />
             </div>
-            <p className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-[#121417]/60">
+            <p className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-[#121417]/60">
               {H.noHardware}
               <a href={at("/results")} className="font-semibold text-[#121417] underline underline-offset-2">
                 {H.all} →
@@ -140,26 +171,50 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
           </div>
         </section>
 
-        {/* How the parts fit, and two ways in (16 Dec 2026). */}
-        <div className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-8 lg:pt-20">
-          <SystemMap lang={lang} />
-        </div>
-
-        <section aria-labelledby="fields" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-8 lg:py-20">
-          <h2 id="fields" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">{H.fieldsLabel}</h2>
-          <p className="font-display mt-3 max-w-[860px] text-[22px] leading-snug [word-break:auto-phrase] sm:text-[26px]">{H.fieldsLine}</p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {/* The fields, as image tiles. */}
+        <section aria-labelledby="fields" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:py-24">
+          <h2 id="fields" className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">{H.fieldsLabel}</h2>
+          <p className="font-display mt-3 max-w-[980px] text-[24px] leading-snug [word-break:auto-phrase] sm:text-[32px]">{H.fieldsLine}</p>
+          <ul className="mt-10 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {R.fields.map((f, i) => (
-              <li key={f.name} className="relative rounded-2xl bg-white p-3 ring-1 ring-[#121417]/10 transition hover:-translate-y-0.5 sm:p-4">
-                <Plate id={FIELD_PLATES[i]} lang={lang} short sizes="(min-width: 1024px) 22vw, 46vw" className="flex h-full flex-col" imgClassName="aspect-[4/3] w-full rounded-xl object-cover">
-                  <a href={at("/research")} className="font-display mt-3 text-[18px] leading-tight [word-break:auto-phrase] after:absolute after:inset-0 after:rounded-2xl sm:text-[22px]">
+              <li key={f.name} className="group relative">
+                <Plate id={FIELD_PLATES[i]} lang={lang} short sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw" className="flex h-full flex-col" imgClassName="aspect-[4/3] w-full object-cover transition duration-500 group-hover:opacity-90">
+                  <span className={`mt-4 self-start px-2 py-0.5 text-[12px] font-semibold ${FIELD_STATUS[f.status]}`}>{R.status[f.status]}</span>
+                  <a href={at("/research")} className="font-display mt-2 text-[24px] leading-tight [word-break:auto-phrase] after:absolute after:inset-0">
                     {f.name}
                   </a>
-                  <span className={`mt-3 self-start rounded-full px-2.5 py-1 text-[12px] font-semibold ${FIELD_STATUS[f.status]}`}>{R.status[f.status]}</span>
+                  <span className="mt-2 text-[14px] font-semibold text-[#121417]/70 transition group-hover:text-[#121417]">
+                    <span aria-hidden className="text-[#c8461b]">↳</span> {U.more}
+                  </span>
                 </Plate>
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Two ways in. */}
+        <section aria-labelledby="ways" className="bg-[#121417] text-white">
+          <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:py-24">
+            <h2 id="ways" className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{U.waysLabel}</h2>
+            <div className="mt-8 grid gap-px bg-white/15 md:grid-cols-2">
+              {M.tracks.map((tr) => (
+                <div key={tr.name} className="bg-[#121417] py-6 md:px-8 md:first:pl-0">
+                  <p className="font-display text-[34px] leading-tight sm:text-[44px]">{tr.name}</p>
+                  <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-white/65 [word-break:auto-phrase]">{tr.who}</p>
+                  <ul className="mt-6 space-y-3">
+                    {tr.links.map(([label, href]) => (
+                      <li key={href}>
+                        <a href={hrefFor(lang, href)} className="group inline-flex items-center gap-2 text-[17px] font-medium">
+                          <span aria-hidden className="text-[#c8461b]">↳</span>
+                          <span className="underline decoration-white/25 underline-offset-[6px] transition group-hover:decoration-white">{label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
       <Footer lang={lang} t={t.footer} nav={t.nav} service={R.footerService} extra={[...R.footerLinks, ...(lang === "ja" && jpSiteOn() ? jpFooterLinks() : [])]} />
