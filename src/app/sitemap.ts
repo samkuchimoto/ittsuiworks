@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { allLiveJobs } from "@/lib/market";
+import { DOC_SLUGS } from "@/content/docs-site";
 import { SITE_URL } from "@/lib/site";
 import { jpMatchingOn, jpSiteOn } from "@/lib/jp/flags";
 
@@ -23,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...both("/explore", 0.9),
     ...both("/developers", 0.9),
     ...both("/docs", 0.9),
-    ...["api", "mcp", "sdk", "updates", "data"].flatMap((s) => both(`/docs/${s}`, 0.7)),
+    ...DOC_SLUGS.flatMap((s) => both(`/docs/${s}`, 0.7)),
     ...both("/lab", 0.95),
     ...both("/services", 0.7),
     // Image credits and the archive of the founder's earlier photographs (8 Dec 2026).
@@ -32,10 +33,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // HDPH-SE3 (7 Dec 2026), English only; the kernel page since 8 Dec 2026.
     { url: `${SITE_URL}/kernel`, priority: 0.85 },
     { url: `${SITE_URL}/playground`, priority: 0.85 },
-    // Ittsui Test · Contact (9 Dec 2026), English only.
-    { url: `${SITE_URL}/test`, priority: 0.95 },
-    // DK (10 Dec 2026), English only.
-    { url: `${SITE_URL}/dk`, priority: 0.95 },
+    // Ittsui Test · Contact (9 Dec 2026) and DK (10 Dec 2026), English and Japanese since 16 Dec 2026.
+    ...both("/test", 0.95),
+    ...both("/dk", 0.95),
     ...both("/notes/00-day0-audit", 0.95),
     { url: `${SITE_URL}/eu-2027`, priority: 0.8 },
     { url: `${SITE_URL}/diligence`, priority: 0.8 },

@@ -1,0 +1,22 @@
+# DK build gate, v1 (Ittsui Works, MIT licence): a GitHub Actions workflow.
+# Fails the pull request when your model's pass marks no longer hold on the data in the repository.
+# Put it in .github/workflows/dk-gate.yml, next to your data CSV, dk-config.json and dk-lock.json
+# (freeze the lock at https://ittsuiworks.com/dk#freeze before the data exists). Nothing you send is kept.
+name: DK gate
+on: [pull_request, workflow_dispatch]
+jobs:
+  dk-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get the gate, checked against its published SHA-256
+        run: |
+          curl -fsSL https://ittsuiworks.com/starter/v1/dk-gate.mjs -o dk-gate.mjs
+          echo "e2648d2e0192d723f019d63ace9c0cee04bae2eec32dbd51549de763d1301b4d  dk-gate.mjs" | sha256sum -c -
+      - name: Run DK
+        env:
+          ITTSUI_KEY: ${{ secrets.ITTSUI_KEY }}
+        run: node dk-gate.mjs data.csv --config dk-config.json --lock dk-lock.json --require-registered

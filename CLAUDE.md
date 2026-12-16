@@ -73,7 +73,9 @@ matches its published hash, when a lab result export lacks `where`, `limitations
 when a private mechanism word appears in a lab export, when the Impact lab's open engine no longer reproduces the
 private simulator's parity cases, when a photograph by others lacks its credit, licence or source, when a research
 page shows construction or recruitment imagery, when the SDK, its npm and PyPI packages and the MCP Registry entry
-disagree on a version, and when a private key is in the repository. Loosening a rule needs the founder's explicit authorization; adding one does not.
+disagree on a version, when a private key is in the repository, when a Japanese Test or DK text makes a certification,
+guarantee or novelty claim outside a negated sentence or quotes a figure the engine no longer gives, and when a
+published starter-pack file changes. Loosening a rule needs the founder's explicit authorization; adding one does not.
 
 ## Where things are
 
@@ -84,7 +86,7 @@ disagree on a version, and when a private key is in the repository. Loosening a 
 - `src/lib/lab/*.json` and `public/lab/*`: lab exports (L1-L3, the Impact lab's pads); written only by the private
   export scripts, never by hand. `/lab` runs the open engine (`src/lib/lab/impact-engine.ts`) on them.
 - `/test` (Ittsui Test · Contact): `src/lib/contact/engine.ts` (shared by the page, `/api/v1/contact` and check:directive),
-  `src/components/test/ContactTool.tsx`, `src/content/test-site.ts`; early-access keys and feedback in `lib/test-access.ts`
+  `src/components/test/ContactTool.tsx`, `src/content/test-site.ts` (Japanese: `test-site-ja.ts`, same shape, /ja/test); early-access keys and feedback in `lib/test-access.ts`
   (tables test_access, test_feedback). No payment is taken; no email goes to users from it. check:directive refuses any
   certification, conformity, compliance or guarantee word outside a negation, and any example figure the engine no
   longer gives. Test V1 (measured collisions, Svarny et al. 2022): `src/lib/lab/v1.json` and `public/lab/v1-*.csv`,
@@ -92,7 +94,7 @@ disagree on a version, and when a private key is in the repository. Loosening a 
   must match the export.
 - `/dk` (DK: Discovering something new, Knowing when it is wrong): any model's predictions against what happened, in
   the browser and at `/api/v1/dk/analyze`. `src/lib/dk/engine.ts` (shared by the page, the API and check:directive; no
-  imports), `src/lib/dk/examples.ts`, `src/components/dk/*`, `src/content/dk-site.ts`; frozen predictions (locks) in
+  imports), `src/lib/dk/examples.ts`, `src/components/dk/*`, `src/content/dk-site.ts` (Japanese: `dk-site-ja.ts`, /ja/dk); frozen predictions (locks) in
   `lib/dk-locks.ts` (table dk_locks: hash, first-seen time, text only if published). Validations DK1, DK2, DK3...:
   `src/lib/lab/dk*.json` and `public/lab/dk*-runs.csv`, written by the private export scripts. check:directive refuses
   claim or novelty words outside a negation, a failed self-check, a V1 figure DK no longer reproduces, and an engine
@@ -107,5 +109,11 @@ disagree on a version, and when a private key is in the repository. Loosening a 
   (the same object `/api/v1/openapi.json` serves) and the MCP page renders `src/lib/dev/mcp-tools.ts`, so a new
   endpoint or tool appears in both by itself. "What we keep" (`/docs/data`) must change with any new stored field.
   ⌘K search (`components/SearchPalette`, `content/search-index.ts`) indexes menu pages, docs, record objects,
-  endpoints and tools. English-only pages are linked from Japanese menus with （英語） through `lib/links.ts`.
+  endpoints and tools. English-only pages (/kernel, /playground) are linked from Japanese menus with （英語） through
+  `lib/links.ts`.
+- Starter packs (`/docs/starter`, 16 Dec 2026): `public/starter/v1` (a DK build gate in Node and Python with its GitHub
+  Actions workflow, a contact sweep, an MCP config). Workflows pin these files by SHA-256: `SHA256SUMS` lists every file
+  and check:directive refuses a change. A new version is a new folder (v2), never an edit.
+- The home page and /research show how the parts fit (`components/SystemMap`, `content/map-site.ts`); footer links name
+  their column (research, build, company, services) in `research-site.ts`.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

@@ -5,8 +5,8 @@ import dk1 from "@/lib/lab/dk1.json";
 import { SEED, analyze, type Finding, type Report, type Table } from "@/lib/dk/engine";
 import { FLAWS, PLANT_CONFIG, TARGET, plant, type Flaw } from "@/lib/dk/plant";
 import { DKS } from "@/content/dk-site";
+import { DKS_JA } from "@/content/dk-site-ja";
 
-const T = DKS.plant;
 const SIZES = [12, 30, 60];
 const falseRate = `${Math.round((dk1.marks.find((m) => m.id === "K1")?.actual ?? 0.05) * 100)} %`;
 const pc = (x: number) => `${x < 0 ? "−" : "+"}${Math.abs(x * 100).toFixed(0)} %`;
@@ -30,7 +30,8 @@ function judge(flaw: Flaw, report: Report): { outcome: Outcome; shown: Finding |
 }
 
 /** Plant a flaw in simulated robot-collision data; DK (the same engine as the tool) has to find it. */
-export function PlantFlaw() {
+export function PlantFlaw({ lang = "en" }: { lang?: "en" | "ja" }) {
+  const T = (lang === "ja" ? DKS_JA : DKS).plant;
   const [flaw, setFlaw] = useState<Flaw>("cover");
   const [strength, setStrength] = useState(3);
   const [robots, setRobots] = useState(30);
@@ -136,7 +137,7 @@ export function PlantFlaw() {
               </p>
             )}
             {why && <p className="mt-2 text-[13.5px] text-white/65">{typeof why === "function" ? why(falseRate) : why}</p>}
-            <Strip table={tryRes.table} flaw={tryRes.flaw} />
+            <Strip table={tryRes.table} flaw={tryRes.flaw} T={T} />
           </div>
         )}
       </div>
@@ -145,7 +146,7 @@ export function PlantFlaw() {
 }
 
 /** The model's error for every row, in lanes by the planted column; the hit group in orange. */
-function Strip({ table, flaw }: { table: Table; flaw: Flaw }) {
+function Strip({ table, flaw, T }: { table: Table; flaw: Flaw; T: typeof DKS.plant }) {
   const t = flaw === "none" ? TARGET.cover : TARGET[flaw];
   const ci = table.columns.indexOf(t.column);
   const mi = table.columns.indexOf("measured_N");

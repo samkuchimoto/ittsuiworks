@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { Plate } from "@/components/Plate";
+import { SystemMap } from "@/components/SystemMap";
 import { ScoreCard } from "@/components/Board";
 import { LivePad } from "@/components/lab/LivePad";
 import { FIELD_STATUS } from "@/components/ResearchHome";
@@ -11,6 +12,7 @@ import { FIELD_PLATES } from "@/content/imagery";
 import { BOARD } from "@/content/board";
 import { RESEARCH } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
+import { hrefFor } from "@/lib/links";
 import { isLocale, pathFor } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/research">): Promise<Metadata> {
@@ -94,11 +96,15 @@ export default async function Research({ params }: PageProps<"/[lang]/research">
           ))}
         </ul>
 
+        <div className="mt-14">
+          <SystemMap lang={lang} tracks={false} />
+        </div>
+
         <H2>{P.demosTitle}</H2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {P.demos.map((d) => (
             <li key={d.href}>
-              <a href={pathFor(lang, d.href)} className="group flex h-full flex-col rounded-2xl bg-[#121417] p-6 text-white transition hover:-translate-y-0.5 hover:bg-black">
+              <a href={hrefFor(lang, d.href)} className="group flex h-full flex-col rounded-2xl bg-[#121417] p-6 text-white transition hover:-translate-y-0.5 hover:bg-black">
                 <span className="font-display text-[24px] leading-tight">{d.label}</span>
                 <span className="mt-2 flex-1 text-[15px] leading-relaxed text-white/70">{d.text}</span>
                 <span className="mt-4 text-[#ff7a45] transition group-hover:translate-x-1">→</span>

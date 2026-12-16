@@ -5,6 +5,7 @@ import { ArrowIcon } from "@/components/Icons";
 import { Lineage, type LineageChain } from "@/components/Lineage";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Plate } from "@/components/Plate";
+import { SystemMap } from "@/components/SystemMap";
 import { FIELD_PLATES } from "@/content/imagery";
 import { ontology } from "@/content/ontology";
 import { RESEARCH } from "@/content/research-site";
@@ -138,6 +139,11 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
             </p>
           </div>
         </section>
+
+        {/* How the parts fit, and two ways in (16 Dec 2026). */}
+        <div className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-8 lg:pt-20">
+          <SystemMap lang={lang} />
+        </div>
 
         <section aria-labelledby="fields" className="mx-auto max-w-[1280px] px-4 py-14 sm:px-8 lg:py-20">
           <h2 id="fields" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">{H.fieldsLabel}</h2>

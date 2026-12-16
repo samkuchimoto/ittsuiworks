@@ -132,7 +132,7 @@ export default async function Developers({ params }: PageProps<"/[lang]/develope
             <h3 className="font-display text-[22px] leading-tight">{D.limitsTitle}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-[#121417]/70">{D.limits}</p>
             <p className="mt-3">
-              <a href="/test#access" className="font-semibold underline decoration-[#c8461b] decoration-2 underline-offset-4">
+              <a href={pathFor(lang, "/test#access")} className="font-semibold underline decoration-[#c8461b] decoration-2 underline-offset-4">
                 {D.key} →
               </a>
             </p>

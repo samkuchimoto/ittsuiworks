@@ -30,6 +30,11 @@ export default async function Docs({ params }: PageProps<"/[lang]/docs">) {
             <h3 className="font-display mt-1 text-[24px] leading-tight">{s.t}</h3>
             <pre className={`mt-3 flex-1 whitespace-pre-wrap break-all ${PRE}`}>{s.code}</pre>
             <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/65">{s.note}</p>
+            <p className="mt-2 text-[14px]">
+              <More lang={lang} href={s.web[1]}>
+                {s.web[0]}
+              </More>
+            </p>
           </li>
         ))}
       </ol>

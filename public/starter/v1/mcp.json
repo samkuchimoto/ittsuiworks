@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ittsui": { "type": "http", "url": "https://ittsuiworks.com/api/mcp" }
+  }
+}

@@ -31,6 +31,7 @@ export default async function DocPage({ params }: PageProps<"/[lang]/docs/[slug]
       {slug === "api" && <Api lang={lang} />}
       {slug === "mcp" && <Mcp lang={lang} />}
       {slug === "sdk" && <Sdk lang={lang} />}
+      {slug === "starter" && <Starter lang={lang} />}
       {slug === "updates" && <Updates lang={lang} />}
       {slug === "data" && <Data lang={lang} />}
     </DocsFrame>
@@ -185,6 +186,38 @@ const SDK_ROWS: [js: string, py: string, returns: string][] = [
   ["impact.schema()", "impact.schema()", "pads, impact range, units"],
   ["impact.strike({ xc, v0, M } | impacts)", "impact.strike(impact_or_list)", "results: each pad's peak, learned_vs_best_uniform"],
 ];
+
+/** Starter packs (16 Dec 2026): each pack's files, the commands to run it and the output they gave against the live API. */
+function Starter({ lang }: { lang: Locale }) {
+  const P = DOCS[lang].pages.starter;
+  return (
+    <>
+      {P.packs.map((p) => (
+        <section key={p.id} id={p.id} className="mt-2 scroll-mt-24 border-t border-[#121417]/10 pb-10 pt-8 first:border-t-0 first:pt-0">
+          <h2 className="font-display text-[28px] leading-tight sm:text-[32px]">{p.name}</h2>
+          <p className="mt-2 max-w-[760px] text-[16px] leading-relaxed text-[#121417]/75">{p.text}</p>
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-[13.5px]">
+            <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#121417]/45">{P.files}</span>
+            {p.files.map((f) => (
+              <a key={f} href={`/starter/v1/${f}`} download className="rounded-full bg-white px-3 py-1 font-mono text-[12.5px] ring-1 ring-[#121417]/15 hover:ring-[#121417]/40">
+                {f}
+              </a>
+            ))}
+          </p>
+          <p className="mt-5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#121417]/45">{P.run}</p>
+          <pre className={`mt-2 ${PRE}`}>{p.code}</pre>
+          {p.out && <pre className="mt-2 overflow-x-auto rounded-xl bg-white p-4 font-mono text-[12.5px] leading-relaxed text-[#121417]/80 ring-1 ring-[#121417]/10">{p.out}</pre>}
+          {p.note && <p className="mt-3 max-w-[760px] text-[14.5px] leading-relaxed text-[#121417]/70">{p.note}</p>}
+        </section>
+      ))}
+      <p className="text-[14.5px]">
+        <a href={P.sums[1]} className="font-mono underline underline-offset-4">
+          {P.sums[0]}
+        </a>
+      </p>
+    </>
+  );
+}
 
 function Sdk({ lang }: { lang: Locale }) {
   const P = DOCS[lang].pages.sdk;

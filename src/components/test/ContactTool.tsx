@@ -1,20 +1,29 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ENGINE, EXAMPLES, FIELDS, LIMITATIONS, canonical, evaluate, parseInputs, parseSpots, type Evaluation, type Inputs, type SpotTest, type Trace } from "@/lib/contact/engine";
-import { TEST } from "@/content/test-site";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { COVER_WARNING, ENGINE, EXAMPLES, FIELDS, LIMITATIONS, canonical, evaluate, parseInputs, parseSpots, type Evaluation, type Inputs, type SpotTest, type Trace } from "@/lib/contact/engine";
+import { TEST, type TestText } from "@/content/test-site";
+import { TEST_JA } from "@/content/test-site-ja";
 
 type Result = { evaluation: Evaluation; trace: Trace; sha: string };
 type Saved = Result & { slot: number };
 
-const T = TEST;
+// The page's language: English or Japanese texts, same shape. Sub-parts read it with useT().
+const TextCtx = createContext<TestText>(TEST);
+const useT = () => useContext(TextCtx);
+// An example keeps its English label in the data (so its hash is the same in every language and in the API); only the
+// name shown changes.
+const shown = (T: TestText, label: string) => {
+  const n = EXAMPLES.findIndex((x) => x.label === label);
+  return n >= 0 ? (T.ui.exampleNames[n] ?? label) : label;
+};
 const API = "https://ittsuiworks.com/api/v1/contact/evaluate";
 const STORE = "ittsui-test-contact-v1";
 // Categorical slots in fixed order (validated: light surface, 4 slots). Slot 0 is the current scenario.
 const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"];
 const STATUS = { within: { color: "#0aac23", icon: "✓" }, within_nominal_band_exceeds: { color: "#fbb315", icon: "!" }, exceeds: { color: "#dc3c3d", icon: "✕" } } as const;
 
-const NUM_GROUPS: { key: keyof typeof T.groups; fields: (keyof typeof FIELDS)[] }[] = [
+const NUM_GROUPS: { key: keyof typeof TEST.groups; fields: (keyof typeof FIELDS)[] }[] = [
   { key: "robot", fields: ["robot_mass_kg", "speed_mm_s", "drive_force_N", "drive_stiffness_N_per_mm", "drive_damping_Ns_per_m"] },
   { key: "reaction", fields: ["detect_force_N", "latency_ms", "braking_decel_m_s2", "retract_speed_mm_s"] },
   { key: "body", fields: ["body_mass_kg", "body_stiffness_N_per_mm", "cover_stiffness_N_per_mm", "cover_thickness_mm", "contact_damping_Ns_per_m", "contact_area_cm2"] },
@@ -56,14 +65,17 @@ const evidenceOf = (r: Result) => ({
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "scenario";
 
-export function ContactTool({ initial }: { initial: Result }) {
+export function ContactTool({ initial, lang = "en" }: { initial: Result; lang?: "en" | "ja" }) {
+  const T = lang === "ja" ? TEST_JA : TEST;
+  const help = (k: string) => T.engine.help[k] ?? FIELDS[k as keyof typeof FIELDS].help;
+  const warning = (w: string) => (w === COVER_WARNING ? (T.engine.warnings.cover ?? w) : w);
   const [draft, setDraft] = useState<Record<string, string>>(() => toDraft(initial.evaluation.inputs));
   const [result, setResult] = useState<Result>(initial);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<Saved[]>([]);
   const [copied, setCopied] = useState(false);
   const [verify, setVerify] = useState<string | null>(null);
-  const [spotRows, setSpotRows] = useState<SpotRow[]>(() => [emptyRow(1), emptyRow(2), emptyRow(3)]);
+  const [spotRows, setSpotRows] = useState<SpotRow[]>(() => [emptyRow(T.ui.spot(1)), emptyRow(T.ui.spot(2)), emptyRow(T.ui.spot(3))]);
   const spots = useMemo(() => {
     const filled = spotRows.filter((r) => r.speed.trim() && r.peak.trim());
     return parseSpots(filled.map((r) => ({ label: r.label, speed_mm_s: Number(r.speed.replace(",", ".")), measured_peak_N: Number(r.peak.replace(",", ".")), measured_pressure_N_cm2: r.pressure.trim() ? Number(r.pressure.replace(",", ".")) : 0 })));
@@ -72,9 +84,14 @@ export function ContactTool({ initial }: { initial: Result }) {
   const parsed = useMemo(() => parseInputs(fromDraft(draft)), [draft]);
   const errors = useMemo(() => {
     const out: Record<string, string> = {};
-    if (!parsed.ok) for (const e of parsed.errors) out[e.split(":")[0]] = e.slice(e.indexOf(":") + 1).trim();
+    if (!parsed.ok)
+      for (const e of parsed.errors) {
+        const k = e.split(":")[0];
+        const f = FIELDS[k as keyof typeof FIELDS];
+        out[k] = T.engine.range && f && e.includes("number from") ? T.engine.range(f.min, f.max, f.unit) : e.slice(e.indexOf(":") + 1).trim();
+      }
     return out;
-  }, [parsed]);
+  }, [parsed, T]);
 
   useEffect(() => {
     try {
@@ -122,6 +139,7 @@ export function ContactTool({ initial }: { initial: Result }) {
   const curl = `curl -s ${API} -H 'content-type: application/json' -d '${JSON.stringify({ scenario: i, ...(e.calibration ? { spot_tests: e.calibration.spot_tests } : {}) })}'`;
 
   return (
+    <TextCtx.Provider value={T}>
     <div>
       <section aria-labelledby="problem" className="max-w-[860px]">
         <h2 id="problem" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
@@ -133,11 +151,11 @@ export function ContactTool({ initial }: { initial: Result }) {
 
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start">
         {/* Inputs */}
-        <form className="rounded-2xl bg-white p-5 ring-1 ring-[#121417]/10" onSubmit={(ev) => ev.preventDefault()} aria-label="Scenario">
+        <form className="rounded-2xl bg-white p-5 ring-1 ring-[#121417]/10" onSubmit={(ev) => ev.preventDefault()} aria-label={T.ui.scenario}>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((x) => (
+            {EXAMPLES.map((x, n) => (
               <button key={x.label} type="button" onClick={() => setDraft(toDraft(x))} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/20 hover:bg-[#121417]/5">
-                {x.label}
+                {T.ui.exampleNames[n] ?? x.label}
               </button>
             ))}
           </div>
@@ -176,7 +194,7 @@ export function ContactTool({ initial }: { initial: Result }) {
               <legend className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/55">{T.groups[g.key]}</legend>
               <div className="mt-1 grid grid-cols-2 gap-x-3">
                 {g.fields.map((k) => (
-                  <label key={k} className="mt-2 block text-[13px]" title={FIELDS[k].help}>
+                  <label key={k} className="mt-2 block text-[13px]" title={help(k)}>
                     <span className="block leading-tight">{T.labels[k]}</span>
                     <span className="mt-1 flex items-center rounded-lg border border-[#121417]/20 focus-within:border-[#121417]/60" style={errors[k] ? { borderColor: "#dc3c3d" } : undefined}>
                       <input
@@ -208,7 +226,7 @@ export function ContactTool({ initial }: { initial: Result }) {
         <div className={busy ? "opacity-70 transition-opacity" : "transition-opacity"} aria-live="polite">
           <section aria-labelledby="result" className="rounded-2xl bg-white p-5 ring-1 ring-[#121417]/10 sm:p-7">
             <h2 id="result" className="font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/55">
-              {T.results.title} · {i.label}
+              {T.results.title} · {shown(T, i.label)}
             </h2>
             <p className="mt-3 flex items-center gap-3 text-[19px] leading-snug">
               <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-bold text-white" style={{ background: st.color, color: e.verdict === "within_nominal_band_exceeds" ? "#0b0b0b" : "#fff" }}>
@@ -218,27 +236,27 @@ export function ContactTool({ initial }: { initial: Result }) {
             </p>
 
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
-              <Stat label={T.results.peakForce} value={`${fmt(e.nominal.peak_force_N)} N`} sub={`limit ${fmt(i.force_limit_N)} N · at ${fmt(e.nominal.time_of_peak_ms, 1)} ms`} bad={!e.checks.force_ok} />
+              <Stat label={T.results.peakForce} value={`${fmt(e.nominal.peak_force_N)} N`} sub={T.ui.forceSub(fmt(i.force_limit_N), fmt(e.nominal.time_of_peak_ms, 1))} bad={!e.checks.force_ok} />
               <Stat
                 label={T.results.peakPressure}
                 value={`${fmt(e.nominal.peak_pressure_N_cm2)} N/cm²`}
-                sub={i.pressure_limit_N_cm2 > 0 ? `limit ${fmt(i.pressure_limit_N_cm2)} N/cm²` : "limit not checked"}
+                sub={i.pressure_limit_N_cm2 > 0 ? T.ui.limitOf(fmt(i.pressure_limit_N_cm2), "N/cm²") : T.ui.notChecked}
                 bad={e.checks.pressure_ok === false}
               />
               <Stat
                 label={T.results.detection}
                 value={e.nominal.detected ? `${fmt(e.nominal.detection_ms ?? 0, 1)} ms` : "—"}
-                sub={e.nominal.detected ? (e.nominal.reaction_start_ms !== null ? `reaction from ${fmt(e.nominal.reaction_start_ms, 1)} ms` : "no reaction (free mass)") : T.results.notDetected}
+                sub={e.nominal.detected ? (e.nominal.reaction_start_ms !== null ? T.ui.reactionFrom(fmt(e.nominal.reaction_start_ms, 1)) : T.ui.noReaction) : T.results.notDetected}
               />
-              <Stat label={T.results.remaining} value={`${fmt(e.nominal.final_force_N)} N`} sub={e.nominal.end_reason} bad={e.nominal.trapped} />
-              <Stat label={T.results.compression} value={`${fmt(e.nominal.max_compression_mm, 1)} mm`} sub={`energy ${fmt(e.nominal.peak_contact_energy_J, 2)} J`} />
+              <Stat label={T.results.remaining} value={`${fmt(e.nominal.final_force_N)} N`} sub={T.engine.endReasons[e.nominal.end_reason] ?? e.nominal.end_reason} bad={e.nominal.trapped} />
+              <Stat label={T.results.compression} value={`${fmt(e.nominal.max_compression_mm, 1)} mm`} sub={T.ui.energy(fmt(e.nominal.peak_contact_energy_J, 2))} />
             </dl>
             {e.nominal.trapped && <p className="mt-4 text-[14px] text-[#121417]/80">⚠ {T.results.trapped}</p>}
             {(e.warnings ?? []).map((w) => (
               <p key={w} className="mt-4 text-[14px] text-[#121417]/80">
-                ⚠ {w}{" "}
+                ⚠ {warning(w)}{" "}
                 <a href="#v1" className="underline underline-offset-2">
-                  See the test
+                  {T.ui.seeTest}
                 </a>
               </p>
             ))}
@@ -254,15 +272,15 @@ export function ContactTool({ initial }: { initial: Result }) {
               <div>
                 <h3 className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/55">{T.results.band}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/80">
-                  {T.results.bandText(pctTxt(e.band.exceed_share), e.band.samples, e.band.tolerance_pct)} Peak force: median {fmt(e.band.p50_peak_N)} N, 95th percentile {fmt(e.band.p95_peak_N)} N, adverse corner{" "}
-                  {fmt(e.band.adverse_corner_peak_N)} N.
+                  {T.results.bandText(pctTxt(e.band.exceed_share), e.band.samples, e.band.tolerance_pct)}
+                  {T.ui.bandTail(fmt(e.band.p50_peak_N), fmt(e.band.p95_peak_N), fmt(e.band.adverse_corner_peak_N))}
                 </p>
               </div>
               <div>
                 <h3 className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/55">{T.results.numerics}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#121417]/80">
-                  Engine against the closed form: {pctTxt(e.numerics.self_check_max_rel_error)} ({e.numerics.self_check_cases} cases).{" "}
-                  {e.numerics.peak_rel_diff === null ? "Time step at its floor: read these numbers with care." : `A step four times smaller moves the peak by ${pctTxt(e.numerics.peak_rel_diff)}.`}
+                  {T.ui.selfCheck(pctTxt(e.numerics.self_check_max_rel_error), e.numerics.self_check_cases)}{" "}
+                  {e.numerics.peak_rel_diff === null ? T.ui.stepFloor : T.ui.stepMoves(pctTxt(e.numerics.peak_rel_diff))}
                 </p>
               </div>
             </div>
@@ -321,7 +339,7 @@ export function ContactTool({ initial }: { initial: Result }) {
               onChange={async (ev) => {
                 const file = ev.target.files?.[0];
                 if (!file) return;
-                setVerify(await check(await file.text()));
+                setVerify(await check(await file.text(), T));
               }}
             />
             {verify && <p className="mt-3 text-[14px]">{verify}</p>}
@@ -334,7 +352,7 @@ export function ContactTool({ initial }: { initial: Result }) {
           {T.limitationsTitle}
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#121417]/80">
-          {LIMITATIONS.map((l) => (
+          {(T.engine.limitations ?? LIMITATIONS).map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
@@ -358,6 +376,7 @@ Header for a key:  Authorization: Bearer itk_...`}
         <FeedbackForm sha={result.sha} />
       </div>
     </div>
+    </TextCtx.Provider>
   );
 }
 
@@ -366,12 +385,13 @@ function speed(v: number, above: boolean) {
 }
 
 function Stat({ label, value, sub, bad, muted }: { label: string; value: string; sub?: string; bad?: boolean; muted?: boolean }) {
+  const T = useT();
   return (
     <div>
       <dt className="text-[12.5px] leading-tight text-[#121417]/60">{label}</dt>
       <dd className={`mt-1 font-display text-[26px] leading-none ${muted ? "text-[#121417]/60" : ""}`}>
         {bad && (
-          <span className="mr-1.5 align-middle text-[15px] text-[#a12a2b]" aria-label="over the limit">
+          <span className="mr-1.5 align-middle text-[15px] text-[#a12a2b]" aria-label={T.ui.overLimit}>
             ✕
           </span>
         )}
@@ -399,7 +419,7 @@ function traceCsv(r: Result) {
   return rows.join("\n") + "\n";
 }
 
-async function check(text: string): Promise<string> {
+async function check(text: string, T: TestText): Promise<string> {
   try {
     const doc = JSON.parse(text) as { evidence_sha256?: string; evaluation?: { inputs?: unknown; engine?: { version?: string }; calibration?: { spot_tests?: unknown } } };
     if (!doc.evidence_sha256 || !doc.evaluation?.inputs) return T.evidence.unreadable;
@@ -408,26 +428,27 @@ async function check(text: string): Promise<string> {
     const sp = parseSpots(doc.evaluation.calibration?.spot_tests);
     if (!sp.ok) return T.evidence.unreadable;
     const r = await run(p.inputs, sp.spots);
-    return r.sha === doc.evidence_sha256 ? `✓ ${T.evidence.verified} ${r.sha.slice(0, 16)}…` : `✕ ${T.evidence.mismatch}${doc.evaluation.engine?.version && doc.evaluation.engine.version !== ENGINE.version ? ` (file: ${doc.evaluation.engine.version}, here: ${ENGINE.version})` : ""}`;
+    return r.sha === doc.evidence_sha256 ? `✓ ${T.evidence.verified} ${r.sha.slice(0, 16)}…` : `✕ ${T.evidence.mismatch}${doc.evaluation.engine?.version && doc.evaluation.engine.version !== ENGINE.version ? T.ui.versions(doc.evaluation.engine.version, ENGINE.version) : ""}`;
   } catch {
     return T.evidence.unreadable;
   }
 }
 
 function CompareTable({ current, saved, onRemove }: { current: Result; saved: Saved[]; onRemove: (slot: number) => void }) {
-  const rows: { name: string; color: string; r: Result; slot?: number }[] = [{ name: `Current · ${current.evaluation.inputs.label}`, color: SERIES[0], r: current }, ...saved.map((s) => ({ name: s.evaluation.inputs.label, color: SERIES[s.slot], r: s, slot: s.slot }))];
+  const T = useT();
+  const rows: { name: string; color: string; r: Result; slot?: number }[] = [{ name: `${T.ui.current} · ${shown(T, current.evaluation.inputs.label)}`, color: SERIES[0], r: current }, ...saved.map((s) => ({ name: shown(T, s.evaluation.inputs.label), color: SERIES[s.slot], r: s, slot: s.slot }))];
   return (
     <div className="mt-4 overflow-x-auto">
       <table className="w-full min-w-[640px] text-left text-[13px]">
         <thead className="text-[#121417]/55">
           <tr>
-            <th className="py-2 pr-3 font-normal">Scenario</th>
-            <th className="py-2 pr-3 font-normal">Result</th>
-            <th className="py-2 pr-3 text-right font-normal">Peak force</th>
-            <th className="py-2 pr-3 text-right font-normal">Pressure</th>
-            <th className="py-2 pr-3 text-right font-normal">After stop</th>
-            <th className="py-2 pr-3 text-right font-normal">Highest speed</th>
-            <th className="py-2 pr-3 text-right font-normal">Band over limit</th>
+            <th className="py-2 pr-3 font-normal">{T.ui.cols.scenario}</th>
+            <th className="py-2 pr-3 font-normal">{T.ui.cols.result}</th>
+            <th className="py-2 pr-3 text-right font-normal">{T.ui.cols.peak}</th>
+            <th className="py-2 pr-3 text-right font-normal">{T.ui.cols.pressure}</th>
+            <th className="py-2 pr-3 text-right font-normal">{T.ui.cols.after}</th>
+            <th className="py-2 pr-3 text-right font-normal">{T.ui.cols.speed}</th>
+            <th className="py-2 pr-3 text-right font-normal">{T.ui.cols.band}</th>
             <th />
           </tr>
         </thead>
@@ -441,7 +462,7 @@ function CompareTable({ current, saved, onRemove }: { current: Result; saved: Sa
                   {name}
                 </td>
                 <td className="py-2 pr-3">
-                  {STATUS[e.verdict].icon} {e.verdict === "within" ? "within" : e.verdict === "exceeds" ? "exceeds" : "band exceeds"}
+                  {STATUS[e.verdict].icon} {T.ui.short[e.verdict]}
                 </td>
                 <td className="py-2 pr-3 text-right font-mono">
                   {fmt(e.nominal.peak_force_N)} / {fmt(e.inputs.force_limit_N)} N
@@ -468,12 +489,13 @@ function CompareTable({ current, saved, onRemove }: { current: Result; saved: Sa
 }
 
 type SpotRow = { label: string; speed: string; peak: string; pressure: string };
-const emptyRow = (n: number): SpotRow => ({ label: `Spot ${n}`, speed: "", peak: "", pressure: "" });
+const emptyRow = (label: string): SpotRow => ({ label, speed: "", peak: "", pressure: "" });
 
 /** Spot tests the user measured on the real application calibrate the model: factor or line (by leave-one-out error), area. */
 const looTxt = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : ""}${fmt(x * 100, 1)} %`);
 
 function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; setRows: (r: SpotRow[]) => void; result: Result; errors: string[] }) {
+  const T = useT();
   const C = T.calibration;
   const c = result.evaluation.calibration;
   const i = result.evaluation.inputs;
@@ -525,10 +547,10 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
         </table>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setRows([...rows, emptyRow(rows.length + 1)])} disabled={rows.length >= 50} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
+        <button type="button" onClick={() => setRows([...rows, emptyRow(T.ui.spot(rows.length + 1))])} disabled={rows.length >= 50} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
           {C.add}
         </button>
-        <button type="button" onClick={() => setRows([emptyRow(1), emptyRow(2), emptyRow(3)])} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
+        <button type="button" onClick={() => setRows([emptyRow(T.ui.spot(1)), emptyRow(T.ui.spot(2)), emptyRow(T.ui.spot(3))])} className="rounded-full px-3 py-1.5 text-[13px] ring-1 ring-[#121417]/25">
           {C.clear}
         </button>
       </div>
@@ -551,11 +573,11 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
             return <Stat label={C.loo} value={e === null ? "—" : `± ${fmt(e * 100, 1)} %`} sub={e === null ? C.looNone : C.looSub(fmt((r ?? 0) * 100, 1))} />;
           })()}
           <Stat label={C.area} value={c.effective_area_cm2 === null ? "—" : `${fmt(c.effective_area_cm2, 2)} cm²`} sub={c.effective_area_cm2 === null ? C.areaNone : C.areaSub(fmt(i.contact_area_cm2, 2))} />
-          <Stat label={C.peak} value={`${fmt(c.calibrated.peak_force_N)} N`} sub={`${fmt(c.calibrated.band_low_N)}–${fmt(c.calibrated.band_high_N)} N · limit ${fmt(i.force_limit_N)} N`} bad={c.calibrated.band_high_N > i.force_limit_N} />
+          <Stat label={C.peak} value={`${fmt(c.calibrated.peak_force_N)} N`} sub={`${fmt(c.calibrated.band_low_N)}–${fmt(c.calibrated.band_high_N)} N · ${T.ui.limitOf(fmt(i.force_limit_N), "N")}`} bad={c.calibrated.band_high_N > i.force_limit_N} />
           <Stat
             label={C.pressure}
             value={`${fmt(c.calibrated.peak_pressure_N_cm2)} N/cm²`}
-            sub={i.pressure_limit_N_cm2 > 0 ? `up to ${fmt(c.calibrated.band_high_pressure_N_cm2)} · limit ${fmt(i.pressure_limit_N_cm2)}` : "limit not checked"}
+            sub={i.pressure_limit_N_cm2 > 0 ? T.ui.upTo(fmt(c.calibrated.band_high_pressure_N_cm2), fmt(i.pressure_limit_N_cm2)) : T.ui.notChecked}
             bad={i.pressure_limit_N_cm2 > 0 && c.calibrated.band_high_pressure_N_cm2 > i.pressure_limit_N_cm2}
           />
           <Stat label={C.speed} value={speed(c.calibrated.max_speed_mm_s, c.calibrated.max_speed_above_range)} sub={c.calibrated.max_speed_outside_spot_range ? `${C.speedSub} · ${C.outside}` : C.speedSub} />
@@ -569,7 +591,8 @@ function CalibrationCard({ rows, setRows, result, errors }: { rows: SpotRow[]; s
 
 /** Force over time: the current scenario and up to three kept ones, the current force limit dashed. Hover reads values. */
 function ForceChart({ current, saved }: { current: Result; saved: Saved[] }) {
-  const series = [{ name: "Current", color: SERIES[0], r: current }, ...saved.map((s) => ({ name: s.evaluation.inputs.label, color: SERIES[s.slot], r: s as Result }))];
+  const T = useT();
+  const series = [{ name: T.ui.current, color: SERIES[0], r: current }, ...saved.map((s) => ({ name: shown(T, s.evaluation.inputs.label), color: SERIES[s.slot], r: s as Result }))];
   const W = 760;
   const H = 300;
   const L = 52;
@@ -622,7 +645,7 @@ function ForceChart({ current, saved }: { current: Result; saved: Saved[] }) {
           viewBox={`0 0 ${W} ${H}`}
           className="w-full"
           role="img"
-          aria-label={`Contact force over time. Peak ${fmt(current.evaluation.nominal.peak_force_N)} N at ${fmt(current.evaluation.nominal.time_of_peak_ms, 1)} ms; limit ${fmt(limit)} N.`}
+          aria-label={T.ui.chartAria(fmt(current.evaluation.nominal.peak_force_N), fmt(current.evaluation.nominal.time_of_peak_ms, 1), fmt(limit))}
           onMouseMove={(ev) => {
             const box = svg.current?.getBoundingClientRect();
             if (!box) return;
@@ -652,7 +675,7 @@ function ForceChart({ current, saved }: { current: Result; saved: Saved[] }) {
           </text>
           <line x1={L} x2={W - R} y1={y(limit)} y2={y(limit)} stroke="#121417" strokeOpacity={0.6} strokeDasharray="5 4" />
           <text x={W - R} y={y(limit) - 6} textAnchor="end" fontSize="11.5" fill="#121417" fillOpacity={0.75}>
-            your force limit {fmt(limit)} N
+            {T.ui.chartLimit(fmt(limit))}
           </text>
           {[...series].reverse().map((s) => (
             <path key={s.name + s.color} d={path(s.r.trace)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
@@ -687,6 +710,7 @@ function ForceChart({ current, saved }: { current: Result; saved: Saved[] }) {
 }
 
 function AccessForm() {
+  const T = useT();
   const A = T.access;
   const [state, setState] = useState<{ key?: string; error?: string; sending?: boolean }>({});
   return (
@@ -745,8 +769,8 @@ function AccessForm() {
             <input type="checkbox" name="consent" value="yes" required className="mt-0.5" />
             <span>
               {A.consent}{" "}
-              <a href="/privacy" className="underline">
-                Privacy
+              <a href={T.ui.privacyHref} className="underline">
+                {T.ui.privacy}
               </a>
             </span>
           </label>
@@ -761,6 +785,7 @@ function AccessForm() {
 }
 
 function FeedbackForm({ sha }: { sha: string }) {
+  const T = useT();
   const F = T.feedback;
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   return (

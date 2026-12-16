@@ -4,3 +4,7 @@ public/hdph/** -text
 # Lab outcome files (L1 onward): byte for byte, same reason.
 public/lab/** -text
 src/lib/lab/** -text
+
+# Starter packs (16 Dec 2026): byte for byte, so a workflow that pins their SHA-256 keeps working. A change is a new
+# version folder (v2), never an edit of v1.
+public/starter/** -text

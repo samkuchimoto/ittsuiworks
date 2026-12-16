@@ -1,0 +1,1 @@
+[{ "metric": "median_abs_error", "op": "<=", "value": 0.4 }, { "metric": "beats_line", "op": ">=", "value": 1 }]

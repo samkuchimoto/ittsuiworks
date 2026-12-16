@@ -147,10 +147,16 @@ if (existsSync(base)) {
 // 8. Ittsui Test (Samuel, 9 Dec 2026): no certification, conformity, compliance, guarantee or approval claim, and no
 // claim to replace measurement or safety testing, anywhere in the product; each such word must sit in a negation.
 // The engine must still match the closed form, and the figures quoted on the page must be what the engine gives.
-const TEST_FILES = ["src/content/test-site.ts", "src/lib/contact/engine.ts", "src/app/[lang]/test/page.tsx", "src/app/api/v1/contact/route.ts", "src/app/api/v1/contact/evaluate/route.ts", "src/app/api/test-access/route.ts", "src/app/api/test-feedback/route.ts"];
+const TEST_FILES = ["src/content/test-site.ts", "src/content/test-site-ja.ts", "src/lib/contact/engine.ts", "src/app/[lang]/test/page.tsx", "src/app/api/v1/contact/route.ts", "src/app/api/v1/contact/evaluate/route.ts", "src/app/api/test-access/route.ts", "src/app/api/test-feedback/route.ts"];
 if (existsSync(join(root, "src/components/test"))) for (const f of readdirSync(join(root, "src/components/test"))) TEST_FILES.push(`src/components/test/${f}`);
 const CLAIM = /\b(certif\w*|compliant|compliance|guarantee\w*|conformity|approved|accredited|safe to (use|deploy|operate)|replaces? (the )?(measurement|testing))\b/i;
 const NEGATION = /\b(no|not|never|nor|without)\b/i;
+// The same rule in Japanese (16 Dec 2026, /ja/test and /ja/dk): certification, conformity, guarantee or approval words
+// must sit in a negated sentence.
+const JA_CLAIM = /(認証|認定|適合|保証|準拠|承認|安全に(使|導入|運用)できる|計測の代わりにな(る|り))/;
+const JA_NEGATION = /(ない|ません|なし|なく|せず|しない)/;
+// A Japanese line often holds several sentences: each sentence that names a claim word must itself be negated.
+const jaClaim = (line, re) => line.split(/[。！？]/).some((sentence) => re.test(sentence) && !JA_NEGATION.test(sentence));
 for (const rel of TEST_FILES) {
   if (!existsSync(join(root, rel))) {
     fail(`${rel}: missing (Ittsui Test)`);
@@ -160,6 +166,7 @@ for (const rel of TEST_FILES) {
     .split("\n")
     .forEach((line, i) => {
       if (CLAIM.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a certification, conformity, compliance or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
+      if (jaClaim(line, JA_CLAIM)) fail(`${rel}:${i + 1} a Japanese certification, conformity or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
     });
 }
 {
@@ -182,6 +189,23 @@ for (const rel of TEST_FILES) {
     [eng.COVER_WARNING, `up to ${v1.a_priori_measured_over_model.cover.max.toFixed(1)} times`],
   ];
   for (const [text, q] of v1q) if (!text.includes(q)) fail(`src/lib/contact/engine.ts: a test V1 figure differs from src/lib/lab/v1.json (expected "${q}")`);
+  // The Japanese page quotes the same figures (16 Dec 2026).
+  const { TEST_JA } = await import(pathToFileURL(join(root, "src/content/test-site-ja.ts")).href);
+  const jaQ = [
+    [TEST_JA.problem.example, `${(e.nominal.peak_force_N / e.closed_form.peak_force_N).toFixed(1)}倍`],
+    [TEST_JA.problem.example, `${Math.round(e.max_speed.nominal_mm_s)} mm/s`],
+    [TEST_JA.problem.example, `${Math.round(e.max_speed.closed_form_mm_s)} mm/s`],
+    [TEST_JA.problem.example, `${Math.round(e.inputs.latency_ms)} ms の遅れ`],
+    [TEST_JA.problem.example, `${Math.round(e.nominal.final_force_N)} N で挟まれた`],
+    [TEST_JA.engine.limitations.join(" "), `${v1.data.trials.toLocaleString("en-US")} 件の計測された衝突`],
+    [TEST_JA.engine.limitations.join(" "), `${Math.round(v1.held_out.no_cover.engine_factor * 100)} % 以内`],
+    [TEST_JA.engine.limitations.join(" "), `${Math.round(v1.held_out.cover.engine_factor * 100)} % ずれ`],
+    [TEST_JA.engine.limitations.join(" "), `（${(v1.held_out.all.linear * 100).toFixed(1)} %）`],
+    [TEST_JA.engine.warnings.cover, `中央値 ${v1.a_priori_measured_over_model.cover.median.toFixed(2)} 倍`],
+    [TEST_JA.engine.warnings.cover, `最大 ${v1.a_priori_measured_over_model.cover.max.toFixed(1)} 倍`],
+  ];
+  for (const [text, q] of jaQ) if (!text.includes(q)) fail(`src/content/test-site-ja.ts: a figure differs from the engine or src/lib/lab/v1.json (expected "${q}")`);
+  if (TEST_JA.engine.limitations.length !== eng.LIMITATIONS.length) fail("src/content/test-site-ja.ts: the Japanese limitations no longer match the engine's, one for one");
   const best = Math.min(v1.held_out.all.engine_factor, v1.held_out.all.energy_push);
   if (v1.held_out.all.linear > best) fail("src/lib/contact/engine.ts: the limitations say the line did best in V1; the export says otherwise");
 }
@@ -189,7 +213,7 @@ for (const rel of TEST_FILES) {
 // 9. DK (10 Dec 2026): no certification, guarantee or novelty claim outside a negation; the engine passes its
 // self-check, reproduces test V1's published figures, and is the version its latest validation tested.
 {
-  const DK_FILES = ["src/content/dk-site.ts", "src/lib/dk/engine.ts", "src/lib/dk/examples.ts", "src/lib/dk-locks.ts", "src/app/[lang]/dk/page.tsx"];
+  const DK_FILES = ["src/content/dk-site.ts", "src/content/dk-site-ja.ts", "src/lib/dk/engine.ts", "src/lib/dk/examples.ts", "src/lib/dk-locks.ts", "src/app/[lang]/dk/page.tsx"];
   for (const d of ["src/components/dk", "src/app/api/v1/dk"]) {
     const walk = (dir) => {
       for (const f of readdirSync(join(root, dir))) {
@@ -200,6 +224,7 @@ for (const rel of TEST_FILES) {
     };
     if (existsSync(join(root, d))) walk(d);
   }
+  const JA_NOVEL = /(新規性|新しい(統計)?手法|世界初|画期的|革新的|前例のない|発明)/;
   const NOVEL = /\b(novel\w*|first[- ]ever|world'?s first|first of its kind|invent\w*|breakthrough|unprecedented|revolutionary)\b/i;
   for (const rel of DK_FILES) {
     if (!existsSync(join(root, rel))) {
@@ -211,6 +236,8 @@ for (const rel of TEST_FILES) {
       .forEach((line, i) => {
         if (CLAIM.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a certification, conformity or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
         if (NOVEL.test(line) && !NEGATION.test(line)) fail(`${rel}:${i + 1} a novelty claim outside a negation (DK combines published methods): ${line.trim().slice(0, 90)}`);
+        if (jaClaim(line, JA_CLAIM)) fail(`${rel}:${i + 1} a Japanese certification, conformity or guarantee word outside a negation: ${line.trim().slice(0, 90)}`);
+        if (jaClaim(line, JA_NOVEL)) fail(`${rel}:${i + 1} a Japanese novelty claim outside a negation (DK combines published methods): ${line.trim().slice(0, 90)}`);
       });
   }
   const dk = await import(pathToFileURL(join(root, "src/lib/dk/engine.ts")).href);
@@ -279,6 +306,38 @@ for (const rel of TEST_FILES) {
     }
     if (f !== SELF && /-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(text)) fail(`${relative(root, f)}: a private key; keep it outside this repository`);
   }
+}
+
+// 12. Starter packs (16 Dec 2026): workflows pin these files by SHA-256, so a published version never changes. Every
+// file of public/starter/vN is listed in its SHA256SUMS and matches it, and the workflow pins the gate's real hash. A
+// change is a new folder (v2), never an edit.
+{
+  const base = join(root, "public/starter");
+  if (existsSync(base))
+    for (const v of readdirSync(base)) {
+      const dir = join(base, v);
+      const sums = join(dir, "SHA256SUMS");
+      if (!existsSync(sums)) {
+        fail(`public/starter/${v}: no SHA256SUMS`);
+        continue;
+      }
+      const listed = new Map(
+        readFileSync(sums, "utf8")
+          .split(/\r?\n/)
+          .filter(Boolean)
+          .map((l) => l.split(/\s+\*?/))
+          .map(([h, f]) => [f, h]),
+      );
+      for (const f of readdirSync(dir)) {
+        if (f === "SHA256SUMS") continue;
+        const h = createHash("sha256").update(readFileSync(join(dir, f))).digest("hex");
+        if (!listed.has(f)) fail(`public/starter/${v}/${f}: not in SHA256SUMS (a published starter version never changes: add a new version)`);
+        else if (listed.get(f) !== h) fail(`public/starter/${v}/${f}: changed after it was published (SHA-256 differs from SHA256SUMS); put the change in a new version folder`);
+      }
+      for (const f of listed.keys()) if (!existsSync(join(dir, f))) fail(`public/starter/${v}/${f}: listed in SHA256SUMS but missing`);
+      const yml = join(dir, "dk-gate.yml");
+      if (existsSync(yml) && listed.has("dk-gate.mjs") && !readFileSync(yml, "utf8").includes(`${listed.get("dk-gate.mjs")}  dk-gate.mjs`)) fail(`public/starter/${v}/dk-gate.yml: the pinned SHA-256 is not dk-gate.mjs's`);
+    }
 }
 
 if (failures.length) {

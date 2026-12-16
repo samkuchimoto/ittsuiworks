@@ -1,0 +1,8 @@
+{
+  "mode": "value",
+  "measured": "measured_N",
+  "predicted": "engine_calibrated_N",
+  "x": "speed_mm_s",
+  "unit": ["file", "group"],
+  "ignore": ["linear_N", "push_N", "constant_N", "err_engine", "err_linear", "err_push", "err_constant", "force_factor", "push_mu_kg", "push_Fe_N", "position"]
+}

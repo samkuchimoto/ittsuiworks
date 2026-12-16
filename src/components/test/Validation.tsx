@@ -1,4 +1,5 @@
 import { TEST } from "@/content/test-site";
+import { TEST_JA } from "@/content/test-site-ja";
 import v1 from "@/lib/lab/v1.json";
 
 const COLS = ["all", "no_cover", "cover", "top_speed"] as const;
@@ -7,8 +8,8 @@ const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
 const ratio = (x: number) => `${x.toFixed(2)}×`;
 
 /** Test V1 (10 Dec 2026): the engine against published collision measurements. Outcomes only, from the lab export. */
-export function Validation() {
-  const V = TEST.validation;
+export function Validation({ lang = "en" }: { lang?: "en" | "ja" }) {
+  const V = (lang === "ja" ? TEST_JA : TEST).validation;
   const marks = Object.entries(v1.marks);
   const held = marks.filter(([, m]) => m.holds).length;
   // Bold every fit that shows the best value at the precision displayed (ties shown as ties).
@@ -24,7 +25,7 @@ export function Validation() {
       <ul className="mt-2 space-y-1 text-[13px] text-[#121417]/75">
         {marks.map(([k, m]) => (
           <li key={k}>
-            <span className="font-mono">{m.holds ? "✓ held" : "✗ failed"}</span> · {k}: {m.rule}
+            <span className="font-mono">{m.holds ? V.holds : V.fails}</span> · {k}: {m.rule}
           </li>
         ))}
       </ul>

@@ -1,5 +1,5 @@
 /**
- * Ittsui Test · Contact (9 Dec 2026), English only. Plain words; no certification, conformity or guarantee claim
+ * Ittsui Test · Contact (9 Dec 2026), English; Japanese in test-site-ja.ts (same shape). Plain words; no certification, conformity or guarantee claim
  * (check:directive enforces it on this file and on the tool).
  */
 export const TEST = {
@@ -125,6 +125,8 @@ export const TEST = {
     data: "Per-speed data (CSV)",
     source: "Svarny et al. 2022 · dataset osf.io/gwdbm (LGPL-3.0)",
     lock: "Lock",
+    holds: "✓ held",
+    fails: "✗ failed",
   },
   compare: {
     title: "Compare scenarios",
@@ -186,4 +188,42 @@ export const TEST = {
     submit: "Send",
     thanks: "Thank you.",
   },
+  // Short texts the tool writes around its numbers.
+  ui: {
+    scenario: "Scenario",
+    exampleNames: ["Example A · transient, stop", "Example B · clamping, stop"],
+    seeTest: "See the test",
+    forceSub: (limit: string, at: string) => `limit ${limit} N · at ${at} ms`,
+    limitOf: (v: string, unit: string) => `limit ${v} ${unit}`,
+    notChecked: "limit not checked",
+    reactionFrom: (ms: string) => `reaction from ${ms} ms`,
+    noReaction: "no reaction (free mass)",
+    energy: (j: string) => `energy ${j} J`,
+    bandTail: (p50: string, p95: string, adverse: string) => ` Peak force: median ${p50} N, 95th percentile ${p95} N, adverse corner ${adverse} N.`,
+    selfCheck: (err: string, n: number) => `Engine against the closed form: ${err} (${n} cases).`,
+    stepFloor: "Time step at its floor: read these numbers with care.",
+    stepMoves: (p: string) => `A step four times smaller moves the peak by ${p}.`,
+    overLimit: "over the limit",
+    cols: { scenario: "Scenario", result: "Result", peak: "Peak force", pressure: "Pressure", after: "After stop", speed: "Highest speed", band: "Band over limit" },
+    current: "Current",
+    short: { within: "within", exceeds: "exceeds", within_nominal_band_exceeds: "band exceeds" } as Record<string, string>,
+    versions: (file: string, here: string) => ` (file: ${file}, here: ${here})`,
+    upTo: (v: string, limit: string) => `up to ${v} · limit ${limit}`,
+    spot: (n: number) => `Spot ${n}`,
+    chartAria: (peak: string, at: string, limit: string) => `Contact force over time. Peak ${peak} N at ${at} ms; limit ${limit} N.`,
+    chartLimit: (limit: string) => `your force limit ${limit} N`,
+    privacy: "Privacy",
+    privacyHref: "/privacy",
+  },
+  // The engine's own texts (field help, limitations, warnings, how a run ended, input errors) are English. Another
+  // language gives its versions here; empty means the engine's.
+  engine: {
+    help: {} as Record<string, string>,
+    limitations: null as string[] | null,
+    warnings: {} as Record<string, string>,
+    endReasons: {} as Record<string, string>,
+    range: null as ((min: number, max: number, unit: string) => string) | null,
+  },
 };
+
+export type TestText = typeof TEST;

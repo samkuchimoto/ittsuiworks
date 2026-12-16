@@ -6,11 +6,28 @@ import { CODE } from "./dev-site";
 import { ontology, type Obj } from "./ontology";
 import type { Locale } from "@/lib/site";
 
-export const DOC_SLUGS = ["api", "mcp", "sdk", "updates", "data"] as const;
+export const DOC_SLUGS = ["api", "mcp", "sdk", "starter", "updates", "data"] as const;
 export type DocSlug = (typeof DOC_SLUGS)[number];
 export const isDocSlug = (s: string): s is DocSlug => (DOC_SLUGS as readonly string[]).includes(s);
 
 type Link = [label: string, href: string];
+
+// Starter packs (16 Dec 2026): files in public/starter/v1, frozen by their SHA-256 (check:directive rule 12). The outputs
+// below were run against the live API on 16 Dec 2026.
+const STARTER_BASE = "https://ittsuiworks.com/starter/v1";
+const GATE_RUN = `curl -O ${STARTER_BASE}/dk-gate.mjs -O ${STARTER_BASE}/dk-config.json -O ${STARTER_BASE}/marks.json
+curl -o data.csv https://ittsuiworks.com/lab/v1-folds.csv
+node dk-gate.mjs data.csv --config dk-config.json --marks marks.json
+# Python: python dk_gate.py data.csv --config dk-config.json --marks marks.json`;
+const GATE_OUT = `held   median_abs_error <= 0.4   actual 0.3782
+FAILED beats_line >= 1   actual 0`;
+const SWEEP_RUN = `curl -O ${STARTER_BASE}/contact-sweep.mjs
+node contact-sweep.mjs --latencies 20,40 --at 120`;
+const SWEEP_OUT = `reaction 20 ms: highest speed inside your limits 121 mm/s (98 mm/s at the band's adverse corner; the usual estimate says 208)
+reaction 40 ms: highest speed inside your limits 86 mm/s (69 mm/s at the band's adverse corner; the usual estimate says 208)
+120 mm/s is over your limit for at least one reaction time.`;
+const MCP_RUN = `claude mcp add --transport http ittsui https://ittsuiworks.com/api/mcp
+# or put ${STARTER_BASE}/mcp.json in your client's MCP settings`;
 
 export const DOCS = {
   en: {
@@ -18,9 +35,9 @@ export const DOCS = {
     title: "Start in three steps.",
     intro: "Read the record, check a file yourself, run an instrument on your own numbers. No key, no sign-up.",
     steps: [
-      { t: "Read the record", code: CODE.failed.sh, note: "Every frozen test that failed. Failures are kept and returned like passes." },
-      { t: "Check a file yourself", code: CODE.verify.sh, note: "The published SHA-256 and the one you compute must be the same." },
-      { t: "Run an instrument on your numbers", code: CODE.contact.sh, note: "Peak force and pressure against the limit. Simulation; no certification." },
+      { t: "Read the record", code: CODE.failed.sh, note: "Every frozen test that failed. Failures are kept and returned like passes.", web: ["In the browser", "/results"] as Link },
+      { t: "Check a file yourself", code: CODE.verify.sh, note: "The published SHA-256 and the one you compute must be the same.", web: ["In the browser", "/explore"] as Link },
+      { t: "Run an instrument on your numbers", code: CODE.contact.sh, note: "Peak force and pressure against the limit. Simulation; no certification.", web: ["In the browser", "/test"] as Link },
     ],
     sdkLine: ["The same steps in JavaScript, TypeScript and Python, live", "/developers"] as Link,
     capTitle: "Capabilities",
@@ -37,6 +54,7 @@ export const DOCS = {
       ["API reference", "/docs/api", "Every endpoint, its limit and its errors"],
       ["MCP tools", "/docs/mcp", "Seven tools, their inputs"],
       ["SDK", "/docs/sdk", "Every method, JavaScript and Python"],
+      ["Starter packs", "/docs/starter", "A build gate for CI, a speed sweep, an agent connection"],
       ["OpenAPI 3.1", "/api/v1/openapi.json", "For client generators"],
       ["Summary for language models", "/llms.txt", "llms.txt"],
     ] as [string, string, string][],
@@ -71,6 +89,42 @@ export const DOCS = {
         errors: "Errors raise IttsuiError with the HTTP status and the API's body (error, problems).",
         head: ["Method", "Returns"],
       },
+      starter: {
+        title: "Starter packs",
+        intro: "Copy a file and run it. No dependencies, MIT licence. A published version never changes: its SHA-256 stays the same, and a change is a new version.",
+        sums: ["SHA-256 of every file (v1)", "/starter/v1/SHA256SUMS"] as Link,
+        files: "Files",
+        run: "Run it now",
+        packs: [
+          {
+            id: "gate",
+            name: "DK build gate",
+            text: "Fails a build when your model's pass marks stop holding. Freeze the marks first on /dk; the gate can refuse a lock the server did not register. Node, Python, or a GitHub Actions workflow that checks the gate's SHA-256 before running it.",
+            files: ["dk-gate.mjs", "dk_gate.py", "dk-gate.yml", "dk-config.json", "marks.json"],
+            code: GATE_RUN,
+            note: "On our own collision data (test V1, 16 Dec 2026, DK 1.2.0) the example fails one mark: a straight line beats our engine. That is the published result, and the gate exits 1.",
+            out: GATE_OUT,
+          },
+          {
+            id: "sweep",
+            name: "Contact sweep",
+            text: "One robot application at several speeds and reaction times: where the force on the body crosses your limit, and the highest speed inside it. Simulation: no certification, and no replacement for measuring the real cell.",
+            files: ["contact-sweep.mjs"],
+            code: SWEEP_RUN,
+            note: "Without a scenario file it runs example B (illustrative values). Here 120 mm/s goes over the limit, so it exits 1.",
+            out: SWEEP_OUT,
+          },
+          {
+            id: "mcp",
+            name: "Agent connection (MCP)",
+            text: "The record and the three instruments as tools for Claude, Cursor or any MCP client.",
+            files: ["mcp.json"],
+            code: MCP_RUN,
+            note: "",
+            out: "",
+          },
+        ],
+      },
       updates: { title: "Updates", intro: "Dated. Failures included." },
       data: {
         title: "What we keep",
@@ -93,16 +147,16 @@ export const DOCS = {
     title: "3つの手順で始める。",
     intro: "記録を読む。ファイルを自分で確かめる。自分の数値で道具を動かす。キーも登録も不要。",
     steps: [
-      { t: "記録を読む", code: CODE.failed.sh, note: "不合格になった固定試験のすべて。不合格も合格と同じく返します。" },
-      { t: "ファイルを自分で確かめる", code: CODE.verify.sh, note: "公開のSHA-256と、手元で計算したSHA-256が一致するはず。" },
-      { t: "自分の数値で道具を動かす", code: CODE.contact.sh, note: "限度に対するピーク力と圧力。シミュレーション。認証ではありません。" },
+      { t: "記録を読む", code: CODE.failed.sh, note: "不合格になった固定試験のすべて。不合格も合格と同じく返します。", web: ["ブラウザで", "/results"] as Link },
+      { t: "ファイルを自分で確かめる", code: CODE.verify.sh, note: "公開のSHA-256と、手元で計算したSHA-256が一致するはず。", web: ["ブラウザで", "/explore"] as Link },
+      { t: "自分の数値で道具を動かす", code: CODE.contact.sh, note: "限度に対するピーク力と圧力。シミュレーション。認証ではありません。", web: ["ブラウザで", "/test"] as Link },
     ],
     sdkLine: ["同じ手順を JavaScript・TypeScript・Python で、その場で実行", "/developers"] as Link,
     capTitle: "できること",
     caps: [
       { name: "記録", text: "問い、固定試験、道具、データ、先行研究。そのつながり。", links: [["探索", "/explore"], ["API", "/docs/api#record"], ["MCP", "/docs/mcp"]] as Link[] },
-      { name: "接触", text: "ロボットが人をどれだけ強く押しうるか。ロボット自身の制動を含めて。", links: [["開く（英語）", "/test"], ["API", "/docs/api#contact"]] as Link[] },
-      { name: "DK", text: "どんなモデルの予測も、実際の結果と比べる。どれだけ外れ、外れを自覚しているか。", links: [["開く（英語）", "/dk"], ["API", "/docs/api#dk"]] as Link[] },
+      { name: "接触", text: "ロボットが人をどれだけ強く押しうるか。ロボット自身の制動を含めて。", links: [["開く", "/test"], ["API", "/docs/api#contact"]] as Link[] },
+      { name: "DK", text: "どんなモデルの予測も、実際の結果と比べる。どれだけ外れ、外れを自覚しているか。", links: [["開く", "/dk"], ["API", "/docs/api#dk"]] as Link[] },
       { name: "インパクト・ラボ", text: "自らの衝撃から学んだパッドを打つ。シミュレーション。", links: [["開く", "/lab"], ["API", "/docs/api#impact"]] as Link[] },
       { name: "エージェント（MCP）", text: "上のすべてを、AIエージェントの道具として。", links: [["道具", "/docs/mcp"]] as Link[] },
       { name: "SDK", text: "JavaScript・TypeScript・Python。依存なし。", links: [["リファレンス", "/docs/sdk"], ["実行する", "/developers"]] as Link[] },
@@ -112,6 +166,7 @@ export const DOCS = {
       ["APIリファレンス（英語）", "/docs/api", "すべてのエンドポイント、上限、エラー"],
       ["MCPの道具（英語）", "/docs/mcp", "7つの道具と入力"],
       ["SDK", "/docs/sdk", "すべてのメソッド。JavaScript と Python"],
+      ["スターターパック", "/docs/starter", "CI用のビルドゲート、速度スイープ、エージェント接続"],
       ["OpenAPI 3.1", "/api/v1/openapi.json", "クライアント生成用"],
       ["言語モデル向けの要約", "/llms.txt", "llms.txt（英語）"],
     ] as [string, string, string][],
@@ -125,7 +180,7 @@ export const DOCS = {
         title: "APIリファレンス",
         intro: "APIが配信するOpenAPIファイルから生成。両者は食い違いません。説明は英語です。ベースURL https://ittsuiworks.com。",
         limits: "読み取り（GET）は無制限。道具の実行（POST）は、キーなしでIPごとに1時間30回、無料キーで1,000回。",
-        key: ["無料キーを受け取る（英語）", "/test#access"] as Link,
+        key: ["無料キーを受け取る", "/test#access"] as Link,
         request: "リクエスト本文",
         params: "パラメータ",
         responses: "レスポンス",
@@ -145,6 +200,42 @@ export const DOCS = {
         methods: "メソッド",
         errors: "エラーは IttsuiError（HTTPステータスと、APIの本文 error・problems）を返します。",
         head: ["メソッド", "返り値"],
+      },
+      starter: {
+        title: "スターターパック",
+        intro: "ファイルをコピーして実行。依存なし、MITライセンス。公開した版は変わりません。SHA-256は同じままで、変更は新しい版になります。",
+        sums: ["全ファイルのSHA-256（v1）", "/starter/v1/SHA256SUMS"] as Link,
+        files: "ファイル",
+        run: "今すぐ実行",
+        packs: [
+          {
+            id: "gate",
+            name: "DKビルドゲート",
+            text: "モデルの合格基準が成り立たなくなったら、ビルドを失敗させます。基準は先に /dk で固定。サーバーに登録されていないロックを拒むこともできます。Node、Python、またはゲートのSHA-256を確かめてから実行する GitHub Actions のワークフロー。",
+            files: ["dk-gate.mjs", "dk_gate.py", "dk-gate.yml", "dk-config.json", "marks.json"],
+            code: GATE_RUN,
+            note: "当社の衝突データ（試験V1、2026年12月16日、DK 1.2.0）では、例は1つの基準で失敗します。直線が当社のエンジンに勝つためです。これは公開済みの結果で、ゲートは1で終了します。",
+            out: GATE_OUT,
+          },
+          {
+            id: "sweep",
+            name: "接触スイープ",
+            text: "1つのロボット用途を、複数の速度と反応時間で。身体への力がどこで限度を超えるか、限度内の最高速度。シミュレーションです。認証ではなく、実際のセルでの計測の代わりにもなりません。",
+            files: ["contact-sweep.mjs"],
+            code: SWEEP_RUN,
+            note: "シナリオのファイルがなければ例B（説明用の値）を使います。ここでは 120 mm/s が限度を超えるので、1で終了します。",
+            out: SWEEP_OUT,
+          },
+          {
+            id: "mcp",
+            name: "エージェント接続（MCP）",
+            text: "記録と3つの道具を、Claude、Cursor、その他のMCPクライアントの道具として。",
+            files: ["mcp.json"],
+            code: MCP_RUN,
+            note: "",
+            out: "",
+          },
+        ],
       },
       updates: { title: "更新", intro: "日付つき。不合格も含めて。" },
       data: {
@@ -167,6 +258,8 @@ export const DOCS = {
 
 /** Platform releases, dated from the repository history; test results come from the record itself. */
 const RELEASES: { date: string; en: string; ja: string; href: string }[] = [
+  { date: "2026-12-16", en: "Ittsui Test · Contact and DK in Japanese, the same tools", ja: "Ittsui Test・接触とDKを日本語で。同じ道具", href: "/dk" },
+  { date: "2026-12-16", en: "Starter packs: a DK build gate for CI, a contact speed sweep, an agent connection", ja: "スターターパック：CI用のDKビルドゲート、接触スイープ、エージェント接続", href: "/docs/starter" },
   { date: "2026-12-16", en: "Docs: getting started, API reference, MCP tools, SDK, updates, what we keep", ja: "ドキュメント：始め方、APIリファレンス、MCPの道具、SDK、更新、保存するもの", href: "/docs" },
   { date: "2026-12-16", en: "MCP endpoint listed in the official MCP Registry as com.ittsuiworks/record", ja: "MCPエンドポイントを公式MCPレジストリに掲載（com.ittsuiworks/record）", href: "/docs/mcp" },
   { date: "2026-12-16", en: "SDK 1.0.0, the record API, the MCP endpoint and the OpenAPI file", ja: "SDK 1.0.0、記録API、MCPエンドポイント、OpenAPIファイル", href: "/developers" },

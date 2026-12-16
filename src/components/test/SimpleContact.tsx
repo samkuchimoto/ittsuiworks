@@ -3,15 +3,16 @@
 import { useMemo, useState } from "react";
 import { EXAMPLES, closedForm, maxSpeed, simulate } from "@/lib/contact/engine";
 import { TEST } from "@/content/test-site";
+import { TEST_JA } from "@/content/test-site-ja";
 
-const S = TEST.simple;
 const BASE = EXAMPLES[1];
 
 /**
  * The simple layer of Ittsui Test (15 Dec 2026): example B with two sliders, speed and reaction time. The same engine
  * as the full tool; the usual closed-form estimate is shown beside it so the gap is visible at once.
  */
-export function SimpleContact() {
+export function SimpleContact({ lang = "en" }: { lang?: "en" | "ja" }) {
+  const S = (lang === "ja" ? TEST_JA : TEST).simple;
   const [speed, setSpeed] = useState(100);
   const [react, setReact] = useState(BASE.latency_ms);
   const r = useMemo(() => {

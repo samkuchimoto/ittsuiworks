@@ -18,6 +18,7 @@ export function DocsFrame({ lang, slug, title, intro, children }: { lang: Locale
     ["api", D.pages.api.title],
     ["mcp", D.pages.mcp.title],
     ["sdk", D.pages.sdk.title],
+    ["starter", D.pages.starter.title],
     ["updates", D.pages.updates.title],
     ["data", D.pages.data.title],
   ];

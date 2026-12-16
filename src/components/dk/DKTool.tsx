@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { DK, LIMITS, METRICS, analyze, canonical, num, parseCSV, parseConfig, parseLock, type Finding, type Lock, type Mark, type Report, type Table } from "@/lib/dk/engine";
 import { FORECAST_EXAMPLE, V1_EXAMPLE, type ExampleConfig } from "@/lib/dk/examples";
-import { DKS } from "@/content/dk-site";
+import { DKS, type DkText } from "@/content/dk-site";
+import { DKS_JA } from "@/content/dk-site-ja";
 
-const T = DKS;
+// The page's language: English or Japanese texts, same shape. Sub-parts read it with useT().
+const TextCtx = createContext<DkText>(DKS);
+const useT = () => useContext(TextCtx);
 const API = "https://ittsuiworks.com/api/v1/dk/analyze";
 const INK = "#121417";
 const ACCENT = "#c8461b";
@@ -71,7 +74,8 @@ function guess(t: Table): Draft {
 
 const markOf = (m: MarkDraft): Mark => (m.metric === "finding_p" ? { metric: m.metric, op: m.op, value: Number(m.value), column: m.column, kind: m.kind, ...(m.group ? { group: m.group } : {}) } : { metric: m.metric, op: m.op, value: Number(m.value) });
 
-export function DKTool({ initial, columns }: { initial: Result; columns: string[] }) {
+export function DKTool({ initial, columns, lang = "en" }: { initial: Result; columns: string[]; lang?: "en" | "ja" }) {
+  const T = lang === "ja" ? DKS_JA : DKS;
   const [table, setTable] = useState<Table | null>(null);
   const [cols, setCols] = useState<string[]>(columns);
   const [source, setSource] = useState<Source>({ id: "v1", name: T.examples.v1.name, tag: T.examples.v1.tag });
@@ -122,7 +126,7 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
   };
   const load = (t: Table, src: Source, d: Draft) => {
     if (t.rows.length > LIMITS.rows || t.columns.length > LIMITS.columns) {
-      setLoadError(`At most ${fmt(LIMITS.rows)} rows and ${LIMITS.columns} columns.`);
+      setLoadError(T.ui.tooMany(fmt(LIMITS.rows), LIMITS.columns));
       return;
     }
     setLoadError(null);
@@ -135,7 +139,7 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
   const loadText = (text: string, name: string) => {
     const p = parseCSV(text);
     if (!p.ok) return setLoadError(p.error);
-    if (p.table.columns.length < 2 || !p.table.rows.length) return setLoadError("Needs a header row, at least two columns and one data row.");
+    if (p.table.columns.length < 2 || !p.table.rows.length) return setLoadError(T.ui.needsHeader);
     load(p.table, { id: "own", name }, guess(p.table));
   };
 
@@ -145,8 +149,8 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
 
   const freezeFinding = (f: Finding) => {
     setFreeze({
-      title: `${f.column}: ${f.kind === "bias" ? T.findings.bias : prob ? T.findings.spreadProb : T.findings.spread}, strongest in ${f.top}`,
-      hypothesis: `In new data, the model's errors still show the ${f.kind} pattern by ${f.column}, strongest in ${f.top}.`,
+      title: T.ui.freezeTitle(f.column, f.kind === "bias" ? T.findings.bias : prob ? T.findings.spreadProb : T.findings.spread, f.top),
+      hypothesis: T.ui.freezeHypothesis(T.ui.kinds[f.kind] ?? f.kind, f.column, f.top),
       data: "",
       marks: [{ metric: "finding_p", op: "<=", value: "0.05", column: f.column, kind: f.kind, group: f.top }],
     });
@@ -154,6 +158,7 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
   };
 
   return (
+    <TextCtx.Provider value={T}>
     <div className="space-y-6">
       <DataCard
         source={source}
@@ -175,10 +180,10 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
           }
         }}
         onFile={(file) => {
-          if (file.size > 4_000_000) return setLoadError("The file is over 4 MB.");
+          if (file.size > 4_000_000) return setLoadError(T.ui.tooBig);
           file.text().then((text) => loadText(text, file.name));
         }}
-        onPaste={() => loadText(paste, "Pasted data")}
+        onPaste={() => loadText(paste, T.ui.pasted)}
       />
       <ColumnsCard cols={cols} draft={draft} change={change} busy={busy} errors={errors} />
       <Tiles r={r} prob={prob} rel={rel} />
@@ -198,6 +203,7 @@ export function DKTool({ initial, columns }: { initial: Result; columns: string[
       <Evidence result={result} source={source} />
       <ApiCard draft={draft} />
     </div>
+    </TextCtx.Provider>
   );
 }
 
@@ -206,6 +212,7 @@ const h2 = "font-mono text-[12.5px] uppercase tracking-[0.18em] text-[#121417]/5
 const field = "mt-1 w-full min-w-0 rounded-lg border border-[#121417]/20 bg-white px-3 py-2 text-[14px]";
 
 function DataCard(p: { source: Source; loadError: string | null; paste: string; setPaste: (s: string) => void; onExample: (id: "v1" | "forecasts") => void; onFile: (f: File) => void; onPaste: () => void }) {
+  const T = useT();
   const ex = [
     { id: "v1" as const, ...T.examples.v1 },
     { id: "forecasts" as const, ...T.examples.forecasts },
@@ -263,6 +270,7 @@ function DataCard(p: { source: Source; loadError: string | null; paste: string; 
 }
 
 function Select({ label, value, options, onChange, help, allowNone }: { label: string; value: string; options: string[]; onChange: (v: string) => void; help?: string; allowNone?: boolean }) {
+  const T = useT();
   return (
     <label className="block min-w-0 text-[13.5px]">
       {label}
@@ -302,6 +310,7 @@ function Chips({ label, help, cols, on, toggle }: { label: string; help: string;
 }
 
 function ColumnsCard({ cols, draft, change, busy, errors }: { cols: string[]; draft: Draft; change: (d: Partial<Draft>) => void; busy: boolean; errors: string[] }) {
+  const T = useT();
   const C = T.columns;
   const prob = draft.mode === "probability";
   const others = cols.filter((c) => c !== draft.measured && c !== draft.predicted);
@@ -392,29 +401,30 @@ const errTxt = (x: number, rel: boolean, prob: boolean) => (prob ? sig3(x) : rel
 const signedTxt = (x: number, rel: boolean, prob: boolean) => (Number.isFinite(x) && x > 0 ? "+" : "") + errTxt(x, rel, prob);
 
 function Tiles({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
+  const T = useT();
   const line = r.baselines.find((b) => b.name === "straight line");
   const mean = r.baselines.find((b) => b.name === "mean");
   const base = r.baselines.find((b) => b.name === "base rate");
   const vs = prob ? base : line ?? mean;
   const sig = r.findings.list.filter((f) => f.p_adjusted < 0.05).length;
   const rep = r.findings.replication;
-  const used = `${fmt(r.data.rows_used)} rows${r.data.units ? ` · ${fmt(r.data.units)} set-ups` : ""}${r.data.rows_dropped ? ` · ${fmt(r.data.rows_dropped)} left out (${r.data.dropped_reason})` : ""}`;
+  const used = `${T.ui.rows(fmt(r.data.rows_used))}${r.data.units ? T.ui.units(fmt(r.data.units)) : ""}${r.data.rows_dropped ? T.ui.dropped(fmt(r.data.rows_dropped), T.engine.dropped[r.data.dropped_reason ?? ""] ?? r.data.dropped_reason ?? "") : ""}`;
   const st = r.calibration.stated;
   const hon = r.calibration.honesty;
   const b90 = r.calibration.band?.find((b) => b.level === 0.9);
   return (
-    <section aria-label="Result" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label={T.ui.result} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <Tile
         label={prob ? T.tiles.wrongProb : T.tiles.wrong}
         value={prob ? sig3(r.accuracy.brier) : errTxt(r.accuracy.median_abs_error, rel, prob)}
-        sub={prob ? `log loss ${sig3(r.accuracy.log_loss)} · ${pct(r.accuracy.accuracy, 0)} right at 0.5 · ${used}` : `median miss · mean ${errTxt(r.accuracy.mean_abs_error, rel, prob)} · ${used}`}
+        sub={prob ? T.ui.probSub(sig3(r.accuracy.log_loss), pct(r.accuracy.accuracy, 0), used) : T.ui.valueSub(errTxt(r.accuracy.mean_abs_error, rel, prob), used)}
       />
       {vs ? (
         <Tile
           label={prob ? T.tiles.baseRate : line ? T.tiles.line : T.tiles.mean}
-          value={vs.model_better ? "Beats it" : "Loses to it"}
+          value={vs.model_better ? T.ui.beats : T.ui.loses}
           status={vs.model_better ? GOOD : BAD}
-          sub={`${vs.name} ${errTxt(vs.baseline, rel, prob)} · model ${errTxt(vs.model, rel, prob)}${vs.units_compared && r.data.units ? ` · better in ${vs.units_model_better} of ${vs.units_compared} set-ups` : ""}`}
+          sub={`${T.ui.vsSub(T.ui.baselines[vs.name] ?? vs.name, errTxt(vs.baseline, rel, prob), errTxt(vs.model, rel, prob))}${vs.units_compared && r.data.units ? T.ui.betterIn(vs.units_model_better ?? 0, vs.units_compared) : ""}`}
         />
       ) : (
         <Tile label={T.tiles.line} value="—" sub={T.tiles.lineNone} />
@@ -422,31 +432,32 @@ function Tiles({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
       {prob && hon ? (
         <Tile
           label={T.tiles.honest}
-          value={hon.reading === "overconfident" ? "Too sure" : hon.reading === "underconfident" ? "Too timid" : "Consistent"}
+          value={T.ui.sure[hon.reading] ?? hon.reading}
           status={hon.reading === "consistent" ? GOOD : BAD}
-          sub={`Spiegelhalter z ${sig3(hon.z)}, p ${pTxt(hon.p)} · calibration error ${sig3(r.calibration.ece ?? NaN)}`}
+          sub={T.ui.honSub(sig3(hon.z), pTxt(hon.p), sig3(r.calibration.ece ?? NaN))}
         />
       ) : st ? (
         <Tile
           label={T.tiles.honest}
-          value={`${pct(st.coverage, 0)} inside`}
+          value={T.ui.inside(pct(st.coverage, 0))}
           status={st.reading === "consistent" ? GOOD : BAD}
-          sub={`its ${pct(st.level, 0)} intervals: ${st.reading === "consistent" ? "consistent" : st.reading === "overconfident" ? "too narrow" : "too wide"} (p ${pTxt(st.p)})`}
+          sub={T.ui.intervals(pct(st.level, 0), st.reading === "consistent" || st.reading === "overconfident" ? T.ui.width[st.reading] : T.ui.width.underconfident, pTxt(st.p))}
         />
       ) : (
-        <Tile label={T.tiles.honest} value={b90 ? `± ${errTxt(b90.half_width, rel, prob)}` : "—"} sub={b90 ? "the band it needs to be right 90 % of the time; it states none" : undefined} />
+        <Tile label={T.tiles.honest} value={b90 ? `± ${errTxt(b90.half_width, rel, prob)}` : "—"} sub={b90 ? T.ui.needsBand : undefined} />
       )}
       <Tile
         label={T.tiles.patterns}
-        value={rep?.replicated ? "1 held up" : sig ? `${sig} significant` : "None found"}
+        value={rep?.replicated ? T.ui.heldOne : sig ? T.ui.significant(sig) : T.ui.noneFound}
         status={rep?.replicated ? GOOD : sig ? WARN : undefined}
-        sub={`${r.findings.tried} patterns tried${rep?.replicated ? `: ${rep.column}, ${rep.kind}` : rep && !rep.possible ? ` · under ${LIMITS.min_split} items: no held-out check` : ""}`}
+        sub={`${T.ui.tried(r.findings.tried)}${rep?.replicated ? `: ${rep.column}, ${T.ui.kinds[rep.kind ?? ""] ?? rep.kind}` : rep && !rep.possible ? T.ui.noHeldOut(LIMITS.min_split) : ""}`}
       />
     </section>
   );
 }
 
 function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: boolean; onFreeze: (f: Finding) => void }) {
+  const T = useT();
   const [all, setAll] = useState(false);
   const F = T.findings;
   const list = all ? r.findings.list : r.findings.list.slice(0, 5);
@@ -459,8 +470,8 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
       <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-[#121417]/75">{F.text}</p>
       {rep && rep.possible && rep.column && (
         <p className="mt-3 text-[13.5px] text-[#121417]/80">
-          Found in half A: <span className="font-mono">{rep.column}</span>, {rep.kind} (adjusted p {pTxt(rep.p_found)}). Tested alone in half B: p {pTxt(rep.p_held_out)}, {rep.same_direction ? "same" : "other"} direction.{" "}
-          <strong className="font-medium">{rep.replicated ? "Held up." : "Did not hold up."}</strong>
+          {T.ui.foundA} <span className="font-mono">{rep.column}</span>, {T.ui.kinds[rep.kind ?? ""] ?? rep.kind} {T.ui.adjustedP(pTxt(rep.p_found))} {T.ui.testedB(pTxt(rep.p_held_out), Boolean(rep.same_direction))}{" "}
+          <strong className="font-medium">{rep.replicated ? T.ui.heldUp : T.ui.notHeldUp}</strong>
         </p>
       )}
       {!r.findings.list.length && <p className="mt-4 text-[13.5px] text-[#121417]/60">{F.none}</p>}
@@ -482,11 +493,11 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
                   </span>
                   <span className="font-mono text-[14px]">{f.column}</span>
                   <span className="text-[14px]">
-                    {f.kind === "bias" ? F.bias : prob ? F.spreadProb : F.spread} · strongest in <span className="font-mono">{f.top}</span>
+                    {f.kind === "bias" ? F.bias : prob ? F.spreadProb : F.spread} · {T.ui.strongestIn} <span className="font-mono">{f.top}</span>
                     {tv && <span className="font-mono"> ({tv})</span>}
                   </span>
                   <span className="text-[12.5px] text-[#121417]/55">
-                    {f.level} · p {pTxt(f.p)} · adjusted {pTxt(f.p_adjusted)} · η² {sig3(f.eta2)}
+                    {T.ui.levels[f.level] ?? f.level} · p {pTxt(f.p)} · {T.ui.adjusted} {pTxt(f.p_adjusted)} · η² {sig3(f.eta2)}
                   </span>
                 </summary>
                 <div className="mt-3 overflow-x-auto">
@@ -526,13 +537,14 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
           {all ? F.showFewer : F.showAll(r.findings.list.length)}
         </button>
       )}
-      {r.findings.skipped.length > 0 && <p className="mt-3 text-[12px] text-[#121417]/50">Not searched (one value, or too many categories): {r.findings.skipped.join(", ")}</p>}
+      {r.findings.skipped.length > 0 && <p className="mt-3 text-[12px] text-[#121417]/50">{T.ui.notSearched} {r.findings.skipped.join(", ")}</p>}
     </section>
   );
 }
 
 /** Reliability: mean stated probability against the observed rate per bin, Wilson 95 % intervals, the diagonal. */
 function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["reliability"]> }) {
+  const T = useT();
   const [hover, setHover] = useState<number | null>(null);
   const W = 420;
   const H = 320;
@@ -546,7 +558,7 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
   const h = hover === null ? null : bins[hover];
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[460px]" role="img" aria-label="Stated probability against observed rate, by bin, with 95 % intervals. Points on the diagonal are honest.">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[460px]" role="img" aria-label={T.ui.relAria}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={INK} strokeOpacity={0.08} />
@@ -559,17 +571,17 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
           </g>
         ))}
         <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" fontSize="11.5" fill={INK} fillOpacity={0.65}>
-          stated probability
+          {T.ui.statedProb}
         </text>
         <text x={12} y={(Tp + H - B) / 2} textAnchor="middle" fontSize="11.5" fill={INK} fillOpacity={0.65} transform={`rotate(-90 12 ${(Tp + H - B) / 2})`}>
-          observed rate
+          {T.ui.observedRate}
         </text>
         <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} stroke={INK} strokeOpacity={0.45} strokeDasharray="5 4" />
         <text x={x(0.97)} y={y(0.97) + 16} textAnchor="end" fontSize="11" fill={INK} fillOpacity={0.6}>
-          honest
+          {T.ui.honest}
         </text>
         {bins.map((b, i) => (
-          <g key={b.bin} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={`${b.bin}: ${b.n} forecasts, stated ${b.mean_p.toFixed(2)}, observed ${b.observed.toFixed(2)}`}>
+          <g key={b.bin} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={T.ui.binAria(b.bin, b.n, b.mean_p.toFixed(2), b.observed.toFixed(2))}>
             <line x1={x(b.mean_p)} x2={x(b.mean_p)} y1={y(b.low)} y2={y(b.high)} stroke={ACCENT} strokeWidth={2} strokeLinecap="round" />
             <circle cx={x(b.mean_p)} cy={y(b.observed)} r={5} fill={ACCENT} stroke="#fff" strokeWidth={2} />
             <rect x={x(b.mean_p) - 12} y={Tp} width={24} height={H - Tp - B} fill="transparent" />
@@ -580,10 +592,10 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
         <div className="pointer-events-none absolute top-2 rounded-lg bg-[#121417] px-3 py-2 text-[12px] text-white shadow" style={{ left: `${Math.min(62, (x(h.mean_p) / W) * 100 + 3)}%` }}>
           <div className="font-mono">{h.bin}</div>
           <div>
-            {fmt(h.n)} forecasts · stated <span className="font-mono">{h.mean_p.toFixed(2)}</span>
+            {fmt(h.n)} {T.ui.forecasts} · {T.ui.stated} <span className="font-mono">{h.mean_p.toFixed(2)}</span>
           </div>
           <div>
-            observed <span className="font-mono">{h.observed.toFixed(2)}</span> ({h.low.toFixed(2)}–{h.high.toFixed(2)})
+            {T.ui.observed} <span className="font-mono">{h.observed.toFixed(2)}</span> ({h.low.toFixed(2)}–{h.high.toFixed(2)})
           </div>
         </div>
       )}
@@ -592,6 +604,7 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
 }
 
 function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
+  const T = useT();
   const C = T.calibration;
   const c = r.calibration;
   return (
@@ -607,10 +620,10 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
               <caption className="pb-2 text-left text-[13.5px] text-[#121417]/80">{C.reliability}</caption>
               <thead className="text-[#121417]/55">
                 <tr>
-                  <th className="pb-1 pr-3 font-normal">bin</th>
+                  <th className="pb-1 pr-3 font-normal">{T.ui.binCols.bin}</th>
                   <th className="pb-1 pr-3 text-right font-normal">n</th>
-                  <th className="pb-1 pr-3 text-right font-normal">stated</th>
-                  <th className="pb-1 text-right font-normal">observed (95 %)</th>
+                  <th className="pb-1 pr-3 text-right font-normal">{T.ui.binCols.stated}</th>
+                  <th className="pb-1 text-right font-normal">{T.ui.binCols.observed}</th>
                 </tr>
               </thead>
               <tbody>
@@ -628,12 +641,12 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
             </table>
             {c.honesty && (
               <p className="mt-4 text-[13.5px] text-[#121417]/80">
-                {C.honesty}: z {sig3(c.honesty.z)}, p {pTxt(c.honesty.p)} — <strong className="font-medium">{c.honesty.reading === "overconfident" ? "too sure" : c.honesty.reading === "underconfident" ? "too timid" : "consistent with honest"}</strong>.
+                {C.honesty}: z {sig3(c.honesty.z)}, p {pTxt(c.honesty.p)} — <strong className="font-medium">{T.ui.sureLow[c.honesty.reading] ?? c.honesty.reading}</strong>.
               </p>
             )}
             {c.confident && c.confident.n > 0 && (
               <p className="mt-2 text-[13.5px] text-[#121417]/80">
-                {C.confident}: {fmt(c.confident.wrong)} wrong of {fmt(c.confident.n)} ({pct(c.confident.rate)}).
+                {C.confident}: {T.ui.confidentTxt(fmt(c.confident.wrong), fmt(c.confident.n), pct(c.confident.rate))}
               </p>
             )}
           </div>
@@ -642,7 +655,7 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
         <div className="mt-4 grid gap-6 lg:grid-cols-2">
           <div>
             <h3 className="text-[14px]">{C.band}</h3>
-            <p className="mt-1 text-[13px] text-[#121417]/65">{C.bandText("50, 90 or 95 %")}</p>
+            <p className="mt-1 text-[13px] text-[#121417]/65">{C.bandText(T.ui.bandLevels)}</p>
             <dl className="mt-3 grid grid-cols-3 gap-3">
               {c.band?.map((b) => (
                 <div key={b.level} className="rounded-xl bg-[#121417]/[0.03] p-3">
@@ -656,11 +669,11 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
             <h3 className="text-[14px]">{C.stated}</h3>
             {c.stated ? (
               <p className="mt-2 text-[13.5px] leading-relaxed text-[#121417]/80">
-                {fmt(c.stated.inside)} of {fmt(c.stated.n)} measured values inside ({pct(c.stated.coverage)}) for a stated {pct(c.stated.level, 0)}. Exact binomial test p {pTxt(c.stated.p)}:{" "}
-                <strong className="font-medium">{c.stated.reading === "consistent" ? "consistent" : c.stated.reading === "overconfident" ? "too narrow" : "too wide"}</strong>.
+                {T.ui.statedTxt(fmt(c.stated.inside), fmt(c.stated.n), pct(c.stated.coverage), pct(c.stated.level, 0), pTxt(c.stated.p))}{" "}
+                <strong className="font-medium">{c.stated.reading === "consistent" || c.stated.reading === "overconfident" ? T.ui.width[c.stated.reading] : T.ui.width.underconfident}</strong>.
               </p>
             ) : (
-              <p className="mt-2 text-[13px] text-[#121417]/60">Choose its lower and upper columns above, if the model states an interval.</p>
+              <p className="mt-2 text-[13px] text-[#121417]/60">{T.ui.chooseInterval}</p>
             )}
           </div>
         </div>
@@ -670,6 +683,7 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
 }
 
 function Baselines({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
+  const T = useT();
   if (!r.baselines.length) return null;
   return (
     <section aria-labelledby="dk-base" className={card}>
@@ -681,23 +695,23 @@ function Baselines({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean })
         <table className="w-full min-w-[560px] text-left text-[12.5px]">
           <thead className="text-[#121417]/55">
             <tr>
-              <th className="pb-1 pr-3 font-normal">Baseline</th>
-              <th className="pb-1 pr-3 text-right font-normal">Rows</th>
-              <th className="pb-1 pr-3 text-right font-normal">{prob ? "Brier, model" : "Median miss, model"}</th>
-              <th className="pb-1 pr-3 text-right font-normal">Baseline</th>
-              <th className="pb-1 pr-3 font-normal">Model</th>
-              <th className="pb-1 text-right font-normal">Set-ups model better</th>
+              <th className="pb-1 pr-3 font-normal">{T.ui.baseCols.name}</th>
+              <th className="pb-1 pr-3 text-right font-normal">{T.ui.baseCols.rows}</th>
+              <th className="pb-1 pr-3 text-right font-normal">{prob ? T.ui.baseCols.modelBrier : T.ui.baseCols.modelMiss}</th>
+              <th className="pb-1 pr-3 text-right font-normal">{T.ui.baseCols.base}</th>
+              <th className="pb-1 pr-3 font-normal">{T.ui.baseCols.model}</th>
+              <th className="pb-1 text-right font-normal">{T.ui.baseCols.units}</th>
             </tr>
           </thead>
           <tbody>
             {r.baselines.map((b) => (
               <tr key={b.name} className="border-t border-[#121417]/10">
-                <td className="py-1.5 pr-3">{b.name}</td>
+                <td className="py-1.5 pr-3">{T.ui.baselines[b.name] ?? b.name}</td>
                 <td className="py-1.5 pr-3 text-right font-mono">{fmt(b.rows)}</td>
                 <td className="py-1.5 pr-3 text-right font-mono">{errTxt(b.model, rel, prob)}</td>
                 <td className="py-1.5 pr-3 text-right font-mono">{errTxt(b.baseline, rel, prob)}</td>
                 <td className="py-1.5 pr-3">
-                  {(b.model_better ? GOOD : BAD).icon} {b.model_better ? "better" : "worse"}
+                  {(b.model_better ? GOOD : BAD).icon} {b.model_better ? T.ui.better : T.ui.worse}
                 </td>
                 <td className="py-1.5 text-right font-mono">{b.units_compared && r.data.units ? `${b.units_model_better} / ${b.units_compared} (p ${pTxt(b.p_sign)})` : "—"}</td>
               </tr>
@@ -710,6 +724,7 @@ function Baselines({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean })
 }
 
 function MarkRow({ m, set, remove, metrics, cols }: { m: MarkDraft; set: (m: MarkDraft) => void; remove: () => void; metrics: Record<string, string>; cols: string[] }) {
+  const T = useT();
   const F = T.freeze;
   return (
     <div className="rounded-xl bg-[#121417]/[0.03] p-3">
@@ -721,7 +736,7 @@ function MarkRow({ m, set, remove, metrics, cols }: { m: MarkDraft; set: (m: Mar
             </option>
           ))}
         </select>
-        <select aria-label="Comparison" value={m.op} onChange={(ev) => set({ ...m, op: ev.target.value as MarkDraft["op"] })} className={`${field} mt-0 px-2 font-mono text-[13px]`}>
+        <select aria-label={T.ui.comparison} value={m.op} onChange={(ev) => set({ ...m, op: ev.target.value as MarkDraft["op"] })} className={`${field} mt-0 px-2 font-mono text-[13px]`}>
           <option value="<=">≤</option>
           <option value=">=">≥</option>
         </select>
@@ -736,8 +751,8 @@ function MarkRow({ m, set, remove, metrics, cols }: { m: MarkDraft; set: (m: Mar
             ))}
           </select>
           <select aria-label={F.kind} value={m.kind} onChange={(ev) => set({ ...m, kind: ev.target.value as MarkDraft["kind"] })} className={`${field} mt-0 px-2 text-[13px]`}>
-            <option value="bias">bias</option>
-            <option value="spread">spread</option>
+            <option value="bias">{T.ui.kinds.bias}</option>
+            <option value="spread">{T.ui.kinds.spread}</option>
           </select>
           <input aria-label={F.group} placeholder={F.group} value={m.group} onChange={(ev) => set({ ...m, group: ev.target.value })} className={`${field} mt-0 px-2 text-[13px]`} />
         </div>
@@ -750,8 +765,9 @@ function MarkRow({ m, set, remove, metrics, cols }: { m: MarkDraft; set: (m: Mar
 }
 
 function FreezeCard({ refEl, r, prob, cols, state, setState }: { refEl: React.RefObject<HTMLElement | null>; r: Report; prob: boolean; cols: string[]; state: { title: string; hypothesis: string; data: string; marks: MarkDraft[] }; setState: (s: { title: string; hypothesis: string; data: string; marks: MarkDraft[] }) => void }) {
+  const T = useT();
   const F = T.freeze;
-  const metrics = METRICS[prob ? "probability" : "value"];
+  const metrics = Object.fromEntries(Object.entries(METRICS[prob ? "probability" : "value"]).map(([k, v]) => [k, T.engine.metrics[k] ?? v]));
   const [publish, setPublish] = useState(false);
   const [out, setOut] = useState<{ sending?: boolean; error?: string; sha?: string; at?: string | null; lock?: Lock }>({});
   const defaultMark = (): MarkDraft =>
@@ -783,7 +799,7 @@ function FreezeCard({ refEl, r, prob, cols, state, setState }: { refEl: React.Re
               </a>
             )}
             <button type="button" onClick={() => setOut({})} className="rounded-full px-4 py-2 text-[13.5px] ring-1 ring-[#121417]/25">
-              New
+              {T.ui.again}
             </button>
           </div>
         </div>
@@ -846,6 +862,7 @@ function FreezeCard({ refEl, r, prob, cols, state, setState }: { refEl: React.Re
 }
 
 function TestCard({ onLock }: { onLock: (a: Active) => void }) {
+  const T = useT();
   const X = T.test;
   const [error, setError] = useState<string | null>(null);
   return (
@@ -874,7 +891,7 @@ function TestCard({ onLock }: { onLock: (a: Active) => void }) {
               const body = res ? ((await res.json().catch(() => ({}))) as { ok?: boolean; registered_at?: string }) : {};
               onLock({ lock: pl.lock, sha, registered: body.ok ? body.registered_at ?? null : null });
             } catch {
-              setError("Not a DK lock file.");
+              setError(T.ui.notLock);
             }
           }}
         />
@@ -885,13 +902,14 @@ function TestCard({ onLock }: { onLock: (a: Active) => void }) {
 }
 
 function LockResult({ r, active, onClear }: { r: Report; active: Active; onClear: () => void }) {
+  const T = useT();
   const X = T.test;
   const pass = r.marks.length > 0 && r.marks.every((m) => m.holds === true);
   return (
     <section aria-labelledby="dk-lockres" className={`${card} ring-2 ${pass ? "ring-[#0aac23]/50" : "ring-[#dc3c3d]/50"}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="dk-lockres" className={h2}>
-          {active.lock.title || "Lock"}
+          {active.lock.title || T.ui.lock}
         </h2>
         <button type="button" onClick={onClear} className="text-[12.5px] text-[#121417]/60 underline">
           {X.clear}
@@ -903,7 +921,7 @@ function LockResult({ r, active, onClear }: { r: Report; active: Active; onClear
       {active.lock.hypothesis && <p className="mt-2 text-[14px] text-[#121417]/75">{active.lock.hypothesis}</p>}
       <p className="mt-2 break-all font-mono text-[12px] text-[#121417]/60">
         {active.sha} · {X.frozen} {active.lock.frozen_at}
-        {active.registered === undefined ? "" : active.registered ? ` · registered ${new Date(active.registered).toUTCString()}` : ` · ${X.notRegistered}`}
+        {active.registered === undefined ? "" : active.registered ? T.ui.registeredAt(new Date(active.registered).toUTCString()) : ` · ${X.notRegistered}`}
       </p>
       <ul className="mt-4 space-y-1.5 text-[13.5px]">
         {r.marks.map((m, i) => (
@@ -916,7 +934,7 @@ function LockResult({ r, active, onClear }: { r: Report; active: Active; onClear
               {m.column ? ` (${m.column}, ${m.kind}${m.group ? `, ${m.group}` : ""})` : ""} {m.op === "<=" ? "≤" : "≥"} {m.value}
             </span>
             <span className="text-[#121417]/65">
-              actual {m.actual === null ? "—" : sig3(m.actual)} · {m.holds === null ? X.na : m.holds ? X.held : X.failed}
+              {T.ui.actual} {m.actual === null ? "—" : sig3(m.actual)} · {m.holds === null ? X.na : m.holds ? X.held : X.failed}
             </span>
           </li>
         ))}
@@ -926,6 +944,7 @@ function LockResult({ r, active, onClear }: { r: Report; active: Active; onClear
 }
 
 function Evidence({ result, source }: { result: Result; source: Source }) {
+  const T = useT();
   const E = T.evidence;
   return (
     <section aria-labelledby="dk-ev" className={card}>
@@ -940,7 +959,7 @@ function Evidence({ result, source }: { result: Result; source: Source }) {
           download(
             `dk-report-${result.sha.slice(0, 12)}.json`,
             JSON.stringify(
-              { evidence_format: "ittsui-dk/1", dk: DK, evidence_sha256: result.sha, hash_of: "SHA-256 of the canonical JSON of `report` (sorted keys, numbers to 10 significant digits)", data: source.id === "own" ? "your file (not included)" : source.name, report: result.report, created_at: new Date().toISOString() },
+              { evidence_format: "ittsui-dk/1", dk: DK, evidence_sha256: result.sha, hash_of: "SHA-256 of the canonical JSON of `report` (sorted keys, numbers to 10 significant digits)", data: source.id === "own" ? T.ui.yourFile : source.name, report: result.report, created_at: new Date().toISOString() },
               null,
               2,
             ) + "\n",
@@ -955,6 +974,7 @@ function Evidence({ result, source }: { result: Result; source: Source }) {
 }
 
 function ApiCard({ draft }: { draft: Draft }) {
+  const T = useT();
   const A = T.api;
   const body = JSON.stringify({ csv: "<your CSV, header row first>", config: fromDraft(draft) });
   return (
@@ -967,13 +987,13 @@ function ApiCard({ draft }: { draft: Draft }) {
         <a href={A.keyLink} className="underline">
           {A.keyText}
         </a>
-        . Schema: <a href="/api/v1/dk" className="font-mono underline">/api/v1/dk</a>
+        {T.ui.schema} <a href="/api/v1/dk" className="font-mono underline">/api/v1/dk</a>
       </p>
       <pre className="mt-3 overflow-x-auto rounded-lg bg-[#121417] p-4 font-mono text-[12px] leading-relaxed text-white">
         {`curl -s ${API} \\\n  -H "Content-Type: application/json" \\\n  -d '${body}'`}
       </pre>
       <p className="mt-3 text-[13px] text-[#121417]/65">
-        Add <span className="font-mono">&quot;lock&quot;</span> (a lock file&apos;s JSON) to score its marks; the answer says when the server first registered it.
+        {T.ui.addLock[0]} <span className="font-mono">&quot;lock&quot;</span> {T.ui.addLock[1]}
       </p>
     </section>
   );
