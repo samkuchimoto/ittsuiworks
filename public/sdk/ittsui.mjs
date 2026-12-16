@@ -1,5 +1,5 @@
 // Ittsui Works SDK 1.0.0 (JavaScript and TypeScript; types in ittsui.d.ts). No dependencies.
-// Runs in browsers, Node 18+, Deno and Bun. Docs: https://ittsuiworks.com/developers
+// Runs in browsers, Node 20+, Deno and Bun. Docs: https://ittsuiworks.com/developers
 //
 //   import { Ittsui } from "./ittsui.mjs";
 //   const it = new Ittsui();                       // no key: 30 calls an hour per IP

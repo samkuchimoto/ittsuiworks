@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       { source: "/sdk/ittsui.mjs", headers: [cors, { key: "Content-Type", value: "text/javascript; charset=utf-8" }] },
       { source: "/sdk/ittsui.d.ts", headers: [cors, { key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       { source: "/sdk/ittsui.py", headers: [cors, { key: "Content-Type", value: "text/plain; charset=utf-8" }] },
+      { source: "/.well-known/mcp-registry-auth", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       { source: "/lab/:file*", headers: [cors] },
       { source: "/hdph/:file*", headers: [cors] },
     ];

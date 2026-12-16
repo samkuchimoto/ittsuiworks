@@ -71,8 +71,9 @@ detail, no pre-registered prediction text.
 terms or level labels in public files, on a services link in the main menu, when an exported result no longer
 matches its published hash, when a lab result export lacks `where`, `limitations`, `prior_art` or its SHA-256 lock,
 when a private mechanism word appears in a lab export, when the Impact lab's open engine no longer reproduces the
-private simulator's parity cases, when a photograph by others lacks its credit, licence or source, and when a research
-page shows construction or recruitment imagery. Loosening a rule needs the founder's explicit authorization; adding one does not.
+private simulator's parity cases, when a photograph by others lacks its credit, licence or source, when a research
+page shows construction or recruitment imagery, when the SDK, its npm and PyPI packages and the MCP Registry entry
+disagree on a version, and when a private key is in the repository. Loosening a rule needs the founder's explicit authorization; adding one does not.
 
 ## Where things are
 
@@ -96,4 +97,9 @@ page shows construction or recruitment imagery. Loosening a rule needs the found
   `src/lib/lab/dk*.json` and `public/lab/dk*-runs.csv`, written by the private export scripts. check:directive refuses
   claim or novelty words outside a negation, a failed self-check, a V1 figure DK no longer reproduces, and an engine
   version other than the one the latest DK validation tested: change the engine, then validate it under a new lock.
+- Distribution (`/developers`, 16 Dec 2026): the SDK is `public/sdk/` (the only source); `sdk/` holds the npm and PyPI
+  manifests and READMEs (MIT, for the client library only); `node scripts/sdk-packages.mjs` assembles both packages in
+  `dist-sdk/`. `server.json` is the MCP Registry entry for `/api/mcp` (`com.ittsuiworks/record`, namespace proved by
+  `public/.well-known/mcp-registry-auth`); `node scripts/publish-mcp-registry.mjs <key.pem>` publishes it. The private key
+  stays outside this repository. A new version of the SDK or the endpoint is a new version in every manifest.
 - `README.md` documents the services code (recruiting, sourcing, Japan platform), not the company's direction.

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ittsuiworks/record",
+  "title": "Ittsui Works",
+  "description": "Frozen tests with failures kept, dataset hashes, and three instruments to run on your own data.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ittsuiworks.com/developers#mcp",
+  "icons": [
+    { "src": "https://ittsuiworks.com/icons/app-192.png", "mimeType": "image/png", "sizes": ["192x192"] },
+    { "src": "https://ittsuiworks.com/icons/app-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ittsuiworks.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. A free early-access key (https://ittsuiworks.com/test#access) as 'Bearer itk_...' raises the limit from 30 to 1,000 calls an hour.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ const failures = [];
 const fail = (msg) => failures.push(msg);
 
 // Public files: everything served or readable in this public repository.
-const TEXT = /\.(ts|tsx|js|mjs|json|md|txt|css|html|xml|csv|svg|webmanifest)$/i;
+const TEXT = /\.(ts|tsx|js|mjs|json|md|txt|css|html|xml|csv|svg|webmanifest|py|toml)$/i;
 const SKIP = new Set(["node_modules", ".next", ".git", ".vercel", "media", "icons"]);
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -21,7 +21,7 @@ function* walk(dir) {
     else if (TEXT.test(name)) yield p;
   }
 }
-const files = [...walk(join(root, "src")), ...walk(join(root, "public")), ...walk(join(root, "scripts")), join(root, "README.md"), join(root, "CLAUDE.md")];
+const files = [...walk(join(root, "src")), ...walk(join(root, "public")), ...walk(join(root, "scripts")), ...walk(join(root, "sdk")), join(root, "server.json"), join(root, "README.md"), join(root, "CLAUDE.md")];
 
 // 1. No Hebrew, religious references or level labels in public material (8 Dec 2026, internal foundation and framework).
 const HEBREW = /[֐-׿יִ-ﭏ]/;
@@ -250,6 +250,34 @@ for (const rel of TEST_FILES) {
     text.split("\n").forEach((line, i) => {
       if (ABOVE.test(line)) fail(`${relative(root, f)}:${i + 1} "superiority" in a public file: say what we surpassed in our own record instead: ${line.trim().slice(0, 80)}`);
     });
+  }
+}
+
+// 11. Distribution (16 Dec 2026): the SDK the site serves, its npm and PyPI packages and the MCP Registry entry give one
+// version; the registry entry describes this endpoint within the registry's limits; no private key is in this repository.
+{
+  const readRoot = (p) => readFileSync(join(root, p), "utf8");
+  const versions = {
+    "public/sdk/ittsui.mjs": readRoot("public/sdk/ittsui.mjs").match(/export const VERSION = "([^"]+)"/)?.[1],
+    "public/sdk/ittsui.py": readRoot("public/sdk/ittsui.py").match(/^VERSION = "([^"]+)"/m)?.[1],
+    "sdk/npm/package.json": JSON.parse(readRoot("sdk/npm/package.json")).version,
+    "sdk/python/pyproject.toml": readRoot("sdk/python/pyproject.toml").match(/^version = "([^"]+)"/m)?.[1],
+  };
+  if (new Set(Object.values(versions)).size !== 1) fail(`SDK versions disagree: ${JSON.stringify(versions)}`);
+  const server = JSON.parse(readRoot("server.json"));
+  const mcpVersion = readRoot("src/app/api/mcp/route.ts").match(/^const VERSION = "([^"]+)"/m)?.[1];
+  if (server.version !== mcpVersion) fail(`server.json: version ${server.version} is not the MCP endpoint's ${mcpVersion}`);
+  if (!(server.description?.length <= 100)) fail("server.json: the registry takes a description of 100 characters at most");
+  if (server.remotes?.[0]?.url !== "https://ittsuiworks.com/api/mcp") fail("server.json: the remote must be https://ittsuiworks.com/api/mcp");
+  if (!/^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/]{43}=\r?\n?$/.test(readRoot("public/.well-known/mcp-registry-auth"))) fail("public/.well-known/mcp-registry-auth: not one MCPv1 Ed25519 public key record");
+  for (const f of files) {
+    let text;
+    try {
+      text = readFileSync(f, "utf8");
+    } catch {
+      continue;
+    }
+    if (f !== SELF && /-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(text)) fail(`${relative(root, f)}: a private key; keep it outside this repository`);
   }
 }
 

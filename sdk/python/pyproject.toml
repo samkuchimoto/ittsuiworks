@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ittsui"
+version = "1.0.0"
+description = "Client for the Ittsui Works research record and instruments: frozen tests with failures kept, dataset hashes, and three instruments to run on your own data."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kuchimoto LLC" }]
+keywords = ["ittsui", "robotics", "physical-intelligence", "research", "reproducibility", "sha256", "mcp", "sdk"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+]
+
+[project.urls]
+Homepage = "https://ittsuiworks.com/developers"
+Source = "https://github.com/samkuchimoto/ittsuiworks/tree/main/sdk/python"
+
+[tool.setuptools]
+py-modules = ["ittsui"]

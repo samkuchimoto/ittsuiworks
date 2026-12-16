@@ -1,0 +1,23 @@
+{
+  "name": "ittsui",
+  "version": "1.0.0",
+  "description": "Client for the Ittsui Works research record and instruments: frozen tests with failures kept, dataset hashes, and three instruments to run on your own data.",
+  "type": "module",
+  "main": "./ittsui.mjs",
+  "module": "./ittsui.mjs",
+  "types": "./ittsui.d.ts",
+  "exports": {
+    ".": {
+      "types": "./ittsui.d.ts",
+      "import": "./ittsui.mjs"
+    }
+  },
+  "files": ["ittsui.mjs", "ittsui.d.ts", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "keywords": ["ittsui", "robotics", "physical-intelligence", "research", "reproducibility", "sha256", "mcp", "sdk"],
+  "homepage": "https://ittsuiworks.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/samkuchimoto/ittsuiworks.git", "directory": "sdk/npm" },
+  "author": "Kuchimoto LLC",
+  "license": "MIT"
+}
