@@ -18,7 +18,7 @@ import { BRAND, EMAIL, SITE_URL, pathFor, type Locale } from "@/lib/site";
  * beside only what has been verified, with dates and where it was tested, then the four fields and where each stands.
  * No level labels or religious references on public pages. Imagery (8 Dec 2026): photographs by others, each credited
  * and marked not ours (components/Plate); the founder's Tokyo photos are on /archive.
- * The layout (16 Dec 2026): a graphite opening with the mission in large type over our own simulation film, the
+ * The layout (16 Dec 2026, the site's own colours kept on 17 Dec): the mission in large type over our own simulation film, the
  * instruments as large rows, then ambition and verified results apart, the fields as image tiles, two ways in.
  */
 export const FIELD_STATUS: Record<string, string> = {
@@ -81,28 +81,28 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
       <ResearchBar lang={lang} t={t.header} groups={R.groups} current="/" path="/" />
       <main id="top" className="bg-[#FAFAF8] text-[#121417]">
         {/* The opening: the mission, two ways on, our own film. */}
-        <section aria-labelledby="hero-title" className="flex min-h-[calc(100svh-64px)] flex-col bg-[#121417] text-white">
+        <section aria-labelledby="hero-title" className="flex min-h-[calc(100svh-64px)] flex-col">
           <div className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-14 sm:px-8 lg:pb-14 lg:pt-20">
-            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{H.kicker}</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">{H.kicker}</p>
             <h1 id="hero-title" className={`font-display mt-5 max-w-[1180px] [word-break:auto-phrase] ${lang === "ja" ? "text-[30px] leading-[1.3] sm:text-[42px] lg:text-[54px]" : "text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] lg:text-[68px]"}`}>
               {H.mission}
             </h1>
             <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[17px] font-medium sm:text-[18px]">
-              <a href={at("/results")} className="group inline-flex items-center gap-2 text-white">
+              <a href={at("/results")} className="group inline-flex items-center gap-2 text-[#121417]">
                 <span aria-hidden className="text-[#c8461b]">↳</span>
-                <span className="underline decoration-white/30 underline-offset-[6px] transition group-hover:decoration-white">{H.primary}</span>
+                <span className="underline decoration-[#121417]/30 underline-offset-[6px] transition group-hover:decoration-[#121417]">{H.primary}</span>
               </a>
-              <a href={at("/research")} className="group inline-flex items-center gap-2 text-white/80">
-                <span aria-hidden className="text-white/40">↳</span>
-                <span className="underline decoration-white/20 underline-offset-[6px] transition group-hover:text-white group-hover:decoration-white">{H.secondary}</span>
+              <a href={at("/research")} className="group inline-flex items-center gap-2 text-[#121417]/75">
+                <span aria-hidden className="text-[#121417]/35">↳</span>
+                <span className="underline decoration-[#121417]/20 underline-offset-[6px] transition group-hover:text-[#121417] group-hover:decoration-[#121417]">{H.secondary}</span>
               </a>
             </p>
           </div>
-          <figure className="mt-auto bg-black">
+          <figure className="mx-auto mt-auto w-full max-w-[1440px] px-4 pb-10 sm:px-8 lg:pb-14">
             <HeroFilm src="/hdph/day0-side-by-side.mp4" poster="/media/sim-day0-poster.webp" label={U.film.caption} pause={U.film.label} play={U.film.play} />
-            <figcaption className="mx-auto flex max-w-[1440px] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 text-[12px] leading-snug text-white/50 sm:px-8">
+            <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-[12px] leading-snug text-[#121417]/55">
               <span className="max-w-[900px] [word-break:auto-phrase]">{U.film.caption}</span>
-              <a href={at("/notes/00-day0-audit")} className="whitespace-nowrap text-white/70 underline underline-offset-2 hover:text-white">
+              <a href={at("/notes/00-day0-audit")} className="whitespace-nowrap text-[#121417]/75 underline underline-offset-2 hover:text-[#121417]">
                 {U.film.more} →
               </a>
             </figcaption>
@@ -110,25 +110,25 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
         </section>
 
         {/* The instruments, one large row each. */}
-        <section aria-labelledby="rows-title" className="bg-[#121417] text-white">
+        <section aria-labelledby="rows-title" className="border-t border-[#121417]/10">
           <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-24">
-            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{U.rowsLabel}</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">{U.rowsLabel}</p>
             <h2 id="rows-title" className="font-display mt-3 text-[32px] leading-tight [word-break:auto-phrase] sm:text-[44px]">
               {U.rowsTitle}
             </h2>
-            <ul className="mt-10 border-b border-white/15">
+            <ul className="mt-10 border-b border-[#121417]/15">
               {U.rows.map((r) => (
-                <li key={r.href} className="border-t border-white/15">
+                <li key={r.href} className="border-t border-[#121417]/15">
                   <a href={hrefFor(lang, r.href)} className="group grid gap-x-8 gap-y-2 py-7 sm:py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:items-center">
                     <span className="font-display flex items-center gap-3 text-[34px] leading-none sm:text-[48px] lg:text-[56px]">
-                      <span aria-hidden className="text-[0.6em] text-white/35 transition group-hover:text-[#c8461b]">↳</span>
+                      <span aria-hidden className="text-[0.6em] text-[#121417]/30 transition group-hover:text-[#c8461b]">↳</span>
                       {r.name}
                     </span>
                     <span>
-                      <span className="block text-[17px] leading-snug text-white/80 [word-break:auto-phrase] sm:text-[19px]">{r.line}</span>
-                      <span className="mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/40">{r.tag}</span>
+                      <span className="block text-[17px] leading-snug text-[#121417]/80 [word-break:auto-phrase] sm:text-[19px]">{r.line}</span>
+                      <span className="mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.16em] text-[#121417]/45">{r.tag}</span>
                     </span>
-                    <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-white/70 transition group-hover:text-white">
+                    <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#121417]/70 transition group-hover:text-[#121417]">
                       {U.open} <span aria-hidden className="transition group-hover:translate-x-1">→</span>
                     </span>
                   </a>
@@ -193,20 +193,20 @@ export function ResearchHome({ t, lang }: { t: Dict; lang: Locale }) {
         </section>
 
         {/* Two ways in. */}
-        <section aria-labelledby="ways" className="bg-[#121417] text-white">
+        <section aria-labelledby="ways" className="border-t border-[#121417]/10">
           <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:py-24">
-            <h2 id="ways" className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">{U.waysLabel}</h2>
-            <div className="mt-8 grid gap-px bg-white/15 md:grid-cols-2">
+            <h2 id="ways" className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#121417]/55">{U.waysLabel}</h2>
+            <div className="mt-8 grid gap-px bg-[#121417]/15 md:grid-cols-2">
               {M.tracks.map((tr) => (
-                <div key={tr.name} className="bg-[#121417] py-6 md:px-8 md:first:pl-0">
+                <div key={tr.name} className="bg-[#FAFAF8] py-6 md:px-8 md:first:pl-0">
                   <p className="font-display text-[34px] leading-tight sm:text-[44px]">{tr.name}</p>
-                  <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-white/65 [word-break:auto-phrase]">{tr.who}</p>
+                  <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-[#121417]/65 [word-break:auto-phrase]">{tr.who}</p>
                   <ul className="mt-6 space-y-3">
                     {tr.links.map(([label, href]) => (
                       <li key={href}>
                         <a href={hrefFor(lang, href)} className="group inline-flex items-center gap-2 text-[17px] font-medium">
                           <span aria-hidden className="text-[#c8461b]">↳</span>
-                          <span className="underline decoration-white/25 underline-offset-[6px] transition group-hover:decoration-white">{label}</span>
+                          <span className="underline decoration-[#121417]/25 underline-offset-[6px] transition group-hover:decoration-[#121417]">{label}</span>
                         </a>
                       </li>
                     ))}

@@ -32,7 +32,7 @@ export function HeroFilm({ src, poster, label, pause, play }: { src: string; pos
 
   return (
     <div className="relative">
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} width={968} height={360} className="mx-auto block aspect-[968/360] w-full max-w-[1280px] bg-black" />
+      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} width={968} height={360} className="block aspect-[968/360] w-full rounded-2xl bg-black" />
       <button
         type="button"
         onClick={toggle}

@@ -10,7 +10,7 @@ const T = {
 };
 
 /** Search everything with ⌘K, Ctrl+K or "/" (16 Dec 2026). Words must all appear; titles that start with them come first. */
-export function SearchPalette({ items, lang, tone = "light" }: { items: SearchItem[]; lang: Locale; tone?: "light" | "dark" }) {
+export function SearchPalette({ items, lang }: { items: SearchItem[]; lang: Locale }) {
   const t = T[lang];
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -65,14 +65,14 @@ export function SearchPalette({ items, lang, tone = "light" }: { items: SearchIt
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t.button}
-        className={`flex h-[34px] items-center gap-2 rounded-full px-2.5 text-[13.5px] ring-1 transition sm:px-3 ${tone === "dark" ? "text-white/70 ring-white/20 hover:text-white hover:ring-white/45" : "text-[#121417]/60 ring-[#121417]/15 hover:text-[#121417] hover:ring-[#121417]/35"}`}
+        className="flex h-[34px] items-center gap-2 rounded-full px-2.5 text-[13.5px] text-[#121417]/60 ring-1 ring-[#121417]/15 transition hover:text-[#121417] hover:ring-[#121417]/35 sm:px-3"
       >
         <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <circle cx="8.5" cy="8.5" r="5.5" />
           <path d="M13 13l4 4" strokeLinecap="round" />
         </svg>
         <span className="hidden sm:inline">{t.button}</span>
-        <kbd className={`hidden rounded px-1.5 font-mono text-[11px] xl:inline ${tone === "dark" ? "bg-white/10" : "bg-[#121417]/[0.06]"}`}>{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <kbd className="hidden rounded bg-[#121417]/[0.06] px-1.5 font-mono text-[11px] lg:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
       {open && (
         <div className="fixed inset-0 z-[100] bg-[#121417]/40 px-3 pt-[10vh] backdrop-blur-sm" onMouseDown={() => setOpen(false)} role="presentation">

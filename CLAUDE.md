@@ -114,9 +114,10 @@ published starter-pack file changes. Loosening a rule needs the founder's explic
 - Starter packs (`/docs/starter`, 16 Dec 2026): `public/starter/v1` (a DK build gate in Node and Python with its GitHub
   Actions workflow, a contact sweep, an MCP config). Workflows pin these files by SHA-256: `SHA256SUMS` lists every file
   and check:directive refuses a change. A new version is a new folder (v2), never an edit.
-- Layout (16 Dec 2026): research pages share one graphite sticky bar (`ResearchBar` in `components/Header.tsx`: the
-  logo, the four groups marked "↳", search, language, data room; a full menu on phones). The home page opens on
-  graphite with the mission in large type over our own simulation film (`public/hdph/day0-side-by-side.mp4`, poster
+- Layout (16 Dec 2026; the site's paper and graphite colours kept, at the founder's word, 17 Dec): research pages share
+  one sticky bar (`ResearchBar` in `components/Header.tsx`: the
+  logo, the four groups marked "↳", search, language, data room; a full menu on phones). The home page opens with
+  the mission in large type over our own simulation film (`public/hdph/day0-side-by-side.mp4`, poster
   `public/media/sim-day0-poster.webp`, `components/HeroFilm`, captioned "simulation" with its robot model's credit),
   then the instruments as large rows, ambition and verified results apart, the fields as image tiles, two ways in
   (texts: `HOME_UX` and `MAP` in `content/map-site.ts`). /research shows how the parts fit (`components/SystemMap`).
