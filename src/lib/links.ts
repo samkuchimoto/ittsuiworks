@@ -1,7 +1,7 @@
 import { pathFor, type Locale } from "./site";
 
 /** Pages that exist in English only: a Japanese link goes straight to them, labelled （英語）. */
-export const EN_ONLY = ["/kernel", "/playground"];
+export const EN_ONLY = ["/kernel", "/playground", "/diligence"];
 
 /** A site link in a language: files, the API, llms.txt and English-only pages keep their one address. */
 export function hrefFor(lang: Locale, href: string): string {

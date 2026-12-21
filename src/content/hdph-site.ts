@@ -215,23 +215,25 @@ export const EU2027 = {
 
 export const DILIGENCE = {
   metaTitle: "Diligence | Ittsui Works",
-  metaDescription: "The Ittsui Works data room, under NDA: Technical Note 00, the frozen lock and full reports, the kernel specification, evidence register, IP record and the 21-day plan.",
+  metaDescription: "The Ittsui Works data room, under NDA: the record as of 22 December 2026, full reports and locks, the kernel specification, evidence registers and the IP record. Check the public record first.",
   label: "Diligence",
   title: "Data room, under NDA.",
   intro: "For investors and technical reviewers. Write to the founder; access follows a signed NDA.",
+  // Updated 22 Dec 2026 with the data room itself: the record first, failures first; earlier documents kept as dated records.
   contents: [
-    "Three-page preview",
+    "The record as of 22 December 2026: every frozen test, failures first, and what is not run yet",
     "Technical Note 00 and R1: full reports, locks and code hashes",
     "Kernel specification (confidential)",
-    "Evidence register: every claim, its source, its status",
+    "Evidence registers: every claim, its source, its status",
     "IP: human conception record, prior art",
     "EU 2023/1230 note",
-    "Company, capital and grant facts",
-    "21-day plan and hardware validation plan",
+    "Company, capital and grant facts (Kuchimoto LLC)",
+    "Hardware validation plan",
   ],
   checkTitle: "Check first, without an NDA",
   checkNote: "Download a file, compute its SHA-256, compare it with the hash shown here.",
   checks: [
+    { label: "The whole record", text: "every test, its lock commit and its files' hashes, failures included", href: "/explore" },
     { label: "Verified results", text: "R1 (8 Dec 2026): every mark, the lock and report hashes", href: "/results" },
     { label: "R1 T0 per-run data (CSV)", href: r1.tests.t0.csv.path, sha: r1.tests.t0.csv.sha256 },
     { label: "R1 T0b per-run data (CSV)", href: r1.tests.t0b.csv.path, sha: r1.tests.t0b.csv.sha256 },

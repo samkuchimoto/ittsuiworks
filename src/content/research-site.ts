@@ -254,6 +254,7 @@ const en = {
         { label: "All results", href: "/results", note: "Every frozen test, failures kept" },
         { label: "Explore", href: "/explore", note: "The record, connected" },
         { label: "Updates", href: "/docs/updates", note: "Dated, failures included" },
+        { label: "Data room", href: "/diligence", note: "Under NDA, after the public record" },
       ],
     },
     {
@@ -278,10 +279,11 @@ const en = {
       ],
     },
   ] as NavGroup[],
-  // The data room is the header's one button (no second menu tab); services sit in the footer only (8 Dec 2026).
+  // The header's one button runs a test (22 Dec 2026): the case is that anyone can check the work themselves. The data
+  // room (under NDA) sits in the Results menu and the footer. Services sit in the footer only (8 Dec 2026).
   headerLinks: [{ label: "Company", href: "/faq#company" }],
-  cta: "Data room",
-  ctaHref: "/diligence",
+  cta: "Run a test",
+  ctaHref: "/test",
   secondary: { label: "Verified results", href: "/results" },
   footerTagline: "Research and invention for humanity's physical capabilities. Ambition and verified results, shown apart.",
   // Research pages (15 Dec 2026): the sourcing service's note stays on the service pages, where the service is offered.
@@ -542,6 +544,7 @@ const ja: typeof en = {
         { label: "すべての結果", href: "/results", note: "固定した試験すべて。不合格も" },
         { label: "探索", href: "/explore", note: "記録を、つながりで" },
         { label: "更新", href: "/docs/updates", note: "日付つき。不合格も" },
+        { label: "データルーム（英語）", href: "/diligence", note: "NDAのもとで。まず公開記録を" },
       ],
     },
     {
@@ -567,8 +570,8 @@ const ja: typeof en = {
     },
   ] as NavGroup[],
   headerLinks: [{ label: "会社概要", href: "/faq#company" }],
-  cta: "データルーム",
-  ctaHref: "/diligence",
+  cta: "テストを実行",
+  ctaHref: "/test",
   secondary: { label: "検証済みの結果", href: "/results" },
   footerTagline: "人類の物理的な能力を高める、研究と発明。目標と検証済みの結果を分けて示します。",
   footerService: "一対ワークスは、フィジカル・インテリジェンス、ロボティクス、計算、エンジニアリングの研究と発明を行っています。",
