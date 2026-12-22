@@ -67,7 +67,7 @@ export function PlantFlaw({ lang = "en" }: { lang?: "en" | "ja" }) {
   }, [tryRes]);
 
   const rep = tryRes?.report.findings.replication;
-  const confirm = !tryRes?.shown ? null : !rep?.possible ? T.noSplit : rep.replicated && rep.column === tryRes.shown.column ? T.heldUp : T.notHeld;
+  const confirm = !tryRes?.shown ? null : !rep?.possible ? T.noSplit : rep.list.some((x) => x.q < 0.05 && x.column === tryRes.shown!.column) ? T.heldUp : T.notHeld;
   const why = tryRes ? T.why[tryRes.outcome] : "";
   const good = tryRes && (tryRes.outcome === "found" || tryRes.outcome === "quiet");
 

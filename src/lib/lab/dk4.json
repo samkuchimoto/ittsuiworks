@@ -1,0 +1,285 @@
+{
+ "id": "DK4",
+ "date": "2026-12-22",
+ "where": "simulation with known answers: 400 generated datasets per arm (18 arms: values, set-ups, forecasts)",
+ "lock_sha256": "1cc4894a30914c5cda53e313de65c423988ad2215708b857e7d95f1357e4e2bf",
+ "lock_commit": "1795e95",
+ "engine": {
+  "name": "ittsui-dk",
+  "version": "1.3.0"
+ },
+ "n_per_arm": 400,
+ "question": "An outside review of DK 1.2.0 reported false findings in small noisy groups, a shared shift read as a group pattern, probabilities below 0.5 read as 'too sure', a single held-out split, and bands that under-cover a new set-up. Each was first checked on data. Does DK 1.3.0 fix them and still find what 1.2.0 found?",
+ "marks": [
+  {
+   "id": "N1",
+   "rule": "unbiased errors, small noisy group: bias finding on g",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0175,
+   "met": true
+  },
+  {
+   "id": "N2",
+   "rule": "zero-median skewed errors, small noisy group: bias finding on g",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.015,
+   "met": true
+  },
+  {
+   "id": "N3",
+   "rule": "honest forecasts, hard and easy groups: any finding on g",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0,
+   "met": true
+  },
+  {
+   "id": "N4",
+   "rule": "every forecast 0.15 too low: any finding on x (low or high forecasts)",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0,
+   "met": true
+  },
+  {
+   "id": "N5a",
+   "rule": "no pattern: any finding",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0475,
+   "met": true
+  },
+  {
+   "id": "N5b",
+   "rule": "no pattern: a pattern confirmed in held-out halves",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0.005,
+   "met": true
+  },
+  {
+   "id": "N6a",
+   "rule": "honest forecaster: any finding",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0375,
+   "met": true
+  },
+  {
+   "id": "N6b",
+   "rule": "honest forecaster: a pattern confirmed",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0,
+   "met": true
+  },
+  {
+   "id": "N6c",
+   "rule": "honest forecaster: flagged not honest",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.0275,
+   "met": true
+  },
+  {
+   "id": "P1a",
+   "rule": "bias 0.10 between set-ups: found",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 0.97,
+   "met": true
+  },
+  {
+   "id": "P1b",
+   "rule": "bias 0.10 between set-ups: confirmed in held-out halves",
+   "op": ">=",
+   "value": 0.6,
+   "actual": 0.7425,
+   "met": true
+  },
+  {
+   "id": "P2",
+   "rule": "spread x2 within set-ups: found",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "P3a",
+   "rule": "one group 0.10 low: found",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 0.975,
+   "met": true
+  },
+  {
+   "id": "P3b",
+   "rule": "one group 0.10 low: right group named",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 0.97,
+   "met": true
+  },
+  {
+   "id": "P3c",
+   "rule": "one group 0.10 low: confirmed",
+   "op": ">=",
+   "value": 0.6,
+   "actual": 0.7775,
+   "met": true
+  },
+  {
+   "id": "P4",
+   "rule": "forecasts 0.15 too high in one region: found",
+   "op": ">=",
+   "value": 0.5,
+   "actual": 0.6425,
+   "met": true
+  },
+  {
+   "id": "C1a",
+   "rule": "every probability 0.10 too low: flagged",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "C1b",
+   "rule": "every probability 0.10 too low: read as too low",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "C2a",
+   "rule": "odds 1.8 times too extreme: flagged",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "C2b",
+   "rule": "odds 1.8 times too extreme: read as too sure",
+   "op": ">=",
+   "value": 0.9,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "C3a",
+   "rule": "probabilities below 0.35, shifted 0.5 in logit: read as too sure (1.2.0 read every such case as too sure)",
+   "op": "<=",
+   "value": 0.07,
+   "actual": 0.04,
+   "met": true
+  },
+  {
+   "id": "C3b",
+   "rule": "probabilities below 0.35, shifted 0.5 in logit: read as too low",
+   "op": ">=",
+   "value": 0.8,
+   "actual": 0.9925,
+   "met": true
+  },
+  {
+   "id": "C4",
+   "rule": "bump of 0.25 around 0.5: flagged",
+   "op": ">=",
+   "value": 0.6,
+   "actual": 0.7825,
+   "met": true
+  },
+  {
+   "id": "B1",
+   "rule": "10 set-ups: new-set-up 90 % band, mean coverage of a row of a new set-up",
+   "op": ">=",
+   "value": 0.88,
+   "actual": 0.9424,
+   "met": true
+  },
+  {
+   "id": "B2",
+   "rule": "20 unequal set-ups: new-set-up 90 % band, mean coverage",
+   "op": ">=",
+   "value": 0.88,
+   "actual": 0.9407,
+   "met": true
+  },
+  {
+   "id": "E1a",
+   "rule": "column computed from the measured value: flagged",
+   "op": ">=",
+   "value": 0.95,
+   "actual": 1,
+   "met": true
+  },
+  {
+   "id": "E1b",
+   "rule": "input column x: flagged",
+   "op": "<=",
+   "value": 0.05,
+   "actual": 0,
+   "met": true
+  }
+ ],
+ "met": 27,
+ "of": 27,
+ "information": {
+  "1.2.0 N1 N2 N3 N4": [
+   0.085,
+   0.0775,
+   0.265,
+   1
+  ],
+  "1.2.0 confirmed P1 P3": [
+   0.815,
+   0.8125
+  ],
+  "1.2.0 P4 found": 0.7125,
+  "1.2.0 flagged C1 C2 C3 C4": [
+   0.065,
+   1,
+   0.9925,
+   0.045
+  ],
+  "1.2.0 C3 C5 read overconfident": [
+   0.9925,
+   0.995
+  ],
+  "C5 additive 0.08: flagged, too low, too sure": [
+   0.975,
+   0.96,
+   0.3325
+  ],
+  "row band coverage of a new set-up B1 B2": [
+   0.8756,
+   0.4933
+  ]
+ },
+ "reading": "Every failure mode the outside review reported, and our own checks confirmed, is fixed. On the same data 1.2.0 read a shift shared by every forecast as a group pattern in 100 % of datasets (1.3.0: 0 %), read low probabilities as 'too sure' in 99 % (4 %), and its band covered a row of a new set-up 49 % of the time (94 %). The cost: 1.3.0 confirms real patterns somewhat less often (0.74 against 0.82 for a bias between set-ups).",
+ "limitations": [
+  "Simulation: one planted pattern at a time, in data structures we chose; real errors can mix several.",
+  "Patterns are searched one column at a time, numeric columns cut in three; a pattern that needs two columns together can be missed.",
+  "The band for a new set-up assumes set-ups like the ones in the data (exchangeable); it says nothing about conditions outside them."
+ ],
+ "prior_art": [
+  "Welch (1951); Chung and Romano (2013), Annals of Statistics 41, 484-507: studentized permutation tests.",
+  "Meinshausen, Meier and Buehlmann (2009), JASA 104, 1671-1681: p-values over many splits.",
+  "Lee, Barber and Willett (2023), arXiv 2306.06342: hierarchical conformal prediction.",
+  "Cox (1958), Biometrika 45, 562-565: logistic recalibration; Dimitriadis, Gneiting and Jordan (2021), PNAS 118, e2016191118: CORP reliability.",
+  "Westfall and Young (1993): resampling-based multiple testing."
+ ],
+ "csv": {
+  "runs": {
+   "path": "lab/dk4-runs.csv",
+   "sha256": "b1a6dbe38c11a0803b3ecc6c116eff0f6d97f4a18a334c2f8736726d2563de17"
+  }
+ },
+ "summary_sha256": "0f813e579eb742ef3b18b066dea808516ff1c5139ed7dc58bf12b6f98f7aa27e"
+}

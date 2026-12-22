@@ -8,6 +8,7 @@ import r2 from "@/lib/hdph/r2.json";
 import dk1 from "@/lib/lab/dk1.json";
 import dk2 from "@/lib/lab/dk2.json";
 import dk3 from "@/lib/lab/dk3.json";
+import dk4 from "@/lib/lab/dk4.json";
 import l1 from "@/lib/lab/l1.json";
 import l2 from "@/lib/lab/l2.json";
 import l3 from "@/lib/lab/l3.json";
@@ -145,14 +146,15 @@ export function ontology(lang: Locale) {
     dk1: { q: ["q-dk"], lock: dk1.lock_sha256, commit: dk1.lock_commit, prior: dk1.prior_art, data: [["runs", L.data.dk, dk1.csv.runs.path]] },
     dk2: { q: ["q-dk"], lock: dk2.lock_sha256, commit: dk2.lock_commit, prior: dk2.prior_art, data: [["runs", L.data.dk, dk2.csv.runs.path]] },
     dk3: { q: ["q-dk"], lock: dk3.lock_sha256, commit: dk3.lock_commit, prior: dk3.prior_art, data: [["runs", L.data.dk, dk3.csv.runs.path]] },
+    dk4: { q: ["q-dk"], lock: dk4.lock_sha256, commit: dk4.lock_commit, prior: dk4.prior_art, data: [["runs", L.data.dk, dk4.csv.runs.path]] },
     task: { q: ["q-task"] },
   };
   const sha: Record<string, string> = {};
-  for (const j of [l1, l2, l3, l4, v1, dk1, dk2, dk3]) for (const v of Object.values(j.csv) as { path: string; sha256: string }[]) sha[slash(v.path)] = v.sha256;
+  for (const j of [l1, l2, l3, l4, v1, dk1, dk2, dk3, dk4]) for (const v of Object.values(j.csv) as { path: string; sha256: string }[]) sha[slash(v.path)] = v.sha256;
   for (const j of [day0, r1]) for (const k of ["t0", "t0b"] as const) sha[slash(j.tests[k].csv.path)] = j.tests[k].csv.sha256;
   sha[slash(r2.csv.path)] = r2.csv.sha256;
 
-  const order = ["l1", "l2", "l3", "l4", "day0", "r1", "r2", "v1", "dk1", "dk2", "dk3", "task"];
+  const order = ["l1", "l2", "l3", "l4", "day0", "r1", "r2", "v1", "dk1", "dk2", "dk3", "dk4", "task"];
   const works = new Map<string, Obj>();
   for (const id of order) {
     const c = card[id];
@@ -191,7 +193,7 @@ export function ontology(lang: Locale) {
   });
 
   // Chains: each result led to the next question
-  for (const [a, b] of [["l1", "l2"], ["l2", "l3"], ["l3", "l4"], ["l4", "l5"], ["day0", "r1"], ["r1", "r2"], ["r2", "t1"], ["dk1", "dk2"], ["dk2", "dk3"]]) link(a, b, "led");
+  for (const [a, b] of [["l1", "l2"], ["l2", "l3"], ["l3", "l4"], ["l4", "l5"], ["day0", "r1"], ["r1", "r2"], ["r2", "t1"], ["dk1", "dk2"], ["dk2", "dk3"], ["dk3", "dk4"]]) link(a, b, "led");
 
   // Instruments
   const ins: [string, keyof typeof L.i, string][] = [
@@ -215,6 +217,7 @@ export function ontology(lang: Locale) {
   link("dk1", "i-dk", "changed");
   link("dk2", "i-dk", "shown");
   link("dk3", "i-dk", "shown");
+  link("dk4", "i-dk", "shown");
   link("task", "i-task", "shown");
 
   // Question totals

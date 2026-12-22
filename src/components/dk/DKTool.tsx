@@ -408,6 +408,7 @@ function Tiles({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
   const vs = prob ? base : line ?? mean;
   const sig = r.findings.list.filter((f) => f.p_adjusted < 0.05).length;
   const rep = r.findings.replication;
+  const held = rep?.list.filter((x) => x.q < 0.05) ?? [];
   const used = `${T.ui.rows(fmt(r.data.rows_used))}${r.data.units ? T.ui.units(fmt(r.data.units)) : ""}${r.data.rows_dropped ? T.ui.dropped(fmt(r.data.rows_dropped), T.engine.dropped[r.data.dropped_reason ?? ""] ?? r.data.dropped_reason ?? "") : ""}`;
   const st = r.calibration.stated;
   const hon = r.calibration.honesty;
@@ -432,9 +433,9 @@ function Tiles({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
       {prob && hon ? (
         <Tile
           label={T.tiles.honest}
-          value={T.ui.sure[hon.reading] ?? hon.reading}
+          value={hon.reading === "consistent" ? T.ui.consistent : T.ui.honTile(hon.level.reading, hon.slope.reading)}
           status={hon.reading === "consistent" ? GOOD : BAD}
-          sub={T.ui.honSub(sig3(hon.z), pTxt(hon.p), sig3(r.calibration.ece ?? NaN))}
+          sub={T.ui.honSub(pTxt(hon.level.p_adjusted), pTxt(hon.slope.p_adjusted), pTxt(hon.curve.p_adjusted))}
         />
       ) : st ? (
         <Tile
@@ -448,9 +449,9 @@ function Tiles({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean }) {
       )}
       <Tile
         label={T.tiles.patterns}
-        value={rep?.replicated ? T.ui.heldOne : sig ? T.ui.significant(sig) : T.ui.noneFound}
-        status={rep?.replicated ? GOOD : sig ? WARN : undefined}
-        sub={`${T.ui.tried(r.findings.tried)}${rep?.replicated ? `: ${rep.column}, ${T.ui.kinds[rep.kind ?? ""] ?? rep.kind}` : rep && !rep.possible ? T.ui.noHeldOut(LIMITS.min_split) : ""}`}
+        value={held.length ? T.ui.heldN(held.length) : sig ? T.ui.significant(sig) : T.ui.noneFound}
+        status={held.length ? GOOD : sig ? WARN : undefined}
+        sub={`${T.ui.tried(r.findings.tried)}${held.length ? `: ${held.map((x) => `${x.column}, ${T.ui.kinds[x.kind] ?? x.kind}`).join("; ")}` : rep && !rep.possible ? T.ui.noHeldOut(LIMITS.min_split) : ""}`}
       />
     </section>
   );
@@ -468,10 +469,17 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
         {F.title}
       </h2>
       <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-[#121417]/75">{F.text}</p>
-      {rep && rep.possible && rep.column && (
+      {prob && <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-[#121417]/65">{F.probText}</p>}
+      {rep && rep.possible && (
         <p className="mt-3 text-[13.5px] text-[#121417]/80">
-          {T.ui.foundA} <span className="font-mono">{rep.column}</span>, {T.ui.kinds[rep.kind ?? ""] ?? rep.kind} {T.ui.adjustedP(pTxt(rep.p_found))} {T.ui.testedB(pTxt(rep.p_held_out), Boolean(rep.same_direction))}{" "}
-          <strong className="font-medium">{rep.replicated ? T.ui.heldUp : T.ui.notHeldUp}</strong>
+          {rep.list[0] && rep.list[0].chosen * 2 > rep.splits
+            ? F.held(rep.list[0].column, T.ui.kinds[rep.list[0].kind] ?? rep.list[0].kind, rep.list[0].chosen, rep.list[0].confirmed, rep.splits, pTxt(rep.list[0].q), rep.list[0].q < 0.05)
+            : F.heldNone}
+        </p>
+      )}
+      {r.findings.derived.length > 0 && (
+        <p role="note" className="mt-3 rounded-lg bg-[#c8461b]/[0.07] px-3 py-2 text-[13px] text-[#121417]/85">
+          {F.derived(r.findings.derived.map((d) => `${d.column} (ρ ${d.rho.toFixed(2)})`).join(", "))}
         </p>
       )}
       {!r.findings.list.length && <p className="mt-4 text-[13.5px] text-[#121417]/60">{F.none}</p>}
@@ -506,7 +514,7 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
                       <tr>
                         <th className="pb-1 pr-3 font-normal">{f.column}</th>
                         <th className="pb-1 pr-3 text-right font-normal">n</th>
-                        <th className="pb-1 pr-3 text-right font-normal">{F.biasCol}</th>
+                        <th className="pb-1 pr-3 text-right font-normal">{prob ? F.biasColProb : F.biasCol}</th>
                         <th className="pb-1 pr-3 text-right font-normal">{prob ? F.spreadColProb : F.spreadCol}</th>
                         {!prob && <th className="pb-1 text-right font-normal">{F.band}</th>}
                       </tr>
@@ -542,8 +550,11 @@ function Findings({ r, prob, rel, onFreeze }: { r: Report; prob: boolean; rel: b
   );
 }
 
-/** Reliability: mean stated probability against the observed rate per bin, Wilson 95 % intervals, the diagonal. */
-function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["reliability"]> }) {
+/**
+ * CORP reliability (1.3.0): the isotonic curve of the observed rate against the stated probability, the band where 90 %
+ * of honest forecasters' curves fall (redrawn outcomes), and the diagonal. Hover shows the nearest point.
+ */
+function CurveChart({ pts }: { pts: NonNullable<Report["calibration"]["curve"]> }) {
   const T = useT();
   const [hover, setHover] = useState<number | null>(null);
   const W = 420;
@@ -555,10 +566,20 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
   const x = (v: number) => L + v * (W - L - R);
   const y = (v: number) => Tp + (1 - v) * (H - Tp - B);
   const ticks = [0, 0.25, 0.5, 0.75, 1];
-  const h = hover === null ? null : bins[hover];
+  // Step path: the isotonic curve is flat between its points.
+  const step = pts.map((p, i) => (i ? `H${x(p.p)} V${y(p.fitted)}` : `M${x(p.p)} ${y(p.fitted)}`)).join(" ");
+  const band = `${pts.map((p, i) => `${i ? "L" : "M"}${x(p.p)},${y(p.high)}`).join(" ")} ${[...pts].reverse().map((p) => `L${x(p.p)},${y(p.low)}`).join(" ")} Z`;
+  const h = hover === null ? null : pts[hover];
+  const onMove = (e: React.MouseEvent<SVGRectElement>) => {
+    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
+    const v = (((e.clientX - box.left) / box.width) * W - L) / (W - L - R);
+    let best = 0;
+    pts.forEach((p, i) => (Math.abs(p.p - v) < Math.abs(pts[best].p - v) ? (best = i) : null));
+    setHover(best);
+  };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[460px]" role="img" aria-label={T.ui.relAria}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[460px]" role="img" aria-label={T.ui.curveAria}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={INK} strokeOpacity={0.08} />
@@ -576,26 +597,25 @@ function ReliabilityChart({ bins }: { bins: NonNullable<Report["calibration"]["r
         <text x={12} y={(Tp + H - B) / 2} textAnchor="middle" fontSize="11.5" fill={INK} fillOpacity={0.65} transform={`rotate(-90 12 ${(Tp + H - B) / 2})`}>
           {T.ui.observedRate}
         </text>
+        <path d={band} fill={INK} fillOpacity={0.08} />
         <line x1={x(0)} y1={y(0)} x2={x(1)} y2={y(1)} stroke={INK} strokeOpacity={0.45} strokeDasharray="5 4" />
         <text x={x(0.97)} y={y(0.97) + 16} textAnchor="end" fontSize="11" fill={INK} fillOpacity={0.6}>
           {T.ui.honest}
         </text>
-        {bins.map((b, i) => (
-          <g key={b.bin} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)} tabIndex={0} aria-label={T.ui.binAria(b.bin, b.n, b.mean_p.toFixed(2), b.observed.toFixed(2))}>
-            <line x1={x(b.mean_p)} x2={x(b.mean_p)} y1={y(b.low)} y2={y(b.high)} stroke={ACCENT} strokeWidth={2} strokeLinecap="round" />
-            <circle cx={x(b.mean_p)} cy={y(b.observed)} r={5} fill={ACCENT} stroke="#fff" strokeWidth={2} />
-            <rect x={x(b.mean_p) - 12} y={Tp} width={24} height={H - Tp - B} fill="transparent" />
-          </g>
-        ))}
+        <path d={step} fill="none" stroke={ACCENT} strokeWidth={2} strokeLinejoin="round" />
+        {h && <circle cx={x(h.p)} cy={y(h.fitted)} r={5} fill={ACCENT} stroke="#fff" strokeWidth={2} />}
+        <rect x={L} y={Tp} width={W - L - R} height={H - Tp - B} fill="transparent" onMouseMove={onMove} onMouseLeave={() => setHover(null)} />
       </svg>
-      {h && hover !== null && (
-        <div className="pointer-events-none absolute top-2 rounded-lg bg-[#121417] px-3 py-2 text-[12px] text-white shadow" style={{ left: `${Math.min(62, (x(h.mean_p) / W) * 100 + 3)}%` }}>
-          <div className="font-mono">{h.bin}</div>
+      {h && (
+        <div className="pointer-events-none absolute top-2 rounded-lg bg-[#121417] px-3 py-2 text-[12px] text-white shadow" style={{ left: `${Math.min(62, (x(h.p) / W) * 100 + 3)}%` }}>
           <div>
-            {fmt(h.n)} {T.ui.forecasts} · {T.ui.stated} <span className="font-mono">{h.mean_p.toFixed(2)}</span>
+            {T.ui.stated} <span className="font-mono">{h.p.toFixed(3)}</span>
           </div>
           <div>
-            {T.ui.observed} <span className="font-mono">{h.observed.toFixed(2)}</span> ({h.low.toFixed(2)}–{h.high.toFixed(2)})
+            {T.ui.observed} <span className="font-mono">{h.fitted.toFixed(2)}</span>
+          </div>
+          <div className="text-white/70">
+            {T.ui.honestBand} {h.low.toFixed(2)}–{h.high.toFixed(2)}
           </div>
         </div>
       )}
@@ -614,7 +634,12 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
       </h2>
       {prob ? (
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,460px)_1fr]">
-          {c.reliability && <ReliabilityChart bins={c.reliability} />}
+          {c.curve && (
+            <figure>
+              <CurveChart pts={c.curve} />
+              <figcaption className="mt-2 max-w-[460px] text-[12.5px] text-[#121417]/65">{C.curve}</figcaption>
+            </figure>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[340px] text-left text-[12.5px]">
               <caption className="pb-2 text-left text-[13.5px] text-[#121417]/80">{C.reliability}</caption>
@@ -640,9 +665,22 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
               </tbody>
             </table>
             {c.honesty && (
-              <p className="mt-4 text-[13.5px] text-[#121417]/80">
-                {C.honesty}: z {sig3(c.honesty.z)}, p {pTxt(c.honesty.p)} — <strong className="font-medium">{T.ui.sureLow[c.honesty.reading] ?? c.honesty.reading}</strong>.
-              </p>
+              <div className="mt-4 text-[13.5px] text-[#121417]/80">
+                <p>
+                  {C.honesty} <strong className="font-medium">{c.honesty.reading === "consistent" ? T.ui.honYes : T.ui.honNo}</strong> {T.ui.honP(pTxt(c.honesty.p), fmt(c.honesty.redraws))}
+                </p>
+                <ul className="mt-1.5 space-y-0.5 text-[13px]">
+                  <li>
+                    {C.level}: {C.readings[c.honesty.level.reading]} (z {sig3(c.honesty.level.z)}, {T.ui.adjusted} p {pTxt(c.honesty.level.p_adjusted)})
+                  </li>
+                  <li>
+                    {C.slope}: {C.readings[c.honesty.slope.reading]} (z {sig3(c.honesty.slope.z)}, {T.ui.adjusted} p {pTxt(c.honesty.slope.p_adjusted)})
+                  </li>
+                  <li>
+                    {C.shape}: {C.readings[c.honesty.curve.reading]} ({T.ui.mcb(sig3(c.honesty.curve.mcb), sig3(r.accuracy.brier))}, {T.ui.adjusted} p {pTxt(c.honesty.curve.p_adjusted)})
+                  </li>
+                </ul>
+              </div>
             )}
             {c.confident && c.confident.n > 0 && (
               <p className="mt-2 text-[13.5px] text-[#121417]/80">
@@ -664,6 +702,20 @@ function Calibration({ r, prob, rel }: { r: Report; prob: boolean; rel: boolean 
                 </div>
               ))}
             </dl>
+            {c.band_new_setup && (
+              <>
+                <h3 className="mt-5 text-[14px]">{C.bandNew}</h3>
+                <p className="mt-1 text-[13px] text-[#121417]/65">{C.bandNewText}</p>
+                <dl className="mt-3 grid grid-cols-3 gap-3">
+                  {c.band_new_setup.map((b) => (
+                    <div key={b.level} className="rounded-xl bg-[#121417]/[0.03] p-3">
+                      <dt className="text-[12px] text-[#121417]/60">{pct(b.level, 0)}</dt>
+                      <dd className={`mt-1 font-mono ${b.half_width === null ? "text-[12.5px] text-[#121417]/55" : "text-[18px]"}`}>{b.half_width === null ? C.bandNewNone : `± ${errTxt(b.half_width, rel, prob)}`}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
           </div>
           <div>
             <h3 className="text-[14px]">{C.stated}</h3>

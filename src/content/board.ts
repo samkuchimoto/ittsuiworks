@@ -5,6 +5,7 @@
 import dk1 from "@/lib/lab/dk1.json";
 import dk2 from "@/lib/lab/dk2.json";
 import dk3 from "@/lib/lab/dk3.json";
+import dk4 from "@/lib/lab/dk4.json";
 import v1 from "@/lib/lab/v1.json";
 import { DAY0 } from "./hdph-site";
 import { L1, L2, L3, L4, R1, R2 } from "./research-site";
@@ -27,6 +28,7 @@ const v1Marks = Object.values(v1.marks).map((m) => m.holds);
 const pct1 = (x: number) => `${(x * 100).toFixed(1)} %`;
 const dots = {
   r2: R2.rows(false).map((r) => r.pass),
+  dk4: dk4.marks.map((m) => m.met),
   dk3: dk3.marks.map((m) => m.met),
   dk2: dk2.marks.map((m) => m.met),
   dk1: dk1.marks.map((m) => m.met),
@@ -43,6 +45,7 @@ const dk1Miss = dk1.marks.find((m) => !m.met)!;
 
 const en: Card[] = [
   { id: "r2", date: "22 Dec 2026", name: "R2", question: `${R2.kernel}: does the energy bound hold between control steps, and at a wall 20 times stiffer?`, answer: `At every step, yes. Between steps it went above 0.001 J once at the stiffer wall (${(R2.betweenMax[1] * 1000).toFixed(2)} mJ).`, dots: dots.r2, where: "simulation", href: "/results#r2" },
+  { id: "dk4", date: "22 Dec 2026", name: "DK4", question: "After an outside review: does DK 1.3.0 fix every flaw it found and still find real patterns?", answer: "Yes, every confirmed flaw fixed. Real patterns are confirmed somewhat less often (0.74 against 0.82).", dots: dots.dk4, where: "simulation", href: "/dk#validation" },
   { id: "dk3", date: "10 Dec 2026", name: "DK3", question: "Does DK's held-out check confirm a group that is too low?", answer: "Yes, after a fix. The flaw was found by our own test of the page.", dots: dots.dk3, where: "simulation", href: "/dk#validation" },
   { id: "dk2", date: "10 Dec 2026", name: "DK2", question: "Does an exact honesty test fix DK1's miss?", answer: "Yes. It catches every overconfident forecaster in the test.", dots: dots.dk2, where: "simulation", href: "/dk#validation" },
   { id: "dk1", date: "10 Dec 2026", name: "DK1", question: "Does DK know when a model is wrong?", answer: `Mostly. Its honesty test wrongly flagged ${(dk1Miss.actual * 100).toFixed(2)} % of honest forecasters (mark 7 %).`, dots: dots.dk1, where: "simulation", href: "/dk#validation" },
@@ -58,6 +61,7 @@ const en: Card[] = [
 
 const ja: Card[] = [
   { id: "r2", date: "2026年12月22日", name: "R2", question: `${R2.kernel}：制御周期の間でも、20倍硬い壁でも、エネルギーの制限は成り立つか。`, answer: `各周期の時点では成立。周期の間では、より硬い壁で一度0.001 Jを超えました（${(R2.betweenMax[1] * 1000).toFixed(2)} mJ）。`, dots: dots.r2, where: "simulation", href: "/results#r2" },
+  { id: "dk4", date: "2026年12月22日", name: "DK4", question: "外部レビューのあと：DK 1.3.0は見つかった欠陥をすべて直し、本当のパターンを今も見つけるか。", answer: "はい、確かめた欠陥はすべて修正。本当のパターンを確認する割合はやや下がりました（0.74、以前は0.82）。", dots: dots.dk4, where: "simulation", href: "/dk#validation" },
   { id: "dk3", date: "2026年12月10日", name: "DK3", question: "低すぎる群を、別のデータでの確認が捉えるか。", answer: "はい、修正後に。欠陥はページの自主試験で見つけました。", dots: dots.dk3, where: "simulation", href: "/dk#validation" },
   { id: "dk2", date: "2026年12月10日", name: "DK2", question: "正確な検定で、DK1の不合格は直るか。", answer: "はい。試験で自信過剰な予報者をすべて捉えました。", dots: dots.dk2, where: "simulation", href: "/dk#validation" },
   { id: "dk1", date: "2026年12月10日", name: "DK1", question: "DKはモデルの誤りを見分けられるか。", answer: `ほぼ。正直な予報者の${(dk1Miss.actual * 100).toFixed(2)} %を誤って指摘しました（基準7 %）。`, dots: dots.dk1, where: "simulation", href: "/dk#validation" },

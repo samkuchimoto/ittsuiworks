@@ -4,19 +4,33 @@
  *  1. How wrong is the model? (errors, and whether it beats a straight line or the mean, fitted inside each set-up,
  *     leaving the row out: test V1 found a physics model losing to a straight line).
  *  2. Is its confidence honest? (coverage of the intervals it states; the band it would need to be right 50, 90 or
- *     95 % of the time, conformal quantiles; reliability of stated probabilities).
- *  3. Where is it systematically wrong? (every candidate column tried, rank statistics, permutation p-values adjusted
- *     for every pattern tried, Westfall and Young min-P; set-ups are kept together when the rows are not independent).
- *  4. Does a pattern hold up in data it was not found in? (found in one half of the set-ups, tested in the other).
+ *     95 % of the time, conformal quantiles, for new rows and, with set-ups, for a new set-up (hierarchical conformal,
+ *     Lee, Barber and Willett); stated probabilities: average level, spread and the whole curve (isotonic CORP curve,
+ *     Dimitriadis, Gneiting and Jordan 2021), all three read against outcomes redrawn from the probabilities).
+ *  3. Where is it systematically wrong? (every candidate column tried, studentized permutation statistics (Chung and
+ *     Romano 2013), on ranks for values, p-values adjusted for every pattern tried, Westfall and Young min-P; set-ups
+ *     are kept together when the rows are not independent).
+ *  4. Does a pattern hold up in data it was not found in? (found in one half of the set-ups, tested in the other, over
+ *     25 random splits, p-values aggregated as Meinshausen, Meier and Buehlmann 2009).
  * A frozen prediction (a lock) is hashed before the test and scored after it.
+ *
+ * 1.3.0 (10 Dec 2026) answers an outside review, after checking each point on simulated data (validation DK4): the
+ * unstudentized statistic called unequal noise a bias (12-30 % false findings); in probability mode a global shift
+ * looked like a pattern in groups and Spiegelhalter's sign called a model "too sure" that was only too low; one random
+ * split made confirmation a lottery; the band for new rows was presented without the band for a new set-up.
  *
  * Shared by the page, the API and check:directive: no imports, deterministic (seeded), the same numbers everywhere.
  */
 
-export const DK = { name: "ittsui-dk", version: "1.2.0" } as const;
-/** Outcome sets redrawn from the stated probabilities for the honesty test (1.1.0; 1.0.0 read z against the normal curve). */
+export const DK = { name: "ittsui-dk", version: "1.3.0" } as const;
+/** Outcome sets redrawn from the stated probabilities for the honesty tests (1.1.0; 1.0.0 read z against the normal curve). */
 export const HONESTY_REDRAWS = 999;
-export const LIMITS = { rows: 5000, columns: 40, levels: 20, cell: 200, permutations: 999, min_split: 40 } as const;
+/**
+ * splits: random half splits for the held-out check; split_permutations: permutations used to choose the pattern in
+ * each first half (the test in the second half uses the full count); derived_rho: rank correlation with the measured
+ * value above which a column is flagged as possibly computed from it.
+ */
+export const LIMITS = { rows: 5000, columns: 40, levels: 20, cell: 200, permutations: 999, min_split: 40, splits: 25, split_permutations: 99, derived_rho: 0.95 } as const;
 export const SEED = 20261210;
 
 export type Mode = "value" | "probability";
@@ -258,6 +272,132 @@ export function normalTwoSided(z: number): number {
 }
 const fmt3 = (x: number) => (Math.abs(x) >= 1000 || Math.abs(x) < 0.01 ? x.toPrecision(3) : String(Number(x.toPrecision(3))));
 
+/**
+ * Pool adjacent violators: the non-decreasing fit to block means (sums s, counts c, blocks in increasing order of the
+ * stated probability). Blocks of equal probability are pooled before the call (CORP).
+ */
+export function pav(s: ArrayLike<number>, c: ArrayLike<number>): Float64Array {
+  const m = s.length;
+  const S = new Float64Array(m);
+  const C = new Float64Array(m);
+  const E = new Int32Array(m);
+  let top = -1;
+  for (let i = 0; i < m; i++) {
+    top++;
+    S[top] = s[i];
+    C[top] = c[i];
+    E[top] = i;
+    while (top > 0 && S[top - 1] / C[top - 1] > S[top] / C[top]) {
+      S[top - 1] += S[top];
+      C[top - 1] += C[top];
+      E[top - 1] = E[top];
+      top--;
+    }
+  }
+  const out = new Float64Array(m);
+  let start = 0;
+  for (let b = 0; b <= top; b++) {
+    const v = S[b] / C[b];
+    for (let i = start; i <= E[b]; i++) out[i] = v;
+    start = E[b] + 1;
+  }
+  return out;
+}
+
+/**
+ * Hierarchical conformal quantile for a row of a new set-up (Lee, Barber and Willett, eq. 6): each row of set-up k
+ * weighs 1 / ((K + 1) n_k), and 1 / (K + 1) sits at infinity. Null when the level needs more set-ups than there are.
+ */
+export function hierarchicalQuantile(groups: ArrayLike<number>[], level: number): number | null {
+  const g = groups.filter((x) => x.length);
+  const K = g.length;
+  if (!K) return null;
+  const pts: [number, number][] = [];
+  for (const x of g) for (let i = 0; i < x.length; i++) pts.push([x[i], 1 / ((K + 1) * x.length)]);
+  pts.sort((a, b) => a[0] - b[0]);
+  let acc = 0;
+  for (const [v, w] of pts) {
+    acc += w;
+    if (acc >= level - 1e-12) return v;
+  }
+  return null;
+}
+
+/**
+ * Logistic recalibration (Cox 1958): the outcome's probability as sigmoid(a + b × logit p), fitted by maximum
+ * likelihood (Newton steps from a = 0, b = 1, halved when the likelihood would fall). Returns the recalibrated
+ * probability of every row.
+ */
+export function recalibrate(P: ArrayLike<number>, Y: ArrayLike<number>): Float64Array {
+  const n = P.length;
+  const L = Float64Array.from({ length: n }, (_, j) => {
+    const p = Math.min(1 - 1e-6, Math.max(1e-6, P[j]));
+    return Math.log(p / (1 - p));
+  });
+  const sig = (z: number) => 1 / (1 + Math.exp(-z));
+  const ll = (a: number, b: number) => {
+    let t = 0;
+    for (let j = 0; j < n; j++) {
+      const z = a + b * L[j];
+      // log(1 + e^z) without overflow.
+      const sp = z > 0 ? z + Math.log1p(Math.exp(-z)) : Math.log1p(Math.exp(z));
+      t += Y[j] * z - sp;
+    }
+    return t;
+  };
+  let a = 0;
+  let b = 1;
+  let cur = ll(a, b);
+  for (let it = 0; it < 50; it++) {
+    let ga = 0, gb = 0, haa = 0, hab = 0, hbb = 0;
+    for (let j = 0; j < n; j++) {
+      const q = sig(a + b * L[j]);
+      const d = Y[j] - q;
+      const w = q * (1 - q);
+      ga += d;
+      gb += d * L[j];
+      haa += w;
+      hab += w * L[j];
+      hbb += w * L[j] * L[j];
+    }
+    const det = haa * hbb - hab * hab;
+    if (!(det > 1e-12)) break;
+    let da = (hbb * ga - hab * gb) / det;
+    let db = (haa * gb - hab * ga) / det;
+    let step = 1;
+    let next = ll(a + da, b + db);
+    while (next < cur - 1e-12 && step > 1e-6) {
+      step /= 2;
+      next = ll(a + step * da, b + step * db);
+    }
+    da *= step;
+    db *= step;
+    a += da;
+    b += db;
+    const done = Math.abs(next - cur) < 1e-10;
+    cur = next;
+    if (done || Math.abs(a) > 50 || Math.abs(b) > 50) break;
+  }
+  return Float64Array.from(L, (l) => sig(a + b * l));
+}
+
+/** Spearman's rank correlation. */
+function spearman(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  const ra = ranks(a);
+  const rb = ranks(b);
+  const ma = mean(ra);
+  const mb = mean(rb);
+  let ab = 0;
+  let aa = 0;
+  let bb = 0;
+  for (let i = 0; i < ra.length; i++) {
+    ab += (ra[i] - ma) * (rb[i] - mb);
+    aa += (ra[i] - ma) ** 2;
+    bb += (rb[i] - mb) ** 2;
+  }
+  return aa > 0 && bb > 0 ? ab / Math.sqrt(aa * bb) : 0;
+}
+
 // ---------- report types ----------
 
 export interface Mark {
@@ -287,7 +427,11 @@ export const METRICS: Record<Mode, Record<string, string>> = {
     skill: "Brier skill against the base rate (1 - Brier / Brier of the base rate)",
     ece: "expected calibration error (10 bins)",
     confident_error_rate: "share wrong among forecasts at 0.9 or more (or 0.1 or less)",
-    confidence_p: "p-value of the test that the probabilities are honest overall: Spiegelhalter's z against outcomes redrawn from the stated probabilities (small: they are not)",
+    honesty_p: "p-value of the test that the probabilities are honest: average level, spread and curve together, against outcomes redrawn from the stated probabilities (small: they are not)",
+    level_p: "p-value (adjusted) of the average level: are events as frequent as the probabilities say?",
+    slope_p: "p-value (adjusted) of the spread: are the probabilities too sure or too timid?",
+    mcb: "miscalibration of the Brier score, CORP (0: the isotonic curve is the diagonal)",
+    confidence_p: "p-value of Spiegelhalter's z against outcomes redrawn from the stated probabilities (kept from 1.1.0; honesty_p is the test DK reads)",
     replicated_findings: "number of patterns that held up in the half they were not found in",
     finding_p: FINDING_P,
   },
@@ -295,9 +439,10 @@ export const METRICS: Record<Mode, Record<string, string>> = {
 
 /**
  * One group of a pattern. Value mode: bias = median error, spread = median absolute error, band90 = the error band
- * that holds 90 % of the group. Probability mode: bias = mean of (probability - outcome), spread = mean
- * overconfidence, (probability - outcome) × sign(probability - 0.5): 0 on average for honest probabilities, above 0
- * where they lean too far toward 0 or 1, below 0 where they are too timid; band90 = null.
+ * that holds 90 % of the group. Probability mode, measured from the overall recalibration c (logistic, level and
+ * slope; 1.3.0): bias = mean of (c(probability) - outcome), above 0 where events are rarer than forecasts of the same
+ * probability elsewhere; spread = mean of (c(probability) - outcome) × sign(probability - 0.5), above 0 where forecasts
+ * lean further toward 0 or 1 than the rest; band90 = null. A shift or a lean shared by every forecast is in c, not in a group.
  */
 export interface Group {
   label: string;
@@ -310,6 +455,7 @@ export interface Finding {
   column: string;
   kind: "bias" | "spread";
   level: "between set-ups" | "within set-ups" | "rows";
+  /** Effect size: share of the variance between groups (descriptive; the test uses the studentized statistic). */
   eta2: number;
   /** Permutation p-value of this pattern alone, and adjusted for every pattern tried. */
   p: number;
@@ -337,22 +483,47 @@ export interface Report {
   baselines: Baseline[];
   calibration: {
     stated: { level: number; n: number; inside: number; coverage: number; p: number; reading: "consistent" | "overconfident" | "underconfident" } | null;
+    /** The band that holds new rows of these set-ups (conformal over rows). */
     band: { level: number; half_width: number }[] | null;
+    /** The band that holds a row of a new set-up (hierarchical conformal); half_width null: too few set-ups for the level. */
+    band_new_setup: { level: number; half_width: number | null }[] | null;
     reliability: { bin: string; n: number; mean_p: number; observed: number; low: number; high: number }[] | null;
     ece: number | null;
     confident: { n: number; wrong: number; rate: number } | null;
     /**
-     * Spiegelhalter's z (1986): are the stated probabilities honest overall? z above 0: too sure; below 0: too timid.
-     * p: share of outcome sets redrawn from the stated probabilities with |z| at least as large (exact under honesty).
+     * Are the stated probabilities honest? Three statistics, each read against outcome sets redrawn from the stated
+     * probabilities (exact under honesty), adjusted together (min-P):
+     *  level: sum of (outcome - probability), calibration in the large; above 0: the probabilities are too low.
+     *  slope: sum of (outcome - probability)(logit p - m), m the weighted mean logit (Cox 1958 slope score, orthogonal
+     *    to the level): below 0, too sure; above 0, too timid. Unlike Spiegelhalter's z, a shift does not move it.
+     *  curve: CORP miscalibration of the Brier score (isotonic curve against the diagonal): any departure, anywhere.
+     * spiegelhalter: 1.1.0's test, kept for locks that name confidence_p.
      */
-    honesty: { z: number; p: number; redraws: number; reading: "consistent" | "overconfident" | "underconfident" } | null;
+    honesty: {
+      p: number;
+      reading: "consistent" | "not honest";
+      redraws: number;
+      level: { z: number; p: number; p_adjusted: number; reading: "consistent" | "too low" | "too high" };
+      slope: { z: number; p: number; p_adjusted: number; reading: "consistent" | "too sure" | "too timid" };
+      curve: { mcb: number; dsc: number; unc: number; p: number; p_adjusted: number; reading: "consistent" | "off the curve" };
+      spiegelhalter: { z: number; p: number };
+    } | null;
+    /** The isotonic (CORP) curve at up to 50 points, with the 90 % band of curves from honest redraws. */
+    curve: { p: number; fitted: number; low: number; high: number }[] | null;
   };
   findings: {
     tried: number;
     skipped: string[];
     permutations: number;
     list: Finding[];
-    replication: { possible: boolean; items: number; column: string | null; kind: string | null; p_found: number | null; p_held_out: number | null; same_direction: boolean | null; replicated: boolean } | null;
+    /**
+     * The held-out check over `splits` random halves: in each, the strongest pattern of the first half is tested
+     * alone in the second (p_B, or 1 when the direction differs). q = min(1, 2 × median of p_B over every split, 1 when
+     * not chosen): replicated when q < 0.05 (Meinshausen, Meier and Buehlmann 2009, gamma 0.5).
+     */
+    replication: { possible: boolean; items: number; splits: number; list: { column: string; kind: "bias" | "spread"; chosen: number; confirmed: number; q: number }[]; replicated: boolean } | null;
+    /** Columns whose rank correlation with the measured value is 0.95 or more: possibly computed from it. */
+    derived: { column: string; rho: number }[];
   };
   marks: (Mark & { actual: number | null; holds: boolean | null })[];
   lock_sha256: string | null;
@@ -363,7 +534,9 @@ export const LIMITATIONS = [
   "DK cannot prove a model right. It shows how wrong it was on the data you gave, where, and whether a pattern is likely to be noise.",
   "A finding is a pattern in these errors, not a cause. Freeze it as a prediction and test it on new data before you rely on it.",
   "Set-ups (the unit columns) are treated as independent of each other. If rows of different set-ups share causes you did not name, the p-values are optimistic.",
-  "The bands hold on average for new rows like these ones; not for conditions outside the data.",
+  "The bands hold on average: the first for new rows of these set-ups, the second for a row of a new set-up like these ones. Not for conditions outside the data.",
+  "Patterns are looked for one column at a time; numeric columns are cut in three equal parts. A pattern that needs two columns together, or sits in a narrow range, can be missed.",
+  "A column computed from the measured value, or recorded after it, can show a pattern by regression to the mean. DK flags a column whose rank correlation with the measured value is 0.95 or more; it cannot see how a column was made.",
   "Straight line and mean are fitted inside each set-up, leaving the row out. A set-up needs 3 rows for the line and 2 for the mean.",
   "Nothing is stored unless you freeze a lock, and then only its SHA-256 (and its text, if you choose to publish it).",
 ];
@@ -426,6 +599,51 @@ function eta2(v: Float64Array, labels: Int32Array, k: number, perm: Int32Array |
   return b / ss;
 }
 
+/** Sample variance. */
+function variance(v: ArrayLike<number>): number {
+  if (v.length < 2) return 0;
+  const m = mean(v);
+  let s = 0;
+  for (let i = 0; i < v.length; i++) s += (v[i] - m) ** 2;
+  return s / (v.length - 1);
+}
+
+/**
+ * Studentized between-group statistic (1.3.0): sum over groups of n_g (mean_g - weighted mean)² / s_g², the weights
+ * n_g / s_g² (Welch 1951; permuted, it stays exact when the groups are alike and keeps its level when only their
+ * variances differ, Chung and Romano 2013). Each group's variance is shrunk by one pseudo-row of the total variance vt,
+ * so a group of one row is defined. eta² (1.2.0) called a noisy small group a bias in 12-30 % of honest datasets.
+ */
+function stud(v: Float64Array, labels: Int32Array, k: number, perm: Int32Array | null, vt: number): number {
+  if (!(vt > 0)) return 0;
+  const s = new Float64Array(k);
+  const q = new Float64Array(k);
+  const c = new Float64Array(k);
+  for (let i = 0; i < v.length; i++) {
+    const x = perm ? v[perm[i]] : v[i];
+    const g = labels[i];
+    s[g] += x;
+    q[g] += x * x;
+    c[g]++;
+  }
+  let W = 0;
+  let WM = 0;
+  const w = new Float64Array(k);
+  const m = new Float64Array(k);
+  for (let g = 0; g < k; g++) {
+    if (!c[g]) continue;
+    m[g] = s[g] / c[g];
+    const ss = Math.max(0, q[g] - s[g] * m[g]);
+    w[g] = (c[g] * c[g]) / (ss + vt);
+    W += w[g];
+    WM += w[g] * m[g];
+  }
+  const mw = WM / W;
+  let T = 0;
+  for (let g = 0; g < k; g++) if (c[g]) T += w[g] * (m[g] - mw) ** 2;
+  return T;
+}
+
 /** Each group's mean deviation from the overall mean (NaN for an empty group). */
 function deviations(v: Float64Array, labels: Int32Array, k: number): Float64Array {
   const s = new Float64Array(k);
@@ -482,8 +700,8 @@ function shuffleInto(perm: Int32Array, blocks: number[][] | null, r: () => numbe
 }
 
 /**
- * The pattern search on a subset of rows: families (between set-ups, within set-ups, or rows), every test's eta² on
- * ranks, permutation p-values, and min-P adjusted p-values over every test tried.
+ * The pattern search on a subset of rows: families (between set-ups, within set-ups, or rows), every test's
+ * studentized statistic (on ranks in value mode), permutation p-values, and min-P adjusted p-values over every test.
  */
 function search(rowsIdx: number[], e: Float64Array, sv: Float64Array, prob: boolean, unitOf: Int32Array | null, cands: { column: string; labels: Int32Array; names: string[] }[], B: number, seed: number) {
   // Value mode tests ranks (errors are heavy-tailed); probability mode tests the raw miss, which is bounded.
@@ -518,16 +736,22 @@ function search(rowsIdx: number[], e: Float64Array, sv: Float64Array, prob: bool
   }
   const T = tests.length;
   const obs = new Float64Array(T);
+  const eta = new Float64Array(T);
   const nulls = tests.map(() => new Float64Array(B));
   const k = tests.map((t) => t.names.length);
-  tests.forEach((t, j) => (obs[j] = eta2(t.kind === "bias" ? fams[t.fam].bias : fams[t.fam].spread, t.labels, k[j], null)));
+  const vt = fams.map((f) => ({ bias: variance(f.bias), spread: variance(f.spread) }));
+  const valuesOf = (t: Test) => (t.kind === "bias" ? fams[t.fam].bias : fams[t.fam].spread);
+  tests.forEach((t, j) => {
+    obs[j] = stud(valuesOf(t), t.labels, k[j], null, vt[t.fam][t.kind]);
+    eta[j] = eta2(valuesOf(t), t.labels, k[j], null);
+  });
   const r = rng(seed);
   fams.forEach((f, fi) => {
     const perm = Int32Array.from({ length: f.bias.length }, (_, i) => i);
     for (let b = 0; b < B; b++) {
       shuffleInto(perm, f.blocks, r);
       tests.forEach((t, j) => {
-        if (t.fam === fi) nulls[j][b] = eta2(t.kind === "bias" ? f.bias : f.spread, t.labels, k[j], perm);
+        if (t.fam === fi) nulls[j][b] = stud(t.kind === "bias" ? f.bias : f.spread, t.labels, k[j], perm, vt[fi][t.kind]);
       });
     }
   });
@@ -545,10 +769,14 @@ function search(rowsIdx: number[], e: Float64Array, sv: Float64Array, prob: bool
     return (1 + (s.length - lo)) / (B + 1);
   };
   const p = Array.from(obs, (x, j) => pOf(j, x));
+  // A redraw's own p-value is ranked among the other redraws and the observed value, the same B + 1 set the observed
+  // value is ranked in (1.3.0; before, the redraw counted itself and not the observed value, one rank too high, which
+  // let about 7 % of pure-noise tables show a finding instead of 5 %).
+  const pNull = (j: number, x: number) => pOf(j, x) - 1 / (B + 1) + (obs[j] >= x - 1e-12 ? 1 / (B + 1) : 0);
   const minP = new Float64Array(B);
   for (let b = 0; b < B; b++) {
     let m = 1;
-    for (let j = 0; j < T; j++) m = Math.min(m, pOf(j, nulls[j][b]));
+    for (let j = 0; j < T; j++) m = Math.min(m, pNull(j, nulls[j][b]));
     minP[b] = m;
   }
   const adj = p.map((pj) => {
@@ -556,7 +784,7 @@ function search(rowsIdx: number[], e: Float64Array, sv: Float64Array, prob: bool
     for (let b = 0; b < B; b++) if (minP[b] <= pj + 1e-12) c++;
     return (1 + c) / (B + 1);
   });
-  return { tests, fams, obs, p, adj };
+  return { tests, fams, obs, eta, p, adj };
 }
 
 export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_sha256?: string | null } = {}): Report {
@@ -587,10 +815,36 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
   // e is indexed by position in `used`.
   const e = Float64Array.from({ length: n }, (_, j) => (rel ? P[j] / M[j] - 1 : P[j] - M[j]));
   const ae = e.map(Math.abs);
-  // The spread searched for: the absolute error, or in probability mode the overconfidence (see Group). A ranked
-  // "surprise" was tried in development and flagged 60 of 60 honest simulated forecasters: its shape differs by
-  // probability level even when every forecast is honest. Overconfidence averages 0 in every group of honest forecasts.
-  const sv = prob ? Float64Array.from({ length: n }, (_, j) => (P[j] - M[j]) * Math.sign(P[j] - 0.5)) : ae;
+  // Probability mode: the overall calibration curve, isotonic in the stated probability (CORP: equal probabilities
+  // pooled first, then pool adjacent violators). Blocks of equal probability, in increasing order.
+  const ord = Array.from({ length: n }, (_, j) => j).sort((a, b) => P[a] - P[b]);
+  const blockOf = new Int32Array(n);
+  const blockP: number[] = [];
+  const blockN: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const j = ord[i];
+    if (i === 0 || P[j] !== P[ord[i - 1]]) {
+      blockP.push(P[j]);
+      blockN.push(0);
+    }
+    blockOf[j] = blockP.length - 1;
+    blockN[blockP.length - 1]++;
+  }
+  const blockSum = (y: ArrayLike<number>) => {
+    const s = new Float64Array(blockP.length);
+    for (let j = 0; j < n; j++) s[blockOf[j]] += y[j];
+    return s;
+  };
+  const fitted = prob ? pav(blockSum(M), blockN) : null;
+  const cal = prob ? recalibrate(P, M) : null;
+  // What the pattern search looks at. Value mode: the error and its size. Probability mode (1.3.0): the miss measured
+  // from the overall recalibration (logistic, level and slope: Cox 1958), so that a shift or a lean shared by every
+  // forecast is not read as a pattern in a group; 1.2.0 measured it from the stated probability and found a "spread"
+  // pattern in 100 % of datasets where every forecast was simply 0.15 too low. The isotonic curve was tried first and
+  // dropped in development: its many steps absorbed the groups' own departures (the simulated forecaster's south, 0.12
+  // too high, was no longer found). A ranked "surprise" (before 1.0.0) flagged 60 of 60 honest simulated forecasters.
+  const fe = prob ? Float64Array.from({ length: n }, (_, j) => cal![j] - M[j]) : e;
+  const sv = prob ? Float64Array.from({ length: n }, (_, j) => (cal![j] - M[j]) * Math.sign(P[j] - 0.5)) : ae;
   const unitKey = cfg.unit.length ? used.map((i) => cfg.unit.map((c) => table.rows[i][col(c)]).join(" | ")) : null;
   const unitIds = unitKey ? [...new Set(unitKey)] : null;
   const unitOf = unitKey ? Int32Array.from(unitKey, (u) => unitIds!.indexOf(u)) : null;
@@ -695,11 +949,15 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
     const p = binomTwoSided(k, m, level);
     stated = { level, n: m, inside: k, coverage: m ? k / m : NaN, p, reading: p < 0.05 ? (k / m < level ? "overconfident" : "underconfident") : "consistent" };
   }
-  const band = prob ? null : [0.5, 0.9, 0.95].map((level) => ({ level, half_width: conformal(ae, level) }));
+  const LEVELS = [0.5, 0.9, 0.95];
+  const band = prob ? null : LEVELS.map((level) => ({ level, half_width: conformal(ae, level) }));
+  // A row of a new set-up: rows of a set-up share its error, so the row band can be too narrow for the next set-up.
+  const band_new_setup = prob || !unitIds ? null : LEVELS.map((level) => ({ level, half_width: hierarchicalQuantile(members.map((g) => g.map((j) => ae[j])), level) }));
   let reliability: Report["calibration"]["reliability"] = null;
   let ece: number | null = null;
   let confident: Report["calibration"]["confident"] = null;
   let honesty: Report["calibration"]["honesty"] = null;
+  let curve: Report["calibration"]["curve"] = null;
   if (prob) {
     reliability = [];
     ece = 0;
@@ -715,26 +973,107 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
     const cj = Array.from({ length: n }, (_, j) => j).filter((j) => P[j] >= 0.9 || P[j] <= 0.1);
     const wrong = cj.filter((j) => (P[j] >= 0.5 ? 1 : 0) !== M[j]).length;
     confident = { n: cj.length, wrong, rate: cj.length ? wrong / cj.length : NaN };
-    let num0 = 0;
-    let den = 0;
+    // Honesty (1.3.0). Every statistic is read against outcome sets redrawn from the stated probabilities themselves
+    // (consistency resampling, Broecker and Smith 2007; DK1 found the normal reading too loose, DK2 tested this).
+    // 1.2.0 read the sign of Spiegelhalter's z as "too sure" or "too timid"; with every probability below 0.5 a model
+    // that was only too low came out "too sure" in 100 % of datasets, and a shift of 0.10 was caught in 4 %.
+    const L = Float64Array.from(P, (p) => Math.log(Math.min(1 - 1e-6, Math.max(1e-6, p)) / (1 - Math.min(1 - 1e-6, Math.max(1e-6, p)))));
+    let sw = 0;
+    let swl = 0;
     for (let j = 0; j < n; j++) {
-      num0 += (M[j] - P[j]) * (1 - 2 * P[j]);
-      den += (1 - 2 * P[j]) ** 2 * P[j] * (1 - P[j]);
+      const w = P[j] * (1 - P[j]);
+      sw += w;
+      swl += w * L[j];
     }
-    if (den > 0) {
-      const z = num0 / Math.sqrt(den);
-      // DK1 found the normal reading flagged 7.25 % of honest forecasters (mark 7 %): the p-value now comes from
-      // outcomes redrawn from the stated probabilities themselves (Broecker and Smith 2007, consistency resampling).
-      const rr = rng(cfg.seed + 5);
-      let c = 0;
-      for (let b = 0; b < HONESTY_REDRAWS; b++) {
-        let t = 0;
-        for (let j = 0; j < n; j++) t += ((rr() < P[j] ? 1 : 0) - P[j]) * (1 - 2 * P[j]);
-        if (Math.abs(t) >= Math.abs(num0) - 1e-12) c++;
+    const mL = sw > 0 ? swl / sw : 0;
+    let va = 0;
+    let vb = 0;
+    let vs = 0;
+    for (let j = 0; j < n; j++) {
+      const w = P[j] * (1 - P[j]);
+      va += w;
+      vb += w * (L[j] - mL) ** 2;
+      vs += w * (1 - 2 * P[j]) ** 2;
+    }
+    const brierOf = (y: ArrayLike<number>) => {
+      let t = 0;
+      for (let j = 0; j < n; j++) t += (P[j] - y[j]) ** 2;
+      return t / n;
+    };
+    // Brier score of the isotonic curve fitted to outcomes y, from block sums (outcomes are 0 or 1).
+    const curveBrier = (s: Float64Array, f: Float64Array) => {
+      let t = 0;
+      for (let b = 0; b < f.length; b++) t += blockN[b] * f[b] * f[b] - 2 * f[b] * s[b] + s[b];
+      return t / n;
+    };
+    const stats = (y: ArrayLike<number>, f: Float64Array, s: Float64Array) => {
+      let a = 0;
+      let bb = 0;
+      let sp = 0;
+      for (let j = 0; j < n; j++) {
+        const d = y[j] - P[j];
+        a += d;
+        bb += d * (L[j] - mL);
+        sp += d * (1 - 2 * P[j]);
       }
-      const p = (1 + c) / (HONESTY_REDRAWS + 1);
-      honesty = { z, p, redraws: HONESTY_REDRAWS, reading: p < 0.05 ? (z > 0 ? "overconfident" : "underconfident") : "consistent" };
+      return { a, b: bb, s: sp, mcb: Math.max(0, brierOf(y) - curveBrier(s, f)) };
+    };
+    const obs = stats(M, fitted!, blockSum(M));
+    const R = HONESTY_REDRAWS;
+    const nul = { a: new Float64Array(R), b: new Float64Array(R), s: new Float64Array(R), mcb: new Float64Array(R) };
+    // The curve band: honest redraws' isotonic curves at up to 50 points spread over the forecasts.
+    const G = Math.min(50, blockP.length);
+    const gridBlocks = [...new Set(Array.from({ length: G }, (_, g) => blockOf[ord[Math.round(((n - 1) * g) / Math.max(1, G - 1))]]))];
+    const bandVals = gridBlocks.map(() => new Float64Array(R));
+    const rr = rng(cfg.seed + 5);
+    const ys = new Float64Array(n);
+    for (let r = 0; r < R; r++) {
+      for (let j = 0; j < n; j++) ys[j] = rr() < P[j] ? 1 : 0;
+      const s = blockSum(ys);
+      const f = pav(s, blockN);
+      const st = stats(ys, f, s);
+      nul.a[r] = Math.abs(st.a);
+      nul.b[r] = Math.abs(st.b);
+      nul.s[r] = Math.abs(st.s);
+      nul.mcb[r] = st.mcb;
+      gridBlocks.forEach((gb, g) => (bandVals[g][r] = f[gb]));
     }
+    const sortedNull = { a: sorted(nul.a), b: sorted(nul.b), s: sorted(nul.s), mcb: sorted(nul.mcb) };
+    const pAt = (s: Float64Array, x: number) => {
+      let lo = 0;
+      let hi = s.length;
+      while (lo < hi) {
+        const m = (lo + hi) >> 1;
+        if (s[m] < x - 1e-12) lo = m + 1;
+        else hi = m;
+      }
+      return (1 + (s.length - lo)) / (R + 1);
+    };
+    const pa = pAt(sortedNull.a, Math.abs(obs.a));
+    const pb = pAt(sortedNull.b, Math.abs(obs.b));
+    const pc = pAt(sortedNull.mcb, obs.mcb);
+    // Adjusted together (single-step min-P over the redraws, Westfall and Young 1993); a redraw is ranked among the
+    // other redraws and the observed value, as in search().
+    const pRe = (s: Float64Array, x: number, o: number) => pAt(s, x) - 1 / (R + 1) + (o >= x - 1e-12 ? 1 / (R + 1) : 0);
+    const minP = Float64Array.from({ length: R }, (_, r) => Math.min(pRe(sortedNull.a, nul.a[r], Math.abs(obs.a)), pRe(sortedNull.b, nul.b[r], Math.abs(obs.b)), pRe(sortedNull.mcb, nul.mcb[r], obs.mcb)));
+    const adj = (p: number) => (1 + minP.filter((m) => m <= p + 1e-12).length) / (R + 1);
+    const [aa, ab, ac] = [adj(pa), adj(pb), adj(pc)];
+    const unc = mean(M) * (1 - mean(M));
+    const curveScore = brierOf(M) - obs.mcb;
+    const pOverall = Math.min(aa, ab, ac);
+    honesty = {
+      p: pOverall,
+      reading: pOverall < 0.05 ? "not honest" : "consistent",
+      redraws: R,
+      level: { z: va > 0 ? obs.a / Math.sqrt(va) : 0, p: pa, p_adjusted: aa, reading: aa < 0.05 ? (obs.a > 0 ? "too low" : "too high") : "consistent" },
+      slope: { z: vb > 0 ? obs.b / Math.sqrt(vb) : 0, p: pb, p_adjusted: ab, reading: ab < 0.05 ? (obs.b < 0 ? "too sure" : "too timid") : "consistent" },
+      curve: { mcb: obs.mcb, dsc: unc - curveScore, unc, p: pc, p_adjusted: ac, reading: ac < 0.05 ? "off the curve" : "consistent" },
+      spiegelhalter: { z: vs > 0 ? obs.s / Math.sqrt(vs) : 0, p: pAt(sortedNull.s, Math.abs(obs.s)) },
+    };
+    curve = gridBlocks.map((gb, g) => {
+      const v = sorted(bandVals[g]);
+      return { p: blockP[gb], fitted: fitted![gb], low: quantile(v, 0.05), high: quantile(v, 0.95) };
+    });
     accuracy.skill = baselines[0] ? 1 - baselines[0].model / baselines[0].baseline : NaN;
   }
 
@@ -754,58 +1093,85 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
       .map((label, g) => {
         const sel = js.filter((j) => t.labels[j] === g);
         return prob
-          ? { label, n: sel.length, bias: mean(sel.map((j) => e[j])), spread: mean(sel.map((j) => sv[j])), band90: null }
+          ? { label, n: sel.length, bias: mean(sel.map((j) => fe[j])), spread: mean(sel.map((j) => sv[j])), band90: null }
           : { label, n: sel.length, bias: median(sel.map((j) => e[j])), spread: median(sel.map((j) => ae[j])), band90: conformal(sel.map((j) => ae[j]), 0.9) };
       })
       .filter((g) => g.n > 0);
-  const full = search(all, e, sv, prob, unitOf, cands, cfg.permutations, cfg.seed);
+  const full = search(all, fe, sv, prob, unitOf, cands, cfg.permutations, cfg.seed);
   const candOf = (c: string) => cands.find((x) => x.column === c)!;
   let replication: Report["findings"]["replication"] = null;
   const items = unitIds ? unitIds.length : n;
   if (cands.length) {
-    if (items < LIMITS.min_split) replication = { possible: false, items, column: null, kind: null, p_found: null, p_held_out: null, same_direction: null, replicated: false };
+    if (items < LIMITS.min_split) replication = { possible: false, items, splits: 0, list: [], replicated: false };
     else {
-      const r = rng(cfg.seed + 1);
-      const order = Array.from({ length: items }, (_, i) => i);
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(r() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
-      }
-      const inA = new Uint8Array(items);
-      order.slice(0, items >> 1).forEach((i) => (inA[i] = 1));
-      const A = all.filter((j) => inA[unitOf ? unitOf[j] : j]);
-      const Bh = all.filter((j) => !inA[unitOf ? unitOf[j] : j]);
-      const sa = search(A, e, sv, prob, unitOf, cands, cfg.permutations, cfg.seed + 2);
-      let best = -1;
-      sa.adj.forEach((a, j) => {
-        if (best < 0 || a < sa.adj[best] || (a === sa.adj[best] && sa.obs[j] > sa.obs[best])) best = j;
-      });
-      if (best >= 0) {
+      // 1.2.0 used one split: the same data could be "replicated" under one seed and not under another. Now every
+      // split votes, and a pattern counts only if its median held-out p-value, doubled, stays below 0.05.
+      const S = LIMITS.splits;
+      const pB = new Map<string, Float64Array>();
+      const tally = new Map<string, { column: string; kind: "bias" | "spread"; chosen: number; confirmed: number }>();
+      for (let s = 0; s < S; s++) {
+        const r = rng(cfg.seed + 1 + 7919 * s);
+        const order = Array.from({ length: items }, (_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(r() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        const inA = new Uint8Array(items);
+        order.slice(0, items >> 1).forEach((i) => (inA[i] = 1));
+        const A = all.filter((j) => inA[unitOf ? unitOf[j] : j]);
+        const Bh = all.filter((j) => !inA[unitOf ? unitOf[j] : j]);
+        const sa = search(A, fe, sv, prob, unitOf, cands, LIMITS.split_permutations, cfg.seed + 2 + 7919 * s);
+        let best = -1;
+        sa.adj.forEach((a, j) => {
+          if (best < 0 || a < sa.adj[best] || (a === sa.adj[best] && (sa.p[j] < sa.p[best] || (sa.p[j] === sa.p[best] && sa.eta[j] > sa.eta[best])))) best = j;
+        });
+        if (best < 0) continue;
         const t = sa.tests[best];
-        const c = candOf(t.column);
-        const sb = search(Bh, e, sv, prob, unitOf, [c], cfg.permutations, cfg.seed + 3);
+        const sb = search(Bh, fe, sv, prob, unitOf, [candOf(t.column)], cfg.permutations, cfg.seed + 3 + 7919 * s);
         const jb = sb.tests.findIndex((x) => x.kind === t.kind);
-        const va = t.kind === "bias" ? sa.fams[t.fam].bias : sa.fams[t.fam].spread;
         const tb = sb.tests[jb];
+        const va = t.kind === "bias" ? sa.fams[t.fam].bias : sa.fams[t.fam].spread;
         const same = tb ? sameProfile(va, t.labels, tb.kind === "bias" ? sb.fams[tb.fam].bias : sb.fams[tb.fam].spread, tb.labels, t.names.length) : false;
-        const pB = tb ? sb.p[jb] : 1;
-        replication = { possible: true, items, column: t.column, kind: t.kind, p_found: sa.adj[best], p_held_out: pB, same_direction: same, replicated: pB < 0.05 && same };
+        const p = tb && same ? sb.p[jb] : 1;
+        const key = `${t.column}\u0000${t.kind}`;
+        if (!pB.has(key)) {
+          pB.set(key, new Float64Array(S).fill(1));
+          tally.set(key, { column: t.column, kind: t.kind, chosen: 0, confirmed: 0 });
+        }
+        pB.get(key)![s] = p;
+        const c = tally.get(key)!;
+        c.chosen++;
+        if (p < 0.05) c.confirmed++;
       }
+      const rl = [...tally.entries()]
+        .map(([key, c]) => ({ ...c, q: Math.min(1, 2 * median(pB.get(key)!)) }))
+        .sort((a, b) => a.q - b.q || b.chosen - a.chosen);
+      replication = { possible: true, items, splits: S, list: rl, replicated: rl.some((x) => x.q < 0.05) };
     }
+  }
+  const isReplicated = (column: string, kind: string) => !!replication?.list.some((x) => x.column === column && x.kind === kind && x.q < 0.05);
+  // Columns that follow the measured value almost exactly: a pattern on them can be regression to the mean.
+  const derived: { column: string; rho: number }[] = [];
+  for (const c of cands) {
+    if (c.column === cfg.predicted) continue;
+    const v = used.map((i) => num(table.rows[i][col(c.column)]));
+    if (!v.every(Number.isFinite)) continue;
+    const rho = spearman(v, M);
+    if (Math.abs(rho) >= LIMITS.derived_rho) derived.push({ column: c.column, rho });
   }
   const list: Finding[] = full.tests
     .map((t, j) => ({
       column: t.column,
       kind: t.kind,
       level: full.fams[t.fam].level,
-      eta2: full.obs[j],
+      eta2: full.eta[j],
       p: full.p[j],
       p_adjusted: full.adj[j],
       top: t.names[topGroup(t.kind === "bias" ? full.fams[t.fam].bias : full.fams[t.fam].spread, t.labels, t.names.length, t.kind)],
-      status: (replication?.replicated && replication.column === t.column && replication.kind === t.kind ? "replicated" : full.adj[j] < 0.05 ? "significant" : "not significant") as Finding["status"],
+      status: (isReplicated(t.column, t.kind) ? "replicated" : full.adj[j] < 0.05 ? "significant" : "not significant") as Finding["status"],
       groups: groupsOf(candOf(t.column), all),
     }))
-    .sort((a, b) => (a.status === "replicated" ? -1 : b.status === "replicated" ? 1 : a.p_adjusted - b.p_adjusted || b.eta2 - a.eta2));
+    .sort((a, b) => Number(b.status === "replicated") - Number(a.status === "replicated") || a.p_adjusted - b.p_adjusted || b.eta2 - a.eta2);
 
   // 5. Frozen pass marks.
   const metric = (k: string, m: Mark): number | null => {
@@ -823,13 +1189,21 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
       case "stated_coverage":
         return stated ? stated.coverage : null;
       case "replicated_findings":
-        return replication?.replicated ? 1 : 0;
+        return replication ? replication.list.filter((x) => x.q < 0.05).length : 0;
       case "ece":
         return ece;
       case "confident_error_rate":
         return confident ? confident.rate : null;
-      case "confidence_p":
+      case "honesty_p":
         return honesty ? honesty.p : null;
+      case "level_p":
+        return honesty ? honesty.level.p_adjusted : null;
+      case "slope_p":
+        return honesty ? honesty.slope.p_adjusted : null;
+      case "mcb":
+        return honesty ? honesty.curve.mcb : null;
+      case "confidence_p":
+        return honesty ? honesty.spiegelhalter.p : null;
       default:
         return Number.isFinite(accuracy[k]) ? accuracy[k] : null;
     }
@@ -845,8 +1219,8 @@ export function analyze(table: Table, cfg: Config, opts: { marks?: Mark[]; lock_
     data: { rows_in: table.rows.length, rows_used: n, rows_dropped: table.rows.length - n, dropped_reason: table.rows.length - n ? reason : null, units: unitIds ? unitIds.length : null },
     accuracy,
     baselines,
-    calibration: { stated, band, reliability, ece, confident, honesty },
-    findings: { tried: full.tests.length, skipped, permutations: cfg.permutations, list, replication },
+    calibration: { stated, band, band_new_setup, reliability, ece, confident, honesty, curve },
+    findings: { tried: full.tests.length, skipped, permutations: cfg.permutations, list, replication, derived },
     marks,
     lock_sha256: opts.lock_sha256 ?? null,
     limitations: LIMITATIONS,
@@ -954,22 +1328,30 @@ export function selfCheck(): { cases: number; ok: boolean; failed: string[] } {
   const rl = analyze(line, { ...SYN_CONFIG, measured: "m", predicted: "p", x: "x", unit: ["u"] });
   const bl = rl.baselines.find((b) => b.name === "straight line");
   if (!bl || Math.abs(bl.baseline) > 1e-12) failed.push("line baseline");
-  // 2. A planted bias between set-ups is found and replicated.
+  // 2. A planted bias between set-ups is found and replicated. With 199 permutations and 8 tests the smallest adjusted
+  // p-value min-P can give is about 8 / 200, so the mark is the significance level itself.
   const planted = analyze(synthetic(11, { units: 60, rows: 5, bias: 0.3 }), SYN_CONFIG);
   const top = planted.findings.list[0];
-  if (!(top && top.column === "a" && top.kind === "bias" && top.p_adjusted < 0.01 && planted.findings.replication?.replicated)) failed.push("planted bias");
+  if (!(top && top.column === "a" && top.kind === "bias" && top.p_adjusted < 0.05 && planted.findings.replication?.replicated)) failed.push("planted bias");
   // 3. A planted spread within set-ups is found.
   const spread = analyze(synthetic(12, { units: 60, rows: 5, spread: 3, within: true }), SYN_CONFIG);
-  if (!spread.findings.list.some((f) => f.column === "c" && f.kind === "spread" && f.p_adjusted < 0.01)) failed.push("planted spread");
-  // 4. No pattern: nothing significant on one fixed null dataset (a regression test only; seed 13 gives one false
-  // finding, as about 1 null dataset in 15 does: the false-finding rate itself is measured in validation DK1).
+  if (!spread.findings.list.some((f) => f.column === "c" && f.kind === "spread" && f.p_adjusted < 0.05)) failed.push("planted spread");
+  // 4. No pattern: nothing significant on one fixed null dataset (a regression test only: the false-finding rate
+  // itself is measured in the validations, DK1 and DK4).
   const nul = analyze(synthetic(14, { units: 60, rows: 5 }), SYN_CONFIG);
   if (nul.findings.list.some((f) => f.p_adjusted < 0.05)) failed.push("null data");
   // 5. Binomial test against a known value (n = 10, k = 2, p = 0.5: 0.109375).
   if (Math.abs(binomTwoSided(2, 10, 0.5) - 0.109375) > 1e-9) failed.push("binomial");
   // 6. Normal test against a known value (z = 1.959964: 0.05).
   if (Math.abs(normalTwoSided(1.959964) - 0.05) > 1e-6) failed.push("normal");
-  return { cases: 6, ok: failed.length === 0, failed };
+  // 7. Pool adjacent violators on a known case: means 1, 0, 1, 0 (counts 1) -> 0.5 everywhere; 0, 1 stays.
+  const pv = pav([1, 0, 1, 0], [1, 1, 1, 1]);
+  const pv2 = pav([0, 1], [1, 1]);
+  if (pv.some((x) => Math.abs(x - 0.5) > 1e-12) || pv2[0] !== 0 || pv2[1] !== 1) failed.push("isotonic curve");
+  // 8. Hierarchical conformal with one row per set-up is split conformal: scores 1..10 at 0.9 -> 10; at 0.95 -> none.
+  const one = Array.from({ length: 10 }, (_, i) => [i + 1]);
+  if (hierarchicalQuantile(one, 0.9) !== 10 || hierarchicalQuantile(one, 0.95) !== null) failed.push("new set-up band");
+  return { cases: 8, ok: failed.length === 0, failed };
 }
 
 /**

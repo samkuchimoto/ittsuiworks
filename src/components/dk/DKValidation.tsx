@@ -4,6 +4,7 @@ import { LIMITATIONS } from "@/lib/dk/engine";
 import dk1 from "@/lib/lab/dk1.json";
 import dk2 from "@/lib/lab/dk2.json";
 import dk3 from "@/lib/lab/dk3.json";
+import dk4 from "@/lib/lab/dk4.json";
 import v1 from "@/lib/lab/v1.json";
 
 type Run = { id: string; date: string; where: string; lock_sha256: string; engine: { version: string }; n_per_arm: number; marks: { id: string; rule: string; op: string; value: number | number[]; actual: number; met: boolean }[]; met: number; of: number; reading: string; limitations: string[]; csv: { runs: { path: string; sha256: string } } };
@@ -53,9 +54,9 @@ function RunTable({ run, U }: { run: Run; U: DkText["ui"]["run"] }) {
   );
 }
 
-const RUNS = [dk1, dk2, dk3] as Run[];
+const RUNS = [dk1, dk2, dk3, dk4] as Run[];
 
-/** DK1 to DK3 (10 Dec 2026): DK tested on simulated data with known answers. Outcomes only, from the lab exports. */
+/** DK1 to DK4 (10-22 Dec 2026): DK tested on simulated data with known answers. Outcomes only, from the lab exports. */
 export function DKValidation({ lang = "en" }: { lang?: "en" | "ja" }) {
   const D = lang === "ja" ? DKS_JA : DKS;
   const V = D.validation;

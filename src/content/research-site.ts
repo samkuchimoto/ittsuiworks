@@ -14,6 +14,7 @@ import v1 from "@/lib/lab/v1.json";
 import dk1 from "@/lib/lab/dk1.json";
 import dk2 from "@/lib/lab/dk2.json";
 import dk3 from "@/lib/lab/dk3.json";
+import dk4 from "@/lib/lab/dk4.json";
 import { DAY0 } from "./hdph-site";
 import type { Locale } from "@/lib/site";
 
@@ -360,7 +361,7 @@ const en = {
       learn: "L2 re-ran L1 on fresh seeds; L3 moved the pads to new jobs; L4 asked L3's question in electrical networks. L5 starts from L4.",
       robot: "R1 tested the next version after Day 0's two failed marks; R2 checked it between control steps and at a stiffer wall. Not run yet: T1, T2, another arm, any hardware.",
       contact: "The contact engine against 2,020 measured collisions: a straight line did better, so its calibration changed.",
-      dk: "DK1's failed mark changed the engine; DK2 tested the fix. A flaw found in the held-out check changed it again; DK3 tested that.",
+      dk: "DK1's failed mark changed the engine; DK2 tested the fix. A flaw found in the held-out check changed it again; DK3 tested that. An outside review's findings, each checked on data first, changed it a third time; DK4 tested 1.3.0.",
       task: "On 151 real projects, a standard method won.",
     },
     openIn: "Open in Explore",
@@ -371,6 +372,7 @@ const en = {
   },
   verified: [
     { date: "22 Dec 2026", what: `${R2.kernel}, robot control between control steps`, result: `${R2.passed} / ${R2.total} frozen marks met; at a stiff wall the balance between steps went above 0.001 J once`, where: "simulation", href: "/results#r2" },
+    { date: "22 Dec 2026", what: "DK4, DK 1.3.0 after an outside review", result: `${dk4.met} / ${dk4.of} frozen marks met; every confirmed flaw fixed; real patterns confirmed somewhat less often`, where: "simulation", href: "/dk#validation" },
     { date: "10 Dec 2026", what: "DK1 to DK3, does DK know when it is wrong?", result: `DK1 ${dk1.met} / ${dk1.of} frozen marks met (its honesty test flagged ${(dk1.marks.find((m) => !m.met)!.actual * 100).toFixed(2)} % of honest forecasters, mark 7 %); the fix, DK2: ${dk2.met} / ${dk2.of}; a flaw in the held-out check, fixed, DK3: ${dk3.met} / ${dk3.of}`, where: "simulation", href: "/dk#validation" },
     { date: "10 Dec 2026", what: "V1, Ittsui Test against measured robot collisions", result: `${Object.values(v1.marks).filter((m) => m.holds).length} / ${Object.keys(v1.marks).length} frozen marks met; without a cover the model held (${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %), soft-cover credit did not`, where: "public measurements", href: "/test#v1" },
     { date: "9 Dec 2026", what: "L4, does L3's finding hold in electrical networks?", result: `no: ${L4.held} / ${L4.total} frozen marks met; the error's lean did not transfer`, where: "simulation", href: "/results#l4" },
@@ -402,7 +404,7 @@ const en = {
     {
       name: "Computation",
       status: "failed",
-      now: `DK, which shows where a model is wrong: DK3 met ${dk3.met} of ${dk3.of} frozen marks in simulation. Before it, a model of trade-work duration and risk: on 151 real projects a standard method beat it.`,
+      now: `DK, which shows where a model is wrong: DK4 (version 1.3.0) met ${dk4.met} of ${dk4.of} frozen marks in simulation. Before it, a model of trade-work duration and risk: on 151 real projects a standard method beat it.`,
       links: [
         { label: "DK", href: "/dk" },
         { label: "Task model", href: "/model" },
@@ -656,7 +658,7 @@ const ja: typeof en = {
       learn: "L2は新しいシード値でL1をやり直し、L3はパッドを新しい仕事に移し、L4はL3の問いを電気回路網で問いました。L5はL4から始まります。",
       robot: "R1は、Day 0の二つの不合格のあと、次のバージョンを試験しました。R2は制御周期の間と、より硬い壁で確かめました。T1、T2、別のアーム、実機での試験は未実施です。",
       contact: "実測された2,020回の衝突と接触エンジンの比較：直線のほうが良かったため、校正を変えました。",
-      dk: "DK1の不合格でエンジンを変え、DK2でその修正を試験しました。別のデータでの確認に欠陥が見つかり再び変え、DK3で試験しました。",
+      dk: "DK1の不合格でエンジンを変え、DK2でその修正を試験しました。別のデータでの確認に欠陥が見つかり再び変え、DK3で試験しました。外部レビューの指摘をそれぞれデータで確かめて三度目の変更をし、DK4で1.3.0を試験しました。",
       task: "実際の151件では、標準手法が上回りました。",
     },
     openIn: "探索で開く",
@@ -667,6 +669,7 @@ const ja: typeof en = {
   },
   verified: [
     { date: "2026年12月22日", what: `${R2.kernel}（制御周期の間のロボット制御）`, result: `事前に固定した${R2.total}項目の基準のうち${R2.passed}項目を達成。硬い壁で、周期の間の収支が一度0.001 Jを超えました`, where: "シミュレーション", href: "/results#r2" },
+    { date: "2026年12月22日", what: "DK4：外部レビュー後のDK 1.3.0", result: `事前に固定した${dk4.of}項目の基準のうち${dk4.met}項目を達成。確かめた欠陥はすべて修正。本当のパターンの確認はやや減少`, where: "シミュレーション", href: "/dk#validation" },
     { date: "2026年12月10日", what: "DK1〜DK3：DKは自らの誤りを見分けられるか", result: `DK1は事前に固定した${dk1.of}項目のうち${dk1.met}項目を達成（正直な予報者の${(dk1.marks.find((m) => !m.met)!.actual * 100).toFixed(2)} %を誤って指摘、基準は7 %）。DK2で正確な検定を試験し${dk2.of}項目中${dk2.met}項目を達成。DK3で別のデータでの確認の欠陥を修正し${dk3.of}項目中${dk3.met}項目を達成`, where: "シミュレーション", href: "/dk#validation" },
     { date: "2026年12月10日", what: "V1：Ittsui Test と実測されたロボット衝突力の比較", result: `事前に固定した${Object.keys(v1.marks).length}項目の基準のうち${Object.values(v1.marks).filter((m) => m.holds).length}項目を達成。カバーなしではモデルが成立（誤差中央値 ${(v1.held_out.no_cover.engine_factor * 100).toFixed(1)} %）、柔らかいカバーの効果の見積もりは不成立`, where: "公開実測データ", href: "/test#v1" },
     { date: "2026年12月9日", what: "L4：L3の発見は電気回路網でも成り立つか", result: `いいえ：事前に固定した${L4.total}項目の基準のうち${L4.held}項目を達成。誤差の偏りは移らず`, where: "シミュレーション", href: "/results#l4" },
@@ -694,7 +697,7 @@ const ja: typeof en = {
     {
       name: "計算",
       status: "failed",
-      now: `モデルの誤りを示すDK：DK3はシミュレーションで、事前に固定した${dk3.of}項目の基準のうち${dk3.met}項目を達成。その前の、現場作業の工期とリスクのモデルは、実際の151件で標準手法に及びませんでした。`,
+      now: `モデルの誤りを示すDK：DK4（1.3.0）はシミュレーションで、事前に固定した${dk4.of}項目の基準のうち${dk4.met}項目を達成。その前の、現場作業の工期とリスクのモデルは、実際の151件で標準手法に及びませんでした。`,
       links: [
         { label: "作業モデル", href: "/model" },
         { label: "検証", href: "/tests" },

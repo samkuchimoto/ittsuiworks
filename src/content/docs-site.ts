@@ -258,6 +258,7 @@ export const DOCS = {
 
 /** Platform releases, dated from the repository history; test results come from the record itself. */
 const RELEASES: { date: string; en: string; ja: string; href: string }[] = [
+  { date: "2026-12-22", en: "DK 1.3.0: studentized pattern tests over 25 splits; honest probabilities read as level, spread and curve; a band for a new set-up", ja: "DK 1.3.0：25回の分割によるスチューデント化したパターン検定。確率の正直さを水準・広がり・曲線で。新しい設定のための幅", href: "/dk" },
   { date: "2026-12-16", en: "Ittsui Test · Contact and DK in Japanese, the same tools", ja: "Ittsui Test・接触とDKを日本語で。同じ道具", href: "/dk" },
   { date: "2026-12-16", en: "Starter packs: a DK build gate for CI, a contact speed sweep, an agent connection", ja: "スターターパック：CI用のDKビルドゲート、接触スイープ、エージェント接続", href: "/docs/starter" },
   { date: "2026-12-16", en: "Docs: getting started, API reference, MCP tools, SDK, updates, what we keep", ja: "ドキュメント：始め方、APIリファレンス、MCPの道具、SDK、更新、保存するもの", href: "/docs" },

@@ -9,7 +9,7 @@ const LABELS = {
 /** Where each page leads (16 Dec 2026): its docs, its place in the record, and the SDK. */
 const NEXT: Record<string, [docs: string, record: string]> = {
   "/test": ["/docs/api#contact", "/explore?o=v1"],
-  "/dk": ["/docs/api#dk", "/explore?o=dk3"],
+  "/dk": ["/docs/api#dk", "/explore?o=dk4"],
   "/lab": ["/docs/api#impact", "/explore?o=i-impact"],
   "/explore": ["/docs/api#record", "/docs/updates"],
   "/results": ["/docs/api#record", "/explore"],
