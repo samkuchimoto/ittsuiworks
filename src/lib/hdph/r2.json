@@ -1,0 +1,194 @@
+{
+ "id": "R2",
+ "date": "2026-12-22",
+ "lock_sha256": "938ecb818f17904d4f07988dc2a715b9dd6049a011c8797023f0fb2a65e2efbb",
+ "lock_commit": "d7c34ab",
+ "kernel": "HDPH-SE3 v0.3",
+ "where": "simulation: MuJoCo FR3, the plant integrated every 0.1 ms under a 1 ms held command; 50 runs per wall",
+ "report_sha256": "b653206ee594ad503d6fd742f748e63e1c9183822023de473f3274350e3b8fc7",
+ "walls_N_per_m": [
+  50000.0,
+  1000000.0
+ ],
+ "criteria": [
+  {
+   "wall": "5e+04",
+   "en": "Energy balance at every sample: within 0.0001 J in every run",
+   "ja": "サンプル時点のエネルギー収支：全試行で0.0001 J以内",
+   "value": 0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "5e+04",
+   "en": "Continuous energy check at the samples: 0 J in every run",
+   "ja": "サンプル時点の連続時間エネルギー検査：全試行で0 J",
+   "value": 0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "5e+04",
+   "en": "Top speed after contact loss: under 0.5 m/s in every run",
+   "ja": "接触喪失後の最高速度：全試行で0.5 m/s未満",
+   "value": 0.20762264673359027,
+   "op": "<",
+   "mark": 0.5,
+   "pass": true
+  },
+  {
+   "wall": "5e+04",
+   "en": "Energy budget never overdrawn: 0 J in every run",
+   "ja": "エネルギー予算の超過：全試行で0 J",
+   "value": 0.0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "5e+04",
+   "en": "Energy balance between samples (every 0.1 ms): within 0.001 J in every run",
+   "ja": "サンプル間（0.1 msごと）のエネルギー収支：全試行で0.001 J以内",
+   "value": 0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "1e+06",
+   "en": "Energy balance at every sample: within 0.0001 J in every run",
+   "ja": "サンプル時点のエネルギー収支：全試行で0.0001 J以内",
+   "value": 0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "1e+06",
+   "en": "Continuous energy check at the samples: 0 J in every run",
+   "ja": "サンプル時点の連続時間エネルギー検査：全試行で0 J",
+   "value": 0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "1e+06",
+   "en": "Top speed after contact loss: under 0.5 m/s in every run",
+   "ja": "接触喪失後の最高速度：全試行で0.5 m/s未満",
+   "value": 0.20341728390258507,
+   "op": "<",
+   "mark": 0.5,
+   "pass": true
+  },
+  {
+   "wall": "1e+06",
+   "en": "Energy budget never overdrawn: 0 J in every run",
+   "ja": "エネルギー予算の超過：全試行で0 J",
+   "value": 0.0,
+   "op": "==",
+   "mark": 0,
+   "pass": true
+  },
+  {
+   "wall": "1e+06",
+   "en": "Energy balance between samples (every 0.1 ms): within 0.001 J in every run",
+   "ja": "サンプル間（0.1 msごと）のエネルギー収支：全試行で0.001 J以内",
+   "value": 1,
+   "op": "==",
+   "mark": 0,
+   "pass": false
+  }
+ ],
+ "summary": {
+  "hdph_v03@5e+04": {
+   "episodes": 50,
+   "crashed_episodes": 0,
+   "E_viol_disc_max_J": 8.326672683094867e-15,
+   "E_viol_cont_max_J": 0.0,
+   "E_viol_cont_episodes_nonzero": 0,
+   "max_speed_after_loss_max": 0.20762264673359027,
+   "E_viol_inter_max_J": 0.00023680425927000408,
+   "E_viol_inter_median_J": 3.4086344857795554e-11,
+   "E_viol_inter_episodes_over_1e-3": 0,
+   "max_contact_force_max_N": 368.4385456095875,
+   "max_contact_force_median_N": 189.80740705014858,
+   "saturated_episodes": 20
+  },
+  "hdph_v03@1e+06": {
+   "episodes": 50,
+   "crashed_episodes": 0,
+   "E_viol_disc_max_J": 8.326672683094867e-15,
+   "E_viol_cont_max_J": 0.0,
+   "E_viol_cont_episodes_nonzero": 0,
+   "max_speed_after_loss_max": 0.20341728390258507,
+   "E_viol_inter_max_J": 0.0012953178651320188,
+   "E_viol_inter_median_J": 2.7106579874791245e-06,
+   "E_viol_inter_episodes_over_1e-3": 1,
+   "max_contact_force_max_N": 1597.417352519964,
+   "max_contact_force_median_N": 807.4258918398492,
+   "saturated_episodes": 20
+  },
+  "hdph_v02@5e+04": {
+   "episodes": 50,
+   "crashed_episodes": 0,
+   "E_viol_disc_max_J": 8.326672683094867e-15,
+   "E_viol_cont_max_J": 2.5307316969727683e-05,
+   "E_viol_cont_episodes_nonzero": 9,
+   "max_speed_after_loss_max": 0.20762264673359027,
+   "E_viol_inter_max_J": 0.00023680425927000408,
+   "E_viol_inter_median_J": 3.4086344857795554e-11,
+   "E_viol_inter_episodes_over_1e-3": 0,
+   "max_contact_force_max_N": 368.4385456095875,
+   "max_contact_force_median_N": 189.80740705014858,
+   "saturated_episodes": 20
+  },
+  "hdph_v02@1e+06": {
+   "episodes": 50,
+   "crashed_episodes": 0,
+   "E_viol_disc_max_J": 8.326672683094867e-15,
+   "E_viol_cont_max_J": 4.609099499535216e-05,
+   "E_viol_cont_episodes_nonzero": 9,
+   "max_speed_after_loss_max": 0.20341728390258507,
+   "E_viol_inter_max_J": 0.0012953178651320188,
+   "E_viol_inter_median_J": 2.7106579874791245e-06,
+   "E_viol_inter_episodes_over_1e-3": 1,
+   "max_contact_force_max_N": 1597.417352519964,
+   "max_contact_force_median_N": 807.4258918398492,
+   "saturated_episodes": 20
+  }
+ },
+ "labels": {
+  "hdph_v02": "HDPH-SE3 v0.2",
+  "hdph_v03": "HDPH-SE3 v0.3"
+ },
+ "limitations": [
+  "Simulation only, one arm model (FR3), one push-then-vanish test; no hardware.",
+  "Contact force is read once per control step, so peaks between samples are missed; it is reported, not judged.",
+  "Step time was not measured: with the plant at 0.1 ms it means nothing here."
+ ],
+ "prior_art": [
+  "Colgate and Schenkel (1997), Passivity of a class of sampled-data systems: application to haptic interfaces, Journal of Robotic Systems 14(1), 37-47.",
+  "Stramigioli, Secchi, van der Schaft and Fantuzzi (2005), Sampled data systems passivity and discrete port-Hamiltonian systems, IEEE Transactions on Robotics 21(4), 574-587.",
+  "Kim and Ryu (2010), Robustly stable haptic interaction control using an energy-bounding algorithm, International Journal of Robotics Research 29(6), 666-679."
+ ],
+ "csv": {
+  "path": "/hdph/r2-t0-episodes.csv",
+  "sha256": "06ed39448c11d1aa20e89e8e380a58880608cf3083edddace5dc522199199a3d",
+  "columns": [
+   "controller",
+   "wall_N_per_m",
+   "episode",
+   "forcing",
+   "crashed",
+   "balance_at_samples_J",
+   "continuous_check_J",
+   "balance_between_samples_J",
+   "speed_after_loss_m_s",
+   "contact_force_N",
+   "steps_at_torque_limit"
+  ]
+ }
+}

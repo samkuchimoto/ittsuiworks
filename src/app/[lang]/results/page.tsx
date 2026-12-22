@@ -6,7 +6,7 @@ import { Shell } from "@/components/Shell";
 import { H2, Hash, Paper } from "@/components/hdph/Paper";
 import { getDictionary } from "@/content";
 import { KERNEL, NOTE00, NOTE00_JA, SIM, SIM_JA } from "@/content/hdph-site";
-import { L1, L2, L3, L4, R1, RESEARCH, shown } from "@/content/research-site";
+import { L1, L2, L3, L4, R1, R2, RESEARCH, shown } from "@/content/research-site";
 import { alternates } from "@/lib/seo";
 import { isLocale, pathFor } from "@/lib/site";
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/results">)
 
 /**
  * Every pre-registered result, newest first, failures kept. Results first (the founder, 15 Dec 2026): the board of every
- * frozen test opens the page; each section then shows its tables before its text. L4, L3, L2, L1 and R1 in full with
+ * frozen test opens the page; each section then shows its tables before its text. R2, L4, L3, L2, L1 and R1 in full with
  * their hashes and per-run data, Day 0 and the task model by link. Outcomes only, no method detail.
  */
 export default async function Results({ params }: PageProps<"/[lang]/results">) {
@@ -54,6 +54,20 @@ export default async function Results({ params }: PageProps<"/[lang]/results">) 
           </ul>
         </div>
 
+        <LabResult
+          id="r2"
+          label={R.r2Label}
+          title={R.r2Title}
+          intro={R.r2Intro}
+          head={[R.criterion, R.result, R.met]}
+          rows={R2.rows(ja)}
+          notes={R.r2Notes}
+          credit={R.r2Credit}
+          lockLabel={R.lock}
+          asked={R.asked}
+          lockSha={R2.lockSha}
+          data={[{ href: R2.csv.path, label: R.r2Data, sha: R2.csv.sha256 }]}
+        />
         <LabResult
           id="l4"
           label={R.l4Label}

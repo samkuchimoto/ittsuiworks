@@ -30,7 +30,7 @@ export const FIELD_STATUS: Record<string, string> = {
 /** Each chain of tests in the order they ran, by field (the index in RESEARCH.fields). Engineering has none yet. */
 const CHAINS: { field: number; key: "learn" | "robot" | "contact" | "dk" | "task"; ids: string[] }[] = [
   { field: 0, key: "learn", ids: ["l1", "l2", "l3", "l4", "l5"] },
-  { field: 1, key: "robot", ids: ["day0", "r1", "t1", "hw"] },
+  { field: 1, key: "robot", ids: ["day0", "r1", "r2", "t1", "hw"] },
   { field: 1, key: "contact", ids: ["v1"] },
   { field: 2, key: "dk", ids: ["dk1", "dk2", "dk3"] },
   { field: 2, key: "task", ids: ["task"] },

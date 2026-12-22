@@ -57,9 +57,9 @@ if (!research.includes("Our mission is to advance humanity's physical capabiliti
 }
 
 // 3. Published results stay byte-exact: every exported file matches its published SHA-256.
-for (const name of ["day0.json", "r1.json"]) {
+for (const name of ["day0.json", "r1.json", "r2.json"]) {
   const data = JSON.parse(readFileSync(join(root, "src/lib/hdph", name), "utf8"));
-  const items = [...Object.values(data.tests ?? {}).map((t) => t.csv), ...Object.values(data.media ?? {})].filter(Boolean);
+  const items = [...Object.values(data.tests ?? {}).map((t) => t.csv), ...Object.values(data.media ?? {}), data.csv].filter(Boolean);
   for (const { path, sha256 } of items) {
     const bytes = readFileSync(join(root, "public", path));
     const got = createHash("sha256").update(bytes).digest("hex");
@@ -77,6 +77,8 @@ const LAB_PRIVATE = {
     return w.some((x, i) => PRIVATE.has(h16(x)) || (i + 1 < w.length && PRIVATE.has(h16(`${x} ${w[i + 1]}`))));
   },
 };
+// Kernel exports carry no private mechanism word either (rule added 22 Dec 2026).
+for (const name of ["day0.json", "r1.json", "r2.json"]) if (LAB_PRIVATE.test(readFileSync(join(root, "src/lib/hdph", name), "utf8"))) fail(`src/lib/hdph/${name}: private mechanism word in a public export`);
 const labDir = join(root, "src/lib/lab");
 for (const name of existsSync(labDir) ? readdirSync(labDir).filter((f) => f.endsWith(".json")) : []) {
   const raw = readFileSync(join(labDir, name), "utf8");

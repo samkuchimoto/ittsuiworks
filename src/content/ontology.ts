@@ -4,6 +4,7 @@
  */
 import day0 from "@/lib/hdph/day0.json";
 import r1 from "@/lib/hdph/r1.json";
+import r2 from "@/lib/hdph/r2.json";
 import dk1 from "@/lib/lab/dk1.json";
 import dk2 from "@/lib/lab/dk2.json";
 import dk3 from "@/lib/lab/dk3.json";
@@ -139,6 +140,7 @@ export function ontology(lang: Locale) {
     l4: { q: ["q-learn"], lock: l4.lock_sha256, commit: l4.lock_commit, prior: l4.prior_art, data: Object.entries(l4.csv).map(([k, v]) => [k, RR.l4Data[k as keyof typeof RR.l4Data], v.path] as [string, string, string]) },
     day0: { q: ["q-robot"], lock: day0.lock_sha256, commit: day0.lock_commit, data: (["t0", "t0b"] as const).map((k) => [k, L.data.day0(day0.tests[k].protocol), day0.tests[k].csv.path] as [string, string, string]) },
     r1: { q: ["q-robot"], lock: r1.lock_sha256, commit: r1.lock_commit, data: (["t0", "t0b"] as const).map((k) => [k, RR.data(r1.tests[k].protocol), r1.tests[k].csv.path] as [string, string, string]) },
+    r2: { q: ["q-robot"], lock: r2.lock_sha256, commit: r2.lock_commit, prior: r2.prior_art, data: [["t0", RR.r2Data, r2.csv.path]] },
     v1: { q: ["q-contact"], lock: v1.lock_sha256, commit: v1.lock_commit, prior: v1.prior_art, data: (["folds", "apriori"] as const).map((k) => [k, L.data.v1[k], v1.csv[k].path] as [string, string, string]) },
     dk1: { q: ["q-dk"], lock: dk1.lock_sha256, commit: dk1.lock_commit, prior: dk1.prior_art, data: [["runs", L.data.dk, dk1.csv.runs.path]] },
     dk2: { q: ["q-dk"], lock: dk2.lock_sha256, commit: dk2.lock_commit, prior: dk2.prior_art, data: [["runs", L.data.dk, dk2.csv.runs.path]] },
@@ -148,8 +150,9 @@ export function ontology(lang: Locale) {
   const sha: Record<string, string> = {};
   for (const j of [l1, l2, l3, l4, v1, dk1, dk2, dk3]) for (const v of Object.values(j.csv) as { path: string; sha256: string }[]) sha[slash(v.path)] = v.sha256;
   for (const j of [day0, r1]) for (const k of ["t0", "t0b"] as const) sha[slash(j.tests[k].csv.path)] = j.tests[k].csv.sha256;
+  sha[slash(r2.csv.path)] = r2.csv.sha256;
 
-  const order = ["l1", "l2", "l3", "l4", "day0", "r1", "v1", "dk1", "dk2", "dk3", "task"];
+  const order = ["l1", "l2", "l3", "l4", "day0", "r1", "r2", "v1", "dk1", "dk2", "dk3", "task"];
   const works = new Map<string, Obj>();
   for (const id of order) {
     const c = card[id];
@@ -188,7 +191,7 @@ export function ontology(lang: Locale) {
   });
 
   // Chains: each result led to the next question
-  for (const [a, b] of [["l1", "l2"], ["l2", "l3"], ["l3", "l4"], ["l4", "l5"], ["day0", "r1"], ["r1", "t1"], ["dk1", "dk2"], ["dk2", "dk3"]]) link(a, b, "led");
+  for (const [a, b] of [["l1", "l2"], ["l2", "l3"], ["l3", "l4"], ["l4", "l5"], ["day0", "r1"], ["r1", "r2"], ["r2", "t1"], ["dk1", "dk2"], ["dk2", "dk3"]]) link(a, b, "led");
 
   // Instruments
   const ins: [string, keyof typeof L.i, string][] = [
@@ -205,6 +208,7 @@ export function ontology(lang: Locale) {
   for (const t of ["l1", "l2", "l3"]) link(t, "i-impact", "shown");
   link("day0", "i-kernel", "shown");
   link("r1", "i-kernel", "shown");
+  link("r2", "i-kernel", "shown");
   link("v1", "i-contact", "changed");
   // DK1's failed mark changed the engine (1.1.0, tested by DK2); a flaw found while testing the page changed it again
   // (1.2.0, tested by DK3).

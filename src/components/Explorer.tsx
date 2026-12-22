@@ -60,7 +60,7 @@ const H = { question: 70, test: 44, instrument: 56, leaf: 46 };
 const PITCH = { test: 52, instrument: 66, leaf: 54 };
 const TEST_ORDER: [string, string[]][] = [
   ["q-learn", ["l1", "l2", "l3", "l4", "l5"]],
-  ["q-robot", ["day0", "r1", "t1", "t2", "arm", "hw"]],
+  ["q-robot", ["day0", "r1", "r2", "t1", "t2", "arm", "hw"]],
   ["q-contact", ["v1"]],
   ["q-dk", ["dk1", "dk2", "dk3"]],
   ["q-task", ["task"]],
